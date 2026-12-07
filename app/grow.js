@@ -251,12 +251,12 @@ function tSpark(c,w,h){w=w||64;h=h||22;const v=[...c.hv];if(!v.length||Math.abs(
  const lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,up=v[v.length-1]>=v[0];
  const pts=v.map((x,i)=>`${(i/(v.length-1)*(w-4)+2).toFixed(1)},${(h-3-(x-lo)/sp*(h-6)).toFixed(1)}`);
  return `<svg class="t-sp ${up?"up":"down"}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1].split(",")[0]}" cy="${pts[pts.length-1].split(",")[1]}" r="2.4" fill="currentColor"/></svg>`}
-function tHero(c,M){const hr=new Date().getHours(),hi=hr<5?"Late night":hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";
+function tHero(c,M){
  const open=Date.now()<RAIDOPEN,rs=nextReset(state.reg),at=FL&&FL.at&&FL.at[state.reg];const top=M&&M.up[0];
  const tile=(cls,ico,lab,val,sub,attr)=>{const bt=/data-tab/.test(attr||"");return `<${bt?"button type=\"button\"":"div"} class="t-stat ${cls}"${attr||""}>${ico}<span class="t-stx"><small>${lab}</small><b>${val}</b><em>${sub}</em></span></${bt?"button":"div"}>`};
  return `<section class="t-hero">
  <div class="t-hl"><span class="g-kick">${esc(new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"}))} · ${esc(hname(hk()))}</span>
-  <h2>${c?`${hi}${c.name?", "+esc(c.name):""}`:"Make more gold in WoW Forever today"}</h2>
+  <h2>${c?`Hello${c.name?", "+esc(c.name):""}`:"Make more gold in WoW Forever today"}</h2>
   <p>${c?`Here's your best farm, gold goal, cooldowns and auction house movers for your level ${esc(charLine(c))} on ${esc(houseLine(c))}.`:"Live auction house movers, flips you can buy right now, the best farms for your level and raid week prep, on your own server type, faction and region."}</p>
   <div class="t-cta">${c?`<button type="button" class="rbtn" data-goatlas="finder">My best farms</button><button type="button" class="g-go" data-gchar>${cic(c.cls)}Edit character</button>`:`<button type="button" class="rbtn" data-gchar>Set up your character</button><button type="button" class="g-go" data-tab="flip">Browse flips →</button>`}</div></div>
  <div class="t-stats">
