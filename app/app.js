@@ -154,11 +154,14 @@ function pjSum(b,P){let t=b.v,parts=[];for(const[i,q,v]of b.it){const m=P[i]?P[i
 function pjPrices(){const base=Object.assign({},FPD.h[fpKey()]||{});let at=FPD.at&&FPD.at[state.reg];
  if(typeof FL!=="undefined"&&FL&&FL.v===2){flHouse(hk(),true);const c=FL.c&&FL.c[hk()];if(c&&+FL.made>+(FPD.made||0)){let n=0;for(const id in PJN){const r=c[id];if(r){n++;if(r[2]>=1)base[id]=r[0];else delete base[id]}}if(n)at=(FL.at&&FL.at[state.reg])||new Date(+FL.made*1000).toISOString()}}
  return[base,at]}
+/* Rare drops (under 1 in 100 kills) are kept out of the headline: an average hour rarely sees one, so they show as a separate "luck" figure. */
+const PJRARE=0.01;
 function proj(id){id=PJMAP[id]||id;const m=PJ[id];if(!m||!FPD)return null;const P=pjPrices()[0];
- const[b,bp]=pjSum(m,P);const K=m.k/1e4;const r={id,g:K*(m.c+b),k:m.k,u:m.u||(id.startsWith("g_")?"node":"kill"),skin:null,top:[]};
+ const com={v:m.v,it:m.it.filter(x=>x[1]>=PJRARE)},rar={v:0,it:m.it.filter(x=>x[1]<PJRARE)};
+ const[b,bp]=pjSum(com,P),[lb,lp]=pjSum(rar,P);const K=m.k/1e4;const r={id,g:K*(m.c+b),luck:K*lb,k:m.k,u:m.u||(id.startsWith("g_")?"node":"kill"),skin:null,top:[]};
  const parts=bp.map(([i,c])=>[PJN[i]||"item "+i,K*c]);if(m.c)parts.push(["coin",K*m.c]);if(m.v)parts.push(["vendor items",K*m.v]);
  if(m.s){const[s,sp]=pjSum(m.s,P);r.skin=K*s;r.stop=sp.map(([i,c])=>[PJN[i]||"item "+i,K*c]).sort((a,b)=>b[1]-a[1]).slice(0,2)}
- r.top=parts.sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).slice(0,3);const rare=bp.filter(([i])=>m.it.find(x=>x[0]===i)[1]<0.03).reduce((a,[,c])=>a+K*c,0);r.rare=r.g>0?rare/r.g:0;return r}
+ r.top=parts.sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0).slice(0,3);r.ltop=lp.map(([i,c])=>[PJN[i]||"item "+i,K*c]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>=0.05).slice(0,2);return r}
 const pjg=g=>g>=10?Math.round(g)+"g":g>=1?g.toFixed(1).replace(/\.0$/,"")+"g":Math.round(g*100)+"s";
 const pjRange=(a,b)=>Math.abs(a-b)<0.05*Math.max(a,b)?pjg(Math.max(a,b)):pjg(Math.min(a,b))+"–"+pjg(Math.max(a,b));
 /* Projection for an atlas spot id or a gathering model ("g_mine60"); withSkin folds the skinning value into the main figure. */
@@ -167,19 +170,34 @@ function pjFor(ids,withSkin){if(!FPD){loadFP();return null}const rs=ids.map(id=>
 const pjShare=(t,x)=>t>0?Math.round(x/t*100)+"%":"";
 function pjText(P){const r=P.rs.slice().sort((a,b)=>b.g-a.g)[0];const tot=r.g+(P.withSkin&&r.skin?r.skin:0);
  const L=r.top.slice();if(P.withSkin&&r.skin)L.push(["skinning",r.skin]);const tops=L.sort((a,b)=>b[1]-a[1]).slice(0,4).map(([n,v])=>`${esc(n)} ${pjShare(tot,v)}`);
- return `About ${r.k} ${r.u==='run'?'runs':r.u==='node'?(r.id==='g_wreck'?'catches':'nodes'):'kills'} an hour at today's prices${r.u==='run'?' (bosses and the main trash packs; the 5-entry hourly limit applies)':''}. Most of it: ${tops.join(", ")}.${r.rare>0.4?" Much of that is rare drops, so a single hour can land far above or below it.":""}`}
+ return `About ${r.k} ${r.u==='run'?'runs':r.u==='node'?(r.id==='g_wreck'?'catches':'nodes'):'kills'} an hour at today's prices${r.u==='run'?' (bosses and the main trash packs; the 5-entry hourly limit applies)':''}. Most of it: ${tops.join(", ")}.${r.luck>=0.5?` Rare drops (under 1 in 100 kills${r.ltop.length?", such as "+r.ltop.map(x=>esc(x[0])).join(" or "):""}) add about ${pjg(r.luck)} an hour on average, but most hours see none, so they are left out of the figure.`:""}`}
 function pjBadge(P,cls){if(!P)return "";const r=P.rs[0];const sk=!P.withSkin&&P.rs.some(x=>x.skin>0.05)?Math.max(...P.rs.map(x=>x.skin||0)):0;
- return `<div class="pjb ${cls||""}" title="Projected from drop chances and today's prices on ${esc(hname(hk()))}"><span class="pjl">Projected</span><b>${pjRange(P.lo,P.hi)}</b><span>an hour</span>${sk?`<small>+${pjg(sk)} with Skinning</small>`:""}${P.withSkin?`<small>with Skinning</small>`:""}</div>`}
+ return `<div class="pjb ${cls||""}" title="Projected from drop chances and today's prices on ${esc(hname(hk()))}"><span class="pjl">Projected</span><b>${pjRange(P.lo,P.hi)}</b><span>an hour</span>${sk?`<small>+${pjg(sk)} with Skinning</small>`:""}${P.withSkin?`<small>with Skinning</small>`:""}${luckLine(P)}</div>`}
 const mPids=m=>m.pj?[m.pj]:m.gm?["g_"+m.gm]:(m.farm?[].concat(m.farm):[]);
 const PJMAP={d1:"r_mara",d3:"r_brd",d4:"r_mastiff",d5:"r_strat",d6:"r_st",y10:"g_clam",y19:"g_wreck"};
 const NOPJF={d2:"New Forever dungeon, no loot data yet",y39:"New Forever dungeon, no loot data yet",y13:"Forever-only mobs, no loot data yet",y14:"Forever-only mobs, no loot data yet",y35:"New Forever zone, no loot data yet",y36:"New Forever zone, no loot data yet",y37:"New Forever zone, no loot data yet",y40:"New Forever zone, no loot data yet"};
 const NOPJT={craft:"Crafting margins move with prices",group:"Loot is split with your group",ah:"Auction profit varies by market",pick:"Pickpocket coin isn't in the loot data"};
 const noPj=m=>m.nopj||NOPJT[m.t]||"No loot data to model this yet";
+/* Realistic gold an hour: the low end of a player test (what most hours look like), averaged with today's projection when both exist. Used by the gold filter, the sort and the Farm finder. */
+const repLo=x=>{if(x==null)return null;if(Array.isArray(x))return x[0];const m=String(x).match(/\d+(?:\.\d+)?/);return m?+m[0]:null};
+const pjLuck=P=>P?Math.max(0,...P.rs.map(r=>r.luck||0)):0;
+const pjSkin=P=>P?Math.max(0,...P.rs.map(r=>r.skin||0)):0;
+const blendG=(rep,P)=>{const pj=P?P.hi:null;return rep!=null&&pj!=null?(rep+pj)/2:rep!=null?rep:pj};
+const fRep=(f,P)=>f.gph?repLo(f.gph):f.pk&&P?f.pk*P.rs[0].k:null;
+const fGold=f=>{const P=pjFor([f.id],false);return blendG(fRep(f,P),P)};
+const mGold=m=>{const P=pjFor(mPids(m),m.t==="skin");return blendG(m.g?m.g[0]:null,P)};
+/* A player claim more than twice everything the loot tables can explain (drops, rare drops and skins at today's prices) gets a warning. */
+const hiClaim=(lo,P)=>lo!=null&&P&&lo>=20&&lo>2*(P.hi+pjLuck(P)+(P.withSkin?0:pjSkin(P)));
+const CLAIMW="Far above what today's prices and drop rates explain: likely a lucky hour, launch-week prices or chests and BoE drops the loot tables don't cover.";
+const luckLine=P=>{const l=pjLuck(P);return l>=0.5?`<small class="luck" title="Rare drops under 1 in 100 kills, averaged over many hours. Most hours see none, so they are not in the main figure.">+${pjg(l)} rare-drop luck</small>`:""};
+const GBANDS=[["all","Any amount","Every farm"],["u5","Under 5g","Early levelling"],["5","5–15g","Levelling farms"],["15","15–30g","Solid earners"],["30","30g and up","Best farms at 60"]];
+const inBand=(v,b)=>b==="all"||(v!=null&&(b==="u5"?v<5:b==="5"?v>=5&&v<15:b==="15"?v>=15&&v<30:v>=30));
 const pjSlot=(P,why)=>P?pjBadge(P):`<div class="pjb none"><span class="pjl">Projected</span><b>${FPD?"Not modelled":"Loading"}</b>${FPD?`<small>${esc(why)}</small>`:""}</div>`;
 
 const tIco=(k,cid)=>k==="gather"?"_p_herbalism":k==="aoe"&&cid&&INAME["_a_"+cid]?"_a_"+cid:"_t_"+k;
-function mLoc(m){const fs=(m.farm?[].concat(m.farm):[]).map(id=>FARMS.find(f=>f.id===id)).filter(Boolean);if(!fs.length)return "";
- return `<div class="mloc">${fs.map(f=>{const W=wayList(f);return `<div class="mlr"><button class="fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button><div class="mlw"><span class="k">${fs.length>1?esc(f.n):"Spot on the map"}</span>${f.at?`<p class="mlat">${esc(f.at)}</p>`:""}<div class="coords">${W.map((w,i)=>`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom">${W.length>1?`<i>${i+1}</i>`:""}<code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}</div><button class="mlgo" data-goto="${f.id}">Open in Farm atlas →</button></div></div>`}).join("")}</div>`}
+const locById=id=>FARMS.find(f=>f.id===id)||(typeof MLOC!=="undefined"?MLOC.find(f=>f.id===id):null);
+function mLoc(m){const ids=[...new Set([...(m.farm?[].concat(m.farm):[]),...(m.loc?[].concat(m.loc):[])])];const fs=ids.map(locById).filter(Boolean);if(!fs.length)return "";
+ return `<div class="mloc">${fs.map(f=>{const W=wayList(f);return `<div class="mlr"><button class="fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button><div class="mlw"><span class="k">${fs.length>1||!FARMS.includes(f)?esc(f.n):"Spot on the map"}</span>${f.at?`<p class="mlat">${esc(f.at)}</p>`:""}<div class="coords">${W.map((w,i)=>`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom">${W.length>1?`<i>${i+1}</i>`:""}<code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}</div>${FARMS.includes(f)?`<button class="mlgo" data-goto="${f.id}">Open in Farm atlas →</button>`:`<span class="conf ${f.conf}">${CONF[f.conf]}</span>`}</div></div>`}).join("")}</div>`}
 function vClasses(){const el=$("#v-classes");
  const sel=state.cls==="all"?null:CLASSES.find(c=>c.id===state.cls);
  const spec=sel&&state.cspec&&sel.specs.some(s=>s.name===state.cspec)?state.cspec:"all";
@@ -200,10 +218,11 @@ function vClasses(){const el=$("#v-classes");
  const list=pool.filter(m=>T==="all"||tkey(m)===T);
  const byG=(a,b)=>(b.g?b.g[1]:-1)-(a.g?a.g[1]:-1);
  const top=pool.filter(m=>m.g&&!m.unv).sort(byG)[0];
- const card=m=>`<article class="card mc2"><header class="mh2">${kimg(mIco(m,sel.id),"lg")}<div class="mt2"><h4>${esc(m.n)}</h4><div class="mm2"><span class="pill">${MTN[tkey(m)]||m.t}</span>${m.spec.map(s=>s==="Any"?`<span class="stag any">Any spec</span>`:`<span class="stag">${spIco(sel.id,s)}${esc(s)}</span>`).join("")}${m.unv?'<span class="badge-unv">unconfirmed</span>':""}</div></div>${(()=>{const P=pjFor(mPids(m),m.t==="skin");const rep=m.g?`<div class="gbadge"><span class="pjl">Reported</span><b>${gtx(m.g)}</b><span>an hour</span></div>`:"";return `<div class="gbs">${rep||`<div class="gbadge none"><span class="pjl">Reported</span><b>No test yet</b></div>`}${pjSlot(P,noPj(m))}</div>`})()}</header>
+ const card=m=>`<article class="card mc2"><header class="mh2">${kimg(mIco(m,sel.id),"lg")}<div class="mt2"><h4>${esc(m.n)}</h4><div class="mm2"><span class="pill">${MTN[tkey(m)]||m.t}</span>${m.spec.map(s=>s==="Any"?`<span class="stag any">Any spec</span>`:`<span class="stag">${spIco(sel.id,s)}${esc(s)}</span>`).join("")}${m.unv?'<span class="badge-unv">unconfirmed</span>':""}</div></div>${(()=>{const P=pjFor(mPids(m),m.t==="skin");const rep=m.g?`<div class="gbadge${hiClaim(m.g[0],P)?" hic":""}"><span class="pjl">Reported</span><b>${gtx(m.g)}</b><span>an hour</span>${hiClaim(m.g[0],P)?`<small class="warn" title="${CLAIMW}">Far above today's estimate</small>`:""}</div>`:"";return `<div class="gbs">${rep||`<div class="gbadge none"><span class="pjl">Reported</span><b>No test yet</b></div>`}${pjSlot(P,noPj(m))}</div>`})()}</header>
   <div class="mwhere"><div><span class="k">Where</span><span class="v">${esc(m.where)}</span></div><div><span class="k">Level</span><span class="v">${esc(m.lvl)}</span></div></div>
   ${mLoc(m)}
   <dl class="mcf2"><dt>What you need</dt><dd>${esc(m.req)}</dd><dt>How to run it</dt><dd>${esc(m.how)}</dd><dt>What it earns</dt><dd>${esc(m.drops)}</dd></dl>
+  ${m.gn?`<p class="gnote"><span class="fv rp">Reported</span>${esc(m.gn)}</p>`:""}
   ${(()=>{const P=pjFor(mPids(m),m.t==="skin");return P?`<p class="pjx"><span class="fv pj">Projected</span>${pjText(P)}</p>`:""})()}
   ${m.forever?`<p class="fvn"><span class="fv">Forever</span>${esc(m.forever)}</p>`:""}</article>`;
  const groups=T==="all"?typesHere.map(([k,n])=>[k,n,pool.filter(m=>tkey(m)===k).sort(byG)]):[[T,MTN[T],list.slice().sort(byG)]];
@@ -284,20 +303,33 @@ function toast(msg){let t=document.getElementById("toast");if(!t){t=document.cre
 function farmCard(f){const pts=f.pins||[];const g=f.gph?String(f.gph).replace(/\s*\(.*\)/,""):f.pk?"about "+(f.pk*100).toFixed(0)+" silver a kill":null;
  const W=wayList(f);const xy=W.map((w,i)=>`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom">${W.length>1?`<i>${i+1}</i>`:""}<code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")+(W.length>1?`<button class="way all" data-way="${esc(W.map(w=>w.cmd).join("\n"))}" title="Copy every waypoint, one per line">${CPI}Copy all ${W.length}</button>`:"");
  return `<article class="farm" id="farm-${f.id}"><button class="fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button>
- <div class="fbody"><div class="fhead"><h4>${esc(f.n)}</h4>${shareBtn("atlas/"+f.id,f.n+" ("+f.zone+")","sm")}</div>${(()=>{const P=pjFor([f.id],false);const pk=!f.gph&&f.pk&&P?`<b>about ${pjg(f.pk*P.rs[0].k)} <span>an hour</span></b><small>${Math.round(f.pk*100)}s a kill × ${P.rs[0].k} kills</small>`:"";return `<div class="fgs">${pk?`<div class="fg rep"><span class="pjl">Reported</span>${pk}</div>`:f.gph?`<div class="fg rep"><span class="pjl">Reported</span><b>${esc(String(f.gph).replace(/\s*\(.*\)/,""))}</b></div>`:f.pk?`<div class="fg rep"><span class="pjl">Reported</span><b>about ${Math.round(f.pk*100)}s <span>a kill</span></b></div>`:`<div class="fg rep none"><span class="pjl">Reported</span><b>No player test yet</b></div>`}${P?`<div class="fg pj"><span class="pjl">Projected</span><b>${pjg(P.hi)} <span>an hour</span></b>${P.rs[0].skin>0.05?`<small>+${pjg(P.rs[0].skin)} with Skinning</small>`:""}</div>`:`<div class="fg pj none"><span class="pjl">Projected</span><b>${FPD?"Not modelled":"Loading"}</b>${FPD?`<small>${esc(NOPJF[f.id]||"No loot data to model this yet")}</small>`:""}</div>`}</div>`})()}
- <div class="fmeta"><span class="lv">${f.br==="dng"?"Dungeon":"Level"} ${esc(f.lvl||"—")}</span>${esc(f.zone)}</div>
+ <div class="fbody"><div class="fhead"><h4>${esc(f.n)}</h4>${shareBtn("atlas/"+f.id,f.n+" ("+f.zone+")","sm")}</div>${(()=>{const P=pjFor([f.id],false);const pk=!f.gph&&f.pk&&P?`<b>about ${pjg(f.pk*P.rs[0].k)} <span>an hour</span></b><small>${Math.round(f.pk*100)}s a kill × ${P.rs[0].k} kills</small>`:"";return `<div class="fgs">${pk?`<div class="fg rep"><span class="pjl">Reported</span>${pk}</div>`:f.gph?`<div class="fg rep${hiClaim(repLo(f.gph),P)?" hic":""}"><span class="pjl">Reported</span><b>${esc(String(f.gph).replace(/\s*\(.*\)/,""))}</b>${f.gd?`<small>Player test, ${esc(f.gd)}</small>`:""}${hiClaim(repLo(f.gph),P)?`<small class="warn" title="${CLAIMW}">Far above today's estimate</small>`:""}</div>`:f.pk?`<div class="fg rep"><span class="pjl">Reported</span><b>about ${Math.round(f.pk*100)}s <span>a kill</span></b></div>`:`<div class="fg rep none"><span class="pjl">Reported</span><b>No player test yet</b></div>`}${P?`<div class="fg pj"><span class="pjl">Projected</span><b>${pjg(P.hi)} <span>an hour</span></b>${P.rs[0].skin>0.05?`<small>+${pjg(P.rs[0].skin)} with Skinning</small>`:""}${luckLine(P)}</div>`:`<div class="fg pj none"><span class="pjl">Projected</span><b>${FPD?"Not modelled":"Loading"}</b>${FPD?`<small>${esc(NOPJF[f.id]||"No loot data to model this yet")}</small>`:""}</div>`}</div>`})()}
+ <div class="fmeta"><span class="lv">${f.br==="dng"?"Dungeon":"Level"} ${esc(f.lvl||"—")}</span>${esc(f.zone)}${(()=>{const v=fGold(f);return v!=null?`<span class="typ" title="Typical hour: the low end of the player test averaged with today's projection">Typical hour ≈ ${pjg(v)}</span>`:""})()}</div>
  <div class="coords">${xy}<span class="conf ${f.conf}">${CONF[f.conf]}</span></div>
  ${f.at?`<p class="fat">${esc(f.at)}</p>`:""}
  <p>${esc(f.why)}</p>
  ${f.mobs.length?`<div class="mobs">${f.mobs.map(m=>`<a href="${whNpc(m)}" target="_blank" rel="noopener" title="Loot table on Wowhead (WoW Forever)">${esc(m.n)}${m.lvl?` <small>${esc(m.lvl)}</small>`:""}<span class="ext">Loot ↗</span></a>`).join("")}</div>`:""}
  ${f.drops.length?`<div class="dl"><b>Farm for</b><ul>${f.drops.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`:""}
  ${f.also.length?`<div class="dl also"><b>Also worth looting</b><ul>${f.also.map(d=>`<li>${esc(d)}</li>`).join("")}</ul></div>`:""}
+ ${f.gn?`<p class="gnote"><span class="fv rp">Reported</span>${esc(f.gn)}</p>`:""}
  ${(()=>{const P=pjFor([f.id],false);return P?`<p class="pjx"><span class="fv pj">Projected</span>${pjText(P)}</p>`:""})()}
  ${f.tips?`<p class="tip"><b>Tip.</b> ${esc(f.tips)}</p>`:""}
  <div class="fsrc">${f.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(" · ")}</div></div></article>`}
-function vAtlas(){const el=$("#v-atlas");const A=state.atype&&BRL[state.atype]?state.atype:(state.atype==="all"?"all":"all");const sort=state.asort||"lvl";
- let list=FARMS.filter(f=>A==="all"||f.br===A);
- const gv=f=>{if(f.gph)return parseFloat(String(f.gph).replace(/^\D+/,"").split(/[-–]/).pop());const P=pjFor([f.id],false);return P?P.hi:f.pk?f.pk*100*0.6:-1};
+function gatherCard(s){const fs=(s.loc||[]).map(locById).filter(Boolean);const f=fs[0];const P=s.gm?pjFor(["g_"+s.gm],false):null;
+ return `<article class="farm gr">${f?`<button class="fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button>`:""}
+ <div class="fbody"><div class="fhead"><h4>${esc(s.n)}</h4></div>
+ <div class="fgs"><div class="fg rep${hiClaim(s.g[0],P)?" hic":""}"><span class="pjl">Reported</span><b>${s.g[0]===s.g[1]?s.g[0]:s.g[0]+"–"+s.g[1]}g <span>an hour</span></b>${hiClaim(s.g[0],P)?`<small class="warn" title="${CLAIMW}">Far above today's estimate</small>`:""}</div>${P?`<div class="fg pj"><span class="pjl">Projected</span><b>${pjg(P.hi)} <span>an hour</span></b>${luckLine(P)}</div>`:`<div class="fg pj none"><span class="pjl">Projected</span><b>${FPD?"Not modelled":"Loading"}</b>${FPD?`<small>Black Lotus spawns are too rare and contested to model</small>`:""}</div>`}</div>
+ <div class="fmeta"><span class="lv">${esc(s.skill)}</span>${esc(s.zone)}${(()=>{const v=blendG(s.g[0],P);return v!=null?`<span class="typ" title="Typical hour: the low end of the player test averaged with today's projection">Typical hour ≈ ${pjg(v)}</span>`:""})()}</div>
+ ${f?`<div class="coords">${wayList(f).map((w,i,W)=>`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom">${W.length>1?`<i>${i+1}</i>`:""}<code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}<span class="conf ${f.conf}">${CONF[f.conf]}</span></div><p class="fat">${esc(f.at)}</p>`:""}
+ ${fs.length>1?`<p class="note">Also runs through ${fs.slice(1).map(x=>`<button class="lnk" data-zoom="${x.id}">${esc(x.zone)} map</button>`).join(", ")}.</p>`:""}
+ <p>${esc(s.note)}.</p>
+ ${P?`<p class="pjx"><span class="fv pj">Projected</span>${pjText(P)}</p>`:""}</div></article>`}
+function vAtlas(){const el=$("#v-atlas");const A=state.atype&&BRL[state.atype]?state.atype:"all";const sort=state.asort||"lvl";
+ const GB=GBANDS.some(b=>b[0]===state.agold)?state.agold:"all";
+ const GV={};for(const f of FARMS)GV[f.id]=fGold(f);
+ const inLv=f=>A==="all"||f.br===A;
+ let list=FARMS.filter(f=>inLv(f)&&inBand(GV[f.id],GB));
+ const gv=f=>GV[f.id]==null?-1:GV[f.id];
  const groups=sort==="gold"?[["",list.slice().sort((a,b)=>gv(b)-gv(a))]]:Object.keys(BRL).map(k=>[k,list.filter(f=>f.br===k)]).filter(g=>g[1].length);
  const nPin=FARMS.filter(f=>f.pins.length).length;
  el.innerHTML=`<div class="chero"><h2>Farm atlas: ${FARMS.length} spots from level 10 to 60</h2><p class="chsub">Where to farm gold at every level, pinned on the real WoW Forever zone maps, with what drops there and how much it earns.</p></div>
@@ -305,14 +337,16 @@ ${finderHtml(false)}
 <div class="chow"><div class="chc"><h4>What it is</h4><p>Each card is one farm: the zone and camp, the mobs to kill, what they drop, and the gold an hour or silver a kill it earns. Filter by level range or sort by gold. Every mob name opens its Forever loot table on Wowhead.</p></div>
 <div class="chc"><h4>How to read the maps</h4><ul class="chl"><li><span class="conf high">Forever source</span>Red pin from a WoW Forever guide.</li><li><span class="conf medium">Checked on Forever map</span>Red pin from the wiki or a guide that lands on the right camp.</li><li><span class="conf low">Approximate area</span>Dashed ring placed from the map's labels. Check it in game.</li></ul><p>Tap a map to enlarge it.</p></div>
 <div class="chc bud"><h4>Waypoints</h4><p>Every spot has a <code>/way</code> command. Tap it to copy, then paste it into chat in game. It needs <a href="https://www.curseforge.com/wow/addons/tomtom" target="_blank" rel="noopener">TomTom</a>, which has a WoW Forever version. For a dashed ring it points at the centre of the area.</p></div></div>
-<p class="chsrc">Coordinates run 0 to 100, x from the left and y from the top. Gold an hour figures are player-measured estimates from Nov 13 to Dec 6; silver a kill figures are per-kill drop values at EU prices. <b>Projected</b> figures are worked out for your auction house: kills (or herb and ore nodes) an hour, times each item's drop chance from the Classic loot tables, times its live market price after the auction house cut (or its vendor price when that is higher, or when it barely sells). They move with the market every time prices refresh${FPD&&pjPrices()[1]?` (last read ${esc(pjPrices()[1].slice(0,16).replace("T"," "))} UTC)`:""}. Luck swings real hours a lot, and Forever loot can differ from Classic. "Also worth looting" comes from the Classic loot tables, so confirm Forever drops on the Wowhead link. Maps: WoW Forever zone maps from warcraft.wiki.gg.</p>
- <div class="atl-bar"><div class="chips" role="group" aria-label="Level range">${BRK.map(([k,l])=>`<button data-atype="${k}" aria-pressed="${A===k}">${l} <small>${k==="all"?FARMS.length:FARMS.filter(f=>f.br===k).length}</small></button>`).join("")}</div>
- <label class="asort">Sort <select id="asort"><option value="lvl"${sort==="lvl"?" selected":""}>By level range</option><option value="gold"${sort==="gold"?" selected":""}>By gold per hour</option></select></label></div>
+<p class="chsrc">Coordinates run 0 to 100, x from the left and y from the top. <b>Reported</b> figures are timed player hours from Nov 13 to Dec 6, quoted as a normal hour rather than the luckiest one, with a warning when a claim is far above what today's prices explain; silver a kill figures are per-kill drop values at EU prices. <b>Projected</b> figures are worked out for your auction house: kills (or herb and ore nodes) an hour, times each item's drop chance from the Classic loot tables, times its live market price after the auction house cut (or its vendor price when that is higher, or when it barely sells). Drops rarer than 1 in 100 kills are not in the figure (most hours see none); they show separately as rare-drop luck. They move with the market every time prices refresh${FPD&&pjPrices()[1]?` (last read ${esc(pjPrices()[1].slice(0,16).replace("T"," "))} UTC)`:""}. Luck swings real hours a lot, and Forever loot can differ from Classic. "Also worth looting" comes from the Classic loot tables, so confirm Forever drops on the Wowhead link. Maps: WoW Forever zone maps from warcraft.wiki.gg.</p>
+ <div class="pick atl-pick" id="atl-pick"><div class="pkl"><span>Level range</span></div><div class="chips ctr" role="group" aria-label="Level range">${BRK.map(([k,l])=>`<button data-atype="${k}" aria-pressed="${A===k}">${l} <small>${FARMS.filter(f=>(k==="all"||f.br===k)&&inBand(GV[f.id],GB)).length}</small></button>`).join("")}</div>
+ <div class="pkl"><span>Gold an hour</span></div><div class="chips ctr gbk" role="group" aria-label="Gold an hour">${GBANDS.map(([k,l,d])=>`<button data-agold="${k}" aria-pressed="${GB===k}" class="gb-${k}"><span class="gbi" aria-hidden="true">${k==="all"?"∞":k==="u5"?"•":k==="5"?"••":k==="15"?"•••":"★"}</span><span class="spn">${l}<small>${d} · ${FARMS.filter(f=>inLv(f)&&inBand(GV[f.id],k)).length}</small></span></button>`).join("")}</div>
+ <div class="atl-sub"><p class="note">Gold an hour here is a typical hour: the low end of the player test, averaged with today's projection on your auction house when both exist. Rare drops and skins are left out.</p><label class="asort">Sort <select id="asort"><option value="lvl"${sort==="lvl"?" selected":""}>By level range</option><option value="gold"${sort==="gold"?" selected":""}>By gold an hour</option></select></label></div></div>
+ ${list.length?"":`<div class="card empty-f"><p>No farms in this level range earn ${esc(GBANDS.find(b=>b[0]===GB)[1].toLowerCase())} an hour. <button class="lnk" data-agold="all">Show every amount</button></p></div>`}
  ${groups.map(([k,fs])=>`${k?`<h3 class="brh">${BRL[k]} <small>${fs.length} spot${fs.length>1?"s":""}</small></h3>`:""}<div class="farms">${fs.map(farmCard).join("")}</div>`).join("")}
- <div class="grid2" style="margin-top:22px"><div class="card">${H("gather","Gathering routes")}<p class="note">These are loops across a zone rather than one spot, so they have no pin.</p><div class="scroll"><table class="stack"><thead><tr><th>Route</th><th>Zone</th><th>Skill</th><th class="n">Reported</th><th class="n">Projected</th></tr></thead><tbody>${GATHER.map(s=>`<tr><td><b>${esc(s.n)}</b><br><span class="note">${esc(s.note)}</span></td><td data-l="Zone">${esc(s.zone)}</td><td data-l="Skill">${esc(s.skill)}</td><td class="n" data-l="Reported">${s.g[0]===s.g[1]?s.g[0]:s.g[0]+"–"+s.g[1]}g</td><td class="n" data-l="Projected">${(()=>{const P=s.gm&&pjFor(["g_"+s.gm],false);return P?`<b class="pjt">${pjg(P.hi)}</b>`:'<span class="mut">–</span>'})()}</td></tr>`).join("")}</tbody></table></div></div>
- </div>`;
+ <h3 class="brh" id="gather-routes">Gathering routes <small>${GATHER.length} loops across a zone</small></h3>
+ <div class="farms gath">${GATHER.map(gatherCard).join("")}</div>`;
  const s=$("#asort");if(s)s.onchange=e=>{state.asort=e.target.value;vAtlas()}}
-function openMap(id){const f=FARMS.find(x=>x.id===id);if(!f)return;let lb=$("#mapbox");
+function openMap(id){const f=locById(id);if(!f)return;let lb=$("#mapbox");
  if(!lb){lb=document.createElement("div");lb.id="mapbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");document.body.appendChild(lb);lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".mbx-close"))lb.hidden=true})}
  lb.innerHTML=`<div class="mbx"><div class="mbx-h"><div><b>${esc(f.n)}</b><span>${esc(f.zone)} · ${f.pins.length?f.pins.map(p=>p[0]+", "+p[1]).join(" / "):(f.area||[]).map(a=>"around "+a[0]+", "+a[1]).join(" / ")}</span></div><button class="mbx-close" aria-label="Close">✕</button></div>${zoneMap(f,true)}<div class="coords mbx-way">${wayList(f).map(w=>`<button class="way" data-way="${esc(w.cmd)}"><code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}</div><p class="note">${esc(f.at)}</p></div>`;lb.hidden=false;lb.querySelector(".mbx-close").focus()}
 
@@ -387,7 +421,7 @@ document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");i
  if(t.dataset.fcat){state.fcat=t.dataset.fcat;state.fshow=100;vFlip();return}
  if(t.dataset.fmore){const y=window.scrollY;state.fshow=t.dataset.fmore==="all"?1e5:(state.fshow||100)+100;vFlip();window.scrollTo(0,y);return}
  if(t.dataset.zoom){openMap(t.dataset.zoom);return}
- if(t.dataset.goto){const f=FARMS.find(x=>x.id===t.dataset.goto);state.tab="atlas";state.atype="all";try{history.replaceState(null,"","#atlas")}catch(_){}render();const x=document.getElementById("farm-"+t.dataset.goto);if(x){x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")}return}
+ if(t.dataset.goto){const f=FARMS.find(x=>x.id===t.dataset.goto);state.tab="atlas";state.atype="all";state.agold="all";try{history.replaceState(null,"","#atlas")}catch(_){}render();const x=document.getElementById("farm-"+t.dataset.goto);if(x){x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")}return}
  if(t.dataset.tab){state.tab=t.dataset.tab;try{history.replaceState(null,"","#"+state.tab)}catch(_){}render();return}
  if(t.dataset.f){state.fac=t.dataset.f;store.set("fac",state.fac);render();return}
  if(t.dataset.cls){if(t.dataset.cls!==state.cls)state.cspec="all";state.cls=t.dataset.cls;state.type="all";store.set("cls",state.cls);render();return}
@@ -403,6 +437,7 @@ document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");i
  if(t.dataset.ccls){state.ccls=t.dataset.ccls;store.set("ccls",state.ccls);vCons();return}
  if(t.dataset.ecls){state.ecls=t.dataset.ecls;store.set("ecls",state.ecls);vEnch();return}
  if(t.dataset.atype){state.atype=t.dataset.atype;vAtlas();return}
+ if(t.dataset.agold){state.agold=t.dataset.agold;vAtlas();return}
   if(t.dataset.type){state.type=t.dataset.type;render();return}
  if(t.dataset.star){e.stopPropagation();toggleStar(t.dataset.star);return}
  if(t.dataset.item&&!e.target.closest("input")){openItem(t.dataset.item)}});

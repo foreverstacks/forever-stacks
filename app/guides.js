@@ -123,6 +123,7 @@ const CLASSES=[
 },
 {
 "n": "Ruins of Lordaeron undead loop",
+"loc": ["m_rol"],
 "t": "grind",
 "spec": [
 "Protection"
@@ -141,6 +142,7 @@ const CLASSES=[
 },
 {
 "n": "Zul'Farrak big pulls",
+"loc": ["m_zf"],
 "t": "dungeon",
 "spec": [
 "Fury"
@@ -212,6 +214,7 @@ const CLASSES=[
 },
 {
 "n": "Thorium and Dark Iron mining",
+"loc": ["m_mine_bs", "m_mine_ws"],
 "t": "gather",
 "spec": [
 "Any"
@@ -227,6 +230,7 @@ const CLASSES=[
 },
 {
 "n": "Black dragonkin skinning",
+"loc": ["m_bsdrag"],
 "t": "skin",
 "spec": [
 "Arms",
@@ -303,6 +307,7 @@ const CLASSES=[
 "methods": [
 {
 "n": "Scarlet Monastery Armory and Cathedral pulls",
+"loc": ["m_sm"],
 "t": "aoe",
 "spec": [
 "Protection"
@@ -341,6 +346,7 @@ const CLASSES=[
 },
 {
 "n": "Stratholme skeleton packs",
+"loc": ["d5"],
 "t": "dungeon",
 "spec": [
 "Protection"
@@ -413,6 +419,7 @@ const CLASSES=[
 },
 {
 "n": "Tank Stratholme Scarlet side",
+"loc": ["d5"],
 "t": "group",
 "spec": [
 "Protection"
@@ -441,6 +448,7 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul East lasher run",
+"loc": ["d4"],
 "t": "dungeon",
 "spec": [
 "Protection",
@@ -457,6 +465,7 @@ const CLASSES=[
 },
 {
 "n": "Zul'Farrak graveyard",
+"loc": ["m_zf"],
 "t": "grind",
 "spec": [
 "Retribution"
@@ -488,6 +497,7 @@ const CLASSES=[
 },
 {
 "n": "Plaguelands herb loop",
+"loc": ["m_herb_epl", "m_herb_bs"],
 "t": "gather",
 "spec": [
 "Any"
@@ -506,18 +516,17 @@ const CLASSES=[
 },
 {
 "n": "Thorium mining",
+"loc": ["s30", "m_mine_ws"],
 "t": "gather",
 "spec": [
 "Any"
 ],
 "where": "Winterspring, Burning Steppes, Eastern Plaguelands",
 "lvl": "50-60",
-"g": [
-70,
-100
-],
+"g": [50, 70],
+"gn": "A 3-hour Burning Steppes mining test made 69g an hour with 7 Arcane Crystals and 51g in an hour with only 1 (Nov 21). Arcane Crystals sell for about 13g now.",
 "req": "Mining 245+. Pairs with the Fungal Vale and Noxious Glade farm.",
-"how": "Mine the veins around your undead camps. Players put the Fungal Vale and Noxious Glade farm at about 40 gold an hour alone and 70 to 100 with Mining, mostly from Arcane Crystals in Rich Thorium Veins.",
+"how": "Mine the veins around your undead camps. Players put the Fungal Vale and Noxious Glade farm at about 40 gold an hour alone and up to about 86 with Mining over a 2-hour test, mostly from Arcane Crystals in Rich Thorium Veins.",
 "drops": "Thorium Ore about 15s, Thorium Bar about 17s, Arcane Crystal about 14g.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
 "gm": "mine60"
@@ -663,10 +672,8 @@ const CLASSES=[
 ],
 "where": "Blasted Lands",
 "lvl": "50-51",
-"g": [
-43,
-65
-],
+"g": [25, 40],
+"gn": "No timed test of this camp on its own yet. A week-long player test across the Blasted Lands averaged 39g an hour from the zone's buff items, skins and rares (Nov). Older guide claims of 43 to 65g were not timed.",
 "req": "Any spec. Skinning adds Heavy Scorpid Scale.",
 "how": "Pull the Scorpok Stingers one or two at a time, using Freezing Trap on the second. Scorpok Pincers feed the Blasted Lands buff turn-ins that other players buy.",
 "drops": "Scorpok Pincer, Heavy Scorpid Scale (about 14s) with Skinning.",
@@ -804,6 +811,7 @@ const CLASSES=[
 },
 {
 "n": "Mining with Feign Death",
+"loc": ["m_mine_ug", "m_mine_sil"],
 "t": "gather",
 "spec": [
 "Any"
@@ -875,6 +883,7 @@ const CLASSES=[
 "methods": [
 {
 "n": "BRD pickpocket and Plugger route",
+"loc": ["d3"],
 "t": "pick",
 "spec": [
 "Subtlety"
@@ -892,6 +901,7 @@ const CLASSES=[
 },
 {
 "n": "BRD pickpocket only",
+"loc": ["d3"],
 "t": "pick",
 "spec": [
 "Any"
@@ -930,6 +940,7 @@ const CLASSES=[
 },
 {
 "n": "Lower Blackrock Spire pickpocket",
+"loc": ["m_lbrs"],
 "t": "pick",
 "spec": [
 "Subtlety"
@@ -951,10 +962,8 @@ const CLASSES=[
 ],
 "where": "Eastern Plaguelands (Zul'Mashar)",
 "lvl": "57-60",
-"g": [
-50,
-95
-],
+"g": [50, 80],
+"gn": "First hour 50g. A 10-hour test averaged 80g an hour with consumables and world buffs (Dec 2). Powerful Mojo has since fallen from 1 to 3g to about 60s, so expect the low end.",
 "req": "Any spec. Sap now holds two targets without Stealth in Forever.",
 "how": "Pickpocket each Mossflayer troll, then Sap the extra and kill the rest one at a time. Pull selection matters more than speed. Players report up to about 150 an hour with lucky drops.",
 "drops": "Powerful Mojo, coin, pockets, chest loot, Runecloth.",
@@ -983,6 +992,7 @@ const CLASSES=[
 },
 {
 "n": "Levelling rares at 30",
+"loc": ["m_sm", "m_rfk"],
 "t": "dungeon",
 "spec": [
 "Combat"
@@ -1016,6 +1026,7 @@ const CLASSES=[
 },
 {
 "n": "Stealth mining",
+"loc": ["m_mine_bs", "d3"],
 "t": "gather",
 "spec": [
 "Any"
@@ -1031,6 +1042,7 @@ const CLASSES=[
 },
 {
 "n": "Stealth herbalism",
+"loc": ["m_herb_fel", "m_herb_ws"],
 "t": "gather",
 "spec": [
 "Any"
@@ -1259,6 +1271,7 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul tribute groups",
+"loc": ["d4"],
 "t": "group",
 "spec": [
 "Holy"
@@ -1273,6 +1286,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism loop",
+"loc": ["m_herb_fel", "m_herb_epl"],
 "t": "gather",
 "spec": [
 "Any"
@@ -1288,6 +1302,7 @@ const CLASSES=[
 },
 {
 "n": "Thorium mining",
+"loc": ["m_mine_ws", "m_mine_ug"],
 "t": "gather",
 "spec": [
 "Any"
@@ -1372,6 +1387,7 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul tribute groups",
+"loc": ["d4"],
 "t": "group",
 "spec": [
 "Restoration"
@@ -1465,10 +1481,8 @@ const CLASSES=[
 ],
 "where": "Blasted Lands",
 "lvl": "50-51",
-"g": [
-43,
-65
-],
+"g": [25, 40],
+"gn": "No timed test of this camp on its own yet. A week-long player test across the Blasted Lands averaged 39g an hour from the zone's buff items, skins and rares (Nov). Older guide claims of 43 to 65g were not timed.",
 "req": "Skinning. Any spec.",
 "how": "Kill and skin the Scorpok Stingers. The pincers feed the Blasted Lands buff turn-ins, and Skinning adds Heavy Scorpid Scale.",
 "drops": "Scorpok Pincer, Heavy Scorpid Scale (about 14s).",
@@ -1495,6 +1509,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism with Ghost Wolf",
+"loc": ["m_herb_fel", "m_herb_bs"],
 "t": "gather",
 "spec": [
 "Any"
@@ -1619,6 +1634,7 @@ const CLASSES=[
 },
 {
 "n": "Zul'Farrak AoE",
+"loc": ["m_zf"],
 "t": "aoe",
 "spec": [
 "Frost"
@@ -1662,10 +1678,8 @@ const CLASSES=[
 ],
 "where": "Shaper's Terrace, Un'Goro Crater",
 "lvl": "60",
-"g": [
-80,
-100
-],
+"g": [80, 100],
+"gn": "Mage only, with expert kiting: about 40g a 24-minute pull including Skinning (Nov 29). Most players won't hold these pulls at first.",
 "farm": "y40",
 "req": "Frost with Improved Blizzard and Ice Block; Skinning adds most of the gold.",
 "how": "Gather the raptors and dinosaurs, kite them in a circle around a crystal and Blizzard them down. A full pull of 50 to 118 mobs takes 17 to 24 minutes. A hunter partner makes it safer.",
@@ -1676,6 +1690,7 @@ const CLASSES=[
 },
 {
 "n": "Duskwood Plaguefang camp",
+"loc": ["m_dusk"],
 "t": "aoe",
 "spec": [
 "Frost"
@@ -1748,6 +1763,7 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul East lashers",
+"loc": ["d4"],
 "t": "aoe",
 "spec": [
 "Fire",
@@ -1764,6 +1780,7 @@ const CLASSES=[
 },
 {
 "n": "Skinning on AoE farms",
+"loc": ["d4", "d6"],
 "t": "skin",
 "spec": [
 "Frost"
@@ -1779,6 +1796,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism with Blink and Slow Fall",
+"loc": ["m_herb_fel", "m_herb_ws"],
 "t": "gather",
 "spec": [
 "Any"
@@ -1883,6 +1901,7 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul East satyrs and imps",
+"loc": ["d4"],
 "t": "dungeon",
 "spec": [
 "Demonology",
@@ -2009,6 +2028,7 @@ const CLASSES=[
 },
 {
 "n": "Scarlet Monastery Graveyard",
+"loc": ["m_sm"],
 "t": "dungeon",
 "spec": [
 "Affliction",
@@ -2043,6 +2063,7 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul runs for class books",
+"loc": ["d4"],
 "t": "dungeon",
 "spec": [
 "Any"
@@ -2058,6 +2079,7 @@ const CLASSES=[
 },
 {
 "n": "Felwood herb loop",
+"loc": ["m_herb_fel"],
 "t": "gather",
 "spec": [
 "Any"
@@ -2167,6 +2189,7 @@ const CLASSES=[
 },
 {
 "n": "Uldaman boss route",
+"loc": ["m_ulda"],
 "t": "dungeon",
 "spec": [
 "Feral"
@@ -2182,6 +2205,7 @@ const CLASSES=[
 },
 {
 "n": "Scarlet Monastery rares in Prowl",
+"loc": ["m_sm"],
 "t": "dungeon",
 "spec": [
 "Feral"
@@ -2250,6 +2274,7 @@ const CLASSES=[
 },
 {
 "n": "Moonglade herb loop",
+"loc": ["m_herb_fel", "m_herb_ws"],
 "t": "gather",
 "spec": [
 "Balance",
@@ -2266,6 +2291,7 @@ const CLASSES=[
 },
 {
 "n": "Travel Form herb loop",
+"loc": ["m_herb_bs", "m_herb_ug"],
 "t": "gather",
 "spec": [
 "Restoration",
@@ -2282,6 +2308,7 @@ const CLASSES=[
 },
 {
 "n": "Aquatic Form herbing while levelling",
+"loc": ["m_kelp_wet"],
 "t": "gather",
 "spec": [
 "Any"
@@ -2377,11 +2404,11 @@ const SKIN=[
 {mob:"Terror Wing Path",zone:"Felwood / Winterspring",lvl:"55-60",skill:"300",leather:"Rugged Leather",g:[33,33]}
 ];
 const GATHER=[
-{n:"Black Lotus loop",zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[40,46],note:"Black Lotus fell from about 20g to 9-17g since launch"},
-{n:"Dreamfoil loop",gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:[44,44],note:"Dreamfoil is up 51% this week on Normal Alliance"},
-{n:"Thorium circuit",gm:"mine60",zone:"Winterspring",skill:"Mining 245+",g:[43,43],note:"Smelt to bars: bars sell above ore"},
-{n:"Plaguebloom loop",gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:[40,40],note:"Pairs with the Paladin undead farm"},
-{n:"Gromsblood / Felwood herbs",gm:"herbFel",zone:"Felwood",skill:"Herbalism 250",g:[31,32],note:"Plus Blindweed"}
+{n:"Black Lotus loop",loc:["m_herb_bs", "m_herb_epl"],zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[40,46],note:"Black Lotus fell from about 20g to 9-17g since launch"},
+{n:"Dreamfoil loop",loc:["m_herb_bs", "m_herb_ug"],gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:[44,44],note:"Dreamfoil is up 51% this week on Normal Alliance"},
+{n:"Thorium circuit",loc:["m_mine_ws"],gm:"mine60",zone:"Winterspring",skill:"Mining 245+",g:[43,43],note:"Smelt to bars: bars sell above ore"},
+{n:"Plaguebloom loop",loc:["m_herb_epl"],gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:[40,40],note:"Pairs with the Paladin undead farm"},
+{n:"Gromsblood / Felwood herbs",loc:["m_herb_fel"],gm:"herbFel",zone:"Felwood",skill:"Herbalism 250",g:[31,32],note:"Plus Blindweed"}
 ];
 const COOLDOWNS=[
 {n:"Transmute: Arcanite",prof:"Alchemy 275",every:2,item:"Arcanite Bar",id:12360,inp:[[12359,1,"Thorium Bar"],[12363,1,"Arcane Crystal"]],how:"Thorium Bar + Arcane Crystal"},
