@@ -1,0 +1,27 @@
+/* Farm gold realism (Dec 7): gold-an-hour picker, typical hour chip, rare-drop luck and claim warnings */
+.atl-pick .chips{margin:8px 0 12px}
+.atl-pick .chips button small{color:var(--muted)}
+.gbk button{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 8px;text-align:left}
+.gbk .gbi{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font:700 12px/1 Georgia,serif;letter-spacing:-1px;color:#1a1306;background:radial-gradient(circle at 35% 30%,#fff3c4,#e7c25a 45%,#8a6a22);box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),0 0 0 1px #5d4716}
+.gbk .gb-all .gbi{background:radial-gradient(circle at 35% 30%,#f2f4f8,#a9b1c4 50%,#566079);color:#1b2030;font-size:15px;letter-spacing:0}
+.gbk .gb-u5 .gbi{background:radial-gradient(circle at 35% 30%,#ffe2c9,#c98a52 45%,#6b3f1a)}
+.gbk .gb-5 .gbi{background:radial-gradient(circle at 35% 30%,#f7f7f7,#c2c7cf 45%,#69707c)}
+.gbk .gb-30 .gbi{font-size:14px;letter-spacing:0;box-shadow:inset 0 -2px 3px rgba(0,0,0,.35),0 0 0 1px #5d4716,0 0 12px rgba(231,194,90,.45)}
+.gbk .spn{display:flex;flex-direction:column;line-height:1.15;font-weight:700}
+.gbk .spn small{font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
+.gbk button[aria-pressed=true] .spn small{color:#e9dcb8}
+.atl-sub{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;border-top:1px solid var(--line);margin:2px -4px 0;padding:10px 4px 8px}
+.atl-sub .note{margin:0;max-width:640px;font-size:12.5px;text-align:center;color:var(--muted)}
+.empty-f{text-align:center;margin:10px 0 16px}.empty-f p{margin:6px 0}
+.lnk{font:inherit;color:var(--gold2);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 4px}
+.fmeta .typ{margin-left:auto;font-size:12px;font-weight:700;color:#e7d6a3;background:rgba(201,162,74,.10);border:1px solid rgba(201,162,74,.35);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.fg small.luck,.pjb small.luck{display:block;color:#b9d8cf;opacity:.9}
+.fg small.warn,.gbadge small.warn{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#ffb070;line-height:1.25;white-space:normal;cursor:help}
+.fg small.warn::before,.gbadge small.warn::before{content:"⚠ ";}
+.fg.rep.hic,.gbadge.hic{border-color:#b0702e}
+.fg.rep small{display:block;color:#c9b27a}
+.gnote{margin:8px 0;font-size:13px;line-height:1.55;color:#e6dbc0;padding:8px 12px;border-radius:7px;background:rgba(201,162,74,.06);border-left:3px solid #8a6d3a}
+.fv.rp{margin-right:8px}
+@media (max-width:560px){.gbk button{flex:1 1 calc(50% - 6px);padding:6px 8px}.gbk .gb-all{flex-basis:100%;justify-content:center}.atl-sub{flex-direction:column}.fmeta .typ{margin-left:0}}
+.mlw>.conf{align-self:flex-start;width:auto}
