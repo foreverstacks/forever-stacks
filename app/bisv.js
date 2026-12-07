@@ -1,0 +1,106 @@
+// ===== BIS Lists tab (injected inside app.js's block, after fl.js) =====
+let BISD=null,BISL=null;
+const BIS_SLOTS={Head:"Head",Neck:"Neck",Shoulder:"Shoulders",Back:"Back",Chest:"Chest",Wrist:"Wrists",Hands:"Hands",Waist:"Waist",Legs:"Legs",Feet:"Feet",Rings:"Rings",Trinkets:"Trinkets",MainHand:"Main hand",OffHand:"Off hand",TwoHand:"Two-hand",Shield:"Shield",Ranged:"Ranged",Wand:"Wand",Relic:"Relic"};
+const BIS_RELIC={paladin:"Libram",shaman:"Totem",druid:"Idol"};
+const BIS_RANK={B:["Best in slot","b"],N:["Close second","n"],G:["Great","gr"],g:["Good","go"],O:["Solid option","o"],S:["Situational","s"],A:["Also used","a"]};
+const BIS_Q=["#9d9d9d","#ffffff","#1eff00","#3d8bff","#b65cff","#ff8000"];
+const BIS_PH=[["pre","Pre-raid","Live now"],["t1","Raid tier 1","Opens Dec 9"],["spring","Spring update","Not announced"],["summer","Summer update","Not announced"]];
+const BIS_RAIDS=[["Barrow Deeps","10-player","New Forever raid. One of the three raids that open together."],["Hyjal Summit","20-player","New Forever raid on Mount Hyjal, home of the Guardians of Hyjal who sell the crafted tier patterns."],["Onyxia's Lair","40-player","Needs the Drakefire Amulet attunement, so start the quest chain before Dec 9."]];
+function bisLoad(){if(!BISL)BISL=fetch("bis.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{BISD=d;if(state.tab==="bis")vBis()}).catch(()=>{BISL=null;const el=$("#v-bis");if(el&&state.tab==="bis")el.innerHTML=`<div class="card bis-err"><p>The gear lists could not load. Check your connection and <button type="button" class="rbtn" data-bretry="1">try again</button>.</p></div>`});return BISL}
+function bisIco(i,cls){i=+i||0;return `<span class="bico ${cls||""}" style="--x:${i%24};--y:${Math.floor(i/24)}" aria-hidden="true"></span>`}
+function bisSrcType(s){if(/^Tier 0\.5/.test(s))return["Quest chain","quest"];if(/quest/i.test(s))return["Quest","quest"];
+ if(/tier set pattern|^(Leatherworking|Tailoring|Blacksmithing|Enchanting|Engineering|Alchemy)|Scroll of Wit/.test(s))return["Crafted","craft"];
+ if(/PvP|honor|Arathi|Alterac|Warsong|Silverwing|League of Arathor|Defilers|Stormpike|Frostwolf/i.test(s))return["PvP","pvp"];
+ if(/Undermine Reals|tickets|Darkspear Islands marks|vendor/i.test(s))return["Vendor","vend"];
+ if(/^(Exalted|Revered|Honored|Friendly)|rep\b/.test(s))return["Reputation","rep"];
+ if(/World drop|\(BoE\)|Dungeon trash|"of |^Zone drop/.test(s))return["World / BoE","boe"];
+ if(/^Trash drop/.test(s))return["Trash drop","trash"];
+ return["Boss drop","boss"]}
+function bisStats(L){const o=[];const add=x=>{if(x&&!o.includes(x))o.push(x)};
+ const AB={Strength:"Str",Agility:"Agi",Stamina:"Sta",Intellect:"Int",Spirit:"Spi"};
+ for(const [t,a,b] of L){if(t==="w"){let m=a.match(/^\(([\d.]+) damage per second\)/);if(m)add((+m[1]).toFixed(1)+" DPS");m=a.match(/^\+(\d+) (Strength|Agility|Stamina|Intellect|Spirit)$/);if(m)add("+"+m[1]+" "+AB[m[2]]);m=a.match(/^\+(\d+) (Fire|Frost|Nature|Shadow|Arcane) Resistance$/);if(m)add("+"+m[1]+" "+m[2].toLowerCase()+" res")}
+  if(t==="g"){let x=a.replace(/^Equip: /,"");let m;const P="([\\d.]+)%";
+   if(m=x.match(new RegExp("critical strike with spells by "+P)))add(m[1]+"% spell crit");
+   else if(m=x.match(new RegExp("chance to hit with spells by "+P)))add(m[1]+"% spell hit");
+   else if(m=x.match(new RegExp("chance to get a critical strike by "+P)))add(m[1]+"% crit");
+   else if(m=x.match(new RegExp("chance to hit by "+P)))add(m[1]+"% hit");
+   else if(m=x.match(/^\+(\d+) ranged Attack Power/i))add("+"+m[1]+" RAP");
+   else if(m=x.match(/^\+(\d+) Attack Power\.?$/))add("+"+m[1]+" AP");
+   else if(m=x.match(/^\+(\d+) Attack Power in Cat, Bear/))add("+"+m[1]+" feral AP");
+   else if(m=x.match(/^\+(\d+) Attack Power against (\w+)/))add("+"+m[1]+" AP vs "+m[2].toLowerCase());
+   else if(m=x.match(/^\+(\d+) Attack Power\./))add("+"+m[1]+" AP");
+   else if(m=x.match(/(?:damage and healing done by magical spells and effects|spell damage and healing) by up to (\d+)/))add("+"+m[1]+" spell power");
+   else if(m=x.match(/healing done by (?:spells and effects by )?up to (\d+)/))add("+"+m[1]+" healing");
+   else if(m=x.match(/damage done by (Fire|Frost|Shadow|Nature|Arcane|Holy) spells and effects by up to (\d+)/))add("+"+m[2]+" "+m[1].toLowerCase()+" dmg");
+   else if(m=x.match(/^Increases damage done by magical spells and effects by up to (\d+)/))add("+"+m[1]+" spell dmg");
+   else if(m=x.match(/Restores \+?(\d+) mana per (\d+) sec/))add(m[1]+" mp"+m[2]);
+   else if(m=x.match(/Restores \+?(\d+) health per (\d+) sec/))add(m[1]+" hp"+m[2]);
+   else if(m=x.match(/spells pierce (\d+) Magical Resistance/))add(m[1]+" spell pen");
+   else if(m=x.match(/Increased Defense \+(\d+)/))add("+"+m[1]+" defense");
+   else if(m=x.match(new RegExp("chance to dodge an attack by "+P,"i")))add(m[1]+"% dodge");
+   else if(m=x.match(new RegExp("chance to parry an attack by "+P,"i")))add(m[1]+"% parry");
+   else if(m=x.match(new RegExp("chance to block attacks with a shield by "+P,"i")))add(m[1]+"% block");
+   else if(m=x.match(new RegExp("chance to be Dodged or Parried by "+P)))add("-"+m[1]+"% dodged/parried");
+   else if(m=x.match(/block value of your shield by (\d+)|^\+(\d+) Block Value/i))add("+"+(m[1]||m[2])+" block value");
+   else if(m=x.match(/^\+(\d+) Weapon Damage/))add("+"+m[1]+" weapon dmg");
+   else if(m=x.match(/^Increased (Axes|Swords|Maces|Daggers|Bows|Guns|Two-handed Swords|Two-handed Axes|Two-handed Maces|Fist Weapons|Staves|Polearms|Crossbows) \+(\d+)/i))add("+"+m[2]+" "+m[1].toLowerCase());
+   else if(/^<Random enchantment>/.test(x))add("Random bonus stats");
+   else if(/^Use:/.test(x))add("On-use");
+   else if(/^(Chance on hit|Chance to strike|Has a [\d.]+% chance|When struck|Attacks have a chance|[\d.]+% chance)/.test(x))add("Proc");}}
+ return o.slice(0,5)}
+function bisRow(id,rk,hero){const it=BISD.items[id];if(!it)return "";const [n,q,ix,src,fac]=it;const st=bisSrcType(src);const R=!hero&&rk==="B"?["Equal to best","n"]:BIS_RANK[rk]||BIS_RANK.A;const sts=bisStats(it[5]);const fv=+id>=220000;
+ return `<li class="brow${hero?" hero":""}"><button type="button" class="bbtn" data-bitem="${id}" aria-label="${esc(n)}: show stats and effects">${bisIco(ix,"q"+q)}<span class="bmain"><span class="bnm" style="color:${BIS_Q[q]||"#fff"}">${esc(n)}</span>${sts.length?`<span class="bst">${sts.map(esc).join(" · ")}</span>`:""}<span class="bsrc"><span class="btype ${st[1]}">${st[0]}</span><span class="bsrcx">${esc(src)}</span>${fac?`<span class="bfac ${fac}">${fac==="a"?"Alliance":"Horde"}</span>`:""}${fv?`<span class="bfv">Forever</span>`:""}</span></span><span class="brk ${R[1]}">${R[0]}</span></button></li>`}
+function bisSlotCard(c,sp,sl,list,note){const fac=state.fac==="horde"?"h":"a";const vis=list.filter(([id])=>{const it=BISD.items[id];return it&&(!it[4]||it[4]===fac)});const hid=list.length-vis.length;
+ const multi=sl==="Rings"||sl==="Trinkets";const nh=multi?Math.min(2,vis.length):Math.min(1,vis.length);const want=multi?7:6;
+ const lab=sl==="Relic"?(BIS_RELIC[c]||"Relic"):BIS_SLOTS[sl]||sl;const alts=vis.slice(nh);
+ return `<section class="card bslot" id="bs-${sl}"><div class="bsh"><h3>${lab}</h3><span class="bcount">${vis.length} item${vis.length===1?"":"s"}</span></div>
+ <div class="bhl">${multi?"Best pair":"Best in slot"}</div><ul class="blist">${vis.slice(0,nh).map(([id,rk])=>bisRow(id,rk,1)).join("")}</ul>
+ ${alts.length?`<div class="bhl alt">Alternatives</div><ol class="blist" start="${nh+1}">${alts.map(([id,rk])=>bisRow(id,rk,0)).join("")}</ol>`:""}
+ ${vis.length<want?`<p class="bfew">Only ${vis.length} item${vis.length===1?" is":"s are"} worth wearing here for ${esc(sp.n)}${vis.length<2?"":", so the list stops there"}.</p>`:""}
+ ${hid?`<p class="bhid">${hid} ${fac==="a"?"Horde":"Alliance"}-only item${hid>1?"s":""} hidden. Switch faction at the top to see ${hid>1?"them":"it"}.</p>`:""}
+ ${note?`<p class="bnote"><b>Tip:</b> ${esc(note)}</p>`:""}</section>`}
+function bisTier(c,sp,cl){const set=BISD.sets[sp.set]||{};const col=cl[2]==="#FFFFFF"?"#f3f3f3":cl[2];
+ const PAT={Legs:"Reach Friendly with the Guardians of Hyjal and finish the quest “Friendly Advice”.",Hands:"Raise your Guardians of Hyjal reputation further and choose to specialize in Gloves.",Shoulder:"Raise your Guardians of Hyjal reputation further and choose to specialize in Shoulders.",Feet:"Raise your Guardians of Hyjal reputation further and choose to specialize in Boots."};
+ const slotOf=id=>{const L=BISD.items[id]&&BISD.items[id][5]||[];const p=L.find(l=>l[0]==="p");const s=p?p[1]:"";return /Legs/.test(s)?"Legs":/Hands/.test(s)?"Hands":/Shoulder/.test(s)?"Shoulder":/Feet/.test(s)?"Feet":s};
+ return `<div class="braids">${BIS_RAIDS.map(([n,sz,d])=>`<div class="card braid"><span class="bsz">${sz}</span><h4>${n}</h4><p>${d}</p></div>`).join("")}</div>
+ <section class="card btier" style="--cc:${col}"><div class="bth"><div><span class="bkick">Your tier 1 set</span><h3>${esc(sp.set||"Not announced")}</h3></div><span class="pill">${esc(sp.n)} · ${esc(sp.r)}</span></div>
+ ${set.b&&set.b.length?`<ul class="bbon">${set.b.map(x=>{const [k,t]=x.split("|");return `<li><span class="bpc">${k}<small>pieces</small></span><span>${esc(t)}</span></li>`}).join("")}</ul>`:`<p class="bnote">Set bonuses have not been found in the game files yet.</p>`}
+ ${set.p&&set.p.length?`<div class="bhl">Craft one piece before the raid</div>
+ <p class="bsub">Four pieces of this set can be crafted with ${esc(set.prof||"a profession")} at skill 300. They are Unique-Equipped (Artisan's Tier), so you can wear only one crafted piece. The rest of the set comes from the new raids.</p>
+ <ul class="blist">${set.p.map(id=>{const it=BISD.items[id];if(!it)return "";const sl=slotOf(id);return `<li class="brow"><button type="button" class="bbtn" data-bitem="${id}" aria-label="${esc(it[0])}: show stats and effects">${bisIco(it[2],"q"+it[1])}<span class="bmain"><span class="bnm" style="color:${BIS_Q[it[1]]}">${esc(it[0])}</span><span class="bst">${esc(BIS_SLOTS[sl]||sl)} · ${esc(set.prof||"")} 300</span><span class="bsrc"><span class="btype rep">Pattern</span><span class="bsrcx">${esc(PAT[sl]||"Guardians of Hyjal reputation")}</span></span></span><span class="brk craft">Crafted</span></button></li>`}).join("")}</ul>`:`<p class="bsub">No crafted pieces of this set have been found in the game files, so every piece will come from the raids.</p>`}
+ </section>
+ <div class="card bsoon"><h4>Raid loot lists arrive after Dec 9</h4><p>Raid drops for these raids are not in the game data yet. Once the raids open, this phase fills in with the same detail as Pre-raid: best item and five alternatives per slot. Until then, wear your Pre-raid list and plan your one crafted tier piece.</p><button type="button" class="rbtn" data-bph="pre">See my Pre-raid list</button></div>`}
+function vBis(){const el=$("#v-bis");if(!BISD){bisLoad();if(!el.innerHTML)el.innerHTML=`<div class="loading">Loading the gear lists…</div>`;return}
+ const c=state.bcls||(state.bcls=store.get("bcls",state.ccls||"warrior"));const cl=CCLS.find(x=>x[0]===c)||CCLS[0];const col=cl[2]==="#FFFFFF"?"#f3f3f3":cl[2];
+ const specs=BISD.specs.filter(s=>s.k.split("/")[0]===c);const sk=store.get("bspec:"+c,specs[0].k);const sp=specs.find(s=>s.k===sk)||specs[0];const ph=state.bph||"pre";
+ const cbtns=CCLS.map(([k,n,cc])=>`<button data-bcls="${k}" aria-pressed="${k===c}" style="--cc:${cc==="#FFFFFF"?"#f3f3f3":cc}">${cic(k)}${n}</button>`).join("");
+ const sbtns=specs.map(s=>`<button data-bspec="${s.k}" aria-pressed="${s.k===sp.k}">${spIco(c,s.n)}<span class="spn">${esc(s.n)}<small>${esc(s.r)}</small></span></button>`).join("");
+ const slots=sp.s.filter(x=>x[1].length);
+ const fac=state.fac==="horde"?"h":"a";const first=list=>list.find(([id])=>{const it=BISD.items[id];return it&&(!it[4]||it[4]===fac)});
+ const nItems=new Set(slots.flatMap(x=>x[1].map(y=>y[0]))).size;
+ el.innerHTML=`<div class="chero"><h2>Best in slot lists for every spec</h2><p class="chsub">Pick your class and spec. Each slot shows the best item and the next best choices, where each one drops, and its full stats when you tap it.</p></div>
+ <div class="pick"><div class="pkl"><span>Class</span></div><div class="chips ctr" role="group" aria-label="Class">${cbtns}</div><div class="pkl"><span>Specialization</span></div><div class="chips ctr spk" role="group" aria-label="Specialization">${sbtns}</div></div>
+ <div class="bphase" role="group" aria-label="Phase">${BIS_PH.map(([k,n,d])=>`<button type="button" data-bph="${k}" aria-pressed="${k===ph}" class="${k==="pre"?"live":k==="t1"?"soon":"tba"}"><b>${n}</b><small>${d}</small></button>`).join("")}</div>
+ <section class="card bhead" style="--cc:${col}"><div class="bhm">${spIco(c,sp.n)}<div><h3 style="color:${col}">${esc(sp.n)} ${esc(cl[1])}</h3><span class="bhs">${esc(sp.r)} · ${ph==="pre"?`${slots.length} slots · ${nItems} items · showing ${state.fac==="horde"?"Horde":"Alliance"} gear`:ph==="t1"?"Raid tier 1 preview":"Future phase"}</span></div><div class="g-bact">${shareBtn("bis/"+c+"/"+sp.k.split("/")[1],sp.n+" "+cl[1]+" BiS list")}${ph==="pre"?dcBtn("bis",sp.n+" "+cl[1]+" pre-raid BiS ("+(state.fac==="horde"?"Horde":"Alliance")+"), from Forever Stacks:\n"+slots.map(([sl,list])=>{const f=first(list);const it=f&&BISD.items[f[0]];return (sl==="Relic"?BIS_RELIC[c]||"Relic":BIS_SLOTS[sl])+": "+(it?it[0]:"–")}).join("\n")+"\n"+baseUrl()+"#bis/"+sp.k,"Copy list"):""}</div></div>
+ ${ph==="pre"?`<div class="bdoll" role="navigation" aria-label="Jump to a slot">${slots.map(([sl,list])=>{const f=first(list);const it=f&&BISD.items[f[0]];return `<button type="button" data-jump="bs-${sl}" title="${esc((sl==="Relic"?BIS_RELIC[c]||"Relic":BIS_SLOTS[sl])+(it?": "+it[0]:""))}">${it?bisIco(it[2],"q"+it[1]):""}<span>${sl==="Relic"?BIS_RELIC[c]||"Relic":BIS_SLOTS[sl]}</span></button>`}).join("")}</div>
+ <div class="blegend">${["B","N","G","g","O","S","A"].map(k=>`<span class="brk ${BIS_RANK[k][1]}">${BIS_RANK[k][0]}</span>`).join("")}<span class="bfv">Forever</span><span class="blegt">new or changed in Forever</span></div>`:""}</section>
+ ${ph!=="spring"&&ph!=="summer"?bisBP(sp):""}
+ ${ph==="pre"?`<div class="bslots">${slots.map(([sl,list,note])=>bisSlotCard(c,sp,sl,list,note)).join("")}</div>`:ph==="t1"?bisTier(c,sp,cl):`<div class="card bsoon"><h4>${ph==="spring"?"Spring":"Summer"} update: not announced yet</h4><p>Blizzard has not shared what this update adds. When new raids or gear are announced, this phase will get its own list for every spec.</p><button type="button" class="rbtn" data-bph="pre">See my Pre-raid list</button></div>`}
+ <details class="card srcs"><summary>Where these lists come from <small>7</small></summary><p class="bsrcn">Item stats, effects and drop sources come from Wowhead's WoW Forever database, read on ${esc(BISD.updated||"")}. Rankings combine Method's class guides with other guides found on Google, then are checked against each item's Forever stats. Raid breakpoints come from Forever's own combat rules as tested by these guides; Blizzard has not published official caps, so treat them as the current best numbers. Icons from warcraft.wiki.gg.</p><div class="srcl"><a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a><a href="https://www.method.gg/" target="_blank" rel="noopener">Method</a><a href="https://www.method.gg/wow-forever/how-does-hit-chance-work-in-wow-forever" target="_blank" rel="noopener">Method: hit chance</a><a href="https://www.destructoid.com/wow-forever-guide-to-hit-chance/" target="_blank" rel="noopener">Destructoid: hit chance</a><a href="https://www.icy-veins.com/wow-forever/feral-druid-melee-dps-and-tank-pve-stat-priority" target="_blank" rel="noopener">Icy Veins: tank stats</a><a href="https://outputlag.com/guides/wow-forever-stats-explained/" target="_blank" rel="noopener">Outputlag: stats explained</a><a href="https://www.google.com/search?q=${encodeURIComponent("WoW Forever "+sp.n+" "+cl[1]+" pre-raid best in slot")}" target="_blank" rel="noopener">Google</a></div></details>`}
+function bisTip(id){const it=BISD&&BISD.items[id];if(!it)return;const [n,q,ix,src,fac,L]=it;let box=$("#bistip");
+ if(!box){box=document.createElement("div");box.id="bistip";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");document.body.appendChild(box);box.addEventListener("click",e=>{if(e.target===box||e.target.closest(".btclose"))box.hidden=true})}
+ let inSet=false;const lines=L.map(l=>{const [t,a,b]=l;if(t==="sn"){inSet=true;return `<div class="tl sn">${esc(a)}</div>`}if(t==="s"){inSet=false;return `<div class="tl s">${esc(a)}</div>`}
+  if(t==="p")return `<div class="tl p"><span>${esc(a)}</span><span>${esc(b||"")}</span></div>`;
+  if(t==="w"&&/^(Dropped by|Drop Chance|Sold by|Reward from|Created by)/.test(a))return `<div class="tl src">${esc(a)}</div>`;
+  return `<div class="tl ${t}${inSet&&t==="w"?" si":""}">${esc(a)}</div>`}).join("");
+ const st=bisSrcType(src);
+ box.innerHTML=`<div class="btbox"><button type="button" class="btclose" aria-label="Close">×</button><div class="bthd">${bisIco(ix,"q"+q+" big")}<div class="tl nm" style="color:${BIS_Q[q]}">${esc(n)}</div></div><div class="btl">${lines}</div>
+ <div class="btsrc"><span class="btype ${st[1]}">${st[0]}</span><span>${esc(src)}</span>${fac?`<span class="bfac ${fac}">${fac==="a"?"Alliance only":"Horde only"}</span>`:""}</div>
+ <a class="btwh" href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener">Open on Wowhead ↗</a></div>`;box.hidden=false;const cb=box.querySelector(".btclose");if(cb)cb.focus({preventScroll:true})}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.bcls){state.bcls=t.dataset.bcls;store.set("bcls",state.bcls);vBis();return}
+ if(t.dataset.bspec){store.set("bspec:"+t.dataset.bspec.split("/")[0],t.dataset.bspec);vBis();return}
+ if(t.dataset.bph){state.bph=t.dataset.bph;const y=$(".bphase");vBis();if(y&&t.closest(".bsoon")){const p=$(".bphase");if(p)p.scrollIntoView({block:"start",behavior:"auto"})}return}
+ if(t.dataset.bitem){bisTip(t.dataset.bitem);return}
+ if(t.dataset.bretry){bisLoad();return}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const b=$("#bistip");if(b)b.hidden=true}});

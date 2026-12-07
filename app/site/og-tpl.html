@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/page.css"><style>
+#o{height:100%}html,body{margin:0;width:1200px;height:630px;overflow:hidden}body{background:radial-gradient(900px 500px at 50% -120px,#24304d 0%,transparent 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.02) 0 2px,transparent 2px 9px),#0b0d14}
+.home{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:26px;position:relative}
+.home .row{display:flex;align-items:center;gap:28px}.home .wm{width:700px}.home .emb{width:120px}
+.home p{margin:0;font:600 30px Inter,sans-serif;color:#ece6d6;text-align:center}.home .pills{display:flex;gap:12px}.home .pills span{font:600 20px Inter,sans-serif;color:#ffe7a6;border:1px solid #6b5420;background:rgba(245,197,66,.08);border-radius:99px;padding:8px 18px}
+.farm{display:grid;grid-template-columns:600px 1fr;height:100%}.farm .vw{position:relative;overflow:hidden;width:600px;height:630px;border-right:2px solid #6b5420}.farm .zmap{position:absolute;top:0;border-radius:0;border:0;aspect-ratio:auto;width:945px;height:630px}
+.farm .zpin i{width:22px!important;height:22px!important;left:-11px!important;top:-11px!important;font-size:13px;line-height:19px}.farm .zarea{border-width:5px}
+.farm .r{padding:48px 44px;display:flex;flex-direction:column;justify-content:space-between}.farm .r img{width:300px}
+.farm h1{font-size:46px;line-height:1.12;margin:0 0 18px}.farm .sub{font:600 24px/1.4 Inter,sans-serif;color:#d8d2c2}.farm .k{font:700 18px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f5c542}
+</style></head><body><div id="o"></div><script>
+const d=JSON.parse(decodeURIComponent(location.hash.slice(1)));const o=document.getElementById("o");
+if(d.home)o.innerHTML=`<div class="home"><div class="row"><img class="emb" src="/emb-alliance.webp"><img class="wm" src="/wordmark.webp"><img class="emb" src="/emb-horde.webp"></div><p>WoW Forever gold, live auction house prices and farming guides</p><div class="pills"><span>87 farm spots</span><span>Live AH prices</span><span>Class guides</span><span>Tier 1 raids</span></div></div>`;
+else{const pts=(d.pins||[]).map(p=>p[0]).concat((d.area||[]).map(a=>a[0]));const cx=pts.length?pts.reduce((a,b)=>a+b,0)/pts.length:50;const off=Math.max(-345,Math.min(0,300-cx/100*945));o.innerHTML=`<div class="farm"><div class="vw"><div class="zmap" style="left:${off}px"><img src="/maps/${d.map}.webp">${(d.area||[]).map(a=>`<span class="zarea" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]*2}%"></span>`).join("")}${(d.pins||[]).map((p,i)=>`<span class="zpin" style="left:${p[0]}%;top:${p[1]}%"><i>${d.pins.length>1?i+1:""}</i></span>`).join("")}</div></div><div class="r"><div><div class="k">WoW Forever farm spot</div><h1>${d.title}</h1><div class="sub">${d.sub}</div></div><img src="/wordmark.webp"></div></div>`}
+</script></body></html>

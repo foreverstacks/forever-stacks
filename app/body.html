@@ -1,0 +1,48 @@
+<header class="top">
+ <div class="wrap">
+  <div class="toprow">
+   <div class="brand"><div class="btxt"><div class="fhcrest"><img class="femb ally" src="emb-alliance.webp" alt="Alliance emblem" width="235" height="300" decoding="async"><h1 class="title"><img class="wordmark" src="wordmark.webp" alt="Forever Stacks" width="1200" height="235" fetchpriority="high"></h1><img class="femb horde" src="emb-horde.webp" alt="Horde emblem" width="235" height="300" decoding="async"></div><p class="tag"><span><b>Live auction house prices, flips, and gold guides for WoW Forever,</b> <b>for every ruleset, faction, class, and spec.</b></span></p></div></div>
+   <div class="controls">
+    <div class="market">
+     <div><label for="selRule">Ruleset</label><select id="selRule"><option value="normal">Normal (PvE)</option><option value="pvp">PvP</option><option value="rp">Roleplay</option><option value="rppvp">Roleplay PvP</option></select></div>
+     <div><label for="selRegion">Region</label><select id="selRegion"><option value="us">Americas</option><option value="eu">Europe</option></select></div>
+     <div><label>Faction</label><div class="seg" id="segFaction"><button type="button" data-f="alliance" aria-pressed="true">Alliance</button><button type="button" data-f="horde" aria-pressed="false">Horde</button></div></div>
+    </div>
+    <div class="scan" id="scanLine">Loading prices…</div>
+    <div class="refresh"><span id="freshLine">Checking when prices were last refreshed…</span> <button type="button" class="rbtn" id="refreshBtn">Refresh prices now</button></div>
+    <div class="scan" id="refreshMsg" role="status"></div>
+   </div>
+  </div>
+  <nav class="tabs" role="tablist" id="tabs">
+   <button role="tab" data-tab="today" aria-selected="true">Today</button>
+   <button role="tab" data-tab="flip" aria-selected="false">Flips</button>
+   <button role="tab" data-tab="prices" aria-selected="false">Tracked items</button>
+   <button role="tab" data-tab="cons" aria-selected="false">Consumables</button>
+   <button role="tab" data-tab="ench" aria-selected="false">Enchants</button>
+   <button role="tab" data-tab="bis" aria-selected="false">BIS Lists</button>
+   <button role="tab" data-tab="raids" aria-selected="false">Raids</button>
+   <button role="tab" data-tab="profit" aria-selected="false">Profit Assistant</button>
+   <button role="tab" data-tab="classes" aria-selected="false">Class gold guides</button>
+   <button role="tab" data-tab="prof" aria-selected="false">Professions</button>
+   <button role="tab" data-tab="atlas" aria-selected="false">Farm atlas</button>
+   <button role="tab" data-tab="passive" aria-selected="false">Spending guide</button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <section id="v-today" class="view"></section>
+ <section id="v-raids" class="view" hidden></section>
+ <section id="v-flip" class="view" hidden><div class="loading">Loading the flip list…</div></section>
+ <section id="v-prices" class="view" hidden></section>
+ <section id="v-profit" class="view" hidden></section>
+ <section id="v-classes" class="view" hidden></section>
+ <section id="v-prof" class="view" hidden></section>
+ <section id="v-cons" class="view" hidden></section>
+ <section id="v-ench" class="view" hidden></section>
+ <section id="v-bis" class="view" hidden></section>
+ <section id="v-atlas" class="view" hidden></section>
+ <section id="v-passive" class="view" hidden></section>
+</main>
+<div class="drawer" id="drawer" hidden></div>
+<button type="button" class="totop" id="toTop" aria-label="Scroll to the top of the page"><span aria-hidden="true">↑</span> To the top</button>
+<footer class="wrap">Prices and sales come from <a href="https://foreverdb.net/auction-house/us-normal-alliance/best-sellers" target="_blank" rel="noopener">ForeverDB</a>, which reads every auction house from Blizzard about hourly: market price is what the cheapest tenth of listings sells for, and sold per day counts auctions that vanish between reads. This page re-reads the tracked items every hour and keeps its own price history from Dec 3, 2026. Gold-per-hour figures are as reported by guide sites and are not tested. Fan-made tool, not affiliated with Blizzard.</footer>
