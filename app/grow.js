@@ -132,7 +132,7 @@ function finderPool(c){const L=c.lvl,sp=specOf(c),have=new Set([...c.profs,...(c
   const ez=enemy.includes(f.zone);if(ez&&!O.enemy)continue;
   const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],have.has("skinning")),pj=P?P.hi:null;let v=blendG(f.gph?repLo(f.gph):null,P)||0;if(!v&&f.pk&&P)v=f.pk*P.rs[0].k;if(!v)continue;
   out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,repT:f.gph?String(f.gph).replace(/\s*\(.*\)/,"").replace(/\s*an hour.*$/,""):null,pj,v,t:"grind",f,mf:f,why:f.why,ez})}
- for(const s of GATHER){const nd=needProfs(s.skill);if(!nd.length||nd.some(p=>!have.has(p)))continue;const sk=+(s.skill.match(/\d+/)||[0])[0];if(L<sk/5-5)continue;
+ for(const s of GATHER){const nd=needProfs(s.skill);if(!nd.length||nd.some(p=>!have.has(p)))continue;const sk=+(s.skill.match(/\d+/)||[0])[0];if(L<sk/5-5||s.zl&&L<s.zl[0])continue;
   const P=s.gm&&pjFor(["g_"+s.gm],false);const rep=s.g?(s.g[0]+s.g[1])/2:null,pj=P?P.hi:null;
   out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,repT:s.g?gtx(s.g):null,pj,v:blendG(s.g?s.g[0]:null,P),t:"gather",r:s,mf:s.loc?locById(s.loc[0]):null,why:s.note})}
  const short=G.sess<1;out.forEach(x=>{x.s=x.v*(short&&["dungeon","group"].includes(x.t)?.8:1)*(x.ez?.9:1)});
@@ -299,7 +299,7 @@ function tBoard(M){const hd=(ic,t,s)=>`<div class="t-ch"><span class="t-dot ${ic
   <div class="t-col">${hd("down","Falling","Cheaper than usual: buy what you need")}${M.dn.length?tRows(M.dn.slice(0,5),"mv"):`<p class="g-gn">No big drops today.</p>`}</div>
  </div>
  <p class="g-fn t-fn">Rising and falling compare today's market price with the past few days' median, for materials, consumables and food selling 15+ a day. Flip prices leave room for the 5% cut and the deposit.</p></section>`}
-const TBR=[["60","Level 60"],["50","50–59"],["40","40–49"],["30","30–39"],["20","20–29"],["10","10–19"]];
+const TBR=[["60","60"],["50","50–59"],["40","40–49"],["30","30–39"],["20","20–29"],["10","10–19"]];
 function tFarmVal(f){const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],false),pj=P?P.hi:null;const v=typeof blendG==="function"?blendG(f.gph&&typeof repLo==="function"?repLo(f.gph):rep,P)||0:Math.max(rep||0,pj||0);return{rep,pj,v}}
 function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
  const L=FARMS.filter(f=>f.br===br).map(f=>Object.assign({f},tFarmVal(f))).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const top=[];

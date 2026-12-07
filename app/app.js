@@ -272,7 +272,7 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
  ${srcCard((p.sources||[]).map(s=>s[1]),"Guides and data used")}`;
 }
 
-const BRK=[["all","All levels"],["10","10–19"],["20","20–29"],["30","30–39"],["40","40–49"],["50","50–59"],["60","Level 60"],["dng","Dungeons"]];
+const BRK=[["all","All levels"],["10","10–19"],["20","20–29"],["30","30–39"],["40","40–49"],["50","50–59"],["60","60"],["dng","Dungeons"]];
 const BRL={"10":"Levels 10–19","20":"Levels 20–29","30":"Levels 30–39","40":"Levels 40–49","50":"Levels 50–59","60":"Level 60","dng":"Dungeons"};
 const CONF={high:"Forever source",medium:"Checked on Forever map",low:"Approximate area"};
 const whNpc=m=>m.id?`https://www.wowhead.com/forever/npc=${m.id}/${m.n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}`:`https://www.wowhead.com/forever/search?q=${encodeURIComponent(m.n)}`;
@@ -316,7 +316,7 @@ function gatherCard(s){const fs=(s.loc||[]).map(locById).filter(Boolean);const f
  return `<article class="farm gr">${f?`<button class="fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button>`:""}
  <div class="fbody"><div class="fhead"><h4>${esc(s.n)}</h4></div>
  <div class="fgs">${s.g?`<div class="fg rep${hiClaim(s.g[0],P)?" hic":""}"><span class="pjl">Reported</span><b>${s.g[0]===s.g[1]?s.g[0]:s.g[0]+"–"+s.g[1]}g <span>an hour</span></b>${hiClaim(s.g[0],P)?`<small class="warn" title="${CLAIMW}">Far above today's estimate</small>`:""}</div>`:`<div class="fg rep none"><span class="pjl">Reported</span><b>No timed hour</b><small>Projection only</small></div>`}${P?`<div class="fg pj"><span class="pjl">Projected</span><b>${pjg(P.hi)} <span>an hour</span></b></div>`:`<div class="fg pj none"><span class="pjl">Projected</span><b>${FPD?"Not modelled":"Loading"}</b>${FPD?`<small>Black Lotus spawns are too rare and contested to model</small>`:""}</div>`}</div>
- <div class="fmeta"><span class="lv">${esc(s.skill)}</span>${esc(s.zone)}${(()=>{const v=blendG(s.g?s.g[0]:null,P);return v!=null?`<span class="typ" title="Typical hour: the low end of the player test averaged with today's projection">Typical hour ≈ ${pjg(v)}</span>`:""})()}</div>
+ <div class="fmeta"><span class="lv">${esc(s.skill)}</span>${s.zl?`<span class="lv">Level ${s.zl[0]}-${s.zl[1]}</span>`:""}${esc(s.zone)}${(()=>{const v=blendG(s.g?s.g[0]:null,P);return v!=null?`<span class="typ" title="Typical hour: the low end of the player test averaged with today's projection">Typical hour ≈ ${pjg(v)}</span>`:""})()}</div>
  ${f?`<div class="coords">${wayList(f).map((w,i,W)=>`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom">${W.length>1?`<i>${i+1}</i>`:""}<code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}<span class="conf ${f.conf}">${CONF[f.conf]}</span></div><p class="fat">${esc(f.at)}</p>`:""}
  ${fs.length>1?`<p class="note">Also runs through ${fs.slice(1).map(x=>`<button class="lnk" data-zoom="${x.id}">${esc(x.zone)} map</button>`).join(", ")}.</p>`:""}
  <p>${esc(s.note)}.</p>
@@ -327,6 +327,8 @@ function vAtlas(){const el=$("#v-atlas");const A=state.atype&&BRL[state.atype]?s
  const inLv=f=>A==="all"||f.br===A;
  let list=FARMS.filter(f=>inLv(f)&&inBand(GV[f.id],GB));
  const gv=f=>GV[f.id]==null?-1:GV[f.id];
+ /* Gathering routes follow the level range: a route only shows when its zone (zl, zone levels) starts at most 5 levels into the range, and never under Dungeons. */
+ const GL=GATHER.filter(r=>A==="all"||(A!=="dng"&&(!r.zl||r.zl[0]<=(A==="60"?60:+A+5)))&&inBand(blendG(r.g?r.g[0]:null,r.gm?pjFor(["g_"+r.gm],false):null),GB));
  const groups=sort==="gold"?[["",list.slice().sort((a,b)=>gv(b)-gv(a))]]:Object.keys(BRL).map(k=>[k,list.filter(f=>f.br===k)]).filter(g=>g[1].length);
  const nPin=FARMS.filter(f=>f.pins.length).length;
  el.innerHTML=`<div class="chero"><h2>Farm atlas: ${FARMS.length} spots from level 10 to 60</h2><p class="chsub">Where to farm gold at every level, pinned on the real WoW Forever zone maps, with what drops there and how much it earns.</p></div>
@@ -340,8 +342,8 @@ ${finderHtml(false)}
  <div class="atl-sub"><p class="note">Gold an hour here is a typical hour: the low end of the player test, averaged with today's projection on your auction house when both exist. Rare drops and skins are left out.</p><label class="asort">Sort <select id="asort"><option value="lvl"${sort==="lvl"?" selected":""}>By level range</option><option value="gold"${sort==="gold"?" selected":""}>By gold an hour</option></select></label></div></div>
  ${list.length?"":`<div class="card empty-f"><p>No farms in this level range earn ${esc(GBANDS.find(b=>b[0]===GB)[1].toLowerCase())} an hour. <button class="lnk" data-agold="all">Show every amount</button></p></div>`}
  ${groups.map(([k,fs])=>`${k?`<h3 class="brh">${BRL[k]} <small>${fs.length} spot${fs.length>1?"s":""}</small></h3>`:""}<div class="farms">${fs.map(farmCard).join("")}</div>`).join("")}
- <h3 class="brh" id="gather-routes">Gathering routes <small>${GATHER.length} loops across a zone</small></h3>
- <div class="farms gath">${GATHER.map(gatherCard).join("")}</div>
+ ${GL.length?`<h3 class="brh" id="gather-routes">Gathering routes <small>${GL.length} loop${GL.length>1?"s":""} across a zone</small></h3>
+ <div class="farms gath">${GL.map(gatherCard).join("")}</div>`:""}
  ${atlasSrcs()}`;
  const s=$("#asort");if(s)s.onchange=e=>{state.asort=e.target.value;vAtlas()}}
 function openMap(id){const f=locById(id);if(!f)return;let lb=$("#mapbox");
