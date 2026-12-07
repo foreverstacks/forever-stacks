@@ -23,4 +23,7 @@ cp -r app/pa "$OUT/pa"
 cp -r data/. "$OUT/"
 # 5. Server config and error page
 cp static/.htaccess static/404.html "$OUT/"
+# Search engine verification files (google*.html, BingSiteAuth.xml) go in static/ too
+for f in static/google*.html static/BingSiteAuth.xml; do [ -f "$f" ] && cp "$f" "$OUT/"; done
+true
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"
