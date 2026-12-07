@@ -422,3 +422,76 @@ button.t-stat:focus-visible,.t-stat[data-flip]:focus-visible{outline:2px solid v
 @media(max-width:1000px){.t-x{flex-basis:calc(50% - 5px)}}
 @media(max-width:560px){.t-x{flex-basis:100%;min-width:0}}
 @media(min-width:641px) and (max-width:1100px){.t-fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.t-fa .way code{max-width:120px}}
+
+/* ---------- Header: tabs first, then a slim full-width market bar (Dec 7) ---------- */
+header.top .controls{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;width:100%;box-sizing:border-box;margin:12px 0 0;padding:8px 14px;border-radius:10px}
+header.top .controls .market{flex-wrap:nowrap;gap:16px;align-items:center;justify-content:flex-start}
+header.top .controls .market>div{flex-direction:row;align-items:center;gap:8px}
+header.top .controls .market label{height:auto;margin:0;font-size:12.5px;line-height:1}
+header.top .controls .market select{height:36px;min-height:36px;font-size:14px}
+header.top .controls .seg{height:36px}
+header.top .controls .seg button{font-size:14px;padding-inline:12px}
+header.top .cstat{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0;gap:1px}
+header.top .cstat .scan{margin:0;font-size:12px}
+header.top .cstat .refresh{margin:0;font-size:12.5px;justify-content:flex-end;gap:6px}
+header.top .cstat .refresh .rbtn{min-height:28px;padding:3px 10px;font-size:12px}
+header.top .cstat #refreshMsg:empty{display:none}
+@media(max-width:900px){header.top .controls{justify-content:center}header.top .cstat{align-items:center;text-align:center}header.top .cstat .refresh{justify-content:center}}
+@media(max-width:620px){header.top .controls{padding:8px 10px;gap:6px}
+ header.top .controls .market{display:grid;grid-template-columns:1.15fr 1fr 1.2fr;gap:6px;width:100%}
+ header.top .controls .market>div{flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+ header.top .controls .market label{font-size:10.5px;text-align:left}
+ header.top .controls .market select{width:100%;min-width:0;font-size:13px;padding:0 4px}
+ header.top .controls .seg{display:flex;width:100%}header.top .controls .seg button{flex:1;font-size:12.5px;padding-inline:4px}
+ header.top .cstat .scan,header.top .cstat .refresh{font-size:11.5px}}
+
+/* ---------- Today: character setup first (Dec 7) ---------- */
+.t-start{position:relative;margin-top:4px;padding:14px;border-radius:12px;border:1px solid var(--gold2);background:linear-gradient(180deg,rgba(245,197,66,.10),rgba(245,197,66,.03)),#0d111c;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(245,197,66,.16);animation:tGlow 2.6s ease-in-out infinite}
+@keyframes tGlow{0%,100%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 14px rgba(245,197,66,.12)}50%{box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 28px rgba(245,197,66,.32)}}
+@media(prefers-reduced-motion:reduce){.t-start{animation:none}}
+.t-sth{display:flex;gap:11px;align-items:flex-start;margin-bottom:11px}
+.t-step{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 16px Cinzel,serif;color:#1a1204;background:linear-gradient(180deg,#ffe08a,#c9962a);box-shadow:0 0 0 2px #0b0d14,0 0 12px rgba(245,197,66,.45)}
+.t-sth b{display:block;font:700 18px/1.25 Cinzel,Georgia,serif;color:#fff}
+.t-sth small{display:block;font-size:13px;color:#cfc6b0;line-height:1.45;margin-top:2px}
+.t-cls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.t-cls button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:8px;border:1px solid var(--line);background:#0b0f1a;cursor:pointer;min-width:0;transition:border-color .15s,transform .15s,box-shadow .15s}
+.t-cls button:hover,.t-cls button:focus-visible{border-color:var(--cc);transform:translateY(-1px);box-shadow:0 0 12px color-mix(in srgb,var(--cc) 35%,transparent)}
+.t-cls button img,.t-cls button svg{width:30px;height:30px}
+.t-cls button span{font:600 12px Inter,sans-serif;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.t-stf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:12px}
+.t-stbtn{font-size:16px!important;min-height:46px!important;padding:10px 22px!important}
+.t-stf span{font-size:12.5px;color:var(--muted)}
+.t-chars{margin:2px 0 12px}
+.t-chars .g-chip{max-width:none;margin:0 0 8px}
+.t-chars .g-quick{justify-content:flex-start;margin:0;max-width:none}
+@media(max-width:640px){.t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}.t-stbtn{width:100%}.t-stf{justify-content:center;text-align:center}.t-sth b{font-size:16px}}
+/* One gold title per section (Dec 7: Jared dropped the small gold kicker + white title pairs) */
+h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title,.t-xh h3.g-title{margin:0;font:700 23px/1.25 Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.01em;text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
+.t-xh h3.g-title{justify-content:center;text-align:center;font-size:26px}
+.t-hl h2{color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.3)}
+@media(max-width:640px){h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title{font-size:19px}}
+/* Today without a character: the setup step sits right under the headline, stats below */
+.t-hero.nochar{grid-template-columns:1fr;align-items:start}
+.t-hero.nochar .t-hl p{max-width:none}
+.t-hero.nochar .t-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.t-hero.nochar .t-cls{grid-template-columns:repeat(9,minmax(0,1fr))}
+@media(max-width:1000px){.t-hero.nochar .t-cls{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){.t-hero.nochar .t-stats{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.t-hero.nochar .t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.t-fa{flex-wrap:wrap}.t-fa .way{flex:1 1 100%}}
+.t-bal.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.t-c2:empty{display:none}
+@media(max-width:1100px){.t-bal.eq{grid-template-columns:1fr}}
+/* Dec 7 empty-gap pass: last rows fill the width, side-by-side cards match heights */
+#v-passive .pv-cds,#v-passive .pv-tips{display:flex;flex-wrap:wrap}
+.view .pv-cds>*{flex:1 1 290px;min-width:0}
+.view .pv-tips>*{flex:1 1 300px;min-width:0}
+.view .g-r2{align-items:stretch}
+.pa-setup .ptiles.pa-tiles{display:grid;justify-content:stretch}
+.pa-setup .ptiles.pa-tiles .ptile{width:auto;min-width:0}
+@media(min-width:1100px){.view .bdoll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.view .bdoll>button{width:auto;min-width:0}}
+.view .bbpg{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+@media(max-width:1100px){header.top .controls{justify-content:center}header.top .cstat{align-items:center;text-align:center}header.top .cstat .refresh{justify-content:center}}
+@media(max-width:1000px){.t-hero.nochar .t-stats{grid-template-columns:1fr 1fr}.t-hero.nochar .t-stat{flex-direction:row;align-items:center}}
+@media(max-width:1000px) and (min-width:701px){.t-hero.nochar .t-cls{grid-template-columns:repeat(9,minmax(0,1fr))}.t-hero.nochar .t-cls button span{font-size:11px}}
+@media(max-width:700px){.t-hero.nochar .t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}

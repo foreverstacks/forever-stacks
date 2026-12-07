@@ -2,16 +2,6 @@
  <div class="wrap">
   <div class="toprow">
    <div class="brand"><div class="btxt"><div class="fhcrest"><img class="femb ally" src="emb-alliance.webp" alt="Alliance emblem" width="235" height="300" decoding="async"><h1 class="title"><span class="sr" id="pageH"></span><img class="wordmark" src="wordmark.webp" alt="Forever Stacks" width="1200" height="235" fetchpriority="high"></h1><img class="femb horde" src="emb-horde.webp" alt="Horde emblem" width="235" height="300" decoding="async"></div><p class="tag"><span><b>Live auction house prices, flips, and gold guides for WoW Forever,</b> <b>for every ruleset, faction, class, and spec.</b></span></p></div></div>
-   <div class="controls">
-    <div class="market">
-     <div><label for="selRule">Ruleset</label><select id="selRule"><option value="normal">Normal (PvE)</option><option value="pvp">PvP</option><option value="rp">Roleplay</option><option value="rppvp">Roleplay PvP</option></select></div>
-     <div><label for="selRegion">Region</label><select id="selRegion"><option value="us">Americas</option><option value="eu">Europe</option></select></div>
-     <div><label>Faction</label><div class="seg" id="segFaction"><button type="button" data-f="alliance" aria-pressed="true">Alliance</button><button type="button" data-f="horde" aria-pressed="false">Horde</button></div></div>
-    </div>
-    <div class="scan" id="scanLine">Loading prices…</div>
-    <div class="refresh"><span id="freshLine">Checking when prices were last refreshed…</span> <button type="button" class="rbtn" id="refreshBtn">Refresh prices now</button></div>
-    <div class="scan" id="refreshMsg" role="status"></div>
-   </div>
   </div>
   <nav class="tabs" role="tablist" id="tabs">
    <a role="tab" data-nav data-tab="today" href="/" aria-selected="true">Today</a>
@@ -27,6 +17,18 @@
    <a role="tab" data-nav data-tab="atlas" href="/farm-atlas/" aria-selected="false">Farm atlas</a>
    <a role="tab" data-nav data-tab="passive" href="/spending-guide/" aria-selected="false">Spending guide</a>
   </nav>
+  <div class="controls">
+    <div class="market">
+     <div><label for="selRule">Ruleset</label><select id="selRule"><option value="normal">Normal (PvE)</option><option value="pvp">PvP</option><option value="rp">Roleplay</option><option value="rppvp">Roleplay PvP</option></select></div>
+     <div><label for="selRegion">Region</label><select id="selRegion"><option value="us">Americas</option><option value="eu">Europe</option></select></div>
+     <div><label>Faction</label><div class="seg" id="segFaction"><button type="button" data-f="alliance" aria-pressed="true">Alliance</button><button type="button" data-f="horde" aria-pressed="false">Horde</button></div></div>
+    </div>
+    <div class="cstat">
+    <div class="scan" id="scanLine">Loading prices…</div>
+    <div class="refresh"><span id="freshLine">Checking when prices were last refreshed…</span> <button type="button" class="rbtn" id="refreshBtn">Refresh prices now</button></div>
+    <div class="scan" id="refreshMsg" role="status"></div>
+    </div>
+  </div>
  </div>
 </header>
 <main class="wrap">
