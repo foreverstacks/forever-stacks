@@ -66,6 +66,12 @@ body.g-noscroll{overflow:hidden}
 .g-lv{display:flex;align-items:center;gap:10px;margin-top:7px;min-height:42px}
 .g-lv input{flex:1;accent-color:var(--gold)}
 .g-lv output{font:700 22px Cinzel,Georgia,serif;color:var(--gold);min-width:34px;text-align:right;letter-spacing:0}
+.g-lv input.g-lvn{flex:none;width:64px;height:42px;box-sizing:border-box;padding:0 6px;font:700 22px Cinzel,Georgia,serif;color:var(--gold);text-align:center;background:#0d1220;border:1px solid #4a4128;border-radius:8px;letter-spacing:0;-moz-appearance:textfield;appearance:textfield;cursor:text;transition:border-color .15s,box-shadow .15s}
+.g-lv input.g-lvn::-webkit-inner-spin-button,.g-lv input.g-lvn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.g-lv input.g-lvn:hover{border-color:var(--trim)}
+.g-lv input.g-lvn:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.25)}
+.g-lv input.g-lvn.bad{border-color:#c0473a;box-shadow:0 0 0 2px rgba(192,71,58,.25)}
+.g-lv input[type=range]{min-width:0;height:28px}
 .g-cls{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
 .g-cls button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px 6px;border-radius:8px;border:1px solid var(--line);background:#0f1322;color:var(--ink);cursor:pointer;font:600 11px Inter,sans-serif;min-width:0}
 .g-cls button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}

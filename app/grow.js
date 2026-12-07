@@ -62,7 +62,7 @@ function drawChar(){const box=$("#charbox"),c=editC();if(!box||!c)return;const L
  ${`<div class="g-roster" role="tablist" aria-label="Characters">${L.map(x=>`<button type="button" role="tab" data-gpick="${x.id}" aria-selected="${x.id===c.id}" style="--cc:${ccolor(x.cls)}">${cic(x.cls)}<span><b>${esc(x.name||"Unnamed")}</b><small>${esc(charLine(x))}</small></span></button>`).join("")}<button type="button" class="g-add" data-gadd>+ Add ${L.length>1||c.name?"another":"a"} character</button></div>`}
  <div class="g-form">
   <div class="g-row2"><label class="g-fl">Name <input id="gcName" type="text" maxlength="24" placeholder="e.g. Jaina" value="${esc(c.name)}" autocomplete="off"></label>
-  <label class="g-fl">Level <span class="g-lv"><input id="gcLvl" type="range" min="1" max="60" value="${c.lvl}" aria-label="Level"><output>${c.lvl}</output></span></label></div>
+  <label class="g-fl">Level <span class="g-lv"><input id="gcLvl" type="range" min="1" max="60" step="1" value="${c.lvl}" aria-label="Level slider"><input id="gcLvlN" class="g-lvn" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="60" step="1" value="${c.lvl}" aria-label="Type a level from 1 to 60" title="Type a level from 1 to 60" enterkeyhint="done"></span></label></div>
   <div class="g-fl">Class</div><div class="g-cls" role="group" aria-label="Class">${CLASSES.map(x=>`<button type="button" data-gcls="${x.id}" aria-pressed="${x.id===c.cls}" style="--cc:${ccolor(x.id)}">${cic(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>
   <div class="g-fl">Specialization</div><div class="g-spec" role="group" aria-label="Specialization">${C.specs.map(s=>`<button type="button" data-gspec="${esc(s.name)}" aria-pressed="${s.name===sp}">${spIco(c.cls,s.name)}<span>${esc(s.name)}</span></button>`).join("")}</div>
   <div class="g-row3"><div><div class="g-fl">Faction</div><div class="seg g-seg"><button type="button" data-gfac="alliance" aria-pressed="${c.fac==="alliance"}">Alliance</button><button type="button" data-gfac="horde" aria-pressed="${c.fac==="horde"}">Horde</button></div></div>
@@ -85,9 +85,15 @@ function charClick(e){const box=$("#charbox");if(e.target===box){closeChar();ret
  if(d.gfac){charSet(c=>c.fac=d.gfac);return}
  if(d.gprof){charSet(c=>{const p=d.gprof;c.profs=c.profs.includes(p)?c.profs.filter(x=>x!==p):[...c.profs,p].slice(-2)});return}
  if(d.gsec){charSet(c=>{const p=d.gsec,s=c.sec||[];c.sec=s.includes(p)?s.filter(x=>x!==p):[...s,p]});return}}
+const rosterLine=c=>{const s=document.querySelector(`#charbox [data-gpick="${c.id}"] small`);if(s)s.textContent=charLine(c)};
 function charInput(e){const t=e.target,c=editC();if(!c)return;
  if(t.id==="gcName"){c.name=t.value.trim();putChar(c);renderChip();return}
- if(t.id==="gcLvl"){c.lvl=+t.value;t.nextElementSibling.textContent=t.value;putChar(c);applyChar(c);renderChip();return}
+ if(t.id==="gcLvl"){c.lvl=+t.value;const n=document.getElementById("gcLvlN");if(n)n.value=t.value;n&&n.classList.remove("bad");putChar(c);applyChar(c);renderChip();rosterLine(c);return}
+ if(t.id==="gcLvlN"){const r=document.getElementById("gcLvl"),raw=t.value.replace(/\D/g,"").slice(0,2);let v=raw===""?NaN:+raw;
+  if(v>60){v=60;t.value=60}else if(raw!==t.value)t.value=raw;
+  if(e.type==="change"){if(!(v>=1)){v=c.lvl;}t.value=v}
+  const ok=v>=1&&v<=60;t.classList.toggle("bad",!ok&&t.value!=="");if(!ok)return;
+  if(r)r.value=v;if(v!==c.lvl){c.lvl=v;putChar(c);applyChar(c);renderChip();rosterLine(c)}return}
  if(t.id==="gcRule"&&e.type==="change"){charSet(x=>x.rule=t.value);return}
  if(t.id==="gcReg"&&e.type==="change"){charSet(x=>x.reg=t.value)}}
 
@@ -285,7 +291,7 @@ function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.cla
   if(t.id==="gGold"){const v=parseGold(t.value);goalSet(g=>{g.gold=v;g.at=Date.now()});const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gAmt"){const v=parseGold(t.value);goalSet(g=>g.amt=v);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gHon"){goalSet(g=>g.hon=t.checked);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y)}});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"){const b=$("#charbox");if(b&&!b.hidden)closeChar()}
+ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="gcLvlN"){e.preventDefault();e.target.blur();return}if(e.key==="Escape"){const b=$("#charbox");if(b&&!b.hidden)closeChar()}
   if(e.key==="Enter"&&(e.target.id==="gGold"||e.target.id==="gAmt"))e.target.blur()});
  document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("g-more"))G.more=e.target.open},true);
  setInterval(()=>{document.querySelectorAll("[data-until]").forEach(s=>{const ms=+s.dataset.until-Date.now();s.textContent=dur(ms,!!s.dataset.short)})},30000)}
