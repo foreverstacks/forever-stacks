@@ -6,9 +6,12 @@ Source of [foreverstacks.com](https://foreverstacks.com): live auction house pri
 
 1. Changes land on `main`.
 2. `.github/workflows/deploy.yml` runs `scripts/assemble.sh`, which
-   - builds the app (`app/build.sh` -> one `index.html` served at `/`),
-   - rebuilds the 178 search pages and `sitemap.xml` (`app/mkpages.js` -> `app/site/`),
-   - copies static assets, the price data in `data/`, `static/.htaccess` and `static/404.html`.
+   - builds the app (`app/build.sh` -> `app/dist/index.html`),
+   - rebuilds the farm spot, zone and trust pages (`app/mkpages.js` -> `app/site/`),
+   - copies static assets, the price data in `data/`, `static/.htaccess` and `static/404.html`,
+   - prerenders the app (`app/mkroutes.js`, headless Chrome): one real page per tab, class, spec, profession and raid
+     (`/flips/`, `/bis/druid/balance/`, `/classes/mage/frost/` ...), each with its own title, description and canonical URL,
+     plus `/assets/app.<hash>.css|js`, the sitemap entries and the `.htaccess` redirects from old addresses.
 3. The finished site is committed to the `live` branch.
 4. Hostinger (hPanel, Advanced, GIT) tracks `live` with auto-deployment into `public_html`.
 
@@ -24,8 +27,16 @@ Never edit files on Hostinger directly; the next deploy overwrites them.
 | `static/` | `.htaccess` (https, no www, caching) and `404.html` |
 | `scripts/assemble.sh` | Builds the public site into `public/` |
 
+## Page addresses
+
+The app switches tabs without reloading, but every view has its own address and Back/Forward work (`app/route.js`).
+On foreverstacks.com the addresses are paths; in the claude.ai preview they stay `#hash` routes. Old `/#bis/...` links still open the right page.
+Tabs and class/spec/profession/raid pickers are real `<a data-nav>` links; `app/cssnav.js` (run by `build.sh`) gives them the exact `<button>` styles,
+so write CSS for `button` as usual.
+
 ## Local build
 
 ```sh
+npm install --no-save --no-package-lock playwright && npx playwright install chromium
 sh scripts/assemble.sh public && (cd public && python3 -m http.server 8000)
 ```
