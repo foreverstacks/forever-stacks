@@ -421,7 +421,7 @@ document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");i
  if(t.dataset.zoom){openMap(t.dataset.zoom);return}
  if(t.dataset.goto){const f=FARMS.find(x=>x.id===t.dataset.goto);state.tab="atlas";state.atype="all";state.agold="all";render();const x=document.getElementById("farm-"+t.dataset.goto);if(x){x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")}return}
  if(t.dataset.tab){state.tab=t.dataset.tab;render();return}
- if(t.dataset.f){state.fac=t.dataset.f;store.set("fac",state.fac);render();return}
+ if(t.dataset.f){state.fac=t.dataset.f;store.set("fac",state.fac);charHouse();render();return}
  if(t.dataset.cls){if(t.dataset.cls!==state.cls)state.cspec="all";state.cls=t.dataset.cls;state.type="all";store.set("cls",state.cls);render();return}
  if(t.dataset.cspec){state.cspec=t.dataset.cspec;state.type="all";render();return}
  if(t.dataset.prof){state.prof=t.dataset.prof;store.set("prof",state.prof);render();return}
@@ -441,8 +441,8 @@ document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");i
  if(t.dataset.item&&!e.target.closest("input")){openItem(t.dataset.item)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#drawer").hidden=true;const m=$("#mapbox");if(m)m.hidden=true;const fb=$("#flipbox");if(fb)fb.hidden=true}
  if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.flip)openFlip(e.target.dataset.flip)});
-$("#selRule").onchange=e=>{state.rule=e.target.value;store.set("rule",state.rule);render()};
-$("#selRegion").onchange=e=>{state.reg=e.target.value;store.set("reg",state.reg);render()};
+$("#selRule").onchange=e=>{state.rule=e.target.value;store.set("rule",state.rule);charHouse();render()};
+$("#selRegion").onchange=e=>{state.reg=e.target.value;store.set("reg",state.reg);charHouse();render()};
 const rStart=routeStart();routeGo(rStart);
 if(rStart==="today"){const c=curChar();if(c)applyChar(c)}
 growInit();paInit();render();routeInit();

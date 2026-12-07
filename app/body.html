@@ -17,11 +17,15 @@
    <a role="tab" data-nav data-tab="atlas" href="/farm-atlas/" aria-selected="false">Farm atlas</a>
    <a role="tab" data-nav data-tab="passive" href="/spending-guide/" aria-selected="false">Spending guide</a>
   </nav>
-  <div class="controls">
+ </div>
+</header>
+<main class="wrap">
+ <div class="controls">
     <div class="market">
      <div><label for="selRule">Ruleset</label><select id="selRule"><option value="normal">Normal (PvE)</option><option value="pvp">PvP</option><option value="rp">Roleplay</option><option value="rppvp">Roleplay PvP</option></select></div>
      <div><label for="selRegion">Region</label><select id="selRegion"><option value="us">Americas</option><option value="eu">Europe</option></select></div>
      <div><label>Faction</label><div class="seg" id="segFaction"><button type="button" data-f="alliance" aria-pressed="true">Alliance</button><button type="button" data-f="horde" aria-pressed="false">Horde</button></div></div>
+     <div class="mchar"><label for="barChar">Character</label><button type="button" id="barChar" class="g-barc" data-gall></button></div>
     </div>
     <div class="cstat">
     <div class="scan" id="scanLine">Loading prices…</div>
@@ -29,9 +33,6 @@
     <div class="scan" id="refreshMsg" role="status"></div>
     </div>
   </div>
- </div>
-</header>
-<main class="wrap">
  <section id="v-today" class="view"></section>
  <section id="v-raids" class="view" hidden></section>
  <section id="v-flip" class="view" hidden><div class="loading">Loading the flip list…</div></section>

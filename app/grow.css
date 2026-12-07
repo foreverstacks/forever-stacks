@@ -424,26 +424,26 @@ button.t-stat:focus-visible,.t-stat[data-flip]:focus-visible{outline:2px solid v
 @media(min-width:641px) and (max-width:1100px){.t-fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.t-fa .way code{max-width:120px}}
 
 /* ---------- Header: tabs first, then a slim full-width market bar (Dec 7) ---------- */
-header.top .controls{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;width:100%;box-sizing:border-box;margin:12px 0 0;padding:8px 14px;border-radius:10px}
-header.top .controls .market{flex-wrap:nowrap;gap:16px;align-items:center;justify-content:flex-start}
-header.top .controls .market>div{flex-direction:row;align-items:center;gap:8px}
-header.top .controls .market label{height:auto;margin:0;font-size:12.5px;line-height:1}
-header.top .controls .market select{height:36px;min-height:36px;font-size:14px}
-header.top .controls .seg{height:36px}
-header.top .controls .seg button{font-size:14px;padding-inline:12px}
-header.top .cstat{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0;gap:1px}
-header.top .cstat .scan{margin:0;font-size:12px}
-header.top .cstat .refresh{margin:0;font-size:12.5px;justify-content:flex-end;gap:6px}
-header.top .cstat .refresh .rbtn{min-height:28px;padding:3px 10px;font-size:12px}
-header.top .cstat #refreshMsg:empty{display:none}
-@media(max-width:900px){header.top .controls{justify-content:center}header.top .cstat{align-items:center;text-align:center}header.top .cstat .refresh{justify-content:center}}
-@media(max-width:620px){header.top .controls{padding:8px 10px;gap:6px}
- header.top .controls .market{display:grid;grid-template-columns:1.15fr 1fr 1.2fr;gap:6px;width:100%}
- header.top .controls .market>div{flex-direction:column;align-items:stretch;gap:3px;min-width:0}
- header.top .controls .market label{font-size:10.5px;text-align:left}
- header.top .controls .market select{width:100%;min-width:0;font-size:13px;padding:0 4px}
- header.top .controls .seg{display:flex;width:100%}header.top .controls .seg button{flex:1;font-size:12.5px;padding-inline:4px}
- header.top .cstat .scan,header.top .cstat .refresh{font-size:11.5px}}
+main .controls{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;width:100%;box-sizing:border-box;margin:14px 0 14px;padding:8px 14px;border-radius:10px}
+main .controls .market{flex-wrap:nowrap;gap:16px;align-items:center;justify-content:flex-start}
+main .controls .market>div{flex-direction:row;align-items:center;gap:8px}
+main .controls .market label{height:auto;margin:0;font-size:12.5px;line-height:1}
+main .controls .market select{height:36px;min-height:36px;font-size:14px}
+main .controls .seg{height:36px}
+main .controls .seg button{font-size:14px;padding-inline:12px}
+main .cstat{display:flex;flex-direction:column;align-items:flex-end;text-align:right;min-width:0;gap:1px}
+main .cstat .scan{margin:0;font-size:12px}
+main .cstat .refresh{margin:0;font-size:12.5px;justify-content:flex-end;gap:6px}
+main .cstat .refresh .rbtn{min-height:28px;padding:3px 10px;font-size:12px}
+main .cstat #refreshMsg:empty{display:none}
+@media(max-width:900px){main .controls{justify-content:center}main .cstat{align-items:center;text-align:center}main .cstat .refresh{justify-content:center}}
+@media(max-width:620px){main .controls{padding:8px 10px;gap:6px}
+ main .controls .market{display:grid;grid-template-columns:1.15fr 1fr 1.2fr;gap:6px;width:100%}
+ main .controls .market>div{flex-direction:column;align-items:stretch;gap:3px;min-width:0}
+ main .controls .market label{font-size:10.5px;text-align:left}
+ main .controls .market select{width:100%;min-width:0;font-size:13px;padding:0 4px}
+ main .controls .seg{display:flex;width:100%}main .controls .seg button{flex:1;font-size:12.5px;padding-inline:4px}
+ main .cstat .scan,main .cstat .refresh{font-size:11.5px}}
 
 /* ---------- Today: character setup first (Dec 7) ---------- */
 .t-start{position:relative;margin-top:4px;padding:14px;border-radius:12px;border:1px solid var(--gold2);background:linear-gradient(180deg,rgba(245,197,66,.10),rgba(245,197,66,.03)),#0d111c;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(245,197,66,.16);animation:tGlow 2.6s ease-in-out infinite}
@@ -491,7 +491,52 @@ h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title,.t-xh h3.g-title{margin:0;font:700 
 .pa-setup .ptiles.pa-tiles .ptile{width:auto;min-width:0}
 @media(min-width:1100px){.view .bdoll{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}.view .bdoll>button{width:auto;min-width:0}}
 .view .bbpg{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-@media(max-width:1100px){header.top .controls{justify-content:center}header.top .cstat{align-items:center;text-align:center}header.top .cstat .refresh{justify-content:center}}
+main .controls{justify-content:center}main .cstat{align-items:center;text-align:center}main .cstat .refresh{justify-content:center}
 @media(max-width:1000px){.t-hero.nochar .t-stats{grid-template-columns:1fr 1fr}.t-hero.nochar .t-stat{flex-direction:row;align-items:center}}
 @media(max-width:1000px) and (min-width:701px){.t-hero.nochar .t-cls{grid-template-columns:repeat(9,minmax(0,1fr))}.t-hero.nochar .t-cls button span{font-size:11px}}
 @media(max-width:700px){.t-hero.nochar .t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Dec 7 (Jared): market bar under the header line, character button in it, View all characters popup */
+.t-hero h2 .t-h2s{display:block;font-size:.62em;color:var(--ink);opacity:.92;margin-top:4px;letter-spacing:0}
+main .controls .market .mchar{min-width:0}
+.g-barc{display:inline-flex;align-items:center;gap:8px;height:36px;max-width:230px;padding:0 12px 0 5px;border-radius:8px;border:1px solid color-mix(in srgb,var(--cc,var(--gold)) 70%,#2c3247);background:linear-gradient(180deg,rgba(28,35,53,.95),rgba(13,17,28,.95));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 0 12px color-mix(in srgb,var(--cc,var(--gold)) 22%,transparent)}
+.g-barc:hover,.g-barc:focus-visible{border-color:var(--cc,var(--gold));box-shadow:0 0 16px color-mix(in srgb,var(--cc,var(--gold)) 40%,transparent)}
+.g-barc img{width:26px;height:26px;border-radius:50%;flex:none}
+.g-barc span{display:flex;flex-direction:column;min-width:0;line-height:1.1}
+.g-barc b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--cc,var(--gold))}
+.g-barc small{font-size:11px;color:var(--gold2);white-space:nowrap}
+.g-barc:not(:has(img)){padding-left:12px}
+.g-quick .g-qall{padding:3px 12px;color:var(--gold);border-color:var(--trim);font-weight:700}
+.g-quick .g-qall:hover{border-color:var(--gold)}
+#gallchars{position:fixed;inset:0;background:rgba(0,0,0,.68);backdrop-filter:blur(2px);z-index:85;display:flex;align-items:center;justify-content:center;padding:16px}
+#gallchars[hidden]{display:none}
+.ga-box{width:min(620px,100%);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(180deg,rgba(16,20,44,.98),rgba(8,10,24,.98));border:1px solid #6b6f8f;border-top:3px solid var(--gold);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.65),inset 0 1px 0 rgba(245,197,66,.14);padding:16px 16px 14px}
+.ga-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.ga-h h3.g-title{margin:0}
+.ga-h p{margin:4px 0 0;color:var(--muted,#aab);font-size:13px}
+.ga-h .btclose{position:static;flex:none;width:34px;height:34px;border-radius:50%;border:1px solid #6b6f8f;background:rgba(0,0,0,.4);color:#ddd;font-size:16px;cursor:pointer}
+.ga-h .btclose:hover{border-color:var(--gold);color:var(--gold)}
+.ga-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ga-item{position:relative;display:flex;min-width:0}
+.ga-card{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;padding:10px 54px 10px 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--cc) 45%,#2c3247);border-left:3px solid var(--cc);background:linear-gradient(180deg,rgba(28,35,53,.92),rgba(12,15,26,.92));color:var(--ink);cursor:pointer;text-align:left;font:inherit;transition:box-shadow .15s,border-color .15s,transform .15s}
+.ga-card:hover,.ga-card:focus-visible{border-color:var(--cc);box-shadow:0 0 18px color-mix(in srgb,var(--cc) 30%,transparent);transform:translateY(-1px)}
+.ga-card.on{box-shadow:0 0 0 1px var(--cc),0 0 20px color-mix(in srgb,var(--cc) 35%,transparent)}
+.ga-card img{width:40px;height:40px;border-radius:8px;flex:none;border:1px solid #000;box-shadow:0 0 0 1px var(--cc)}
+.ga-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ga-t b{font-size:15px;color:var(--cc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ga-t small{font-size:12.5px;color:var(--ink)}
+.ga-t i{font-style:normal;font-size:11.5px;color:var(--muted,#99a)}
+.ga-house{font-style:normal;font-size:11.5px;font-weight:700;align-self:flex-start;padding:1px 7px;border-radius:99px;margin:2px 0}
+.ga-house.a{color:#9cc3ff;background:rgba(40,80,160,.25);border:1px solid rgba(90,140,230,.5)}
+.ga-house.h{color:#ff9c8c;background:rgba(160,40,30,.25);border:1px solid rgba(230,90,70,.5)}
+.ga-now{position:absolute;left:58px;bottom:-8px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#111;background:var(--gold);padding:1px 7px;border-radius:99px;box-shadow:0 0 8px rgba(245,197,66,.5)}
+.ga-edit{position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:6px;border:1px solid var(--trim);background:rgba(0,0,0,.35);color:var(--gold);font:700 11.5px Inter,sans-serif;cursor:pointer}
+.ga-edit:hover{border-color:var(--gold)}
+.ga-f{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-top:16px}
+.ga-f span{font-size:12px;color:var(--muted,#99a)}
+@media(max-width:900px){main .controls .market{flex-wrap:wrap;justify-content:center;row-gap:8px}}
+@media(max-width:620px){main .controls .market .mchar{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}
+ main .controls .market .mchar label{flex:none}
+ .g-barc{flex:1;max-width:none;height:34px}
+ #gallchars{align-items:flex-end;padding:0}
+ .ga-box{width:100%;border-radius:14px 14px 0 0;max-height:85vh;max-height:85dvh;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+ .ga-list{grid-template-columns:1fr}}
