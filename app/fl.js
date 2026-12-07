@@ -52,8 +52,8 @@ function fnotes(c){const m=c.m,o=[],n=m.n,raidDays=Math.ceil((RAID-Date.now())/8
  if(/^Arcanite Bar$/.test(n))o.push("Alchemists can transmute it only once a day, so supply is capped while every big blacksmithing and engineering craft needs it.");
  if(/Essence|Shard|Dust$|Nexus Crystal|Illusion Dust|Dream Dust|Vision Dust/.test(n)&&m.cat==="Material")o.push("Enchanting material. Disenchanting keeps new supply coming every hour, so buy only clear dips and sell in small lots.");
  if(/Cured Rugged Hide|Refined Deeprock Salt|Mooncloth|Black Lotus|Righteous Orb|Arcane Crystal/.test(n))o.push("Made or gathered slowly (a cooldown, a rare node or a rare drop), so the price rarely crashes.");
- if(m.cat==="Recipe")o.push("Recipes are the slowest category: across Forever's houses only 22% of recipe auctions sold from November 25 to December 1 (wowfah). Price near the market and use the medium length.");
- if(m.cat==="Material"&&!/Essence|Shard|Dust/.test(n))o.push("Trade goods are the best-selling category: 51% of their auctions sold from November 25 to December 1 (wowfah).");
+ if(m.cat==="Recipe")o.push("Recipes are the slowest category: across Forever's houses only 22% of recipe auctions sold from November 25 to December 1 Price near the market and use the medium length.");
+ if(m.cat==="Material"&&!/Essence|Shard|Dust/.test(n))o.push("Trade goods are the best-selling category: 51% of their auctions sold from November 25 to December 1.");
  if(m.cat==="Gear")o.push((m.bind==="BoE"?"Bind on equip, so it can be resold until someone wears it. ":"")+"Gear sells one at a time to one buyer, and the deposit grows with the vendor price, so a failed post costs more.");
  if(m.prof)o.push(`Crafted with ${m.prof.replace(/ (\d+)$/," at skill $1")}. Crafters can post more at any time, so the price is capped near material cost plus their margin.`);
  if(m.used>=5)o.push(`Used in ${m.used} recipes, so crafters keep buying it.`);
@@ -110,13 +110,14 @@ function vFlip(){const el=$("#v-flip");
    <li><b>Post before ${fpeak(reg)}</b> your time, the busiest hour of the day on ${reg==="eu"?"EU":"US"} auction houses.</li>
    <li><b>If it fails twice, stop.</b> Each repost costs a new deposit. Lower the price a step or sell elsewhere.</li></ol></div>
   <div class="card">${H("scroll2","How the numbers are worked out")}<ul class="list note">
-   <li><b>Prices and sales</b> are Blizzard's own auction house feed for this auction house, read about every hour by ForeverDB. Market price is what the cheapest tenth of the listings cost. Sold a day is the 7-day rate of auctions that vanished early, which also counts some cancelled auctions, so we take 15% off it (wowfah's ledger found 19% of vanished auctions were cancels).</li>
+   <li><b>Prices and sales</b> are Blizzard's own auction house feed for this auction house read about every hour. Market price is what the cheapest tenth of the listings cost. Sold a day is the 7-day rate of auctions that vanished early, which also counts some cancelled auctions, so we take 15% off it (about 19% of vanished auctions turn out to be cancels).</li>
    <li><b>Fair price</b> is this auction house's median of daily prices once ${days>=3?"there are":"there will be"} 3 days of our own history (${days} day${days===1?"":"s"} so far). Until then it blends this auction house's market price with the median of the other auction houses in the region.</li>
-   <li><b>Sell at</b> runs from just under the lower of market and fair price to 5% over the higher (12% when less than half a day of stock is listed). <b>Buy at</b> is what still leaves 15% after the cut and deposit; the second number leaves 35%. wowfah's guide warns that a 5% margin is a loss once you count reposts.</li>
-   <li><b>Deposit</b> is a share of the vendor price: 5%, 20% or 60% by auction length on faction houses (wowfah), 25% base at Blackwater (ForeverDB). We use the 20% length and charge it only on the share of posts that fail.</li>
+   <li><b>Sell at</b> runs from just under the lower of market and fair price to 5% over the higher (12% when less than half a day of stock is listed). <b>Buy at</b> is what still leaves 15% after the cut and deposit; the second number leaves 35%. A 5% margin is a loss once you count reposts.</li>
+   <li><b>Deposit</b> is a share of the vendor price: 5%, 20% or 60% by auction length on faction houses, 25% base at Blackwater. We use the 20% length and charge it only on the share of posts that fail.</li>
    <li><b>Sells in a day</b> is our estimate that one post at the lowest price sells within a day: real sales a day against the stock ahead of you plus your post. <b>Risk</b> adds up crowding, price, category, price swings, low volume and that chance.</li>
    <li><b>Rank</b> weighs gold traded a day, speed, crowding, how many houses agree on the price, and how cheap it is here now. The list holds the top 150 by rank plus every other item where a flipper taking a tenth of the trade clears 50 silver a day after the cut (up to 2,000 per house). Items under 20s, under 3 sales a day or priced far off every other auction house (likely a mistake or a manipulated price) are left out.</li>
-   <li>Data from <a href="https://foreverdb.net/auction-house" target="_blank" rel="noopener">ForeverDB.net</a> (Blizzard's auction house feed); item facts from the WoW Forever tooltips on <a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead</a>; fees and sell-through by category from <a href="https://wowfah.com/guides/wow-forever-auction-house-guide" target="_blank" rel="noopener">wowfah's guides</a> (Nov 27). The list refreshes every 3 hours.</li></ul></div>
+   <li>The list refreshes every 3 hours.</li></ul></div>
+ <details class="card srcs"><summary>Sources <small>3</small></summary><div class="srcl"><a href="https://foreverdb.net/auction-house" target="_blank" rel="noopener">ForeverDB.net: Blizzard's auction house feed</a><a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead: WoW Forever item tooltips</a><a href="https://wowfah.com/guides/wow-forever-auction-house-guide" target="_blank" rel="noopener">wowfah: auction house guide (fees and sell-through)</a></div></details>
  </div>`;
  const f=$("#fq");if(f){f.oninput=e=>{state.fq=e.target.value;state.fshow=100;const pos=e.target.selectionStart;vFlip();const n=$("#fq");n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
  $("#fsort").onchange=e=>{state.fsort=e.target.value;state.fshow=100;vFlip()};$("#fbud").onchange=e=>{state.fbud=e.target.value;state.fshow=100;vFlip()};$("#fnow").onchange=e=>{state.fnow=e.target.checked;state.fshow=100;vFlip()}}
@@ -159,7 +160,7 @@ function openFlip(id){const key=fkey(),r=(FL.h[key]||[]).find(x=>x[0]==id);if(!r
    ${c.arb?`<li>Sells at ${esc(c.arb.to)} for ${coin(c.arb.aM)}, ${c.arb.aS.toFixed(0)} a day.</li>`:""}</ul>${spark}</div>
  </div>
  <h4>What to know</h4><ul class="list fnotes">${fnotes(c).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
- <p class="note">Estimates from Blizzard's auction house feed via ForeverDB, read ${FL.at?ago(FL.at[state.reg]):""}. Prices move hourly, so check the auction house before you buy.</p></div>`;
+ <p class="note">Estimates from Blizzard's auction house feed, read ${FL.at?ago(FL.at[state.reg]):""}. Prices move hourly, so check the auction house before you buy.</p></div>`;
  lb.hidden=false;lb.querySelector(".mbx-close").focus()}
 /* Consumable prices for every auction house come from the same feed. */
 function fcons(id){if(!FL||!FL.c)return null;flHouse(hk());const c=FL.c[hk()];const r=c&&c[String(id)];return r?{p:r[0]/1e4,low:r[1]/1e4,sold:r[2],n:r[3]}:null}

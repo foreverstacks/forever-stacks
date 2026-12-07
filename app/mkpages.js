@@ -38,7 +38,7 @@ ${body}
 ${app?`<a class="cta" href="${app}"><b>Open this in the live app</b><span>Projected gold an hour at today's prices on your auction house, the Farm finder for your character, and live flips.</span></a>`:""}
 </main><footer class="wrap"><nav><a href="/about/">About</a><a href="/how-we-calculate/">How we calculate</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>Forever Stacks is a fan-made guide to World of Warcraft: Forever, updated ${TODAY}. Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</p></footer>
 <script>document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1200)}).catch(()=>{prompt("Copy this:",t)})})</script></body></html>`}
-const srcList=src=>src&&src.length?`<details class="src"><summary>Where this comes from</summary>${src.filter(s=>/^https:/.test(s[1])).map(s=>`<a href="${esc(s[1])}" rel="noopener nofollow" target="_blank">${esc(s[0])}</a>`).join(" · ")}</details>`:"";
+const srcList=src=>src&&src.length?`<details class="src"><summary>Sources</summary>${src.filter(s=>/^https:/.test(s[1])).map(s=>`<a href="${esc(s[1])}" rel="noopener nofollow" target="_blank">${esc(s[0])}</a>`).join(" · ")}</details>`:"";
 const lvRange=s=>{const m=String(s||"").match(/\d+/g);return m?[+m[0],m[1]?+m[1]:+m[0]]:[1,60]};
 
 /* ---------- farm spots ---------- */
