@@ -1643,3 +1643,6 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 .fv.rp{margin-right:8px}
 @media (max-width:560px){.gbk button,.gbk a:where([data-nav]){flex:1 1 calc(50% - 6px);padding:6px 8px}.gbk .gb-all{flex-basis:100%;justify-content:center}.atl-sub{flex-direction:column}.fmeta .typ{margin-left:0}}
 .mlw>.conf{align-self:flex-start;width:auto}
+/* Lucky-drop line wraps inside its box on every screen; a long recipe name must never widen the page. */
+.pjb{max-width:100%;min-width:0;flex-shrink:1}
+.pjb small.luck,.fg small.luck{white-space:normal;overflow-wrap:anywhere;line-height:1.3;max-width:240px}
