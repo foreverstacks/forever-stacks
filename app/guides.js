@@ -2765,11 +2765,11 @@ const SKIN=[
 {mob:"Terror Wing Path",zone:"Felwood / Winterspring",lvl:"55-60",skill:"300",leather:"Rugged Leather",g:[33,33]}
 ];
 const GATHER=[
-{n:"Black Lotus loop",loc:["m_herb_bs", "m_herb_epl"],zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[32,36],note:"Players timed 40 to 46g an hour when Black Lotus sold for about 20g; at today's 9 to 17g the same loop makes nearer 32 to 36g"},
-{n:"Dreamfoil loop",loc:["m_herb_bs", "m_herb_ug"],gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:null,note:"The old 44g figure dated from launch-week herb prices, so this card now uses today's projection only"},
-{n:"Thorium circuit",loc:["m_mine_ws"],gm:"mine60",zone:"Winterspring",skill:"Mining 245+",g:[43,43],note:"Smelt to bars: bars sell above ore"},
-{n:"Plaguebloom loop",loc:["m_herb_epl"],gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:null,note:"Pairs with the Paladin undead farm. The old 40g figure dated from launch-week herb prices, so this card now uses today's projection only"},
-{n:"Gromsblood / Felwood herbs",loc:["m_herb_fel"],gm:"herbFel",zone:"Felwood",skill:"Herbalism 250",g:[31,32],note:"Plus Blindweed"}
+{n:"Black Lotus loop",zl:[50,60],loc:["m_herb_bs", "m_herb_epl"],zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[32,36],note:"Players timed 40 to 46g an hour when Black Lotus sold for about 20g; at today's 9 to 17g the same loop makes nearer 32 to 36g"},
+{n:"Dreamfoil loop",zl:[48,58],loc:["m_herb_bs", "m_herb_ug"],gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:null,note:"The old 44g figure dated from launch-week herb prices, so this card now uses today's projection only"},
+{n:"Thorium circuit",zl:[53,60],loc:["m_mine_ws"],gm:"mine60",zone:"Winterspring",skill:"Mining 245+",g:[43,43],note:"Smelt to bars: bars sell above ore"},
+{n:"Plaguebloom loop",zl:[53,60],loc:["m_herb_epl"],gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:null,note:"Pairs with the Paladin undead farm. The old 40g figure dated from launch-week herb prices, so this card now uses today's projection only"},
+{n:"Gromsblood / Felwood herbs",zl:[48,55],loc:["m_herb_fel"],gm:"herbFel",zone:"Felwood",skill:"Herbalism 250",g:[31,32],note:"Plus Blindweed"}
 ];
 const COOLDOWNS=[
 {n:"Transmute: Arcanite",prof:"Alchemy 275",every:2,item:"Arcanite Bar",id:12360,inp:[[12359,1,"Thorium Bar"],[12363,1,"Arcane Crystal"]],how:"Thorium Bar + Arcane Crystal"},
