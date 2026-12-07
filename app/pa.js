@@ -99,7 +99,7 @@ function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk
  const H=paHouse(k);if(!PAX.d.profs[cfg.prof])cfg.prof="alchemy";
  const c=typeof curChar==="function"?curChar():null;
  const P=PAX.d.profs[cfg.prof];cfg.from=Math.max(1,Math.min(299,cfg.from|0||1));cfg.to=Math.max(cfg.from+1,Math.min(300,cfg.to|0||300));
- const tiles=PA_ORDER.map(id=>{const on=id===cfg.prof,mine=c&&[...(c.profs||[]),...(c.sec||[])].includes(id);return `<button class="ptile pa-t${on?" on":""}" data-paprof="${id}" aria-pressed="${on}">${pico(id==="firstaid"?"firstaid":id,"lg")}<span>${esc(PA_SHORT[id]||PAX.d.profs[id].n)}</span>${mine?`<i class="pa-mine" title="${esc((c.name||"Your character")+" has this profession")}">★</i>`:""}</button>`}).join("");
+ const tiles=PA_ORDER.map(id=>{const on=id===cfg.prof,mine=c&&[...(c.profs||[]),...(c.sec||[])].includes(id);return `<a data-nav href="${rHref("profit/"+id)}" class="ptile pa-t${on?" on":""}" data-paprof="${id}" aria-pressed="${on}">${pico(id==="firstaid"?"firstaid":id,"lg")}<span>${esc(PA_SHORT[id]||PAX.d.profs[id].n)}</span>${mine?`<i class="pa-mine" title="${esc((c.name||"Your character")+" has this profession")}">★</i>`:""}</a>`}).join("");
  const quick=[[1,75],[75,150],[150,225],[225,300],[250,300],[1,300]];
  const chip=(attr,val,on,label,title)=>`<button type="button" class="pa-c" ${attr}="${val}" aria-pressed="${on}"${title?` title="${esc(title)}"`:""}>${label}</button>`;
  const srcChips=[["V","Recipe vendors","Recipes bought for gold from vendors"],["F","Merchant's Favor","Recipes bought with Merchant's Favor; some need Friendly or Honored reputation"],["Q","Quests","Recipes from quests"],["D","Drops","Recipes that drop from mobs and bosses, often rare"]];
@@ -173,7 +173,7 @@ function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk
   `<h3 class="sech out">${pico(cfg.prof,"sm")}Leveling plan, ${cfg.from} to ${cfg.to} <small>${plan.steps.filter(s=>s.r).length} steps</small></h3>${rkHtml}<ol class="pa-steps">${stepsHtml}</ol>`+shopHtml+bestHtml+how}
 
 function paSet(fn){const c=paCfg();fn(c);paSave(c);PAX.C=null;const y=window.scrollY;vProfit();window.scrollTo(0,y);if(typeof syncHash==="function")syncHash()}
-function paInit(){document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest("#v-profit"))return;const d=t.dataset;
+function paInit(){document.addEventListener("click",e=>{const t=e.target.closest("button,a[data-nav]");if(!t||!t.closest("#v-profit"))return;const d=t.dataset;
   if(d.paprof){paSet(c=>{c.prof=d.paprof;if(c.prof==="firstaid"||c.prof==="cooking"||c.prof==="mining"){}});return}
   if(d.parange){const [a,b]=d.parange.split("-").map(Number);paSet(c=>{c.from=a;c.to=b});return}
   if(d.pasrc){paSet(c=>{c.src[d.pasrc]=c.src[d.pasrc]?0:1});return}
