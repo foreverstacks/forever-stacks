@@ -970,7 +970,7 @@ const CLASSES=[
 "g": [50, 80],
 "gn": "First hour 50g. A 10-hour test averaged 80g an hour with consumables and world buffs (Dec 2). Powerful Mojo has since fallen from 1 to 3g to about 60s, so expect the low end.",
 "req": "Any spec. Sap now holds two targets without Stealth in Forever.",
-"how": "Pickpocket each Mossflayer troll, then Sap the extra and kill the rest one at a time. Pull selection matters more than speed. Players report up to about 150 an hour with lucky drops.",
+"how": "Pickpocket each Mossflayer troll, then Sap the extra and kill the rest one at a time. Pull selection matters more than speed. One 148g hour has been reported, but that was a lucky streak; plan on the low end.",
 "drops": "Powerful Mojo, coin, pockets, chest loot, Runecloth.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
 "forever": "Sap holds two targets (three with Quick Getaway) and does not break Stealth.",
@@ -1171,6 +1171,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Shadow"
@@ -1466,6 +1467,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Enhancement"
@@ -1690,12 +1692,12 @@ const CLASSES=[
 ],
 "where": "Shaper's Terrace, Un'Goro Crater",
 "lvl": "60",
-"g": [80, 100],
-"gn": "Mage only, with expert kiting: about 40g a 24-minute pull including Skinning (Nov 29). Most players won't hold these pulls at first.",
+"g": [60, 80],
+"gn": "Mage only, with expert kiting: about 40g a 24-minute pull including Skinning (Nov 29). Looting, skinning and regathering add time, so a full hour is nearer 60 to 80g. Most players won't hold these pulls at first.",
 "farm": "y40",
 "req": "Frost with Improved Blizzard and Ice Block; Skinning adds most of the gold.",
 "how": "Gather the raptors and dinosaurs, kite them in a circle around a crystal and Blizzard them down. A full pull of 50 to 118 mobs takes 17 to 24 minutes. A hunter partner makes it safer.",
-"drops": "About 40 gold per 24-minute pull with skinning, close to 100 gold an hour.",
+"drops": "About 40 gold per 24-minute pull with skinning, about 60 to 80 gold over a full hour.",
 "forever": "Blizzard caps AoE damage per tick in Forever, so pulls take longer than in Classic.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
 "nopj": "New Forever zone, no loot data yet"
@@ -1755,6 +1757,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals with Fire",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Fire"
@@ -2004,6 +2007,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Destruction"
@@ -2426,10 +2430,10 @@ const SKIN=[
 {mob:"Terror Wing Path",zone:"Felwood / Winterspring",lvl:"55-60",skill:"300",leather:"Rugged Leather",g:[33,33]}
 ];
 const GATHER=[
-{n:"Black Lotus loop",loc:["m_herb_bs", "m_herb_epl"],zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[40,46],note:"Black Lotus fell from about 20g to 9-17g since launch"},
-{n:"Dreamfoil loop",loc:["m_herb_bs", "m_herb_ug"],gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:[44,44],note:"Dreamfoil is up 51% this week on Normal Alliance"},
+{n:"Black Lotus loop",loc:["m_herb_bs", "m_herb_epl"],zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[32,36],note:"Players timed 40 to 46g an hour when Black Lotus sold for about 20g; at today's 9 to 17g the same loop makes nearer 32 to 36g"},
+{n:"Dreamfoil loop",loc:["m_herb_bs", "m_herb_ug"],gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:null,note:"The old 44g figure dated from launch-week herb prices, so this card now uses today's projection only"},
 {n:"Thorium circuit",loc:["m_mine_ws"],gm:"mine60",zone:"Winterspring",skill:"Mining 245+",g:[43,43],note:"Smelt to bars: bars sell above ore"},
-{n:"Plaguebloom loop",loc:["m_herb_epl"],gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:[40,40],note:"Pairs with the Paladin undead farm"},
+{n:"Plaguebloom loop",loc:["m_herb_epl"],gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:null,note:"Pairs with the Paladin undead farm. The old 40g figure dated from launch-week herb prices, so this card now uses today's projection only"},
 {n:"Gromsblood / Felwood herbs",loc:["m_herb_fel"],gm:"herbFel",zone:"Felwood",skill:"Herbalism 250",g:[31,32],note:"Plus Blindweed"}
 ];
 const COOLDOWNS=[

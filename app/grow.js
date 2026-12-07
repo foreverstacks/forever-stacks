@@ -107,7 +107,7 @@ function finderPool(c){const L=c.lvl,sp=specOf(c),have=new Set([...c.profs,...(c
  for(const m of clsObj(c.cls).methods){if(!(m.spec.includes("Any")||m.spec.includes(sp)))continue;const t=tkey(m);if(t==="ah")continue;if(t==="group"&&!O.group)continue;if(t==="craft"&&!O.craft)continue;
   if(lvRange(m.lvl)[0]>L+1)continue;
   if(["gather","craft"].includes(t)){const nd=needProfs(m.req+" "+m.n);if(nd.some(p=>!have.has(p))||(m.t!=="craft"&&!nd.length&&t==="gather"&&!m.farm))continue}
-  const rep=m.g?(m.g[0]+m.g[1])/2:null,P=pjFor(mPids(m),m.t==="skin"||have.has("skinning")&&m.t!=="craft"),pj=P?P.hi:null;let v=blendG(m.g?m.g[0]:null,P)||0;if(!v)continue;if(m.unv)v*=.85;
+  const rep=m.g?(m.g[0]+m.g[1])/2:null,P=pjFor(mPids(m),m.t==="skin"||have.has("skinning")&&m.t!=="craft",m.kh),pj=P?P.hi:null;let v=blendG(m.g?m.g[0]:null,P)||0;if(!v)continue;if(m.unv)v*=.85;
   const f=m.farm?FARMS.find(x=>x.id===[].concat(m.farm)[0]):null;if(f)[].concat(m.farm).forEach(id=>linked.add(id));
   const mf=f||mLocIds(m).map(locById).filter(Boolean)[0]||null;
   out.push({key:"m",n:m.n,zone:f?f.zone:m.where,where:m.where,lvl:m.lvl,rep,repT:m.g?gtx(m.g):null,pj,v,t,m,f,mf,why:m.how,cls:true})}
@@ -116,8 +116,8 @@ function finderPool(c){const L=c.lvl,sp=specOf(c),have=new Set([...c.profs,...(c
   const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],have.has("skinning")),pj=P?P.hi:null;let v=blendG(f.gph?repLo(f.gph):null,P)||0;if(!v&&f.pk&&P)v=f.pk*P.rs[0].k;if(!v)continue;
   out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,repT:f.gph?String(f.gph).replace(/\s*\(.*\)/,"").replace(/\s*an hour.*$/,""):null,pj,v,t:"grind",f,mf:f,why:f.why,ez})}
  for(const s of GATHER){const nd=needProfs(s.skill);if(!nd.length||nd.some(p=>!have.has(p)))continue;const sk=+(s.skill.match(/\d+/)||[0])[0];if(L<sk/5-5)continue;
-  const P=s.gm&&pjFor(["g_"+s.gm],false);const rep=(s.g[0]+s.g[1])/2,pj=P?P.hi:null;
-  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,repT:gtx(s.g),pj,v:blendG(s.g[0],P),t:"gather",r:s,mf:s.loc?locById(s.loc[0]):null,why:s.note})}
+  const P=s.gm&&pjFor(["g_"+s.gm],false);const rep=s.g?(s.g[0]+s.g[1])/2:null,pj=P?P.hi:null;
+  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,repT:s.g?gtx(s.g):null,pj,v:blendG(s.g?s.g[0]:null,P),t:"gather",r:s,mf:s.loc?locById(s.loc[0]):null,why:s.note})}
  const short=G.sess<1;out.forEach(x=>{x.s=x.v*(short&&["dungeon","group"].includes(x.t)?.8:1)*(x.ez?.9:1)});
  return out.sort((a,b)=>b.s-a.s)}
 function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(top.length>=3)break;if(top.some(y=>y.zone===x.zone||y.n===x.n))continue;top.push(x)}
