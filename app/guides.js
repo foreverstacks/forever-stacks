@@ -74,6 +74,7 @@ const CLASSES=[
 },
 {
 "n": "Tank level 60 five-mans",
+"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
 "t": "group",
 "spec": [
 "Protection"
@@ -184,6 +185,7 @@ const CLASSES=[
 50,
 60
 ],
+"gn": "Timed by one Warrior over several runs (Nov 27), almost all of it from vendor items. The loot tables explain far less, so expect the low end or below until your gear is good.",
 "req": "Fury/Protection hybrid with Gore Drinker, Bloodthirst and Shield Specialization; the Scepter of Celebras; a fast main hand (Flurry Axe, or a cheap fast dagger); Elixir of Agility, Elixir of Ogre's Strength, Troll's Blood, Rumsey Rum Black Label, Diamond Flask, bandages and healing potions.",
 "how": "Teleport to the waterfall with the Scepter of Celebras and run the boss route in about 10 minutes: Tinkerer Gizlock, Landslide, Princess Theradras and Rotgrip, then log out and reset. Five runs an hour, then hearth to a capital for the city buff and ride back. Kite Princess around the rock to wait out bandage and potion cooldowns, and use the Loofah (removes all of Rotgrip's bleed stacks while you stand in water) and the Fingerbreaker Stamp trinket.",
 "drops": "50 to 60 gold an hour, all raw gold and vendor items. With full bags, boss loot is mailed to you.",
@@ -250,6 +252,7 @@ const CLASSES=[
 },
 {
 "n": "Mining + Blacksmithing",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -264,6 +267,7 @@ const CLASSES=[
 },
 {
 "n": "Mining + Engineering",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -314,10 +318,8 @@ const CLASSES=[
 ],
 "where": "Scarlet Monastery (Armory, Cathedral courtyard)",
 "lvl": "60",
-"g": [
-45,
-70
-],
+"g": null,
+"gn": "No timed test yet. Guides quote 45 to 70g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
 "req": "13/33/5: Holy Conduit, Reverence, Divine Favor; Redoubt, Sacred Duty, Shield Specialization, Improved Righteous Fury, Holy Shield, Iron Creed, Shieldsworn; Deflection. Block-value gear (Krol'dok Warplate, Crest of Retribution or Barrier Shield), a slow weapon.",
 "how": "Gather the Armory into a window spot that breaks casters' line of sight so they stack on you, and let Holy Shield, Seal damage and Consecration grind them down. Clear only the outside of the Cathedral; the champions inside hit hard and heal. Loot the weapon crate and chest that respawn each pass, and bind interact to the mouse wheel to loot faster.",
 "drops": "Grey and green vendor loot, Silk and Mageweave Cloth, coin. Gold an hour depends mostly on trips to the vendor.",
@@ -373,10 +375,8 @@ const CLASSES=[
 ],
 "where": "Eastern Plaguelands (Fungal Vale, Noxious Glade, Plaguewood)",
 "lvl": "55-60",
-"g": [
-28,
-40
-],
+"g": null,
+"gn": "No timed test yet. Guides quote 28 to 40g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
 "req": "Holy Wrath (50), Exorcism, Consecration. Holy Conduit in the Holy tree cuts their mana cost by up to 40%.",
 "how": "Pull 3 to 4 undead. Consecrate, then Holy Wrath and Exorcism; Holy Wrath stuns undead and demons for 2 seconds. Drink between pulls or use Reverence, which keeps 30% of mana regeneration while casting.",
 "drops": "Runecloth, Essence of Undeath (about 48 to 65s), Dark Rune (about 2g 50s), greys.",
@@ -434,6 +434,7 @@ const CLASSES=[
 },
 {
 "n": "Heal level 60 five-mans",
+"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
 "t": "group",
 "spec": [
 "Holy"
@@ -533,6 +534,7 @@ const CLASSES=[
 },
 {
 "n": "Mining + Blacksmithing",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -547,6 +549,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -827,6 +830,7 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -841,6 +845,7 @@ const CLASSES=[
 },
 {
 "n": "Mining + Engineering ammunition",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -965,7 +970,7 @@ const CLASSES=[
 "g": [50, 80],
 "gn": "First hour 50g. A 10-hour test averaged 80g an hour with consumables and world buffs (Dec 2). Powerful Mojo has since fallen from 1 to 3g to about 60s, so expect the low end.",
 "req": "Any spec. Sap now holds two targets without Stealth in Forever.",
-"how": "Pickpocket each Mossflayer troll, then Sap the extra and kill the rest one at a time. Pull selection matters more than speed. Players report up to about 150 an hour with lucky drops.",
+"how": "Pickpocket each Mossflayer troll, then Sap the extra and kill the rest one at a time. Pull selection matters more than speed. One 148g hour has been reported, but that was a lucky streak; plan on the low end.",
 "drops": "Powerful Mojo, coin, pockets, chest loot, Runecloth.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
 "forever": "Sap holds two targets (three with Quick Getaway) and does not break Stealth.",
@@ -1058,6 +1063,7 @@ const CLASSES=[
 },
 {
 "n": "Junkboxes and footlockers",
+"loc": ["y18", "d3"],
 "t": "pick",
 "spec": [
 "Any"
@@ -1073,6 +1079,7 @@ const CLASSES=[
 },
 {
 "n": "Cooking: Thistle Tea",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1087,6 +1094,7 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1101,6 +1109,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1162,6 +1171,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Shadow"
@@ -1256,6 +1266,7 @@ const CLASSES=[
 },
 {
 "n": "Heal level 60 five-mans",
+"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
 "t": "group",
 "spec": [
 "Holy",
@@ -1318,6 +1329,7 @@ const CLASSES=[
 },
 {
 "n": "Tailoring + Enchanting",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1332,6 +1344,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1373,6 +1386,7 @@ const CLASSES=[
 "methods": [
 {
 "n": "Heal level 60 five-mans",
+"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
 "t": "group",
 "spec": [
 "Restoration"
@@ -1453,6 +1467,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Enhancement"
@@ -1525,6 +1540,7 @@ const CLASSES=[
 },
 {
 "n": "Mining while levelling",
+"loc": ["m_mine_lvl"],
 "t": "gather",
 "spec": [
 "Any"
@@ -1540,6 +1556,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1554,6 +1571,7 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking (mail)",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1601,10 +1619,8 @@ const CLASSES=[
 ],
 "where": "Dire Maul North (Gordok Mastiffs, 57-59)",
 "lvl": "60",
-"g": [
-35,
-50
-],
+"g": null,
+"gn": "No timed test yet. Guides quote 35 to 50g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
 "req": "Frost 33 / Arcane 18: Improved Blizzard, Permafrost, Ice Barrier, Ice Block, Arcane Meditation. Intellect and Stamina gear, Minor Speed on boots. Skinning supplies most of the gold.",
 "how": "Gather the hyenas, then Frost Nova, Blizzard and Cone of Cold while kiting. Space the casts, because Blizzard damage breaks Frost Nova in Forever. Use max-rank Blizzard, since low ranks no longer trigger Clearcasting. About 12 minutes a run.",
 "drops": "Rugged Leather from Skinning (about 15 to 18s), greys, Runecloth.",
@@ -1641,10 +1657,8 @@ const CLASSES=[
 ],
 "where": "Zul'Farrak",
 "lvl": "44-60",
-"g": [
-40,
-50
-],
+"g": null,
+"gn": "No timed test yet. Guides quote 40 to 50g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
 "req": "Frost AoE build.",
 "how": "Pull the troll packs and graveyard undead and AoE them. Players call this the best Mage gold while levelling, at 40 to 50 an hour plus experience.",
 "drops": "Mageweave and Silk Cloth, Troll Sweat, greys, coin.",
@@ -1678,12 +1692,12 @@ const CLASSES=[
 ],
 "where": "Shaper's Terrace, Un'Goro Crater",
 "lvl": "60",
-"g": [80, 100],
-"gn": "Mage only, with expert kiting: about 40g a 24-minute pull including Skinning (Nov 29). Most players won't hold these pulls at first.",
+"g": [60, 80],
+"gn": "Mage only, with expert kiting: about 40g a 24-minute pull including Skinning (Nov 29). Looting, skinning and regathering add time, so a full hour is nearer 60 to 80g. Most players won't hold these pulls at first.",
 "farm": "y40",
 "req": "Frost with Improved Blizzard and Ice Block; Skinning adds most of the gold.",
 "how": "Gather the raptors and dinosaurs, kite them in a circle around a crystal and Blizzard them down. A full pull of 50 to 118 mobs takes 17 to 24 minutes. A hunter partner makes it safer.",
-"drops": "About 40 gold per 24-minute pull with skinning, close to 100 gold an hour.",
+"drops": "About 40 gold per 24-minute pull with skinning, about 60 to 80 gold over a full hour.",
 "forever": "Blizzard caps AoE damage per tick in Forever, so pulls take longer than in Classic.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
 "nopj": "New Forever zone, no loot data yet"
@@ -1727,6 +1741,7 @@ const CLASSES=[
 },
 {
 "n": "AoE behind a tank",
+"loc": ["m_zf", "m_sm", "d5"],
 "t": "group",
 "spec": [
 "Arcane",
@@ -1742,6 +1757,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals with Fire",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Fire"
@@ -1812,6 +1828,7 @@ const CLASSES=[
 },
 {
 "n": "Tailoring + Enchanting",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1826,6 +1843,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -1840,6 +1858,7 @@ const CLASSES=[
 },
 {
 "n": "Mage-only scrolls and portals",
+"loc": ["m_cap"],
 "t": "ah",
 "spec": [
 "Any"
@@ -1988,6 +2007,7 @@ const CLASSES=[
 },
 {
 "n": "Water elementals",
+"kh": 90,
 "t": "grind",
 "spec": [
 "Destruction"
@@ -2048,6 +2068,7 @@ const CLASSES=[
 },
 {
 "n": "Summoning service",
+"loc": ["m_cap"],
 "t": "group",
 "spec": [
 "Any"
@@ -2095,6 +2116,7 @@ const CLASSES=[
 },
 {
 "n": "Tailoring cooldowns and bags",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -2109,6 +2131,7 @@ const CLASSES=[
 },
 {
 "n": "Enchanting",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -2324,6 +2347,7 @@ const CLASSES=[
 },
 {
 "n": "Heal level 60 five-mans",
+"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
 "t": "group",
 "spec": [
 "Restoration"
@@ -2338,6 +2362,7 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -2352,6 +2377,7 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
+"loc": ["m_cap"],
 "t": "craft",
 "spec": [
 "Any"
@@ -2404,10 +2430,10 @@ const SKIN=[
 {mob:"Terror Wing Path",zone:"Felwood / Winterspring",lvl:"55-60",skill:"300",leather:"Rugged Leather",g:[33,33]}
 ];
 const GATHER=[
-{n:"Black Lotus loop",loc:["m_herb_bs", "m_herb_epl"],zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[40,46],note:"Black Lotus fell from about 20g to 9-17g since launch"},
-{n:"Dreamfoil loop",loc:["m_herb_bs", "m_herb_ug"],gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:[44,44],note:"Dreamfoil is up 51% this week on Normal Alliance"},
+{n:"Black Lotus loop",loc:["m_herb_bs", "m_herb_epl"],zone:"Burning Steppes / EPL / Winterspring",skill:"Herbalism 300",g:[32,36],note:"Players timed 40 to 46g an hour when Black Lotus sold for about 20g; at today's 9 to 17g the same loop makes nearer 32 to 36g"},
+{n:"Dreamfoil loop",loc:["m_herb_bs", "m_herb_ug"],gm:"herb60",zone:"Burning Steppes / Un'Goro",skill:"Herbalism 270",g:null,note:"The old 44g figure dated from launch-week herb prices, so this card now uses today's projection only"},
 {n:"Thorium circuit",loc:["m_mine_ws"],gm:"mine60",zone:"Winterspring",skill:"Mining 245+",g:[43,43],note:"Smelt to bars: bars sell above ore"},
-{n:"Plaguebloom loop",loc:["m_herb_epl"],gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:[40,40],note:"Pairs with the Paladin undead farm"},
+{n:"Plaguebloom loop",loc:["m_herb_epl"],gm:"herb60",zone:"Eastern Plaguelands",skill:"Herbalism 285",g:null,note:"Pairs with the Paladin undead farm. The old 40g figure dated from launch-week herb prices, so this card now uses today's projection only"},
 {n:"Gromsblood / Felwood herbs",loc:["m_herb_fel"],gm:"herbFel",zone:"Felwood",skill:"Herbalism 250",g:[31,32],note:"Plus Blindweed"}
 ];
 const COOLDOWNS=[

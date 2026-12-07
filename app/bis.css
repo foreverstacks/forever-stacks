@@ -54,6 +54,9 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .btype.vend{color:#d8b6ff;border-color:#55397a;background:rgba(216,182,255,.08)}
 .btype.pvp{color:#ff8f8f;border-color:#7a2f2f;background:rgba(255,143,143,.08)}
 .btype.boe{color:#b9e88a;border-color:#3f5f26;background:rgba(185,232,138,.08)}
+.bbind{flex:none;font-size:10px;font-weight:700;letter-spacing:.03em;padding:1px 6px;border-radius:3px;border:1px solid;line-height:1.5;white-space:nowrap}
+.bbind.boe{color:#ffd76a;border-color:#7a6224;background:rgba(255,215,106,.1)}
+.bbind.bop{color:#ff9f7a;border-color:#7a3a24;background:rgba(255,159,122,.1)}
 .btype.trash{color:#c9c2b0;border-color:#4a463c;background:rgba(201,194,176,.06)}
 .bfac{font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;line-height:1.5}
 .bfac.a{background:rgba(70,120,220,.18);color:#9cc0ff;border:1px solid #2f4f8f}
@@ -96,14 +99,16 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .tl.nm{font-size:16.5px;font-weight:700;line-height:1.25}
 .btl .tl{margin:1px 0}
 .tl.il{color:#ffd100}.tl.g{color:#1eff00}.tl.q0{color:#9d9d9d}.tl.sn{color:#ffd100;margin-top:8px}.tl.si{color:#9d9d9d;padding-left:10px}.tl.s{color:#9d9d9d}.tl.fl{color:#ffd100;font-style:italic;margin-top:6px}.tl.src{color:#a59f8e;font-size:12.5px}
-.tl.src:first-of-type{margin-top:6px}
-.tl.p{display:flex;justify-content:space-between;gap:12px}
+.tl:not(.src)+.tl.src{margin-top:6px}
+.tl.p{display:flex;justify-content:space-between;gap:12px}.tl.p span:last-child{text-align:right}
+.btl{overflow-wrap:anywhere}
+@supports(height:100dvh){.btbox{max-height:calc(100dvh - 32px)}}
 .btsrc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #33385a;font-size:12.5px;color:#d8d2c0}
 .btwh{display:block;text-align:center;margin-top:12px;padding:9px;border-radius:6px;border:1px solid var(--gold2);color:var(--gold);text-decoration:none;font-weight:700;font-size:13.5px;background:rgba(245,197,66,.06)}
 .btwh:hover{background:rgba(245,197,66,.14)}
 @media(max-width:600px){
  #bistip{align-items:flex-end;padding:0}
- .btbox{width:100%;max-height:85vh;border-radius:14px 14px 0 0;border-bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+ .btbox{width:100%;max-height:85vh;max-height:85dvh;border-radius:14px 14px 0 0;border-bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
  .bphase{grid-template-columns:repeat(2,minmax(0,1fr))}
  .braids{grid-template-columns:1fr}
  .bslot{padding:10px 8px 8px}
