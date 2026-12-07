@@ -52,7 +52,7 @@ function tkBoard(R){const li=(x,right)=>`<li class="click" data-item="${esc(x.t.
  const hot=R.filter(x=>x.sup!=null&&x.r.sold>=20).sort((a,b)=>a.sup-b.sup).slice(0,5);
  const mv=(x,cls)=>`<span class="t-mv"><b>${coin(x.r.p)}</b><small class="${cls}">${x.u.d>0?"+":""}${x.u.d.toFixed(1)}% vs usual</small></span>`;
  const none=s=>`<p class="g-gn">${s}</p>`;
- return `<section class="card t-board tk-board"><div class="g-gh">${gimg("today","lg")}<div><span class="g-kick">Market signals · tap an item for its chart</span><h3>What to do right now</h3></div></div>
+ return `<section class="card t-board tk-board"><div class="g-gh">${gimg("today","lg")}<div><h3 class="g-title">Market signals: what to do right now</h3></div></div>
  <div class="t-cols">
   <div class="t-col">${hd("up","Buy: below usual","Cheaper than their usual price here")}${buy.length?`<ul class="t-ml">${buy.map(x=>li(x,mv(x,"up"))).join("")}</ul>`:none("Nothing tracked is on sale right now. Prices are close to normal.")}</div>
   <div class="t-col">${hd("down","Sell: above usual","Pricier than usual, so list what you have")}${sell.length?`<ul class="t-ml">${sell.map(x=>li(x,mv(x,"down"))).join("")}</ul>`:none("No tracked item is above its usual price right now.")}</div>
@@ -68,7 +68,7 @@ function tkSplit(items,x,y,w,h,out){if(!items.length)return;if(items.length===1)
 function tkMap(R){const L=R.filter(x=>x.gold>0).sort((a,b)=>b.gold-a.gold).slice(0,window.innerWidth<640?14:36);if(L.length<4)return"";
  const tot=L.reduce((s,x)=>s+x.gold,0);const out=[];const vw=window.innerWidth,asp=vw<640?(vw-40)/420:vw<860?(vw-60)/360:Math.min(1100,vw-80)/Math.min(440,Math.max(300,vw*.34));tkSplit(L.map(x=>({v:Math.max(x.gold,tot*.004),x})),0,0,100*asp,100,out);out.forEach(o=>{o.x/=asp;o.w/=asp});
  const col=x=>{const d=x.u?Math.max(-30,Math.min(30,x.u.d)):0,a=(0.18+Math.abs(d)/30*.62).toFixed(2);return d>2?`rgba(34,160,90,${a})`:d<-2?`rgba(200,64,64,${a})`:"rgba(60,68,92,.55)"};
- return `<section class="card tk-mapc"><div class="g-gh">${slot("coins","lg")}<div><span class="g-kick">Market map · bigger tile, more gold a day</span><h3>Where the gold moves</h3></div>
+ return `<section class="card tk-mapc"><div class="g-gh">${slot("coins","lg")}<div><h3 class="g-title">Market map: where the gold moves</h3></div>
  <span class="tk-leg"><i class="dn"></i>Below usual<i class="nm"></i>Normal<i class="upx"></i>Above usual</span></div>
  <div class="tk-map" role="list">${out.map(o=>{const x=o.it.x,lab=true,big=false;
   return `<button type="button" role="listitem" class="tk-tile${lab?"":" sm"}${big?" big":""}" data-item="${esc(x.t.n)}" style="left:${o.x.toFixed(3)}%;top:${o.y.toFixed(3)}%;width:${o.w.toFixed(3)}%;height:${o.h.toFixed(3)}%;background:${col(x)}" title="${esc(x.t.n)}: about ${Math.round(x.gold).toLocaleString()}g traded a day${x.u?", "+(x.u.d>0?"+":"")+x.u.d.toFixed(1)+"% vs usual":""}">${lab?`<span class="tk-tn">${esc(x.t.n)}</span><span class="tk-tv">${Math.round(x.gold).toLocaleString()}g a day${x.u?` · <b>${x.u.d>0?"+":""}${Math.round(x.u.d)}%</b>`:""}</span>`:""}</button>`}).join("")}</div>
@@ -76,7 +76,7 @@ function tkMap(R){const L=R.filter(x=>x.gold>0).sort((a,b)=>b.gold-a.gold).slice
 
 function tkWatch(R){const my=tkMy();
  if(!stars.length){const pre=[["Raid flasks",["Flask of the Titans","Flask of Supreme Power","Flask of Distilled Wisdom"]],["Daily cooldowns",["Arcanite Bar","Mooncloth","Cured Rugged Hide"]],["Level 60 basics",["Runecloth","Thorium Bar","Rugged Leather"]]].map(([l,a])=>[l,a.filter(n=>TBY[n])]).filter(p=>p[1].length);
-  return `<section class="card tk-wl tk-empty" id="tkWatch"><div class="g-gh">${slot("watch","lg")}<div><span class="g-kick">Your watchlist</span><h3>Watch the items you trade</h3></div></div>
+  return `<section class="card tk-wl tk-empty" id="tkWatch"><div class="g-gh">${slot("watch","lg")}<div><h3 class="g-title">Your watchlist</h3></div></div>
   <p class="tk-p">Tap the ★ on any item below and it lands here with its price range, a buy or sell signal, and your own target prices. When the live price crosses a target, the card lights up. It all stays in this browser.</p>
   <div class="tk-pre"><span>Quick start:</span>${pre.map(([l,a])=>`<button type="button" class="g-go sm" data-tkadd="${esc(a.join("|"))}">+ ${esc(l)}</button>`).join("")}</div></section>`}
  const cards=stars.map(n=>{const x=R.find(y=>y.t.n===n);if(!x)return `<article class="tk-wc"><div class="tk-wh">${islot(n,"sm")}<b>${esc(n)}</b><button class="star" data-star="${esc(n)}" aria-pressed="true" aria-label="Remove ${esc(n)} from your watchlist">★</button></div><p class="g-gn">Not on the tracked list any more.</p></article>`;
@@ -89,7 +89,7 @@ function tkWatch(R){const my=tkMy();
   <div class="tk-wm"><span><small>Week</small>${pct(x.wk)}</span><span><small>Sold a day</small>${x.lv?Math.round(x.r.sold).toLocaleString():"–"}</span><span><small>Sells out in</small>${tkSupTxt(x.sup)}</span></div>
   <div class="tk-wt">${inp("b","Buy at or under",g.b,x.u?gtxt(x.u.lo):"e.g. 12g")}${inp("s","Sell at or over",g.s,x.u?gtxt(x.u.hi):"e.g. 15g")}</div></article>`}).join("");
  const hits=stars.filter(n=>{const x=R.find(y=>y.t.n===n),g=my[n];return x&&g&&x.r.p!=null&&((g.b!=null&&x.r.p<=g.b)||(g.s!=null&&x.r.p>=g.s))}).length;
- return `<section class="card tk-wl" id="tkWatch"><div class="g-gh">${slot("watch","lg")}<div><span class="g-kick">Your watchlist · ${stars.length} item${stars.length>1?"s":""}${hits?` · <b class="tk-hitn">${hits} target${hits>1?"s":""} hit</b>`:""}</span><h3>Your items on ${esc(hname(hk()))}</h3></div>
+ return `<section class="card tk-wl" id="tkWatch"><div class="g-gh">${slot("watch","lg")}<div><h3 class="g-title">Your watchlist on ${esc(hname(hk()))} · ${stars.length} item${stars.length>1?"s":""}${hits?` · <b class="tk-hitn">${hits} target${hits>1?"s":""} hit</b>`:""}</h3></div>
  <div class="tk-wa"><button type="button" class="g-go sm" data-way="${esc(stars.join("\n"))}" title="Copy every name on your watchlist, one per line">${CPI} Copy names</button>${Object.keys(my).length?`<button type="button" class="g-go sm" id="tkClear">Clear targets</button>`:""}</div></div>
  <div class="tk-wg">${cards}</div>
  <p class="g-fn">Type a buy and sell price you'd be happy with (like 12g 50s). A card lights up green when the live price drops to your buy price and blue when it reaches your sell price. Targets are saved per auction house, in this browser only.</p></section>`}
@@ -112,7 +112,7 @@ function tkList(R){const q=state.q.toLowerCase().trim(),cat=state.tkcat||"all",s
  const body=!L.length?`<p class="empty">No tracked item matches "${esc(state.q)}"${cat!=="all"?" in this category":""}.</p>`:grouped?cats.map(c=>{const l=L.filter(x=>x.t.cat===c);if(!l.length)return"";const g=l.reduce((s,x)=>s+x.gold,0);
    return `<div class="tk-grp"><h3 class="tk-gh">${islot(l[0].t.n,"")}<span>${esc(tkCatN(c))}</span><small>${l.length} item${l.length>1?"s":""}${g?" · "+Math.round(g).toLocaleString()+"g traded a day":""}</small></h3>${head}<ul class="tk-ul">${l.map(row).join("")}</ul></div>`}).join("")
   :`<div class="tk-grp"><h3 class="tk-gh">${slot("flips","")}<span>${esc((TKSORT.find(s=>s[0]===so)||TKSORT[0])[1])}</span><small>${L.length} item${L.length>1?"s":""}${cat!=="all"?" · "+esc(cat==="star"?"your watchlist":tkCatN(cat)):""}</small></h3>${head}<ul class="tk-ul">${L.map(row).join("")}</ul></div>`;
- return `<section class="card tk-all" id="tkList"><div class="g-gh">${slot("watch","lg")}<div><span class="g-kick">Every tracked item · tap a row for its chart</span><h3>All ${TRACK.length} tracked items</h3></div></div>
+ return `<section class="card tk-all" id="tkList"><div class="g-gh">${slot("watch","lg")}<div><h3 class="g-title">All ${TRACK.length} tracked items</h3></div></div>
  <div class="tk-tools"><input type="search" id="q" placeholder="Search, e.g. flask, thorium, herb" value="${esc(state.q)}" aria-label="Search tracked items">
   <label class="tk-sort"><span>Sort by</span><select id="tkSort" aria-label="Sort tracked items">${TKSORT.map(([k,l])=>`<option value="${k}"${k===so?" selected":""}>${l}</option>`).join("")}</select></label></div>
  <div class="chips tk-chips" role="group" aria-label="Category"><button type="button" data-tkcat="all" aria-pressed="${cat==="all"}">All <small>${TRACK.length}</small></button>${stars.length?`<button type="button" data-tkcat="star" aria-pressed="${cat==="star"}">★ Watchlist <small>${stars.length}</small></button>`:""}${cats.map(c=>`<button type="button" data-tkcat="${esc(c)}" aria-pressed="${cat===c}">${esc(tkCatN(c))} <small>${TRACK.filter(t=>t.cat===c).length}</small></button>`).join("")}</div>
