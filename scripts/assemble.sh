@@ -26,4 +26,6 @@ cp static/.htaccess static/404.html "$OUT/"
 # Search engine verification files (google*.html, BingSiteAuth.xml) go in static/ too
 for f in static/google*.html static/BingSiteAuth.xml; do [ -f "$f" ] && cp "$f" "$OUT/"; done
 true
+# 6. Analytics, ads, ads.txt and community links from site.config.json (each off while its value is empty)
+node scripts/integrations.js "$OUT"
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"
