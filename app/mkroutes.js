@@ -42,8 +42,16 @@ for(let i=0;i<css.length;i++)css[i]=css[i].replace(/url\((["']?)(?!data:|https?:
 const hash=s=>crypto.createHash("sha1").update(s).digest("hex").slice(0,10);
 const cssName=`assets/app.${hash(css.join("\n"))}.css`,jsName=`assets/app.${hash(js)}.js`;
 fs.mkdirSync(path.join(OUT,"assets"),{recursive:true});
-for(const f of fs.readdirSync(path.join(OUT,"assets")))if(/^app\.[0-9a-f]+\.(css|js)$/.test(f))fs.unlinkSync(path.join(OUT,"assets",f));
 fs.writeFileSync(path.join(OUT,cssName),css.join("\n"));fs.writeFileSync(path.join(OUT,jsName),js);
+// Keep the script and CSS of the last few deploys. A browser or the CDN can hold a page for 5 minutes (and phones restore
+// old tabs for longer); if that page's /assets/app.<old>.js were gone, the app would not start and tabs would do nothing.
+// PREV_ASSETS = the assets folder of the site being replaced (the deploy workflow fetches it from the `live` branch).
+{const KEEP=8,prev=process.env.PREV_ASSETS,histF=path.join(OUT,"assets","app-history.json");let hist=[];
+ if(prev&&fs.existsSync(path.join(prev,"app-history.json"))){try{hist=JSON.parse(fs.readFileSync(path.join(prev,"app-history.json"),"utf8"))}catch(_){hist=[]}}
+ else if(prev&&fs.existsSync(prev))hist=[fs.readdirSync(prev).filter(f=>/^app\.[0-9a-f]+\.(css|js)$/.test(f)).map(f=>"assets/"+f)]; // first deploy with this list
+ hist=hist.filter(x=>Array.isArray(x)&&!(x[0]===cssName&&x[1]===jsName)).slice(-(KEEP-1));
+ for(const pair of hist)for(const f of pair){const src=path.join(prev,path.basename(f)),dst=path.join(OUT,f);if(/^assets\/app\.[0-9a-f]+\.(css|js)$/.test(f)&&fs.existsSync(src)&&!fs.existsSync(dst))fs.copyFileSync(src,dst)}
+ hist.push([cssName,jsName]);fs.writeFileSync(histF,JSON.stringify(hist))}
 // the per-page tags are written fresh for every page
 head=head.replace(/<title>[\s\S]*?<\/title>\s*/,"").replace(/<meta name="description"[^>]*>\s*/,"").replace(/<link rel="canonical"[^>]*>\s*/,"")
  .replace(/<meta property="og:(title|description|url|type)"[^>]*>\s*/g,"").replace(/<meta name="claude:[^>]*>\s*/g,"");
@@ -57,7 +65,7 @@ function pageHtml(h,view){const M=meta(h),u=SITE+addr(h),[t]=h.split("/");const 
  b=b.replace(/(<a role="tab" data-nav data-tab="(\w+)" href="[^"]*" aria-selected=")(true|false)"/g,(m,pre,tt)=>pre+(tt===tab)+'"');
  b=b.replace(/<section id="v-(\w+)" class="view"( hidden)?>([\s\S]*?)<\/section>/g,(m,v,hid,inner)=>v===tab?`<section id="v-${v}" class="view">${view}</section>`:`<section id="v-${v}" class="view" hidden>${v===tab?"":inner}</section>`);
  b=b.replace('<span class="sr" id="pageH"></span>',`<span class="sr" id="pageH">${t==="today"?"":esc(M.h1)+" · "}</span>`);
- b=b.replace("@@APPJS@@",`<script>window.FS_PATHS=true</script><script src="/${jsName}"></script>${HIDE_REFRESH}`);
+ b=b.replace("@@APPJS@@",`<script>window.FS_PATHS=true</script><script src="/${jsName}" onerror="try{var t=+sessionStorage.fsr||0;if(Date.now()-t>60000){sessionStorage.fsr=Date.now();location.reload()}}catch(e){}"></script>${HIDE_REFRESH}`);
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/">
 <title>${esc(M.title)}</title><meta name="description" content="${esc(M.desc)}"><link rel="canonical" href="${u}">
 <meta property="og:type" content="${t==="today"?"website":"article"}"><meta property="og:title" content="${esc(M.title)}"><meta property="og:description" content="${esc(M.desc)}"><meta property="og:url" content="${u}">
