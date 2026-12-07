@@ -486,7 +486,7 @@ nav.tabs button{line-height:1.2}
 @media (max-width:760px){.eslots{grid-template-columns:minmax(0,1fr)}.eslot{padding:11px 12px}.efirst ol{grid-template-columns:minmax(0,1fr)}}
 
 /* Header v2: logo behind the wordmark, faction emblems either side */
-.fhcrest{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px);width:100%;padding:clamp(70px,9vw,118px) 0 clamp(22px,3.6vw,50px)}
+.fhcrest{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px);width:100%;padding:clamp(70px,9vw,118px) 0 6px}
 h1.title{position:relative;isolation:isolate;flex:0 1 600px;min-width:0}
 h1.title .logo{position:absolute;left:50%;top:50%;width:clamp(176px,26vw,300px);height:auto;margin:0;transform:translate(-50%,-50%);z-index:-1;opacity:1;filter:brightness(.58) saturate(.95) drop-shadow(0 0 30px rgba(245,190,70,.22));pointer-events:none}
 .brand .logo{width:auto}
@@ -495,7 +495,7 @@ h1.title .logo{position:absolute;left:50%;top:50%;width:clamp(176px,26vw,300px);
 .femb.ally{filter:drop-shadow(0 4px 8px rgba(0,0,0,.8)) drop-shadow(0 0 16px rgba(80,130,255,.35))}
 .femb.horde{filter:drop-shadow(0 4px 8px rgba(0,0,0,.8)) drop-shadow(0 0 16px rgba(230,50,40,.35))}
 .femb:hover{transform:translateY(-2px) scale(1.04)}
-@media(max-width:600px){.fhcrest{gap:3px;padding:74px 0 34px}.femb{width:clamp(32px,11.5vw,52px)}}
+@media(max-width:600px){.fhcrest{gap:3px;padding:74px 0 6px}.femb{width:clamp(32px,11.5vw,52px)}}
 /* Consumables tips a bit smaller (Dec 5) */
 #v-cons .trn,#v-cons .cnote,#v-cons .cbud .cnote{font-size:11.5px;line-height:1.35}
 #v-cons .ctip,#v-cons .ctip b{font-size:13px!important;line-height:1.55;color:#cfc8b4}
@@ -514,7 +514,7 @@ h1.title .logo{position:absolute;left:50%;top:50%;width:clamp(176px,26vw,300px);
 /* Market bar: labels on one line, controls the same height */
 .controls .market{align-items:flex-start}
 .controls .market>div{display:flex;flex-direction:column;align-items:flex-start}
-.controls .market label{line-height:16px;height:16px;margin:0 0 4px}
+.controls .market label{font-size:13.5px;line-height:18px;height:18px;margin:0 0 5px;color:var(--gold);letter-spacing:.06em;text-shadow:0 0 10px rgba(245,197,66,.28),0 1px 1px rgba(0,0,0,.6)}
 .controls .market select{height:40px;min-height:40px;box-sizing:border-box;padding-block:0}
 .controls .seg{height:40px;box-sizing:border-box}
 .controls .seg button{min-height:0;height:100%;padding-block:0}

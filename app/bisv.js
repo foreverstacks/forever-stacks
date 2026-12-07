@@ -74,8 +74,8 @@ function bisTier(c,sp,cl){const set=BISD.sets[sp.set]||{};const col=cl[2]==="#FF
 function vBis(){const el=$("#v-bis");if(!BISD){bisLoad();if(!el.innerHTML)el.innerHTML=`<div class="loading">Loading the gear lists…</div>`;return}
  const c=state.bcls||(state.bcls=store.get("bcls",state.ccls||"warrior"));const cl=CCLS.find(x=>x[0]===c)||CCLS[0];const col=cl[2]==="#FFFFFF"?"#f3f3f3":cl[2];
  const specs=BISD.specs.filter(s=>s.k.split("/")[0]===c);const sk=store.get("bspec:"+c,specs[0].k);const sp=specs.find(s=>s.k===sk)||specs[0];const ph=state.bph||"pre";
- const cbtns=CCLS.map(([k,n,cc])=>`<button data-bcls="${k}" aria-pressed="${k===c}" style="--cc:${cc==="#FFFFFF"?"#f3f3f3":cc}">${cic(k)}${n}</button>`).join("");
- const sbtns=specs.map(s=>`<button data-bspec="${s.k}" aria-pressed="${s.k===sp.k}">${spIco(c,s.n)}<span class="spn">${esc(s.n)}<small>${esc(s.r)}</small></span></button>`).join("");
+ const cbtns=CCLS.map(([k,n,cc])=>`<a data-nav href="${rHref(bisH(k))}" data-bcls="${k}" aria-pressed="${k===c}" style="--cc:${cc==="#FFFFFF"?"#f3f3f3":cc}">${cic(k)}${n}</a>`).join("");
+ const sbtns=specs.map(s=>`<a data-nav href="${rHref("bis/"+s.k)}" data-bspec="${s.k}" aria-pressed="${s.k===sp.k}">${spIco(c,s.n)}<span class="spn">${esc(s.n)}<small>${esc(s.r)}</small></span></a>`).join("");
  const slots=sp.s.filter(x=>x[1].length);
  const fac=state.fac==="horde"?"h":"a";const first=list=>list.find(([id])=>{const it=BISD.items[id];return it&&(!it[4]||it[4]===fac)});
  const nItems=new Set(slots.flatMap(x=>x[1].map(y=>y[0]))).size;
@@ -98,7 +98,7 @@ function bisTip(id){const it=BISD&&BISD.items[id];if(!it)return;const [n,q,ix,sr
  box.innerHTML=`<div class="btbox"><button type="button" class="btclose" aria-label="Close">×</button><div class="bthd">${bisIco(ix,"q"+q+" big")}<div class="tl nm" style="color:${BIS_Q[q]}">${esc(n)}</div></div><div class="btl">${lines}</div>
  <div class="btsrc"><span class="btype ${st[1]}">${st[0]}</span>${bisBind(it,st)}<span>${esc(src)}</span>${fac?`<span class="bfac ${fac}">${fac==="a"?"Alliance only":"Horde only"}</span>`:""}</div>
  <a class="btwh" href="https://www.wowhead.com/forever/item=${id}" target="_blank" rel="noopener">Open on Wowhead ↗</a></div>`;box.hidden=false;const cb=box.querySelector(".btclose");if(cb)cb.focus({preventScroll:true})}
-document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+document.addEventListener("click",e=>{const t=e.target.closest("button,a[data-nav]");if(!t)return;
  if(t.dataset.bcls){state.bcls=t.dataset.bcls;store.set("bcls",state.bcls);vBis();return}
  if(t.dataset.bspec){store.set("bspec:"+t.dataset.bspec.split("/")[0],t.dataset.bspec);vBis();return}
  if(t.dataset.bph){state.bph=t.dataset.bph;const y=$(".bphase");vBis();if(y&&t.closest(".bsoon")){const p=$(".bphase");if(p)p.scrollIntoView({block:"start",behavior:"auto"})}return}
