@@ -44,8 +44,29 @@ const houseLine=c=>`${RL[c.rule]} ${c.fac==="horde"?"Horde":"Alliance"} ${c.reg=
 /* The character chip and switcher live on the Today page (Dec 7: Jared moved setup out of the header controls). */
 function chipHtml(){const c=curChar();if(!c)return "";const others=chars().filter(x=>x.id!==c.id);
  return `<button type="button" id="charChip" class="g-chip" data-gchar style="--cc:${ccolor(c.cls)}" aria-label="Edit your character">${cic(c.cls)}<span class="g-chipt"><b>${esc(c.name||"My character")}</b><small>${esc(charLine(c))} · ${esc(c.profs.map(pname).join(" and ")||"no professions set")}</small></span><span class="g-chipe">Edit</span></button>
- <div id="charQuick" class="g-quick" role="group" aria-label="Switch character">${others.slice(0,6).map(x=>`<button type="button" data-gswitch="${x.id}" style="--cc:${ccolor(x.cls)}" title="Switch to ${esc(x.name||"Unnamed")} (${esc(charLine(x))})" aria-label="Switch to ${esc(x.name||"Unnamed")}">${cic(x.cls)}<span>${esc((x.name||"?").slice(0,12))}</span></button>`).join("")}<button type="button" class="g-qadd" data-gnew title="Add another character" aria-label="Add another character">+</button></div>`}
-function renderChip(){const s=$("#charSlot");if(s)s.innerHTML=chipHtml()}
+ <div id="charQuick" class="g-quick" role="group" aria-label="Switch character">${others.slice(0,6).map(x=>`<button type="button" data-gswitch="${x.id}" style="--cc:${ccolor(x.cls)}" title="Switch to ${esc(x.name||"Unnamed")} (${esc(charLine(x))})" aria-label="Switch to ${esc(x.name||"Unnamed")}">${cic(x.cls)}<span>${esc((x.name||"?").slice(0,12))}</span></button>`).join("")}<button type="button" class="g-qadd" data-gnew title="Add another character" aria-label="Add another character">+</button><button type="button" class="g-qall" data-gall>View all characters${chars().length>1?` (${chars().length})`:""}</button></div>`}
+function renderChip(){const s=$("#charSlot");if(s)s.innerHTML=chipHtml();renderBar()}
+/* Market bar character button (Dec 7: Jared, every character owns its ruleset, region and faction). */
+function renderBar(){const b=$("#barChar");if(!b)return;const c=curChar(),n=chars().length;
+ b.style.setProperty("--cc",c?ccolor(c.cls):"var(--gold)");
+ b.innerHTML=c?`${cic(c.cls)}<span><b>${esc(c.name||"My character")}</b><small>${n>1?`View all ${n} characters`:"View characters"}</small></span>`:`<span><b>No character yet</b><small>Set one up</small></span>`;
+ b.setAttribute("aria-label",c?`Characters: playing ${c.name||"my character"}. View all characters`:"Set up your character")}
+/* The bar's ruleset, region or faction moved: the active character moves with it so it stays the source of truth. */
+function charHouse(){const c=curChar();if(!c||(c.fac===state.fac&&c.rule===state.rule&&c.reg===state.reg))return;
+ c.fac=state.fac;c.rule=state.rule;c.reg=state.reg;putChar(c);renderChip();toast(`${c.name||"Your character"} is now on ${houseLine(c)}`)}
+function openAll(){if(!chars().length){openChar(false);return}let m=$("#gallchars");
+ if(!m){m=document.createElement("div");m.id="gallchars";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","All your characters");document.body.appendChild(m);
+  m.addEventListener("click",e=>{if(e.target===m){closeAll();return}const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+   if("gaclose" in d){closeAll();return}
+   if(d.gaedit){closeAll();store.set("char",d.gaedit);applyChar(curChar());openChar(false);return}
+   if("gaadd" in d){closeAll();openChar(true);return}
+   if(d.gapick){closeAll();if(d.gapick!==(curChar()||{}).id)switchChar(d.gapick);return}})}
+ drawAll();m.hidden=false;document.body.classList.add("g-noscroll");G.allFrom=document.activeElement;const f=m.querySelector(".ga-card.on")||m.querySelector(".ga-card");if(f)f.focus()}
+function closeAll(){const m=$("#gallchars");if(m)m.hidden=true;document.body.classList.remove("g-noscroll");if(G.allFrom&&G.allFrom.isConnected)G.allFrom.focus()}
+function drawAll(){const m=$("#gallchars");if(!m)return;const cur=curChar(),L=chars();
+ m.innerHTML=`<div class="ga-box"><div class="ga-h"><div><h3 class="g-title">Your characters</h3><p>Pick one and every tab switches to its ruleset, region and faction.</p></div><button type="button" class="btclose" data-gaclose aria-label="Close">✕</button></div>
+ <div class="ga-list">${L.map(x=>{const on=cur&&x.id===cur.id;return `<div class="ga-item${on?" on":""}" style="--cc:${ccolor(x.cls)}"><button type="button" class="ga-card${on?" on":""}" data-gapick="${x.id}" aria-pressed="${on}" aria-label="${on?"Playing now":"Switch to"} ${esc(x.name||"Unnamed")}, ${esc(charLine(x))}, ${esc(houseLine(x))}">${cic(x.cls)}<span class="ga-t"><b>${esc(x.name||"Unnamed")}</b><small>${esc(charLine(x))}</small><em class="ga-house ${x.fac==="horde"?"h":"a"}">${esc(houseLine(x))}</em><i>${esc(x.profs.map(pname).join(" and ")||"No professions set")}</i></span>${on?`<span class="ga-now">Playing now</span>`:""}</button><button type="button" class="ga-edit" data-gaedit="${x.id}" aria-label="Edit ${esc(x.name||"Unnamed")}">Edit</button></div>`}).join("")}</div>
+ <div class="ga-f"><button type="button" class="rbtn" data-gaadd>+ Add a character</button><span>Saved in this browser · no account</span></div></div>`}
 function switchChar(id){store.set("char",id);const c=curChar();applyChar(c);renderChip();render();toast(`Switched to ${c.name||"Unnamed"}`)}
 function openChar(add){let box=$("#charbox");if(!box){box=document.createElement("div");box.id="charbox";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Your characters");document.body.appendChild(box);
   box.addEventListener("click",charClick);box.addEventListener("input",charInput);box.addEventListener("change",charInput)}
@@ -252,7 +273,7 @@ function tHero(c,M){
  const tile=(cls,ico,lab,val,sub,attr)=>{const bt=/data-tab/.test(attr||"");return `<${bt?"button type=\"button\"":"div"} class="t-stat ${cls}"${attr||""}>${ico}<span class="t-stx"><small>${lab}</small><b>${val}</b><em>${sub}</em></span></${bt?"button":"div"}>`};
  return `<section class="t-hero${c?"":" nochar"}">
  <div class="t-hl">
-  <h2>${c?`Hello${c.name?", "+esc(c.name):""}`:"Make more gold in WoW Forever today"}</h2>
+  <h2>${c?`Hello${c.name?", "+esc(c.name):"!"}`:`Hello! <span class="t-h2s">Make more gold in WoW Forever today</span>`}</h2>
   <p>${c?`Here's your best farm, gold goal, cooldowns and auction house movers for your level ${esc(charLine(c))} on ${esc(houseLine(c))}.`:"Live flips, auction house movers, the best farms for your level and raid week prep. Set up your character first and all of it is tuned to you."}</p>
   ${c?`<div id="charSlot" class="t-chars">${chipHtml()}</div><div class="t-cta"><button type="button" class="rbtn" data-goatlas="finder">My best farms</button><button type="button" class="g-go" data-tab="flip">Today's flips →</button></div>`
   :`<div class="t-start" role="group" aria-labelledby="tStartH"><div class="t-sth"><span class="t-step">1</span><div><b id="tStartH">Start here: pick your class</b><small>Then your level, spec and professions. Every farm, flip, gold goal and guide on the site follows your character.</small></div></div>
@@ -341,7 +362,7 @@ function curHash(){const t=state.tab;
 function growAfter(){const id=G.scrollTo;if(!id)return;const x=document.getElementById(id);if(!x)return;G.scrollTo=null;setTimeout(()=>{x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")},30)}
 function doShare(btn){const url=rUrl(btn.dataset.share),t=btn.dataset.stitle;
  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:t+" · Forever Stacks",url}).catch(()=>{})}else copyText(t+" · Forever Stacks\n"+url,btn)}
-function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.claude.use("downloads").then(x=>{G.dl=x}).catch(()=>{})}catch(_){}G.sess=store.get("gsess",1);G.opt=store.get("gopt",G.opt);G.rlvl=store.get("rlvl",1);G.tbr=store.get("tbr","60");renderChip();
+function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.claude.use("downloads").then(x=>{G.dl=x}).catch(()=>{})}catch(_){}G.sess=store.get("gsess",1);G.opt=store.get("gopt",G.opt);G.rlvl=store.get("rlvl",1);G.tbr=store.get("tbr","60");{const c=curChar();if(c){state.fac=c.fac;state.rule=c.rule;state.reg=c.reg;["fac","rule","reg"].forEach(k=>store.set(k,state[k]))}}renderChip();
  document.addEventListener("click",e=>{const t=e.target.closest("button,a[data-nav],[data-flip]");if(!t)return;const d=t.dataset;
   if(d.tab&&!t.closest("#tabs")){setTimeout(()=>{const n=$("#tabs");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:"start"})},0)}
   if(d.share){doShare(t);return}
@@ -349,6 +370,7 @@ function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.cla
   if("gchar" in d){openChar(false);return}
   if(d.gswitch){switchChar(d.gswitch);return}
   if("gnew" in d){openChar(true);return}
+  if("gall" in d){openAll();return}
   if(d.gstart){state.cls=d.gstart;openChar(false);return}
   if(d.gsess){G.sess=+d.gsess;store.set("gsess",G.sess);VIEWS[state.tab]();return}
   if(d.goatlas){state.tab="atlas";state.atype="all";G.scrollTo="finder";render();return}
@@ -368,7 +390,7 @@ function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.cla
   if(t.id==="gGold"){const v=parseGold(t.value);goalSet(g=>{g.gold=v;g.at=Date.now()});const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gAmt"){const v=parseGold(t.value);goalSet(g=>g.amt=v);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gHon"){goalSet(g=>g.hon=t.checked);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y)}});
- document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="gcLvlN"){e.preventDefault();e.target.blur();return}if(e.key==="Escape"){const b=$("#charbox");if(b&&!b.hidden)closeChar()}
+ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="gcLvlN"){e.preventDefault();e.target.blur();return}if(e.key==="Escape"){const a=$("#gallchars");if(a&&!a.hidden){closeAll();return}const b=$("#charbox");if(b&&!b.hidden)closeChar()}
   if(e.key==="Enter"&&(e.target.id==="gGold"||e.target.id==="gAmt"))e.target.blur()});
  document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("g-more"))G.more=e.target.open},true);
  setInterval(()=>{document.querySelectorAll("[data-until]").forEach(s=>{const ms=+s.dataset.until-Date.now();s.textContent=dur(ms,!!s.dataset.short)})},30000)}
