@@ -1455,6 +1455,17 @@ body.g-noscroll{overflow:hidden}
  .pa-sells{margin-left:0}.pa-st b{font-size:18px}}
 @media (max-width:480px){.pa-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.pa-t.ptile{height:auto;min-height:74px;padding:8px 2px}.pa-t .slot.wi.lg{width:34px;height:34px}.pa-sb{padding:10px 11px}.pa-m{font-size:12.5px}}
 .pa-note{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.pa-note h3{margin:0 0 4px}.pa-note .slot.wi{display:inline-block}
+/* Desktop main tabs: larger 6x2 buttons, label always fits (Dec 7) */
+@media(min-width:1081px){
+nav.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;justify-content:stretch;flex-wrap:initial;margin-top:18px}
+nav.tabs button{flex:initial;min-width:0;min-height:52px;padding:8px 10px;gap:9px;justify-content:center;font-size:14px;letter-spacing:0;line-height:1.15;white-space:normal;text-align:left;border-bottom:1px solid #3a4260;border-radius:9px}
+nav.tabs button img.ticon{width:26px;height:26px}
+}
+@media(min-width:1081px) and (max-width:1240px){
+nav.tabs{gap:6px}
+nav.tabs button{font-size:13px;padding:7px 8px;gap:7px}
+nav.tabs button img.ticon{width:24px;height:24px}
+}
 </style>
 <header class="top">
  <div class="wrap">
