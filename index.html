@@ -1131,6 +1131,12 @@ body.g-noscroll{overflow:hidden}
 .g-lv{display:flex;align-items:center;gap:10px;margin-top:7px;min-height:42px}
 .g-lv input{flex:1;accent-color:var(--gold)}
 .g-lv output{font:700 22px Cinzel,Georgia,serif;color:var(--gold);min-width:34px;text-align:right;letter-spacing:0}
+.g-lv input.g-lvn{flex:none;width:64px;height:42px;box-sizing:border-box;padding:0 6px;font:700 22px Cinzel,Georgia,serif;color:var(--gold);text-align:center;background:#0d1220;border:1px solid #4a4128;border-radius:8px;letter-spacing:0;-moz-appearance:textfield;appearance:textfield;cursor:text;transition:border-color .15s,box-shadow .15s}
+.g-lv input.g-lvn::-webkit-inner-spin-button,.g-lv input.g-lvn::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.g-lv input.g-lvn:hover{border-color:var(--trim)}
+.g-lv input.g-lvn:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.25)}
+.g-lv input.g-lvn.bad{border-color:#c0473a;box-shadow:0 0 0 2px rgba(192,71,58,.25)}
+.g-lv input[type=range]{min-width:0;height:28px}
 .g-cls{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
 .g-cls button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:7px 2px 6px;border-radius:8px;border:1px solid var(--line);background:#0f1322;color:var(--ink);cursor:pointer;font:600 11px Inter,sans-serif;min-width:0}
 .g-cls button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
@@ -1455,17 +1461,27 @@ body.g-noscroll{overflow:hidden}
  .pa-sells{margin-left:0}.pa-st b{font-size:18px}}
 @media (max-width:480px){.pa-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.pa-t.ptile{height:auto;min-height:74px;padding:8px 2px}.pa-t .slot.wi.lg{width:34px;height:34px}.pa-sb{padding:10px 11px}.pa-m{font-size:12.5px}}
 .pa-note{display:flex;gap:14px;align-items:flex-start;margin-bottom:14px}.pa-note h3{margin:0 0 4px}.pa-note .slot.wi{display:inline-block}
-/* Desktop main tabs: larger 6x2 buttons, label always fits (Dec 7) */
+/* Desktop main tabs: 6x2 grid, icon centered above a centered label (Dec 7) */
 @media(min-width:1081px){
 nav.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;justify-content:stretch;flex-wrap:initial;margin-top:18px}
-nav.tabs button{flex:initial;min-width:0;min-height:52px;padding:8px 10px;gap:9px;justify-content:center;font-size:14px;letter-spacing:0;line-height:1.15;white-space:normal;text-align:left;border-bottom:1px solid #3a4260;border-radius:9px}
-nav.tabs button img.ticon{width:26px;height:26px}
+nav.tabs button{flex:initial;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:74px;padding:9px 8px 8px;gap:6px;font-size:14px;letter-spacing:0;line-height:1.15;white-space:normal;text-align:center;border-bottom:1px solid #3a4260;border-radius:9px}
+nav.tabs button img.ticon{width:28px;height:28px;margin:0}
 }
 @media(min-width:1081px) and (max-width:1240px){
 nav.tabs{gap:6px}
-nav.tabs button{font-size:13px;padding:7px 8px;gap:7px}
-nav.tabs button img.ticon{width:24px;height:24px}
+nav.tabs button{font-size:13.5px;padding:8px 6px 7px}
+nav.tabs button img.ticon{width:26px;height:26px}
 }
+/* Flips: auction house switch fits narrow phones (Dec 7) */
+@media(max-width:560px){
+.flside{padding:0 2px}
+.seg.fside{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:440px;flex:initial}
+.seg.fside button{justify-content:center;text-align:center;white-space:normal;line-height:1.2;padding:8px 8px;min-width:0}
+}
+/* Character popup: name and level stack on phones so the level slider has room */
+@media(max-width:520px){.g-row2{grid-template-columns:1fr;gap:10px}}
+/* Profit Assistant profession tiles: long names wrap instead of cutting off */
+@media(max-width:620px){.pa-t span{white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-overflow:clip}}
 </style>
 <header class="top">
  <div class="wrap">
@@ -5112,7 +5128,7 @@ function drawChar(){const box=$("#charbox"),c=editC();if(!box||!c)return;const L
  ${`<div class="g-roster" role="tablist" aria-label="Characters">${L.map(x=>`<button type="button" role="tab" data-gpick="${x.id}" aria-selected="${x.id===c.id}" style="--cc:${ccolor(x.cls)}">${cic(x.cls)}<span><b>${esc(x.name||"Unnamed")}</b><small>${esc(charLine(x))}</small></span></button>`).join("")}<button type="button" class="g-add" data-gadd>+ Add ${L.length>1||c.name?"another":"a"} character</button></div>`}
  <div class="g-form">
   <div class="g-row2"><label class="g-fl">Name <input id="gcName" type="text" maxlength="24" placeholder="e.g. Jaina" value="${esc(c.name)}" autocomplete="off"></label>
-  <label class="g-fl">Level <span class="g-lv"><input id="gcLvl" type="range" min="1" max="60" value="${c.lvl}" aria-label="Level"><output>${c.lvl}</output></span></label></div>
+  <label class="g-fl">Level <span class="g-lv"><input id="gcLvl" type="range" min="1" max="60" step="1" value="${c.lvl}" aria-label="Level slider"><input id="gcLvlN" class="g-lvn" type="number" inputmode="numeric" pattern="[0-9]*" min="1" max="60" step="1" value="${c.lvl}" aria-label="Type a level from 1 to 60" title="Type a level from 1 to 60" enterkeyhint="done"></span></label></div>
   <div class="g-fl">Class</div><div class="g-cls" role="group" aria-label="Class">${CLASSES.map(x=>`<button type="button" data-gcls="${x.id}" aria-pressed="${x.id===c.cls}" style="--cc:${ccolor(x.id)}">${cic(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>
   <div class="g-fl">Specialization</div><div class="g-spec" role="group" aria-label="Specialization">${C.specs.map(s=>`<button type="button" data-gspec="${esc(s.name)}" aria-pressed="${s.name===sp}">${spIco(c.cls,s.name)}<span>${esc(s.name)}</span></button>`).join("")}</div>
   <div class="g-row3"><div><div class="g-fl">Faction</div><div class="seg g-seg"><button type="button" data-gfac="alliance" aria-pressed="${c.fac==="alliance"}">Alliance</button><button type="button" data-gfac="horde" aria-pressed="${c.fac==="horde"}">Horde</button></div></div>
@@ -5135,9 +5151,15 @@ function charClick(e){const box=$("#charbox");if(e.target===box){closeChar();ret
  if(d.gfac){charSet(c=>c.fac=d.gfac);return}
  if(d.gprof){charSet(c=>{const p=d.gprof;c.profs=c.profs.includes(p)?c.profs.filter(x=>x!==p):[...c.profs,p].slice(-2)});return}
  if(d.gsec){charSet(c=>{const p=d.gsec,s=c.sec||[];c.sec=s.includes(p)?s.filter(x=>x!==p):[...s,p]});return}}
+const rosterLine=c=>{const s=document.querySelector(`#charbox [data-gpick="${c.id}"] small`);if(s)s.textContent=charLine(c)};
 function charInput(e){const t=e.target,c=editC();if(!c)return;
  if(t.id==="gcName"){c.name=t.value.trim();putChar(c);renderChip();return}
- if(t.id==="gcLvl"){c.lvl=+t.value;t.nextElementSibling.textContent=t.value;putChar(c);applyChar(c);renderChip();return}
+ if(t.id==="gcLvl"){c.lvl=+t.value;const n=document.getElementById("gcLvlN");if(n)n.value=t.value;n&&n.classList.remove("bad");putChar(c);applyChar(c);renderChip();rosterLine(c);return}
+ if(t.id==="gcLvlN"){const r=document.getElementById("gcLvl"),raw=t.value.replace(/\D/g,"").slice(0,2);let v=raw===""?NaN:+raw;
+  if(v>60){v=60;t.value=60}else if(raw!==t.value)t.value=raw;
+  if(e.type==="change"){if(!(v>=1)){v=c.lvl;}t.value=v}
+  const ok=v>=1&&v<=60;t.classList.toggle("bad",!ok&&t.value!=="");if(!ok)return;
+  if(r)r.value=v;if(v!==c.lvl){c.lvl=v;putChar(c);applyChar(c);renderChip();rosterLine(c)}return}
  if(t.id==="gcRule"&&e.type==="change"){charSet(x=>x.rule=t.value);return}
  if(t.id==="gcReg"&&e.type==="change"){charSet(x=>x.reg=t.value)}}
 
@@ -5335,7 +5357,7 @@ function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.cla
   if(t.id==="gGold"){const v=parseGold(t.value);goalSet(g=>{g.gold=v;g.at=Date.now()});const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gAmt"){const v=parseGold(t.value);goalSet(g=>g.amt=v);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gHon"){goalSet(g=>g.hon=t.checked);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y)}});
- document.addEventListener("keydown",e=>{if(e.key==="Escape"){const b=$("#charbox");if(b&&!b.hidden)closeChar()}
+ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="gcLvlN"){e.preventDefault();e.target.blur();return}if(e.key==="Escape"){const b=$("#charbox");if(b&&!b.hidden)closeChar()}
   if(e.key==="Enter"&&(e.target.id==="gGold"||e.target.id==="gAmt"))e.target.blur()});
  document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("g-more"))G.more=e.target.open},true);
  setInterval(()=>{document.querySelectorAll("[data-until]").forEach(s=>{const ms=+s.dataset.until-Date.now();s.textContent=dur(ms,!!s.dataset.short)})},30000)}
