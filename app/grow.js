@@ -109,26 +109,27 @@ function finderPool(c){const L=c.lvl,sp=specOf(c),have=new Set([...c.profs,...(c
   if(["gather","craft"].includes(t)){const nd=needProfs(m.req+" "+m.n);if(nd.some(p=>!have.has(p))||(m.t!=="craft"&&!nd.length&&t==="gather"&&!m.farm))continue}
   const rep=m.g?(m.g[0]+m.g[1])/2:null,P=pjFor(mPids(m),m.t==="skin"||have.has("skinning")&&m.t!=="craft"),pj=P?P.hi:null;let v=blendG(m.g?m.g[0]:null,P)||0;if(!v)continue;if(m.unv)v*=.85;
   const f=m.farm?FARMS.find(x=>x.id===[].concat(m.farm)[0]):null;if(f)[].concat(m.farm).forEach(id=>linked.add(id));
-  out.push({key:"m",n:m.n,zone:f?f.zone:m.where,where:m.where,lvl:m.lvl,rep,pj,v,t,m,f,why:m.how,cls:true})}
+  const mf=f||mLocIds(m).map(locById).filter(Boolean)[0]||null;
+  out.push({key:"m",n:m.n,zone:f?f.zone:m.where,where:m.where,lvl:m.lvl,rep,repT:m.g?gtx(m.g):null,pj,v,t,m,f,mf,why:m.how,cls:true})}
  for(const f of FARMS){if(f.br==="dng"||linked.has(f.id))continue;const [a]=lvRange(f.lvl);if(a>L+1)continue;if(/Fishing/.test(f.lvl)&&!have.has("fishing"))continue;
   const ez=enemy.includes(f.zone);if(ez&&!O.enemy)continue;
   const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],have.has("skinning")),pj=P?P.hi:null;let v=blendG(f.gph?repLo(f.gph):null,P)||0;if(!v&&f.pk&&P)v=f.pk*P.rs[0].k;if(!v)continue;
-  out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,pj,v,t:"grind",f,why:f.why,ez})}
+  out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,repT:f.gph?String(f.gph).replace(/\s*\(.*\)/,"").replace(/\s*an hour.*$/,""):null,pj,v,t:"grind",f,mf:f,why:f.why,ez})}
  for(const s of GATHER){const nd=needProfs(s.skill);if(!nd.length||nd.some(p=>!have.has(p)))continue;const sk=+(s.skill.match(/\d+/)||[0])[0];if(L<sk/5-5)continue;
   const P=s.gm&&pjFor(["g_"+s.gm],false);const rep=(s.g[0]+s.g[1])/2,pj=P?P.hi:null;
-  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,pj,v:blendG(s.g[0],P),t:"gather",r:s,why:s.note})}
+  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,repT:gtx(s.g),pj,v:blendG(s.g[0],P),t:"gather",r:s,mf:s.loc?locById(s.loc[0]):null,why:s.note})}
  const short=G.sess<1;out.forEach(x=>{x.s=x.v*(short&&["dungeon","group"].includes(x.t)?.8:1)*(x.ez?.9:1)});
  return out.sort((a,b)=>b.s-a.s)}
 function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(top.length>=3)break;if(top.some(y=>y.zone===x.zone||y.n===x.n))continue;top.push(x)}
  return{top,rest:all.filter(x=>!top.includes(x)).slice(0,9),n:all.length}}
 const firstSent=s=>{s=String(s||"");const m=s.match(/^.{40,220}?[.!?](\s|$)/);return m?m[0].trim():s.slice(0,200)};
-function pickWay(x){const f=x.f;return f?wayList(f)[0]:null}
+function pickWay(x){const f=x.f||x.mf;return f?wayList(f)[0]:null}
 function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm atlas →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
-function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?pjg(x.rep)+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modelled"}</b></div></div>`}
+function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?esc(x.repT||pjg(x.rep))+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modelled"}</b></div></div>`}
 function pickCard(x,i,big){const w=pickWay(x),hrs=SESS.find(s=>s[0]===G.sess)||SESS[1];const tot=x.v*G.sess;
  const tl=x.t==="grind"&&x.key==="f"?"Mob farm":MTN[x.t]||"Farm";
  return `<article class="g-pick${big?" big":""}${i===0?" first":""}">
- ${x.f?`<button class="fmap g-map" data-zoom="${x.f.id}" aria-label="Enlarge the ${esc(x.f.zone)} map">${zoneMap(x.f)}</button>`:`<div class="g-noimg">${kimg(tIco(x.t,curChar()&&curChar().cls),"xl")}</div>`}
+ ${x.f||x.mf?`<button class="fmap g-map" data-zoom="${(x.f||x.mf).id}" aria-label="Enlarge the ${esc((x.f||x.mf).zone)} map">${zoneMap(x.f||x.mf)}</button>`:`<div class="g-noimg">${kimg(tIco(x.t,curChar()&&curChar().cls),"xl")}</div>`}
  <div class="g-pb"><div class="g-ph"><span class="g-rank">${i===0?"Best pick":"Option "+(i+1)}</span><h4>${esc(x.n)}</h4>
  <div class="g-tags"><span class="pill">${esc(tl)}</span>${x.cls?`<span class="pill g-cp">${cic(curChar().cls)}Class method</span>`:""}<span class="pill">${esc(x.zone)}</span><span class="pill">${/^\d/.test(x.lvl)?"Level ":""}${esc(x.lvl)}</span>${x.ez?`<span class="pill g-ez">Other faction's land</span>`:""}</div></div>
  <div class="g-pv"><div class="g-tot"><small>In ${esc(hrs[1])}</small><b>≈ ${pjg(tot)}</b></div>${pickBadges(x)}</div>
