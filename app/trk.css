@@ -1,0 +1,145 @@
+/* Tracked items tab (trk.js). Reuses the Today look: .t-hero, .t-stat, .t-board, .g-gh. */
+#v-prices{display:flex;flex-direction:column;gap:20px}
+#v-prices>[hidden]{display:none}
+#v-prices .card{margin:0}
+#v-prices .g-gh h3{font-size:24px;letter-spacing:.01em}
+#v-prices .g-kick b{color:var(--gold)}
+.tk-hero h2{font-size:clamp(26px,2.9vw,38px)}
+.tk-hero .t-cta .g-go .slot{width:24px;height:24px;border:0;background:none;box-shadow:none}
+.tk-ico{display:grid;place-items:center;flex:none}
+.tk-ico .slot{border-color:transparent}
+.tk-ico.buy .slot{background:radial-gradient(circle at 40% 35%,#1d5a36,#0a1a10);border-color:#2b7a46;color:var(--up)}
+.tk-ico.sell .slot{background:radial-gradient(circle at 40% 35%,#5a1d1d,#1a0a0a);border-color:#8a3434;color:var(--down)}
+.tk-hero .t-stx em{white-space:normal}
+.tk-s-buy small{color:#8fe3ad}.tk-s-sell small{color:#f6a3a3}
+.tk-board .t-mv small.up{color:var(--up)}.tk-board .t-mv small.down{color:var(--down)}
+.tk-board .t-ml li .slot.wi{width:32px;height:32px}
+
+/* Range bar: low to high, tick = usual, dot = now */
+.tk-rng{display:block;width:100%;min-width:84px}
+.tk-rng.none{height:6px}
+.tk-rt{position:relative;display:block;height:6px;margin:7px 0 3px;border-radius:3px;background:linear-gradient(90deg,rgba(74,222,128,.55),rgba(120,128,150,.35) 50%,rgba(248,113,113,.55))}
+.tk-rm{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;background:#e8e2cf;border-radius:1px;opacity:.75}
+.tk-rc{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;border:2px solid #0b0f1a;box-shadow:0 0 0 1px #fff,0 0 8px rgba(255,255,255,.5)}
+.tk-rc.under,.tk-rc.crash{background:var(--up);box-shadow:0 0 0 1px var(--up),0 0 10px var(--up)}
+.tk-rc.over,.tk-rc.spike{background:var(--down);box-shadow:0 0 0 1px var(--down),0 0 10px var(--down)}
+.tk-rng.big .tk-rt{height:8px;margin:12px 0 5px}
+.tk-rl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
+.tk-rl small{font-size:inherit}
+
+/* State pill */
+.tk-st{display:inline-flex;align-items:center;gap:5px;font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--muted);white-space:nowrap}
+.tk-st.under{background:#123a22;border-color:#2b7a46;color:#b9f5cd}
+.tk-st.crash{background:#0f4a28;border-color:#3fa866;color:#d4ffe2}
+.tk-st.over{background:#3a1616;border-color:#8a3434;color:#ffc9c9}
+.tk-st.spike{background:#521414;border-color:#c04646;color:#ffe0e0}
+.tk-st.norm{color:#d7d0bd}
+.tk-st b{font-weight:700}
+
+/* Market map */
+.tk-leg{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.tk-leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-left:8px}
+.tk-leg i.dn{background:rgba(34,160,90,.75)}.tk-leg i.nm{background:rgba(60,68,92,.9)}.tk-leg i.upx{background:rgba(200,64,64,.75)}
+.tk-map{position:relative;width:100%;height:clamp(300px,34vw,440px);border-radius:10px;overflow:hidden;background:#05070d;border:1px solid var(--trim);box-shadow:inset 0 0 0 1px #000}
+.tk-tile{all:unset;box-sizing:border-box;position:absolute;border:1px solid #05070d;padding:6px 8px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;cursor:pointer;overflow:hidden;transition:filter .15s,box-shadow .15s}
+.tk-tile:hover,.tk-tile:focus-visible{filter:brightness(1.3);box-shadow:inset 0 0 0 2px var(--gold);z-index:1}
+.tk-tn{font:600 12.5px/1.2 Inter,sans-serif;color:#fff;text-shadow:0 1px 2px #000;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tk-tv{font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 2px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-tile.big .tk-tn{font:700 16px/1.2 Cinzel,Georgia,serif}
+.tk-tile.big .tk-tv{font-size:12.5px}
+.tk-tile.sm>span{display:none}.tk-tile.nov .tk-tv{display:none}.tk-tile.nov .tk-tn{font:600 11.5px/1.15 Inter,sans-serif}
+
+/* Watchlist */
+.tk-wl{border-color:var(--gold2)}
+#v-prices .g-gh>.tk-wa{display:flex;gap:8px;flex-wrap:wrap;flex:0 0 auto}
+.tk-p{margin:0 0 12px;color:#cfc6b0;font-size:14.5px;line-height:1.55;max-width:760px}
+.tk-pre{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tk-pre>span{font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);margin-right:4px}
+.tk-empty{background:radial-gradient(420px 200px at 0% 0%,rgba(245,197,66,.1),transparent 70%),linear-gradient(180deg,rgba(20,27,45,.97),rgba(11,14,24,.97))}
+.tk-hitn{color:var(--up)!important}
+.tk-wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-bottom:10px}
+.tk-wc{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:linear-gradient(180deg,#141a2a,#0a0d17);cursor:pointer;min-width:0;transition:border-color .15s,transform .15s}
+.tk-wc:hover{border-color:var(--trim);transform:translateY(-1px)}
+.tk-wc.hit.buy{border-color:#2b7a46;box-shadow:0 0 0 1px #2b7a46,0 0 18px rgba(74,222,128,.18)}
+.tk-wc.hit.sell{border-color:#3062b8;box-shadow:0 0 0 1px #3062b8,0 0 18px rgba(91,140,255,.2)}
+.tk-wh{display:flex;align-items:center;gap:10px;min-width:0}
+.tk-wh .slot{width:36px;height:36px}
+.tk-wn{flex:1;min-width:0;display:flex;flex-direction:column}
+.tk-wn b{color:#fff;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-wn small{color:var(--muted);font-size:12px}
+.tk-wp{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tk-big{font-size:20px;font-weight:700}
+.tk-wm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:13px}
+.tk-wm span{display:flex;flex-direction:column}
+.tk-wm small,.tk-in small{font:700 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2)}
+.tk-wt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:8px;border-top:1px solid var(--line)}
+.tk-in{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tk-in input{font:inherit;font-size:16px;width:100%;box-sizing:border-box;min-height:38px;padding:6px 9px;border-radius:6px;border:1px solid var(--line);background:#070a12;color:#fff}
+.tk-in input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 2px rgba(245,197,66,.2)}
+
+/* All items */
+.tk-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:4px}
+.tk-tools input[type=search]{flex:1 1 260px;min-height:44px;font-size:16px}
+.tk-sort{display:flex;align-items:center;gap:8px;font:700 11px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2)}
+.tk-sort select{font:600 14px Inter,sans-serif;letter-spacing:0;text-transform:none;min-height:44px;background:#070a12;color:#fff;border:1px solid var(--trim);border-radius:6px;padding:0 10px}
+.tk-chips{margin:10px 0 6px}
+.tk-chips button{min-height:36px;padding:5px 12px;font-size:13.5px}
+.tk-chips small{font-size:11.5px;color:var(--muted);font-weight:600}
+.tk-grp{margin-top:18px}
+.tk-gh{display:flex;align-items:center;gap:12px;margin:0 0 6px;padding:0 0 10px;border-bottom:1px solid rgba(245,197,66,.3);font:700 22px Cinzel,Georgia,serif;color:var(--gold);justify-content:flex-start;text-shadow:0 1px 0 #000}
+.tk-gh .slot{width:34px;height:34px}
+.tk-gh small{margin-left:auto;font:600 12.5px Inter,sans-serif;color:var(--muted);text-shadow:none}
+.tk-lh,.tk-row{display:grid;grid-template-columns:34px minmax(0,2.6fr) minmax(96px,.9fr) minmax(130px,1fr) minmax(130px,1fr) minmax(110px,.9fr) minmax(80px,.6fr);gap:14px;align-items:center}
+.tk-lh{padding:6px 10px;font:700 11px Cinzel,serif;letter-spacing:.05em;color:var(--gold2)}
+.tk-ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tk-row{padding:10px;border-radius:9px;background:#0b0f1a;border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s}
+.tk-row:hover,.tk-row:focus-visible{border-color:var(--trim);background:#10141f;outline:none}
+.tk-it{display:flex;align-items:center;gap:11px;min-width:0}
+.tk-it>.slot{width:38px;height:38px}
+.tk-nm{min-width:0;display:flex;flex-direction:column;gap:2px}
+.tk-nm b{color:#fff;font-size:14.5px}
+.tk-why{font-size:12.5px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tk-c{display:flex;flex-direction:column;align-items:flex-start;min-width:0;font-size:13.5px}
+.tk-c>small{display:none}
+.tk-c b{font-weight:700}
+.tk-c em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.tk-pr em{white-space:nowrap}
+.tk-pr b{font-size:15px}
+.tk-wkv{display:flex;align-items:center;gap:8px}
+.tk-wkv .spark{flex:none}
+.tk-gd b{color:var(--gold)}
+.tk-row .star{padding:2px;min-width:30px}
+
+@media(max-width:1100px){
+ .tk-lh,.tk-row{grid-template-columns:30px minmax(0,2.2fr) minmax(90px,.9fr) minmax(120px,1fr) minmax(120px,1fr) minmax(100px,.9fr)}
+ .tk-lh span:last-child,.tk-gd{display:none}}
+@media(max-width:860px){
+ .tk-lh{display:none}
+ .tk-row{grid-template-columns:30px 1fr 1fr;grid-template-areas:"s it it" "s pr vs" "s wk dm";gap:10px 14px;padding:12px}
+ .tk-row .star{grid-area:s;align-self:start}.tk-it{grid-area:it}.tk-pr{grid-area:pr}.tk-vs{grid-area:vs}.tk-wk{grid-area:wk}.tk-dm{grid-area:dm}
+ .tk-c>small{display:block;font:700 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold2);margin-bottom:3px}
+ .tk-vs .tk-rng{max-width:220px}
+ .tk-gh{font-size:20px;flex-wrap:wrap}
+ .tk-gh small{margin-left:0;flex-basis:100%;padding-left:46px}
+ .tk-map{height:360px}}
+@media(max-width:640px){
+ #v-prices{gap:14px}
+ #v-prices .g-gh{flex-wrap:wrap}#v-prices .g-gh h3{font-size:21px}
+ .tk-row{grid-template-columns:26px 1fr 1fr;padding:10px;gap:9px 10px}
+ .tk-it>.slot{width:34px;height:34px}
+ .tk-why{-webkit-line-clamp:3}
+ .tk-tools{flex-direction:column;align-items:stretch}
+ .tk-tools input[type=search]{flex:none}
+ .tk-sort{justify-content:space-between}
+ .tk-sort select{flex:1}
+ .tk-chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:2px 4px 6px;scrollbar-width:none}
+ .tk-chips::-webkit-scrollbar{display:none}
+ .tk-chips button{flex:none}
+ .tk-map{height:420px}
+ .tk-tile.big .tk-tn{font-size:14px}
+ .tk-leg{flex-basis:100%}
+ .tk-wg{grid-template-columns:1fr}
+ #v-prices .g-gh>.tk-wa{flex:1 1 100%}
+ .tk-pre .g-go{flex:1 1 auto}}
+@media(max-width:380px){.tk-row{grid-template-columns:22px 1fr 1fr}.tk-wkv .spark{width:56px}}
+@media(max-height:500px) and (orientation:landscape){.tk-map{height:300px}}
