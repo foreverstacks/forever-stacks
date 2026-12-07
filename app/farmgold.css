@@ -33,3 +33,9 @@
 .who.w-any b{background:rgba(92,170,110,.16);color:#8fd6a0;border:1px solid rgba(92,170,110,.4)}
 .who.w-best b{background:rgba(201,162,74,.14);color:#e3c27a;border:1px solid rgba(201,162,74,.4)}
 .who.w-cls b{background:rgba(190,90,200,.15);color:#dba3e6;border:1px solid rgba(190,90,200,.45)}
+/* Gold boxes (In 1 hour, Reported, Projected and the class-guide badges): text wraps inside the box on every screen and text size; nothing may stick out. */
+.fg,.pjb,.gbadge,.g-tot{min-width:0;max-width:100%;overflow-wrap:break-word;box-sizing:border-box}
+.fg b,.pjb b,.gbadge b,.g-bs .fg b{white-space:normal;overflow-wrap:break-word}
+.fg b span,.pjb span,.gbadge span{white-space:nowrap}
+.g-tot b{white-space:normal;overflow-wrap:break-word;font-size:clamp(17px,4.6vw,22px)}
+.g-pv{flex-wrap:wrap}.g-bs{flex:1 1 200px}
