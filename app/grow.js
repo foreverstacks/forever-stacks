@@ -279,7 +279,7 @@ function tBoard(M){const hd=(ic,t,s)=>`<div class="t-ch"><span class="t-dot ${ic
  </div>
  <p class="g-fn t-fn">Rising and falling compare today's market price with the past few days' median, for materials, consumables and food selling 15+ a day. Flip prices leave room for the 5% cut and the deposit.</p></section>`}
 const TBR=[["60","Level 60"],["50","50–59"],["40","40–49"],["30","30–39"],["20","20–29"],["10","10–19"]];
-function tFarmVal(f){const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],false),pj=P?P.hi:null;return{rep,pj,v:Math.max(rep||0,pj||0)}}
+function tFarmVal(f){const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],false),pj=P?P.hi:null;const v=typeof blendG==="function"?blendG(f.gph&&typeof repLo==="function"?repLo(f.gph):rep,P)||0:Math.max(rep||0,pj||0);return{rep,pj,v}}
 function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
  const L=FARMS.filter(f=>f.br===br).map(f=>Object.assign({f},tFarmVal(f))).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const top=[];
  for(const x of L){if(top.length>=6)break;if(top.filter(y=>y.f.zone===x.f.zone).length>=2)continue;top.push(x)}
@@ -287,7 +287,7 @@ function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
   ${f.map?`<button class="fmap t-fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button>`:`<div class="t-fmap t-nomap">${gimg("finder","xl")}<span>${esc(f.zone)}</span></div>`}
   <span class="t-rk">${i+1}</span>
   <div class="t-fb"><h4>${esc(f.n)}</h4><div class="g-tags"><span class="pill">${esc(f.zone)}</span><span class="pill">Level ${esc(f.lvl)}</span></div>
-  <div class="t-fv"><b>≈ ${pjg(x.v)}</b><small>an hour · ${x.rep&&x.rep>=(x.pj||0)?"reported by players":"projected at today's prices"}</small></div>
+  <div class="t-fv"><b>≈ ${pjg(x.v)}</b><small>an hour · ${x.rep&&x.pj?(typeof blendG==="function"?"players' reports and drop rates":x.rep>=x.pj?"reported by players":"projected at today's prices"):x.rep?"reported by players":"projected at today's prices"}</small></div>
   <div class="t-fa">${w?`<button class="way sm" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom"><code>${esc(w.cmd.replace(/^\/way /,"/way "))}</code><span class="cp">${CPI}</span></button>`:""}<button type="button" class="g-go sm" data-goto="${f.id}">Details →</button></div></div></article>`};
  return `<section class="card t-farms" id="finder"><div class="g-gh">${gimg("finder","lg")}<div><span class="g-kick">Best farms right now</span><h3>Top gold an hour by level</h3></div><button type="button" class="g-go" data-tab="atlas">Farm atlas →</button></div>
  <div class="t-pick"><span class="t-plab">Your level</span><div class="t-seg" role="group" aria-label="Level range">${TBR.map(([k,l])=>`<button type="button" data-tbr="${k}" aria-pressed="${k===br}">${l}</button>`).join("")}</div></div>
