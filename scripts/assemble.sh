@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 OUT="${1:-public}"
 rm -rf "$OUT"; mkdir -p "$OUT"
 # 1. The app (app/build.sh writes app/dist/index.html)
+mkdir -p app/dist
 sh app/build.sh
 { printf '%s\n' '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://foreverstacks.com/">'
   cat app/dist/index.html
