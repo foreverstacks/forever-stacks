@@ -143,19 +143,23 @@ const CLASSES=[
 },
 {
 "n": "Zul'Farrak big pulls",
-"loc": ["m_zf"],
 "t": "dungeon",
 "spec": [
 "Fury"
 ],
 "where": "Zul'Farrak",
 "lvl": "55-60",
-"g": null,
+"g": [
+50,
+85
+],
 "req": "Good dungeon gear, a Fury build with Raging Blows (Whirlwind hits with both weapons, cheaper Cleave), healing potions.",
-"how": "At 55 to 60 the trolls are low enough to gather several packs and Whirlwind and Cleave them down. Loot the cloth, greens and coin, then reset; you get 5 entries an hour. Only attempt it in solid gear, because deaths and repairs eat the profit.",
-"drops": "Mageweave and Silk Cloth, greens, Troll Sweat, coin. Whole-group boss loot here is only about 25g a clear.",
+"how": "At 55 to 60 the trolls (level 45-50) are low enough to gather several packs and Whirlwind and Cleave them down, or to skip most trash and kill only the bosses. Disenchant boss drops worth less than about 2.5g into Large Radiant Shards, then reset; you get 5 entries an hour. Only attempt it in solid gear, because deaths and repairs eat the profit.",
+"drops": "Large Radiant Shards from disenchanted boss drops, Mageweave and Silk Cloth, greens and blues, Troll Sweat, coin.",
 "src": "https://www.google.com/search?q=WoW+Forever+warrior+gold+farm",
-"pj": "r_zf"
+"nopj": "Boss route with disenchanting, not modelled yet",
+"farm": "z7",
+"gn": "A Fury Warrior with level-1 Enchanting (disenchanting boss drops into Large Radiant Shards) made a steady 85g an hour over 8 hours. Boss-only runs selling the loot made 50g+."
 },
 {
 "n": "Hearthglen and Tyr's Hand Scarlet camps",
@@ -326,6 +330,67 @@ const CLASSES=[
 "src": "https://kami-labs.fr/en/wow-forever/farm-aoe-paladin-protection-wow-forever/",
 "forever": "Most dungeons count as Strongholds, which doubles the heal on block. At 60 you also gain about 5 defense per level above the mobs.",
 "pj": "r_smcath"
+},
+{
+"n": "Hearthglen AoE with Mining",
+"farm": "z6",
+"t": "aoe",
+"spec": [
+"Protection"
+],
+"where": "Hearthglen, Western Plaguelands",
+"lvl": "60",
+"g": [
+90,
+100
+],
+"req": "Protection AoE build, Mining; Legacy talent Bountiful Harvest.",
+"how": "Pull three Scarlet packs, AoE them down, mine the two nodes, then switch layer.",
+"drops": "Runecloth, Thorium, coin, greens; a very rare Crusader formula.",
+"gn": "Timed average with Mining; consumables cost 4-5g an hour.",
+"nopj": "No loot model for this spot yet",
+"src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm"
+},
+{
+"n": "Stormwind Stockades AoE",
+"loc": ["m_cap_a"],
+"t": "dungeon",
+"spec": [
+"Protection"
+],
+"where": "The Stockades (Stormwind)",
+"lvl": "60",
+"g": [
+60,
+70
+],
+"req": "Alliance only. A Protection set; cheap Wizard Oil and Elixir of Holy Power help.",
+"how": "Pull whole rooms and AoE them. About 35-40 minutes of runs before the lockout.",
+"drops": "Zone blues, BoEs, vendor items.",
+"gn": "Reported at 60-70g an hour (one run at 71g); it scales with gear.",
+"nopj": "No loot model for this dungeon yet",
+"src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm"
+},
+{
+"n": "Shadowfang Keep solo",
+"farm": "z9",
+"t": "dungeon",
+"spec": [
+"Protection",
+"Retribution"
+],
+"where": "Shadowfang Keep",
+"lvl": "60",
+"g": [
+30,
+40
+],
+"req": "Any level 60 gear.",
+"how": "Clear the keep, sell trash and disenchant or sell blues.",
+"drops": "Vendor trash, blues, camp blueprints.",
+"gn": "About 35g an hour without Enchanting or lucky drops (any class).",
+"nopj": "No loot model for this dungeon yet",
+"src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm"
 },
 {
 "n": "Maraudon boss route",
@@ -524,7 +589,10 @@ const CLASSES=[
 ],
 "where": "Winterspring, Burning Steppes, Eastern Plaguelands",
 "lvl": "50-60",
-"g": [50, 70],
+"g": [
+50,
+70
+],
 "gn": "A 3-hour Burning Steppes mining test made 69g an hour with 7 Arcane Crystals and 51g in an hour with only 1 (Nov 21). Arcane Crystals sell for about 13g now.",
 "req": "Mining 245+. Pairs with the Fungal Vale and Noxious Glade farm.",
 "how": "Mine the veins around your undead camps. Players put the Fungal Vale and Noxious Glade farm at about 40 gold an hour alone and up to about 86 with Mining over a 2-hour test, mostly from Arcane Crystals in Rich Thorium Veins.",
@@ -649,6 +717,27 @@ const CLASSES=[
 "pj": "r_mara"
 },
 {
+"n": "Uldaman back door AoE",
+"farm": "z8",
+"t": "aoe",
+"spec": [
+"Survival",
+"Beast Mastery"
+],
+"where": "Uldaman",
+"lvl": "60",
+"g": [
+40,
+52
+],
+"req": "Explosive Trap and Multi-Shot.",
+"how": "Run the back half with trap pulls; kill the bats first because they silence. Five resets an hour.",
+"drops": "Coin, vendor items, greens.",
+"gn": "A timed run made 13g in 14 minutes, about 52g an hour; the player calls 40-65g the range.",
+"nopj": "Back-door route, not modelled yet",
+"src": "https://www.google.com/search?q=WoW+Forever+hunter+gold+farm"
+},
+{
 "n": "Winterspring Frostsabers",
 "t": "skin",
 "spec": [
@@ -675,7 +764,10 @@ const CLASSES=[
 ],
 "where": "Blasted Lands",
 "lvl": "50-51",
-"g": [25, 40],
+"g": [
+25,
+40
+],
 "gn": "No timed test of this camp on its own yet. A week-long player test across the Blasted Lands averaged 39g an hour from the zone's buff items, skins and rares (Nov). Older guide claims of 43 to 65g were not timed.",
 "req": "Any spec. Skinning adds Heavy Scorpid Scale.",
 "how": "Pull the Scorpok Stingers one or two at a time, using Freezing Trap on the second. Scorpok Pincers feed the Blasted Lands buff turn-ins that other players buy.",
@@ -923,6 +1015,48 @@ const CLASSES=[
 "src": "https://www.google.com/search?q=WoW+Forever+pickpocket+farming"
 },
 {
+"n": "Blackrock Depths bosses and Relic Coffers",
+"farm": "d3",
+"t": "dungeon",
+"spec": [
+"Subtlety",
+"Combat"
+],
+"where": "Blackrock Depths",
+"lvl": "60",
+"g": [
+55,
+100
+],
+"req": "Stealth, Vanish and Preparation; Relic Coffer Keys from the Dark Keepers; Enchanting helps.",
+"how": "Open the Relic Coffers before the bosses, kill 4 to 6 bosses (Dark Keepers count as the fifth), and disenchant the drops from Verek, Warder Stilgiss and Hurley Blackbreath.",
+"drops": "Coffer loot, boss greens and blues, Dark Keeper drops (10s to 20g).",
+"gn": "Coffer runs timed at 12g in 12 minutes (55-75g an hour); with 6 bosses and disenchanting players report close to 100g. A coffer once held a 60g item.",
+"pj": "r_brd",
+"src": "https://www.google.com/search?q=WoW+Forever+rogue+gold+farm"
+},
+{
+"n": "Dire Maul East",
+"farm": "d4",
+"t": "dungeon",
+"spec": [
+"Subtlety",
+"Combat"
+],
+"where": "Dire Maul East",
+"lvl": "60",
+"g": [
+55,
+70
+],
+"req": "Good gear; Warpwood Pods are a nuisance.",
+"how": "Clear the satyr and imp wings and sell the zone blues.",
+"drops": "Zone blues (about 19g), rare class books (about 50g).",
+"gn": "About 70g an hour after 10-12 hours of farming; books and blues swing it.",
+"pj": "r_satyr",
+"src": "https://www.google.com/search?q=WoW+Forever+rogue+gold+farm"
+},
+{
 "n": "Southsea Pirates at Lost Rigger Cove",
 "t": "pick",
 "spec": [
@@ -967,7 +1101,10 @@ const CLASSES=[
 ],
 "where": "Eastern Plaguelands (Zul'Mashar)",
 "lvl": "57-60",
-"g": [50, 80],
+"g": [
+50,
+80
+],
 "gn": "First hour 50g. A 10-hour test averaged 80g an hour with consumables and world buffs (Dec 2). Powerful Mojo has since fallen from 1 to 3g to about 60s, so expect the low end.",
 "req": "Any spec. Sap now holds two targets without Stealth in Forever.",
 "how": "Pickpocket each Mossflayer troll, then Sap the extra and kill the rest one at a time. Pull selection matters more than speed. One 148g hour has been reported, but that was a lucky streak; plan on the low end.",
@@ -1010,6 +1147,27 @@ const CLASSES=[
 "drops": "Ebon Gloves (39%), Acid Boots (59%), Poisoned Dagger (18%), Ghostshard Talisman (34%), Thornflower (43%), Ironspine's Eye (39%). Up to about 10g a loot, often less.",
 "src": "https://www.google.com/search?q=WoW+Forever+solo+farming",
 "nopj": "Rare spawns have no steady rate"
+},
+{
+"n": "Zul'Farrak with Enchanting",
+"farm": "z7",
+"t": "dungeon",
+"spec": [
+"Combat",
+"Subtlety"
+],
+"where": "Zul'Farrak",
+"lvl": "58-60",
+"g": [
+70,
+90
+],
+"req": "Good dungeon gear and Enchanting to disenchant boss drops. Hearth set to Gadgetzan.",
+"how": "Clear the bosses, and do the pyramid event on the last run of the hour. Disenchant anything worth less than about 2.5g into Large Radiant Shards.",
+"drops": "Large Radiant Shards, Mageweave, vendor items, blues.",
+"gn": "One timed clear made 103g in 70 minutes: 26 Large Radiant Shards (about 66g), 36g of vendor loot and Mageweave.",
+"nopj": "Boss route with disenchanting, not modelled yet",
+"src": "https://www.google.com/search?q=WoW+Forever+rogue+gold+farm"
 },
 {
 "n": "Blade Flurry humanoid pairs",
@@ -1167,7 +1325,28 @@ const CLASSES=[
 "drops": "About 9g of vendor items a run. Maraudon blues are item level 54 and worth more to a vendor than as Small Brilliant Shards (about 50s). Star Ruby about 55s.",
 "src": "https://www.google.com/search?q=WoW+Forever+maraudon+solo+farm",
 "farm": "d1",
-"pj": "r_maralast"
+"pj": "r_maralast",
+"gn": "Princess runs take 11-12 minutes. Any ranged class with the boot speed enchant made about 60g an hour from vendor loot alone."
+},
+{
+"n": "Dire Maul East as Shadow",
+"farm": "d4",
+"t": "dungeon",
+"spec": [
+"Shadow"
+],
+"where": "Dire Maul East",
+"lvl": "60",
+"g": [
+60,
+90
+],
+"req": "Shadow spec with DoTs and self-healing; any caster with DoTs and sustain can do the same.",
+"how": "DoT and kite the satyrs and imps through East, looting herbs and chests on the way.",
+"drops": "Zone blues, imp drops (a Warlock trinket worth 2-3g), rare class books.",
+"gn": "Never below 60g an hour and about 90g over a long session; 150g+ hours were lucky drops.",
+"pj": "r_satyr",
+"src": "https://www.google.com/search?q=WoW+Forever+priest+gold+farm"
 },
 {
 "n": "Water elementals",
@@ -1466,6 +1645,89 @@ const CLASSES=[
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farm"
 },
 {
+"n": "Elite black dragonkin with Skinning",
+"farm": "z3",
+"t": "skin",
+"spec": [
+"Elemental",
+"Enhancement"
+],
+"where": "Burning Steppes (Morgan's Vigil)",
+"lvl": "60",
+"g": [
+40,
+45
+],
+"req": "Skinning; Legacy talents Bountiful Harvest and Thrill of Adventure.",
+"how": "Alternate the two elite camps and kill the drakes and broodlings in between.",
+"drops": "Black Dragonscale, Rugged and Heavy Leather, BoE greens.",
+"gn": "Averaged about 45g an hour (40-45 for most; 55 with a good green).",
+"nopj": "No loot model for this spot yet",
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
+},
+{
+"n": "Silithus scorpids with Skinning",
+"farm": "y24",
+"t": "skin",
+"spec": [
+"Elemental",
+"Enhancement"
+],
+"where": "Silithus",
+"lvl": "60",
+"g": [
+45,
+50
+],
+"req": "Skinning.",
+"how": "Travel the zone killing Stonelash scorpids; a fixed route is faster.",
+"drops": "Heavy Scorpid Scale, Rugged Leather.",
+"gn": "Timed at about 45g an hour, 50g on a route.",
+"pj": "y24",
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
+},
+{
+"n": "Hyjal stags with Skinning",
+"farm": "y36",
+"t": "skin",
+"spec": [
+"Elemental",
+"Enhancement"
+],
+"where": "Mount Hyjal",
+"lvl": "60",
+"g": [
+33,
+60
+],
+"req": "Skinning.",
+"how": "Kill the hyperspawning stags and turtles at the Cradle of Tranquility.",
+"drops": "Rugged and Fel Leather, Felhide (about 3.5% of skins).",
+"gn": "68g an hour with 7 Felhide, about 40g without; another test made 33g.",
+"nopj": "New Forever zone, no loot data yet",
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
+},
+{
+"n": "Maraudon multi-boss runs",
+"farm": "d1",
+"t": "dungeon",
+"spec": [
+"Elemental"
+],
+"where": "Maraudon",
+"lvl": "60",
+"g": [
+50,
+55
+],
+"req": "Elemental spec; Legacy talents Bountiful Harvest and Thrill of Adventure.",
+"how": "Kill the Princess and nearby bosses, keeping runs under 12 minutes.",
+"drops": "Boss loot, vendor items.",
+"gn": "50-55g an hour at the 5-run lockout.",
+"pj": "r_princess",
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
+},
+{
 "n": "Water elementals",
 "kh": 90,
 "t": "grind",
@@ -1496,7 +1758,10 @@ const CLASSES=[
 ],
 "where": "Blasted Lands",
 "lvl": "50-51",
-"g": [25, 40],
+"g": [
+25,
+40
+],
 "gn": "No timed test of this camp on its own yet. A week-long player test across the Blasted Lands averaged 39g an hour from the zone's buff items, skins and rares (Nov). Older guide claims of 43 to 65g were not timed.",
 "req": "Skinning. Any spec.",
 "how": "Kill and skin the Scorpok Stingers. The pincers feed the Blasted Lands buff turn-ins, and Skinning adds Heavy Scorpid Scale.",
@@ -1630,6 +1895,26 @@ const CLASSES=[
 "pj": "r_dmnhyena"
 },
 {
+"n": "Krol'dok big pulls",
+"farm": "d2",
+"t": "aoe",
+"spec": [
+"Frost"
+],
+"where": "Krol'dok Stronghold",
+"lvl": "60",
+"g": [
+80,
+100
+],
+"req": "About 2,000 health, 5,000 mana and 200+ Spirit.",
+"how": "Gather 80 to 100 mobs and AoE them down.",
+"drops": "Coin, vendor loot, BoE plate.",
+"gn": "Several players report 80-100g an hour.",
+"nopj": "New Forever dungeon, no loot data yet",
+"src": "https://www.google.com/search?q=WoW+Forever+mage+gold+farm"
+},
+{
 "n": "Sunken Temple dragonkin",
 "t": "aoe",
 "spec": [
@@ -1646,7 +1931,8 @@ const CLASSES=[
 "drops": "Black Dragonscale about 62 to 77s, greys.",
 "src": "https://www.google.com/search?q=WoW+Forever+mage+aoe+farming",
 "farm": "d6",
-"pj": "r_st"
+"pj": "r_st",
+"gn": "40-50g an hour from vendor loot and 60-80g with Skinning; one run made about 25g in under 15 minutes."
 },
 {
 "n": "Zul'Farrak AoE",
@@ -1692,7 +1978,10 @@ const CLASSES=[
 ],
 "where": "Shaper's Terrace, Un'Goro Crater",
 "lvl": "60",
-"g": [60, 80],
+"g": [
+60,
+80
+],
 "gn": "Mage only, with expert kiting: about 40g a 24-minute pull including Skinning (Nov 29). Looting, skinning and regathering add time, so a full hour is nearer 60 to 80g. Most players won't hold these pulls at first.",
 "farm": "y40",
 "req": "Frost with Improved Blizzard and Ice Block; Skinning adds most of the gold.",
@@ -1928,12 +2217,16 @@ const CLASSES=[
 ],
 "where": "Dire Maul East",
 "lvl": "55-60",
-"g": null,
+"g": [
+50,
+60
+],
 "req": "Banish and Enslave Demon. Not yet confirmed for Forever.",
 "how": "Clear the Wildspawn Satyrs (elite) and Wildspawn Imps in the satyr groves, banishing or enslaving the satyrs, then kill Hydrospawn. Dire Maul East and North reportedly share the 5-entries-an-hour limit.",
 "drops": "Felcloth (about 4 to 7% per mob), Runecloth (30 to 35%), Essence of Water and Globe of Water from Hydrospawn. About 28g an hour in vendor value plus about 27g an hour in random drops on average.",
 "src": "https://www.google.com/search?q=WoW+Forever+dungeon+farming+gold",
-"pj": "r_satyr"
+"pj": "r_satyr",
+"gn": "One Warlock reported at least 50g an hour from Hydrospawn and Alzzin runs. Class books (blue 50-100g, purple 200-300g) are luck and not counted."
 },
 {
 "n": "Felwood satyrs and demons",
@@ -1959,15 +2252,16 @@ const CLASSES=[
 "where": "Azshara (Legashi camps)",
 "lvl": "51-55",
 "g": [
-10,
-15
+35,
+50
 ],
 "farm": "y28",
 "req": "Affliction with Drain Life sustain.",
 "how": "Run between the two eastern Legashi camps, killing the satyrs and Hellcallers. Turn Severed Legashi Horns in for Timbermaw Hold reputation.",
 "drops": "Over 10 gold an hour in coin and grays, plus about 6 Felcloth and 2 stacks of Runecloth an hour. Legashi Rogues can drop the Mongoose recipe (about 40 gold).",
 "forever": "Forever joined the Legashi camps and added a Timbermaw Hold quest hub.",
-"src": "https://www.google.com/search?q=WoW+Forever+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
+"gn": "A Warlock pulling several at a time reported about 50g an hour plus 2,000-2,500 Timbermaw reputation. A timed solo hour with no professions made just over 60g; contested hours fall to 35-40g."
 },
 {
 "n": "Plaguelands undead",
@@ -2189,7 +2483,48 @@ const CLASSES=[
 "drops": "About 50 to 60 gold an hour with Enchanting (Large Brilliant Shard about 3g), 35 to 40 without. Phalanx is the only source of Tarnished Undermine Real.",
 "src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm",
 "farm": "d3",
-"pj": "r_brd"
+"pj": "r_brd",
+"gn": "A Feral Druid's 4-boss route including Bael'Gar reported 60-80g an hour. The dogs see through Prowl."
+},
+{
+"n": "Zul'Farrak in Cat Form",
+"farm": "z7",
+"t": "dungeon",
+"spec": [
+"Feral"
+],
+"where": "Zul'Farrak",
+"lvl": "58-60",
+"g": [
+65,
+75
+],
+"req": "Feral gear; the Mallet of Zul'Farrak (from the Hinterlands) to summon Gahz'rilla; Enchanting adds about 30g an hour.",
+"how": "Solo the bosses, with the pyramid event once an hour. Five entries an hour.",
+"drops": "Boss greens and blues, Large Radiant Shards if you disenchant, coin.",
+"gn": "A timed 34-minute run made 42g with the pyramid event. 95-105g an hour with Enchanting, 65-75g without.",
+"nopj": "Boss route with disenchanting, not modelled yet",
+"src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm"
+},
+{
+"n": "Stormwind Stockades AoE",
+"loc": ["m_cap_a"],
+"t": "dungeon",
+"spec": [
+"Feral"
+],
+"where": "The Stockades (Stormwind)",
+"lvl": "60",
+"g": [
+30,
+40
+],
+"req": "Alliance only. Bear Form.",
+"how": "Pull up to 4 prisoners at a time (they stun) and sweep the halls. Zone blues drop almost every run.",
+"drops": "Zone blues (about 40s each), random BoEs, vendor items.",
+"gn": "Reported at 30-40g an hour.",
+"nopj": "No loot model for this dungeon yet",
+"src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm"
 },
 {
 "n": "Maraudon with Landslide",

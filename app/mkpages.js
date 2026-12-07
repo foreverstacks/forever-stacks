@@ -51,6 +51,7 @@ for(const f of FARMS){const ws=farmWays(f);const rel="farm/"+f._s;const g=f.gph?
  const body=`<div class="lead"><div class="facts"><div><small>Zone</small><b><a href="/zone/${slug(f.zone)}/">${esc(f.zone)}</a></b></div><div><small>${f.br==="dng"?"Dungeon level":"Mob level"}</small><b>${esc(f.lvl)}</b></div><div><small>Reported</small><b>${esc(g||"No player test yet")}</b></div><div><small>Map accuracy</small><b>${CONF[f.conf]||"–"}</b></div></div></div>
  <div class="two"><div>${zmap(f.map,f.zone,f.pins,f.area,true)}${wayBtns(ws)}<p class="note">Paste the /way line into chat in game. It needs the TomTom addon.</p></div>
  <div class="card"><h2>Why farm here</h2>${f.at?`<p class="at">${esc(f.at)}</p>`:""}<p>${esc(f.why)}</p>
+ ${f.who?`<h3>Who can farm it</h3><p>${esc({any:"Any class",best:"Any class, some faster",cls:"Class specific"}[f.who[0]])}. ${esc(f.who[1])}</p>`:""}
  ${f.mobs.length?`<h3>Mobs</h3><ul class="chips">${f.mobs.map(m=>`<li><a href="${m.id?`https://www.wowhead.com/forever/npc=${m.id}`:`https://www.wowhead.com/forever/search?q=${encodeURIComponent(m.n)}`}" rel="noopener" target="_blank">${esc(m.n)}${m.lvl?` <small>${esc(m.lvl)}</small>`:""}</a></li>`).join("")}</ul>`:""}
  ${f.drops.length?`<h3>Farm for</h3><ul>${f.drops.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}
  ${f.also.length?`<h3>Also worth looting</h3><ul>${f.also.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}
