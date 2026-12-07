@@ -256,7 +256,7 @@ function tHero(c,M){const hr=new Date().getHours(),hi=hr<5?"Late night":hr<12?"G
  return `<section class="t-hero">
  <div class="t-hl"><span class="g-kick">${esc(new Date().toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"}))} · ${esc(hname(hk()))}</span>
   <h2>${c?`${hi}${c.name?", "+esc(c.name):""}`:"Make more gold in WoW Forever today"}</h2>
-  <p>${c?`Your ${esc(charLine(c))} on ${esc(houseLine(c))}: the best farm for you, your gold goal, your cooldowns and what's moving on your auction house.`:"Live auction house movers, flips you can buy right now, the best farms for your level and raid week prep, on your own server type, faction and region."}</p>
+  <p>${c?`Here's your best farm, gold goal, cooldowns and auction house movers for your level ${esc(charLine(c))} on ${esc(houseLine(c))}.`:"Live auction house movers, flips you can buy right now, the best farms for your level and raid week prep, on your own server type, faction and region."}</p>
   <div class="t-cta">${c?`<button type="button" class="rbtn" data-goatlas="finder">My best farms</button><button type="button" class="g-go" data-gchar>${cic(c.cls)}Edit character</button>`:`<button type="button" class="rbtn" data-gchar>Set up your character</button><button type="button" class="g-go" data-tab="flip">Browse flips →</button>`}</div></div>
  <div class="t-stats">
   ${tile("t-raid",gimg("raids","lg"),open?"Raids open in":"Weekly reset in",until(open?RAIDOPEN:rs,1),open?"Tier 1 · Dec 9, 3 PM Pacific":esc(fmtWhen(rs)),' data-tab="raids"')}
