@@ -25,4 +25,6 @@ true
 # 6. The app's pages: / plus /flips/, /bis/druid/balance/ ... prerendered in headless Chrome,
 #    with the app's CSS and JS split into cached files under /assets/; adds them to sitemap.xml and the redirects to .htaccess
 node app/mkroutes.js "$OUT"
+# 7. Analytics, ads, ads.txt and community links from site.config.json (each off while its value is empty)
+node scripts/integrations.js "$OUT"
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"
