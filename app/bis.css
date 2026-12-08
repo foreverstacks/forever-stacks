@@ -143,3 +143,14 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .bbpt.none b{color:#a59f8e}
 .bbpt.info b{font-size:18px;color:#e8dcb8}
 @media(max-width:600px){.bbpg{grid-template-columns:1fr}.bbph h3{font-size:17px}}
+/* Dec 8: availability tags (bis.json "av") */
+.brk.x{color:#9a9486;border-color:#4a3f3f;border-style:dashed;background:rgba(255,120,120,.05)}
+.bav{flex:none;font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;line-height:1.5;border:1px solid;white-space:nowrap;cursor:help}
+.bav.rare{color:#e7b4ff;border-color:#5b3a73;background:rgba(182,92,255,.1)}
+.bav.later{color:#ff9c9c;border-color:#7a2e2e;background:rgba(255,90,90,.1)}
+.bav.r14{color:#ffb27a;border-color:#7a4a24;background:rgba(255,160,90,.1)}
+.bav.raid{color:#8fd0ff;border-color:#2e557a;background:rgba(110,180,255,.1)}
+.btav{margin-top:8px;padding:7px 9px;border-radius:6px;font-size:12.5px;line-height:1.45;border:1px solid var(--line);color:#d8d2c2}
+.btav b{margin-right:4px}
+.btav.rare b{color:#e7b4ff}.btav.later b{color:#ff9c9c}.btav.r14 b{color:#ffb27a}.btav.raid b{color:#8fd0ff}
+.brow:has(.brk.x) .bnm{opacity:.75}
