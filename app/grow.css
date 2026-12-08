@@ -541,3 +541,12 @@ main .controls .market .mchar{min-width:0}
  .ga-box{width:100%;border-radius:14px 14px 0 0;max-height:85vh;max-height:85dvh;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
  .ga-list{grid-template-columns:1fr}}
 @media(max-width:620px){main .controls{margin-top:22px}}
+/* Dec 8 (Jared): character card details easier to read, with ruleset, faction and region */
+.t-chars .g-chip{padding:10px 14px 10px 10px;gap:12px}
+.t-chars .g-chip .cico,.t-chars .g-chip>img{width:44px;height:44px}
+.t-chars .g-chipt b{font-size:18px;margin-bottom:3px}
+.g-chipd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-width:0}
+.g-chipd strong{font:600 14.5px Inter,sans-serif;color:var(--ink)}
+.g-chipd .ga-house{margin:0;font-size:12.5px;padding:2px 9px}
+.g-chipp{font-size:13.5px;color:var(--gold2);font-weight:600}
+@media(max-width:620px){.t-chars .g-chipt b{font-size:16px}.g-chipd strong{font-size:13.5px}.g-chipp{flex-basis:100%;font-size:12.5px}}
