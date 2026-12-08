@@ -38,8 +38,7 @@ if (pubRaw) {
     `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-${pubDigits}" crossorigin="anonymous"></script>\n`;
 }
 
-// The app switches tabs with #hash links; count each tab change as a pageview.
-const appTail = ga ? `<script>(function(){var last=location.hash;addEventListener('hashchange',function(){if(location.hash===last)return;last=location.hash;var tab=(location.hash.slice(1).split('/')[0])||'today';gtag('event','page_view',{page_location:location.href,page_title:'Forever Stacks - '+tab})})})()</script>\n` : '';
+// The app changes pages with the History API; GA4's enhanced measurement counts those as pageviews on its own.
 
 const links = [];
 if (discord) links.push(`<a href="${discord}" rel="noopener" target="_blank">Join our Discord</a>`);
@@ -58,18 +57,17 @@ let n = 0;
 for (const file of walk(out, [])) {
   let h = fs.readFileSync(file, 'utf8');
   const before = h;
-  const isApp = path.resolve(file) === path.resolve(out, 'index.html');
-  if (head) h = h.replace(/<\/head>/i, head + '</head>');
-  if (isApp && !/<\/head>/i.test(before) && head) h = h.replace(/(<link rel="canonical"[^>]*>)/, '$1\n' + head);
-  if (isApp) {
-    // App footer: Blizzard credit line, plus community links when set.
-    h = h.replace(/(<footer class="wrap">[\s\S]*?)(<\/footer>)/, (m, a, b) =>
-      a + ` ${credit}` + (links.length ? ` <span class="fs-links">${links.join(' · ')}</span>` : '') + b);
-    if (appTail) h = h.replace(/<\/body>/i, appTail + '</body>');
-    if (appTail && !/<\/body>/i.test(h)) h += appTail;
-  } else if (links.length) {
-    // Static pages: add links to the footer nav.
-    h = h.replace(/(<footer class="wrap"><nav>[\s\S]*?)(<\/nav>)/, (m, a, b) => a + links.join('') + b);
+  if (head) {
+    if (/<\/head>/i.test(h)) h = h.replace(/<\/head>/i, head + '</head>');
+    else h = h.replace(/(<link rel="canonical"[^>]*>)/, '$1\n' + head);
+  }
+  if (/<footer class="wrap"><nav>/.test(h)) {
+    // Static pages: links go in the footer nav (they already carry the Blizzard credit).
+    if (links.length) h = h.replace(/(<footer class="wrap"><nav>[\s\S]*?)(<\/nav>)/, (m, x, y) => x + links.join('') + y);
+  } else {
+    // App pages: Blizzard credit line, plus community links when set.
+    h = h.replace(/(<footer class="wrap">[\s\S]*?)(<\/footer>)/, (m, x, y) =>
+      x + (x.includes('registered trademarks of Blizzard') ? '' : ` ${credit}`) + (links.length ? ` <span class="fs-links">${links.join(' · ')}</span>` : '') + y);
   }
   if (h !== before) { fs.writeFileSync(file, h); n++; }
 }

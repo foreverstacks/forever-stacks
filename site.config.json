@@ -1,6 +1,6 @@
 {
   "_help": "Public IDs only, never passwords or webhook URLs. Leave a value empty to keep that feature off. See scripts/integrations.js.",
-  "ga4MeasurementId": "",
+  "ga4MeasurementId": "G-QVR4JHV7DJ",
   "adsensePublisherId": "",
   "kofiUrl": "",
   "discordInviteUrl": ""
