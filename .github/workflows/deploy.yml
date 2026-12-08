@@ -17,7 +17,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Install headless Chrome (prerenders one page per tab, class and spec)
+        run: npm install --no-save --no-package-lock playwright && npx playwright install --with-deps chromium
+      - name: Fetch the script files of the current live site (kept so pages cached before this deploy still work)
+        run: |
+          mkdir -p prev-assets
+          if git fetch --depth=1 origin live; then git archive FETCH_HEAD assets | tar -x -C prev-assets || true; fi
       - name: Build app and search pages
+        env:
+          PREV_ASSETS: ${{ github.workspace }}/prev-assets/assets
         run: sh scripts/assemble.sh public
       - name: Publish to the live branch
         uses: peaceiris/actions-gh-pages@v4

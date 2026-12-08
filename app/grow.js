@@ -41,15 +41,32 @@ function applyChar(c){if(!c)return;const sp=specOf(c);
  const p=c.profs.find(x=>!["mining","herbalism","skinning"].includes(x))||c.profs[0];if(p){state.prof=p;store.set("prof",p)}}
 const charLine=c=>`${c.lvl} ${specOf(c)} ${clsObj(c.cls).name}`;
 const houseLine=c=>`${RL[c.rule]} ${c.fac==="horde"?"Horde":"Alliance"} ${c.reg==="eu"?"EU":"US"}`;
-function renderChip(){let b=$("#charChip");if(!b){$(".controls").insertAdjacentHTML("afterbegin",`<button type="button" id="charChip" class="g-chip"></button>`);b=$("#charChip")}
- const c=curChar();b.style.setProperty("--cc",c?ccolor(c.cls):"var(--gold)");
- b.innerHTML=c?`${cic(c.cls)}<span class="g-chipt"><b>${esc(c.name||"My character")}</b><small>${esc(charLine(c))} · ${esc(c.profs.map(pname).join(" and ")||"no professions set")}</small></span><span class="g-chipe">Edit</span>`
-  :`<span class="g-chipplus">+</span><span class="g-chipt"><b>Set up your character</b><small>Level, class, spec and professions. Every tab follows it.</small></span>`;
- b.setAttribute("aria-label",c?"Edit your character":"Set up your character");
- let q=$("#charQuick");const others=chars().filter(x=>!c||x.id!==c.id);
- if(!q){b.insertAdjacentHTML("afterend",`<div id="charQuick" class="g-quick" role="group" aria-label="Switch character"></div>`);q=$("#charQuick")}
- q.innerHTML=c?others.slice(0,6).map(x=>`<button type="button" data-gswitch="${x.id}" style="--cc:${ccolor(x.cls)}" title="Switch to ${esc(x.name||"Unnamed")} (${esc(charLine(x))})" aria-label="Switch to ${esc(x.name||"Unnamed")}">${cic(x.cls)}<span>${esc((x.name||"?").slice(0,12))}</span></button>`).join("")+`<button type="button" class="g-qadd" data-gnew title="Add another character" aria-label="Add another character">+</button>`:"";
- q.hidden=!c}
+/* The character chip and switcher live on the Today page (Dec 7: Jared moved setup out of the header controls). */
+function chipHtml(){const c=curChar();if(!c)return "";const others=chars().filter(x=>x.id!==c.id);
+ return `<button type="button" id="charChip" class="g-chip" data-gchar style="--cc:${ccolor(c.cls)}" aria-label="Edit your character">${cic(c.cls)}<span class="g-chipt"><b>${esc(c.name||"My character")}</b><small>${esc(charLine(c))} · ${esc(c.profs.map(pname).join(" and ")||"no professions set")}</small></span><span class="g-chipe">Edit</span></button>
+ <div id="charQuick" class="g-quick" role="group" aria-label="Switch character">${others.slice(0,6).map(x=>`<button type="button" data-gswitch="${x.id}" style="--cc:${ccolor(x.cls)}" title="Switch to ${esc(x.name||"Unnamed")} (${esc(charLine(x))})" aria-label="Switch to ${esc(x.name||"Unnamed")}">${cic(x.cls)}<span>${esc((x.name||"?").slice(0,12))}</span></button>`).join("")}<button type="button" class="g-qadd" data-gnew title="Add another character" aria-label="Add another character">+</button><button type="button" class="g-qall" data-gall>View all characters${chars().length>1?` (${chars().length})`:""}</button></div>`}
+function renderChip(){const s=$("#charSlot");if(s)s.innerHTML=chipHtml();renderBar()}
+/* Market bar character button (Dec 7: Jared, every character owns its ruleset, region and faction). */
+function renderBar(){const b=$("#barChar");if(!b)return;const c=curChar(),n=chars().length;
+ b.style.setProperty("--cc",c?ccolor(c.cls):"var(--gold)");
+ b.innerHTML=c?`${cic(c.cls)}<span><b>${esc(c.name||"My character")}</b><small>${n>1?`View all ${n} characters`:"View characters"}</small></span>`:`<span><b>No character yet</b><small>Set one up</small></span>`;
+ b.setAttribute("aria-label",c?`Characters: playing ${c.name||"my character"}. View all characters`:"Set up your character")}
+/* The bar's ruleset, region or faction moved: the active character moves with it so it stays the source of truth. */
+function charHouse(){const c=curChar();if(!c||(c.fac===state.fac&&c.rule===state.rule&&c.reg===state.reg))return;
+ c.fac=state.fac;c.rule=state.rule;c.reg=state.reg;putChar(c);renderChip();toast(`${c.name||"Your character"} is now on ${houseLine(c)}`)}
+function openAll(){if(!chars().length){openChar(false);return}let m=$("#gallchars");
+ if(!m){m=document.createElement("div");m.id="gallchars";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.setAttribute("aria-label","All your characters");document.body.appendChild(m);
+  m.addEventListener("click",e=>{if(e.target===m){closeAll();return}const t=e.target.closest("button");if(!t)return;const d=t.dataset;
+   if("gaclose" in d){closeAll();return}
+   if(d.gaedit){closeAll();store.set("char",d.gaedit);applyChar(curChar());openChar(false);return}
+   if("gaadd" in d){closeAll();openChar(true);return}
+   if(d.gapick){closeAll();if(d.gapick!==(curChar()||{}).id)switchChar(d.gapick);return}})}
+ drawAll();m.hidden=false;document.body.classList.add("g-noscroll");G.allFrom=document.activeElement;const f=m.querySelector(".ga-card.on")||m.querySelector(".ga-card");if(f)f.focus()}
+function closeAll(){const m=$("#gallchars");if(m)m.hidden=true;document.body.classList.remove("g-noscroll");if(G.allFrom&&G.allFrom.isConnected)G.allFrom.focus()}
+function drawAll(){const m=$("#gallchars");if(!m)return;const cur=curChar(),L=chars();
+ m.innerHTML=`<div class="ga-box"><div class="ga-h"><div><h3 class="g-title">Your characters</h3><p>Pick one and every tab switches to its ruleset, region and faction.</p></div><button type="button" class="btclose" data-gaclose aria-label="Close">✕</button></div>
+ <div class="ga-list">${L.map(x=>{const on=cur&&x.id===cur.id;return `<div class="ga-item${on?" on":""}" style="--cc:${ccolor(x.cls)}"><button type="button" class="ga-card${on?" on":""}" data-gapick="${x.id}" aria-pressed="${on}" aria-label="${on?"Playing now":"Switch to"} ${esc(x.name||"Unnamed")}, ${esc(charLine(x))}, ${esc(houseLine(x))}">${cic(x.cls)}<span class="ga-t"><b>${esc(x.name||"Unnamed")}</b><small>${esc(charLine(x))}</small><em class="ga-house ${x.fac==="horde"?"h":"a"}">${esc(houseLine(x))}</em><i>${esc(x.profs.map(pname).join(" and ")||"No professions set")}</i></span>${on?`<span class="ga-now">Playing now</span>`:""}</button><button type="button" class="ga-edit" data-gaedit="${x.id}" aria-label="Edit ${esc(x.name||"Unnamed")}">Edit</button></div>`}).join("")}</div>
+ <div class="ga-f"><button type="button" class="rbtn" data-gaadd>+ Add a character</button><span>Saved in this browser · no account</span></div></div>`}
 function switchChar(id){store.set("char",id);const c=curChar();applyChar(c);renderChip();render();toast(`Switched to ${c.name||"Unnamed"}`)}
 function openChar(add){let box=$("#charbox");if(!box){box=document.createElement("div");box.id="charbox";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label","Your characters");document.body.appendChild(box);
   box.addEventListener("click",charClick);box.addEventListener("input",charInput);box.addEventListener("change",charInput)}
@@ -58,7 +75,7 @@ function closeChar(){const box=$("#charbox");if(box)box.hidden=true;document.bod
 function editC(){return chars().find(x=>x.id===G.edit)||curChar()}
 function drawChar(){const box=$("#charbox"),c=editC();if(!box||!c)return;const L=chars(),C=clsObj(c.cls),sp=specOf(c);const ok=c.profs.length;
  box.innerHTML=`<div class="g-sheet" style="--cc:${ccolor(c.cls)}">
- <div class="g-sh"><div><span class="g-kick">Your characters</span><h3>Save every character you play</h3></div><button type="button" class="g-x" data-gclose aria-label="Close">✕</button></div>
+ <div class="g-sh"><div><h3 class="g-title">Your characters</h3></div><button type="button" class="g-x" data-gclose aria-label="Close">✕</button></div>
  ${`<div class="g-roster" role="tablist" aria-label="Characters">${L.map(x=>`<button type="button" role="tab" data-gpick="${x.id}" aria-selected="${x.id===c.id}" style="--cc:${ccolor(x.cls)}">${cic(x.cls)}<span><b>${esc(x.name||"Unnamed")}</b><small>${esc(charLine(x))}</small></span></button>`).join("")}<button type="button" class="g-add" data-gadd>+ Add ${L.length>1||c.name?"another":"a"} character</button></div>`}
  <div class="g-form">
   <div class="g-row2"><label class="g-fl">Name <input id="gcName" type="text" maxlength="24" placeholder="e.g. Jaina" value="${esc(c.name)}" autocomplete="off"></label>
@@ -107,39 +124,40 @@ function finderPool(c){const L=c.lvl,sp=specOf(c),have=new Set([...c.profs,...(c
  for(const m of clsObj(c.cls).methods){if(!(m.spec.includes("Any")||m.spec.includes(sp)))continue;const t=tkey(m);if(t==="ah")continue;if(t==="group"&&!O.group)continue;if(t==="craft"&&!O.craft)continue;
   if(lvRange(m.lvl)[0]>L+1)continue;
   if(["gather","craft"].includes(t)){const nd=needProfs(m.req+" "+m.n);if(nd.some(p=>!have.has(p))||(m.t!=="craft"&&!nd.length&&t==="gather"&&!m.farm))continue}
-  const rep=m.g?(m.g[0]+m.g[1])/2:null,P=pjFor(mPids(m),m.t==="skin"||have.has("skinning")&&m.t!=="craft"),pj=P?P.hi:null;let v=Math.max(rep||0,pj||0);if(!v)continue;if(m.unv)v*=.85;
+  const rep=m.g?(m.g[0]+m.g[1])/2:null,P=pjFor(mPids(m),m.t==="skin"||have.has("skinning")&&m.t!=="craft",m.kh),pj=P?P.hi:null;let v=blendG(m.g?m.g[0]:null,P)||0;if(!v)continue;if(m.unv)v*=.85;
   const f=m.farm?FARMS.find(x=>x.id===[].concat(m.farm)[0]):null;if(f)[].concat(m.farm).forEach(id=>linked.add(id));
-  out.push({key:"m",n:m.n,zone:f?f.zone:m.where,where:m.where,lvl:m.lvl,rep,pj,v,t,m,f,why:m.how,cls:true})}
+  const mf=f||mLocIds(m).map(locById).filter(Boolean)[0]||null;
+  out.push({key:"m",n:m.n,zone:f?f.zone:m.where,where:m.where,lvl:m.lvl,rep,repT:m.g?gtx(m.g):null,pj,v,t,m,f,mf,why:m.how,cls:true})}
  for(const f of FARMS){if(f.br==="dng"||linked.has(f.id))continue;const [a]=lvRange(f.lvl);if(a>L+1)continue;if(/Fishing/.test(f.lvl)&&!have.has("fishing"))continue;
   const ez=enemy.includes(f.zone);if(ez&&!O.enemy)continue;
-  const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],have.has("skinning")),pj=P?P.hi:null;let v=Math.max(rep||0,pj||0);if(!v&&f.pk&&P)v=f.pk*P.rs[0].k;if(!v)continue;
-  out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,pj,v,t:"grind",f,why:f.why,ez})}
- for(const s of GATHER){const nd=needProfs(s.skill);if(!nd.length||nd.some(p=>!have.has(p)))continue;const sk=+(s.skill.match(/\d+/)||[0])[0];if(L<sk/5-5)continue;
-  const P=s.gm&&pjFor(["g_"+s.gm],false);const rep=(s.g[0]+s.g[1])/2,pj=P?P.hi:null;
-  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,pj,v:Math.max(rep,pj||0),t:"gather",r:s,why:s.note})}
+  const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],have.has("skinning")),pj=P?P.hi:null;let v=blendG(f.gph?repLo(f.gph):null,P)||0;if(!v&&f.pk&&P)v=f.pk*P.rs[0].k;if(!v)continue;
+  out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,repT:f.gph?String(f.gph).replace(/\s*\(.*\)/,"").replace(/\s*an hour.*$/,""):null,pj,v,t:"grind",f,mf:f,why:f.why,ez})}
+ for(const s of GATHER){const nd=needProfs(s.skill);if(!nd.length||nd.some(p=>!have.has(p)))continue;const sk=+(s.skill.match(/\d+/)||[0])[0];if(L<sk/5-5||s.zl&&L<s.zl[0])continue;
+  const P=s.gm&&pjFor(["g_"+s.gm],false);const rep=s.g?(s.g[0]+s.g[1])/2:null,pj=P?P.hi:null;
+  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,repT:s.g?gtx(s.g):null,pj,v:blendG(s.g?s.g[0]:null,P),t:"gather",r:s,mf:s.loc?locById(s.loc[0]):null,why:s.note})}
  const short=G.sess<1;out.forEach(x=>{x.s=x.v*(short&&["dungeon","group"].includes(x.t)?.8:1)*(x.ez?.9:1)});
  return out.sort((a,b)=>b.s-a.s)}
 function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(top.length>=3)break;if(top.some(y=>y.zone===x.zone||y.n===x.n))continue;top.push(x)}
  return{top,rest:all.filter(x=>!top.includes(x)).slice(0,9),n:all.length}}
 const firstSent=s=>{s=String(s||"");const m=s.match(/^.{40,220}?[.!?](\s|$)/);return m?m[0].trim():s.slice(0,200)};
-function pickWay(x){const f=x.f;return f?wayList(f)[0]:null}
+function pickWay(x){const f=x.f||x.mf;return f?wayList(f)[0]:null}
 function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm atlas →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
-function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?pjg(x.rep)+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modelled"}</b></div></div>`}
+function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?esc(x.repT||pjg(x.rep))+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modelled"}</b></div></div>`}
 function pickCard(x,i,big){const w=pickWay(x),hrs=SESS.find(s=>s[0]===G.sess)||SESS[1];const tot=x.v*G.sess;
  const tl=x.t==="grind"&&x.key==="f"?"Mob farm":MTN[x.t]||"Farm";
  return `<article class="g-pick${big?" big":""}${i===0?" first":""}">
- ${x.f?`<button class="fmap g-map" data-zoom="${x.f.id}" aria-label="Enlarge the ${esc(x.f.zone)} map">${zoneMap(x.f)}</button>`:`<div class="g-noimg">${kimg(tIco(x.t,curChar()&&curChar().cls),"xl")}</div>`}
+ ${x.f||x.mf?`<button class="fmap g-map" data-zoom="${(x.f||x.mf).id}" aria-label="Enlarge the ${esc((x.f||x.mf).zone)} map">${zoneMap(x.f||x.mf)}</button>`:`<div class="g-noimg">${kimg(tIco(x.t,curChar()&&curChar().cls),"xl")}</div>`}
  <div class="g-pb"><div class="g-ph"><span class="g-rank">${i===0?"Best pick":"Option "+(i+1)}</span><h4>${esc(x.n)}</h4>
  <div class="g-tags"><span class="pill">${esc(tl)}</span>${x.cls?`<span class="pill g-cp">${cic(curChar().cls)}Class method</span>`:""}<span class="pill">${esc(x.zone)}</span><span class="pill">${/^\d/.test(x.lvl)?"Level ":""}${esc(x.lvl)}</span>${x.ez?`<span class="pill g-ez">Other faction's land</span>`:""}</div></div>
  <div class="g-pv"><div class="g-tot"><small>In ${esc(hrs[1])}</small><b>≈ ${pjg(tot)}</b></div>${pickBadges(x)}</div>
  <p class="g-why">${esc(firstSent(x.why))}</p>
  <div class="g-pa">${w?`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom"><code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`:""}${pickGo(x)}</div></div></article>`}
 function finderHtml(compact){const c=curChar();
- if(!c)return `<section class="card g-finder g-empty" id="finder"><div class="g-fh">${gimg("finder","lg")}<div><span class="g-kick">Farm finder</span><h3>What should I farm right now?</h3><p>Tell us your level, class, spec and professions once. The finder ranks every farm spot, class method and gathering route for that character, priced on your own auction house.</p></div></div><button type="button" class="rbtn g-big" data-gchar>Set up your character</button></section>`;
+ if(!c)return `<section class="card g-finder g-empty" id="finder"><div class="g-fh">${gimg("finder","lg")}<div><h3 class="g-title">Farm finder: what should I farm right now?</h3><p>Tell us your level, class, spec and professions once. The finder ranks every farm spot, class method and gathering route for that character, priced on your own auction house.</p></div></div><button type="button" class="rbtn g-big" data-gchar>Set up your character</button></section>`;
  const {top,rest,n}=finderPicks(c);const hs=houseLine(c);
- const txt=`Farm picks for my ${charLine(c)} (${hs}), from Forever Stacks:\n`+top.map((x,i)=>{const w=pickWay(x);return `${i+1}. ${x.n} (${x.zone}): about ${pjg(x.v)} an hour${w?"\n   "+w.cmd:""}`}).join("\n")+"\n"+baseUrl()+"#atlas/finder";
+ const txt=`Farm picks for my ${charLine(c)} (${hs}), from Forever Stacks:\n`+top.map((x,i)=>{const w=pickWay(x);return `${i+1}. ${x.n} (${x.zone}): about ${pjg(x.v)} an hour${w?"\n   "+w.cmd:""}`}).join("\n")+"\n"+rUrl("atlas/finder");
  return `<section class="card g-finder" id="finder" style="--cc:${ccolor(c.cls)}">
- <div class="g-fh">${gimg("finder","lg")}<div class="g-fht"><span class="g-kick">Farm finder</span><h3>Best gold for your ${esc(charLine(c))}</h3><p>${n} farms fit this character on ${esc(hs)}. Ranked by gold an hour at today's prices, three different zones so you're not all on one camp.</p></div>
+ <div class="g-fh">${gimg("finder","lg")}<div class="g-fht"><h3 class="g-title">Best gold per hour for your ${esc(charLine(c))}</h3><p>${n} farms fit this character on ${esc(hs)}. Ranked by gold an hour at today's prices, three different zones so you're not all on one camp.</p></div>
  <button type="button" class="g-edit" data-gchar>${cic(c.cls)}Change character</button></div>
  <div class="g-ctl"><div class="g-seg2" role="group" aria-label="Time you have">${SESS.map(([h,l,d])=>`<button type="button" data-gsess="${h}" aria-pressed="${G.sess===h}"><b>${l}</b><small>${d}</small></button>`).join("")}</div>
  <div class="g-tog">${[["group","Group runs"],["craft","Crafting"],["enemy","Other faction's zones"]].map(([k,l])=>`<label><input type="checkbox" data-gopt="${k}"${G.opt[k]?" checked":""}><span>${l}</span></label>`).join("")}</div></div>
@@ -153,11 +171,11 @@ function goalList(c){const P=PONCE.flatMap(g=>g.items);const cost=n=>{const r=P.
  return [["ride","Apprentice riding","Level 40",cost("Apprentice Riding")||100,1],["epic","Epic riding","Level 60",cost("Journeyman Riding")||1000,1],
   ["pvpm",c.fac==="horde"?"Frostwolf Howler":"Stormpike Battle Charger","Alterac Valley mount",cost("Frostwolf Howler")||800,0],["saber","Winterspring Frostsaber","Wintersaber Trainers mount",cost("Winterspring Frostsaber")||1125,0],
   ["bank","All bank bag slots","8 slots",cost("Bank bag slots")||786,0],["custom","My own goal","Any amount",null,0]]}
-function goalHtml(){const c=curChar();if(!c)return `<section class="card g-goal g-empty">${gimg("goal","lg")}<div><span class="g-kick">Gold goal</span><h3>Saving for a mount?</h3><p>Set up your character and pick a goal. We'll show how far you are and how many hours of your best farm it takes.</p><button type="button" class="rbtn" data-gchar>Set up your character</button></div></section>`;
+function goalHtml(){const c=curChar();if(!c)return `<section class="card g-goal g-empty">${gimg("goal","lg")}<div><h3 class="g-title">Gold goal: saving for a mount?</h3><p>Set up your character and pick a goal. We'll show how far you are and how many hours of your best farm it takes.</p><button type="button" class="rbtn" data-gchar>Set up your character</button></div></section>`;
  const L=goalList(c),g=c.goal||{k:c.lvl>=60?"epic":"ride",hon:false,gold:null,amt:null};const def=L.find(x=>x[0]===g.k)||L[1];
  const target=def[0]==="custom"?(g.amt||0):Math.round(def[3]*(def[4]&&g.hon?.9:1));const have=g.gold||0,left=Math.max(0,target-have),pct=target?Math.min(100,have/target*100):0;
  const top=finderPicks(c).top[0];const hrs=top&&top.v?left/top.v:null;
- return `<section class="card g-goal" style="--cc:${ccolor(c.cls)}"><div class="g-gh">${gimg("goal","lg")}<div><span class="g-kick">Gold goal</span><h3>${esc(def[1])}${target?` · ${target.toLocaleString()}g`:""}</h3></div></div>
+ return `<section class="card g-goal" style="--cc:${ccolor(c.cls)}"><div class="g-gh">${gimg("goal","lg")}<div><h3 class="g-title">Gold goal: ${esc(def[1])}${target?` · ${target.toLocaleString()}g`:""}</h3></div></div>
  <div class="g-gch" role="group" aria-label="Goal">${L.map(x=>`<button type="button" data-ggoal="${x[0]}" aria-pressed="${x[0]===def[0]}"><b>${esc(x[1])}</b><small>${x[3]?x[3].toLocaleString()+"g":esc(x[2])}</small></button>`).join("")}</div>
  <div class="g-gin"><label class="g-fl">Gold you have now <input id="gGold" type="text" inputmode="decimal" placeholder="e.g. 412 or 412g 30s" value="${g.gold!=null?esc(String(+g.gold.toFixed(2))):""}"></label>
  ${def[0]==="custom"?`<label class="g-fl">Target <input id="gAmt" type="text" inputmode="decimal" placeholder="e.g. 2500" value="${g.amt?esc(String(g.amt)):""}"></label>`:def[4]?`<label class="g-chk"><input type="checkbox" id="gHon"${g.hon?" checked":""}><span>Honored with my race's faction (10% off)</span></label>`:""}</div>
@@ -173,7 +191,7 @@ function cdHtml(){const c=curChar();const mine=c?PCD.filter(d=>c.profs.includes(
   return `<li class="g-cd${isR?" ready":""}">${islot(d.item,"bag")}<div class="g-cdt"><b>${esc(d.n)}</b><small>${esc(d.prof)} · every ${d.h>=48?Math.round(d.h/24)+" days":d.h+" h"}${net!=null?` · <span class="${net>=0?"up":"down"}">${net>=0?"+":"−"}${pjg(Math.abs(net))} a use</span>`:""}</small></div>
   <div class="g-cds">${!c?`<span class="g-st">Set up a character to track it</span>`:isR?`<span class="g-st ok">Ready${used?"":" (not tracked yet)"}</span>`:`<span class="g-st">Ready in ${until(ready,1)}<small>${esc(fmtWhen(ready))}</small></span>`}
   ${c?`<div class="g-cdb"><button type="button" class="g-use" data-gcd="${esc(d.n)}">${isR?"I used it now":"Used again"}</button>${used&&!isR?`<button type="button" class="g-ics" data-gics="${esc(d.n)}" title="Download a calendar reminder for when it's ready">Remind me</button><button type="button" class="g-clr" data-gclr="${esc(d.n)}" aria-label="Clear ${esc(d.n)} timer">✕</button>`:""}</div>`:""}</div></li>`};
- return `<section class="card g-cdc">${`<div class="g-gh">${gimg("cd","lg")}<div><span class="g-kick">Cooldown timers</span><h3>${mine.length?"Your profession cooldowns":"Profession cooldowns"}</h3></div></div>`}
+ return `<section class="card g-cdc">${`<div class="g-gh">${gimg("cd","lg")}<div><h3 class="g-title">${mine.length?"Your profession cooldowns":"Profession cooldowns"}</h3></div></div>`}
  ${c&&!mine.length?`<p class="g-gn">None of your professions have a gold cooldown. Alchemy, Tailoring and Leatherworking do. All of them are shown below.</p>`:""}
  <ul class="g-cdl">${list.map(row).join("")}</ul><p class="g-gn">Tap “I used it now” after you craft. Profit is the sale price after the 5% cut minus materials, on ${esc(hname(hk()))}.</p></section>`}
 function icsFor(d,c){const ready=c.cds[d.n]+d.h*36e5,f=t=>new Date(t).toISOString().replace(/[-:]/g,"").replace(/\.\d+Z$/,"Z");
@@ -207,8 +225,8 @@ function raidMap(k){const R=TRAIDS[k];const e=R.ent.filter(x=>x[2]!=null);const 
 function raidShop(){const c=curChar();const cls=c?c.cls:(state.pcls||state.ccls||"warrior");const sp=c?specOf(c):null;const L=CSPEC.filter(s=>s.c===cls);const s=L[sp?pspecIdx(cls,sp):Math.min(state.pspec||0,L.length-1)]||L[0];
  const t=CTIER[s.c+"|"+s.s];if(!t)return "";const raids=state.praids||["bd","hs","ony"],st=state.pst==null?1:state.pst,lvl=G.rlvl;
  const P=pv_plan(t,lvl,raids,st);const rows=P.rows.filter(r=>r.q>0).sort((a,b)=>b.cost-a.cost);const cl=CCLS.find(x=>x[0]===cls);
- const txt=`Raid night shopping list: ${s.s} ${cl[1]}, ${PSTYLE[st][0]} (${raids.map(r=>PRAIDS.find(x=>x[0]===r)[1]).join(", ")})\n`+rows.map(r=>`${r.q}× ${r.n}${r.p!=null?" ("+fgt(r.cost)+")":""}`).join("\n")+`\nTotal about ${fgt(P.tot)} on ${hname(hk())}\n${baseUrl()}#raids`;
- return `<section class="card g-shop" style="--cc:${ccolor(cls)}"><div class="g-gh">${gimg("goal","lg")}<div><span class="g-kick">Your raid week shopping list</span><h3>${esc(s.s)} ${esc(cl[1])} · ${esc(PSTYLE[st][0])}</h3></div><div class="g-shtot"><small>A week</small><b>${coin(P.tot)}</b></div></div>
+ const txt=`Raid night shopping list: ${s.s} ${cl[1]}, ${PSTYLE[st][0]} (${raids.map(r=>PRAIDS.find(x=>x[0]===r)[1]).join(", ")})\n`+rows.map(r=>`${r.q}× ${r.n}${r.p!=null?" ("+fgt(r.cost)+")":""}`).join("\n")+`\nTotal about ${fgt(P.tot)} on ${hname(hk())}\n${rUrl("raids/"+(state.raid||"bd"))}`;
+ return `<section class="card g-shop" style="--cc:${ccolor(cls)}"><div class="g-gh">${gimg("goal","lg")}<div><h3 class="g-title">Raid week shopping list: ${esc(s.s)} ${esc(cl[1])} · ${esc(PSTYLE[st][0])}</h3></div><div class="g-shtot"><small>A week</small><b>${coin(P.tot)}</b></div></div>
  <div class="g-shc"><div class="g-seg2 sm" role="group" aria-label="How much to bring">${[[1,"Must have"],[2,"+ Recommended"],[3,"+ Luxury"]].map(([v,l])=>`<button type="button" data-grlvl="${v}" aria-pressed="${lvl===v}"><b>${l}</b></button>`).join("")}</div>
  <div class="g-seg2 sm" role="group" aria-label="Raid style">${PSTYLE.map((x,i)=>`<button type="button" data-pst="${i}" aria-pressed="${i===st}"><b>${x[0]}</b></button>`).join("")}</div></div>
  <ul class="g-shl">${rows.map(r=>`<li>${islot(r.n,"sm")}<span class="g-shn"><b>${r.q}×</b> ${esc(r.n)}${r.est?` <small>priced like ${esc(r.est)}</small>`:""}</span><span class="g-shp">${r.p!=null?coin(r.cost):'<span class="mut">no price yet</span>'}</span></li>`).join("")}</ul>
@@ -220,8 +238,8 @@ function vRaids(){const el=$("#v-raids");const k=TRAIDS[state.raid]?state.raid:"
  const ways=R.ent.map(e=>{const w=e[2]!=null?`/way ${e[4]} ${(+e[2]).toFixed(1)} ${(+e[3]).toFixed(1)} ${e[0].includes("flight")?e[0]:R.n+" entrance"}`:"";return `<li><div><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>${w?`<button class="way" data-way="${esc(w)}" title="Copy this /way command for TomTom"><code>${esc(w)}</code><span class="cp">${CPI}Copy</span></button>`:""}<span class="conf ${e[6]}">${CONF[e[6]]}</span></li>`}).join("");
  el.innerHTML=`<div class="chero"><h2>Tier 1 raids</h2><p class="chsub">Barrow Deeps, Hyjal Summit and Onyxia's Lair open together on December 9. Bosses, entrances with waypoints, what's known to drop, how to get in, and what your raid week costs.</p></div>
  ${raidClock()}
- <div class="g-rtabs" role="tablist" aria-label="Raid">${Object.entries(TRAIDS).map(([id,r])=>`<button type="button" role="tab" data-graid="${id}" aria-selected="${id===k}">${gimg(r.ic)}<span><b>${esc(r.n)}</b><small>${r.sz} players · ${r.bosses.length} boss${r.bosses.length>1?"es":""}</small></span></button>`).join("")}</div>
- <section class="card g-raid"><div class="g-rh">${gimg(R.ic,"xl")}<div class="g-rht"><span class="g-kick">${R.sz}-player raid · ${esc(R.zone)}</span><h3>${esc(R.n)}</h3><p>${esc(R.blurb)}</p></div>${shareBtn("raids/"+k,R.n+": bosses, entrances and prep")}</div>
+ <div class="g-rtabs" role="tablist" aria-label="Raid">${Object.entries(TRAIDS).map(([id,r])=>`<a data-nav href="${rHref("raids/"+id)}" role="tab" data-graid="${id}" aria-selected="${id===k}">${gimg(r.ic)}<span><b>${esc(r.n)}</b><small>${r.sz} players · ${r.bosses.length} boss${r.bosses.length>1?"es":""}</small></span></a>`).join("")}</div>
+ <section class="card g-raid"><div class="g-rh">${gimg(R.ic,"xl")}<div class="g-rht"><h3 class="g-title">${esc(R.n)} · ${esc(R.zone)}</h3><p>${esc(R.blurb)}</p></div>${shareBtn("raids/"+k,R.n+": bosses, entrances and prep")}</div>
  <div class="g-facts"><div><small>Players</small><b>${R.sz}</b></div><div><small>Bosses</small><b>${R.bosses.length}</b></div><div><small>Attunement</small><b>${esc(R.att)}</b></div><div><small>Lockout</small><b>Weekly</b></div></div>
  <div class="g-rgrid"><div class="g-rmap">${raidMap(k)}</div><div><h4 class="g-h4">Entrances</h4><ul class="g-ent">${ways}</ul></div></div></section>
  <div class="g-r2"><section class="card"><h4 class="g-h4">Bosses</h4><ol class="g-boss">${R.bosses.map((b,i)=>`<li><span class="g-bn">${i+1}</span><b>${esc(b)}</b></li>`).join("")}</ol><p class="g-gn">${esc(R.bnote)}</p></section>
@@ -230,25 +248,101 @@ function vRaids(){const el=$("#v-raids");const k=TRAIDS[state.raid]?state.raid:"
  ${raidShop()}`}
 
 /* ---------- Today ---------- */
-function marketPulse(){const k=hk();if(typeof FL==="undefined"||!FL||FL.v!==2)return `<div class="loading">Loading your auction house…</div>`;if(!flHouse(k))return `<div class="loading">Loading ${esc(hname(k))}…</div>`;
+/* The front page. It has to be useful before anyone sets up a character: live market board, raid week, best farms by level,
+   cooldown profits and a map of the site. A saved character swaps the generic farms for the personal Farm finder and adds a goal. */
+const TRAIDCONS=["Flask of the Titans","Flask of Supreme Power","Elixir of the Mongoose","Greater Arcane Elixir","Major Healing Potion","Major Mana Potion","Greater Fire Protection Potion","Greater Stoneshield Potion","Smoked Desert Dumplings","Major Rejuvenation Potion"];
+const TEXPL=[["flip","Flips","Items listed under what they resell for, with a buy-under price for each."],["prices","Tracked items","Hourly prices and history for the items you care about."],["atlas","Farm atlas","Every farm spot on a map, with /way points and gold an hour."],["classes","Class gold guides","The best ways each class and spec makes gold, level 10 to 60."],["profit","Profit Assistant","Level a profession cheaply, then see which crafts sell."],["prof","Professions","Trainers, steps and a shopping list from 1 to 300."],["cons","Consumables","What your spec brings to a raid and what it costs today."],["ench","Enchants","Every enchant your spec wants, with live material costs."],["bis","BIS Lists","Pre-raid and Tier 1 gear for all 28 specs."],["raids","Raids","Tier 1 bosses, entrances, loot and your raid week cost."],["passive","Spending guide","Plan mounts, raid costs and one-time spends."]];
+function tMarket(){const k=hk();if(typeof FL==="undefined"||!FL||FL.v!==2||!flHouse(k))return null;
+ if(G.tmk&&G.tmk.k===k&&G.tmk.made===FL.made&&G.tmk.n===(FL.h[k]||[]).length)return G.tmk;
  const rows=(FL.h[k]||[]).map(r=>{try{return fcalc(r,k)}catch(_){return null}}).filter(Boolean);
- const com=c=>FM&&FM.items[c.id]&&c.m.stk>1&&["Material","Consumable","Food"].includes(c.m.cat)&&!c.m.slot&&!/Writ|Crate|Pattern|Recipe|Formula|Plans|Schematic/.test(c.m.n);const best=rows.filter(c=>com(c)&&c.now&&c.profit>0.05&&c.real>=3&&c.risk!=="High").sort((a,b)=>b.gday-a.gday).slice(0,4);
+ const com=c=>FM&&FM.items[c.id]&&c.m.stk>1&&["Material","Consumable","Food"].includes(c.m.cat)&&!c.m.slot&&!/Writ|Crate|Pattern|Recipe|Formula|Plans|Schematic/.test(c.m.n);
+ const flips=rows.filter(c=>com(c)&&c.profit>0.05&&c.real>=3&&c.risk!=="High");
+ const now=flips.filter(c=>c.now).sort((a,b)=>b.gday-a.gday);
+ const watch=flips.filter(c=>!c.now&&c.L>0).map(c=>Object.assign(c,{gap:(c.L-c.bMax)/c.L})).filter(c=>c.gap<0.25).sort((a,b)=>a.gap-b.gap);
  const mv=rows.filter(c=>com(c)&&c.hv.length>=3&&c.S>=15&&c.M>=0.2).map(c=>{const prev=fmed(c.hv.slice(0,-1));return{c,d:prev?(c.M-prev)/prev*100:0}}).filter(x=>Math.abs(x.d)>=8);
- const up=mv.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,3),dn=mv.filter(x=>x.d<0).sort((a,b)=>a.d-b.d).slice(0,3);
- const mrow=x=>`<li data-flip="${x.c.id}" tabindex="0">${ficon(x.c.m)}<span class="g-mn">${esc(x.c.m.n)}</span><span class="g-mp">${cn(x.c.M)}</span>${pct(x.d)}</li>`;
- return `<div class="g-mk"><div><h5>Flip right now</h5>${best.length?`<ul class="g-ml">${best.map(c=>`<li data-flip="${c.id}" tabindex="0">${ficon(c.m)}<span class="g-mn">${esc(c.m.n)}<small>buy under ${cn(c.bMax)} · sells ~${cn(c.sLo)}</small></span><span class="g-mp up">+${cn(c.profit)}</span></li>`).join("")}</ul>`:`<p class="g-gn">Nothing listed under its buy price right now. Check back after the next refresh.</p>`}</div>
- <div><h5>Rising</h5>${up.length?`<ul class="g-ml">${up.map(mrow).join("")}</ul>`:`<p class="g-gn">No big risers.</p>`}<h5>Falling</h5>${dn.length?`<ul class="g-ml">${dn.map(mrow).join("")}</ul>`:`<p class="g-gn">No big drops.</p>`}</div></div>
- <div class="g-ff"><button type="button" class="g-go" data-tab="flip">All flips →</button><span class="g-fn">Changes compare today's market price with the past few days' median, for materials, consumables and food selling 15+ a day.</span></div>`}
+ const byName={};rows.forEach(c=>{byName[c.m.n]=c});
+ const sold=rows.reduce((s,c)=>s+c.real*c.M,0);
+ return G.tmk={k,made:FL.made,n:(FL.h[k]||[]).length,rows,now,watch,byName,sold,count:rows.length,
+  up:mv.filter(x=>x.d>0).sort((a,b)=>b.d-a.d),dn:mv.filter(x=>x.d<0).sort((a,b)=>a.d-b.d)}}
+function tSpark(c,w,h){w=w||64;h=h||22;const v=[...c.hv];if(!v.length||Math.abs(v[v.length-1]-c.M)>1e-6)v.push(c.M);if(v.length<2)return "";
+ const lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,up=v[v.length-1]>=v[0];
+ const pts=v.map((x,i)=>`${(i/(v.length-1)*(w-4)+2).toFixed(1)},${(h-3-(x-lo)/sp*(h-6)).toFixed(1)}`);
+ return `<svg class="t-sp ${up?"up":"down"}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1].split(",")[0]}" cy="${pts[pts.length-1].split(",")[1]}" r="2.4" fill="currentColor"/></svg>`}
+function tHero(c,M){
+ const open=Date.now()<RAIDOPEN,rs=nextReset(state.reg),at=FL&&FL.at&&FL.at[state.reg];const top=M&&M.up[0];
+ const tile=(cls,ico,lab,val,sub,attr)=>{const bt=/data-tab/.test(attr||"");return `<${bt?"button type=\"button\"":"div"} class="t-stat ${cls}"${attr||""}>${ico}<span class="t-stx"><small>${lab}</small><b>${val}</b><em>${sub}</em></span></${bt?"button":"div"}>`};
+ return `<section class="t-hero${c?"":" nochar"}">
+ <div class="t-hl">
+  <h2>${c?`Hello${c.name?", "+esc(c.name):"!"}`:`Hello! <span class="t-h2s">Make more gold in WoW Forever today</span>`}</h2>
+  <p>${c?`Here's your best farm, gold goal, cooldowns and auction house movers for your level ${esc(charLine(c))} on ${esc(houseLine(c))}.`:"Live flips, auction house movers, the best farms for your level and raid week prep. Set up your character first and all of it is tuned to you."}</p>
+  ${c?`<div id="charSlot" class="t-chars">${chipHtml()}</div><div class="t-cta"><button type="button" class="rbtn" data-goatlas="finder">My best farms</button><button type="button" class="g-go" data-tab="flip">Today's flips →</button></div>`
+  :`<div class="t-start" role="group" aria-labelledby="tStartH"><div class="t-sth"><span class="t-step">1</span><div><b id="tStartH">Start here: pick your class</b><small>Then your level, spec and professions. Every farm, flip, gold goal and guide on the site follows your character.</small></div></div>
+  <div class="t-cls">${CLASSES.map(x=>`<button type="button" data-gstart="${x.id}" style="--cc:${ccolor(x.id)}" aria-label="Set up a ${esc(x.name)}">${cic(x.id)}<span>${esc(x.name)}</span></button>`).join("")}</div>
+  <div class="t-stf"><button type="button" class="rbtn t-stbtn" data-gchar>Set up your character</button><span>Takes 30 seconds · no account · saved in this browser</span></div></div>`}</div>
+ <div class="t-stats">
+  ${tile("t-raid",gimg("raids","lg"),open?"Raids open in":"Weekly reset in",until(open?RAIDOPEN:rs,1),open?"Tier 1 · Dec 9, 3 PM Pacific":esc(fmtWhen(rs)),' data-tab="raids"')}
+  ${tile("t-flips",gimg("today","lg"),M&&!M.now.length?"Close to a flip":"Flips to buy now",M?String(M.now.length||M.watch.length):"…",M?(M.now.length?"listed under their buy price":"within 25% of the buy price"):"loading",' data-tab="flip"')}
+  ${tile("t-rise",top?`<span class="t-fic">${ficon(top.c.m)}</span>`:gimg("finder","lg"),"Biggest riser",top?esc(top.c.m.n):M?"Steady market":"…",top?`<span class="up">+${top.d>=100?Math.round(top.d):top.d.toFixed(1)}%</span> · ${fgt(top.c.M)}`:"no big moves today",top?` data-flip="${top.c.id}" tabindex="0"`:"")}
+  ${tile("t-live",gimg("cd","lg"),"Items on this house",M?M.count.toLocaleString():"…",at?"updated "+esc(ago(at)):"prices refresh hourly")}
+ </div></section>`}
+function tRows(L,kind){return `<ul class="t-ml">${L.map(x=>{const c=x.c||x;
+ const right=kind==="flip"?`<span class="t-mv"><b class="up">+${cn(c.profit)}</b><small>a flip</small></span>`:kind==="watch"?`<span class="t-mv"><b>${Math.round(c.gap*100)}%</b><small>above buy</small></span>`:`<span class="t-mv">${pct(x.d)}<small>${cn(c.M)}</small></span>`;
+ const sub=kind==="flip"||kind==="watch"?`buy under ${cn(c.bMax)} · sells ~${cn(c.sLo)}`:`${Math.round(c.real).toLocaleString()} sold a day`;
+ return `<li data-flip="${c.id}" tabindex="0">${ficon(c.m)}<span class="t-mn"><b>${esc(c.m.n)}</b><small>${sub}</small></span>${kind==="flip"||kind==="watch"?"":tSpark(c)}${right}</li>`}).join("")}</ul>`}
+function tBoard(M){const hd=(ic,t,s)=>`<div class="t-ch"><span class="t-dot ${ic}"></span><div><h4>${t}</h4><small>${s}</small></div></div>`;
+ if(!M)return `<section class="card t-board"><div class="g-gh">${gimg("today","lg")}<div><h3 class="g-title">Market board: ${esc(hname(hk()))}</h3></div></div><div class="loading">Loading your auction house…</div></section>`;
+ const fl=M.now.length?M.now.slice(0,5):M.watch.slice(0,5),fk=M.now.length?"flip":"watch";
+ return `<section class="card t-board"><div class="g-gh">${gimg("today","lg")}<div><h3 class="g-title">Market board: ${esc(hname(hk()))}</h3></div><button type="button" class="g-go" data-tab="flip">All flips →</button></div>
+ <div class="t-cols">
+  <div class="t-col">${hd("gold",M.now.length?"Flip right now":"Almost a flip",M.now.length?"Listed under the buy price":"Nothing under its buy price this hour. These are closest.")}${fl.length?tRows(fl,fk):`<p class="g-gn">Nothing close this hour. Check back after the next refresh.</p>`}</div>
+  <div class="t-col">${hd("up","Rising","Market price vs the past few days")}${M.up.length?tRows(M.up.slice(0,5),"mv"):`<p class="g-gn">No big risers today.</p>`}</div>
+  <div class="t-col">${hd("down","Falling","Cheaper than usual: buy what you need")}${M.dn.length?tRows(M.dn.slice(0,5),"mv"):`<p class="g-gn">No big drops today.</p>`}</div>
+ </div>
+ <p class="g-fn t-fn">Rising and falling compare today's market price with the past few days' median, for materials, consumables and food selling 15+ a day. Flip prices leave room for the 5% cut and the deposit.</p></section>`}
+const TBR=[["60","60"],["50","50–59"],["40","40–49"],["30","30–39"],["20","20–29"],["10","10–19"]];
+function tFarmVal(f){const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],false),pj=P?P.hi:null;const v=typeof blendG==="function"?blendG(f.gph&&typeof repLo==="function"?repLo(f.gph):rep,P)||0:Math.max(rep||0,pj||0);return{rep,pj,v}}
+function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
+ const L=FARMS.filter(f=>f.br===br).map(f=>Object.assign({f},tFarmVal(f))).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const top=[];
+ for(const x of L){if(top.length>=6)break;if(top.filter(y=>y.f.zone===x.f.zone).length>=2)continue;top.push(x)}
+ const card=(x,i)=>{const f=x.f,w=wayList(f)[0];return `<article class="t-farm">
+  ${f.map?`<button class="fmap t-fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button>`:`<div class="t-fmap t-nomap">${gimg("finder","xl")}<span>${esc(f.zone)}</span></div>`}
+  <span class="t-rk">${i+1}</span>
+  <div class="t-fb"><h4>${esc(f.n)}</h4><div class="g-tags"><span class="pill">${esc(f.zone)}</span><span class="pill">Level ${esc(f.lvl)}</span></div>
+  <div class="t-fv"><b>≈ ${pjg(x.v)}</b><small>an hour · ${x.rep&&x.pj?(typeof blendG==="function"?"players' reports and drop rates":x.rep>=x.pj?"reported by players":"projected at today's prices"):x.rep?"reported by players":"projected at today's prices"}</small></div>
+  <div class="t-fa">${w?`<button class="way sm" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom"><code>${esc(w.cmd.replace(/^\/way /,"/way "))}</code><span class="cp">${CPI}</span></button>`:""}<button type="button" class="g-go sm" data-goto="${f.id}">Details →</button></div></div></article>`};
+ return `<section class="card t-farms" id="finder"><div class="g-gh">${gimg("finder","lg")}<div><h3 class="g-title">Best Current Gold Per Hour Farms by Level</h3></div><button type="button" class="g-go" data-tab="atlas">Farm atlas →</button></div>
+ <div class="t-pick"><span class="t-plab">Your level</span><div class="t-seg" role="group" aria-label="Level range">${TBR.map(([k,l])=>`<button type="button" data-tbr="${k}" aria-pressed="${k===br}">${l}</button>`).join("")}</div></div>
+ ${top.length?`<div class="t-fgrid">${top.map(card).join("")}</div>`:`<div class="loading">Pricing the farms…</div>`}
+ <div class="g-ff"><button type="button" class="rbtn" data-gchar>Rank them for my class and professions</button><span class="g-fn">Reported is what players measured; projected is drop chances times today's prices on your auction house. Time one hour yourself before you commit.</span></div></section>`}
+function tRaidWeek(c,M){const open=Date.now()<RAIDOPEN;
+ const cons=TRAIDCONS.map(n=>M&&M.byName[n]).filter(Boolean).slice(0,8);
+ const crow=x=>{const prev=x.hv.length>=2?fmed(x.hv.slice(0,-1)):null,d=prev?(x.M-prev)/prev*100:null;return `<li data-flip="${x.id}" tabindex="0">${ficon(x.m)}<span class="t-mn"><b>${esc(x.m.n)}</b><small>${Math.round(x.real).toLocaleString()} sold a day</small></span><span class="t-mv"><b>${cn(x.M)}</b><small>${d==null?"":pct(d)}</small></span></li>`};
+ return `<section class="card t-raidw"><div class="g-gh">${gimg("raids","lg")}<div><h3 class="g-title">Tier 1 raid week</h3></div><button type="button" class="g-go" data-tab="raids">Raids →</button></div>
+ <div class="t-rcards">${Object.entries(TRAIDS).map(([id,r])=>`<a data-nav href="${rHref("raids/"+id)}" class="t-rc" data-graid="${id}">${gimg(r.ic,"lg")}<span><b>${esc(r.n)}</b><small>${r.sz} players · ${r.bosses.length} boss${r.bosses.length>1?"es":""}${r.att!=="None"?" · attunement":""}</small></span></a>`).join("")}</div>
+ <div class="t-rclock">${open?`<div><small>Opens in</small><b>${until(RAIDOPEN)}</b></div>`:""}<div><small>${state.reg==="eu"?"Europe":"Americas"} reset</small><b>${until(nextReset(state.reg),1)}</b></div><div><small>Resets</small><b>${state.reg==="eu"?"Wed 5 AM CET":"Tue 7 AM Pacific"}</b></div></div>
+ <h5 class="t-h5">Raid consumables on your auction house</h5>${cons.length?`<ul class="t-ml t-cons">${cons.map(crow).join("")}</ul>`:M?`<p class="g-gn">No raid consumables listed on this house yet.</p>`:`<div class="loading">Loading prices…</div>`}
+ <p class="g-fn t-fn">Raiders stock up in the days before raids open, so buy dips early and post in the evenings.</p></section>`}
+function tSetup(){return `<section class="card t-setup"><div class="g-gh">${gimg("goal","lg")}<div><h3 class="g-title">Make this page yours</h3></div></div>
+ <ul class="t-ben">${[["finder","Farm picks for your character","Ranked for your level, class, spec and professions, with the map and /way."],["goal","A gold goal","Track your mount savings and how many hours of farming are left."],["cd","Cooldown timers","Know when your transmutes and Mooncloth are ready, with reminders."],["raids","Every tab follows you","Consumables, enchants, BiS and guides open on your spec."]].map(([i,b,s])=>`<li>${gimg(i)}<span><b>${b}</b><small>${s}</small></span></li>`).join("")}</ul>
+ <button type="button" class="rbtn g-big" data-gchar>Set up your character</button><p class="g-gn">Saved in this browser only. Add as many characters as you like.</p></section>`}
+function tExplore(){return `<section class="t-explore"><div class="t-xh"><h3 class="g-title">Explore the tools</h3></div>
+ <div class="t-xgrid">${TEXPL.map(([t,n,s])=>`<a data-nav href="${rHref(tabH(t))}" class="t-x" data-tab="${t}">${TABIMG[t]?`<img src="${TABIMG[t]}" alt="" width="40" height="40" decoding="async">`:""}<span><b>${esc(n)}</b><small>${esc(s)}</small></span></a>`).join("")}</div></section>`}
 function quickLinks(c){if(!c)return "";const sp=specOf(c),C=clsObj(c.cls);const p=c.profs;
  const L=[["classes",`${C.name} gold guide`,`Every way a ${sp} ${C.name} makes gold`,cic(c.cls)],["bis",`${sp} BiS list`,"Pre-raid and Tier 1",spIco(c.cls,sp)||cic(c.cls)],["cons",`${sp} consumables`,"What to bring and what it costs",kimg("Major Healing Potion","sm")||ic("flask")],...p.map(x=>["prof",`${pname(x)} 1-300`,"Trainers, steps and shopping list",kimg("_p_"+x,"sm"),x])];
- return `<div class="g-ql">${L.map(([t,h,s,i,arg])=>`<button type="button" class="g-q" data-tab="${t}"${arg?` data-gprofgo="${arg}"`:""}>${i}<span><b>${esc(h)}</b><small>${esc(s)}</small></span></button>`).join("")}</div>`}
-function vToday(){const el=$("#v-today");const c=curChar();const hr=new Date().getHours();const hi=hr<5?"Late night":hr<12?"Good morning":hr<18?"Good afternoon":"Good evening";loadFP();
- el.innerHTML=`<div class="chero g-hero"><h2>${c?`${hi}${c.name?", "+esc(c.name):""}`:"Your WoW Forever gold plan for today"}</h2><p class="chsub">${c?`Your ${esc(charLine(c))} on ${esc(houseLine(c))}: today's best farm, your goal, your cooldowns and what's moving on your auction house.`:"Set up your character once and this page shows your best farm, your gold goal, your cooldowns and what's moving on your auction house, every time you come back."}</p></div>
- ${raidClock().replace('class="g-clock"','class="g-clock g-tclock"')}
- ${finderHtml(true)}
- <div class="g-tg">${goalHtml()}${cdHtml()}</div>
- <section class="card g-pulse"><div class="g-gh">${gimg("today","lg")}<div><span class="g-kick">Your auction house</span><h3>${esc(hname(hk()))}</h3></div></div>${marketPulse()}</section>
- ${c?`<section class="card g-qls"><div class="g-gh">${gimg("raids","lg")}<div><span class="g-kick">Raid week</span><h3>Tier 1 opens Dec 9</h3></div><button type="button" class="g-go" data-tab="raids">Raids →</button></div>${quickLinks(c)}</section>`:""}`}
+ return `<div class="g-gh">${cic(c.cls)}<div><h3 class="g-title">Shortcuts for your ${esc(sp)} ${esc(C.name)}</h3></div></div><div class="g-ql">${L.map(([t,h,s,i,arg])=>`<button type="button" class="g-q" data-tab="${t}"${arg?` data-gprofgo="${arg}"`:""}>${i}<span><b>${esc(h)}</b><small>${esc(s)}</small></span></button>`).join("")}</div>`}
+/* Two-column Today sections: items are written in reading order into the first column (that's the phone and tablet order);
+   when two columns show, each item goes to whichever column is shorter so neither side ends in a big empty gap. */
+function tBalance(){const box=document.querySelector("#v-today .t-bal");if(!box)return;const c1=box.querySelector(".t-c1"),c2=box.querySelector(".t-c2");
+ const items=[...(G.tbItems&&G.tbBox===box?G.tbItems:[...c1.children,...c2.children])];G.tbItems=items;G.tbBox=box;
+ const two=getComputedStyle(box).gridTemplateColumns.split(" ").length>1;items.forEach(x=>c1.appendChild(x));if(!two)return;
+ let h1=0,h2=0;const gap=16;items.forEach((x,i)=>{const h=x.getBoundingClientRect().height+gap;if(i===0||h1<=h2){c1.appendChild(x);h1+=h}else{c2.appendChild(x);h2+=h}})}
+let tBalT;addEventListener("resize",()=>{clearTimeout(tBalT);tBalT=setTimeout(()=>{if(state.tab==="today")tBalance()},120)});
+function vToday(){const el=$("#v-today");const c=curChar();loadFP();const M=tMarket();
+ el.innerHTML=`${tHero(c,M)}
+ ${tBoard(M)}
+ ${c?`${finderHtml(true)}<div class="t-two t-bal eq"><div class="t-stack t-c1">${goalHtml()}${tRaidWeek(c,M)}${cdHtml()}<section class="card t-qlc">${quickLinks(c)}</section></div><div class="t-stack t-c2"></div></div>`
+  :`<div class="t-two t-bal"><div class="t-stack t-c1">${tFarms()}${tRaidWeek(c,M)}${cdHtml()}</div><div class="t-stack t-c2"></div></div>`}
+ ${tExplore()}`;tBalance()}
 
 /* ---------- Routing, sharing and wiring ---------- */
 function growRoute(h){h=decodeURIComponent(h||"");if(h==="watch")h="prices";if(h==="gear")h="profit";const [t,a,b]=h.split("/");if(!VIEWS[t])return;state.tab=t;
@@ -261,23 +355,28 @@ function growRoute(h){h=decodeURIComponent(h||"");if(h==="watch")h="prices";if(h
  if((t==="cons"||t==="ench")&&a&&CCLS.some(c=>c[0]===a))state[t==="cons"?"ccls":"ecls"]=a}
 function curHash(){const t=state.tab;
  if(t==="classes"&&state.cls&&state.cls!=="all")return "classes/"+state.cls+(state.cspec&&state.cspec!=="all"?"/"+slug(state.cspec):"");
- if(t==="bis"&&state.bcls){const k=store.get("bspec:"+state.bcls,"");return "bis/"+state.bcls+(k?"/"+k.split("/")[1]:"")}
+ if(t==="bis")return bisH(state.bcls||store.get("bcls",state.ccls||"warrior"));
  if(t==="prof")return "prof/"+state.prof;if(t==="raids")return "raids/"+(state.raid||"bd");
  if(t==="profit"){const c=paCfg();return "profit/"+c.prof+"/"+c.from+"-"+c.to}
  if(t==="cons")return "cons/"+state.ccls;if(t==="ench")return "ench/"+state.ecls;return t}
 function growAfter(){const id=G.scrollTo;if(!id)return;const x=document.getElementById(id);if(!x)return;G.scrollTo=null;setTimeout(()=>{x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")},30)}
-function doShare(btn){const url=baseUrl()+"#"+btn.dataset.share,t=btn.dataset.stitle;
+function doShare(btn){const url=rUrl(btn.dataset.share),t=btn.dataset.stitle;
  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:t+" · Forever Stacks",url}).catch(()=>{})}else copyText(t+" · Forever Stacks\n"+url,btn)}
-function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.claude.use("downloads").then(x=>{G.dl=x}).catch(()=>{})}catch(_){}G.sess=store.get("gsess",1);G.opt=store.get("gopt",G.opt);G.rlvl=store.get("rlvl",1);renderChip();
- $("#charChip").onclick=()=>openChar(false);$("#charQuick").onclick=e=>{const t=e.target.closest("button");if(!t)return;if(t.dataset.gswitch)switchChar(t.dataset.gswitch);else if("gnew" in t.dataset)openChar(true)};
- document.addEventListener("click",e=>{const t=e.target.closest("button,[data-flip]");if(!t)return;const d=t.dataset;
+function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.claude.use("downloads").then(x=>{G.dl=x}).catch(()=>{})}catch(_){}G.sess=store.get("gsess",1);G.opt=store.get("gopt",G.opt);G.rlvl=store.get("rlvl",1);G.tbr=store.get("tbr","60");{const c=curChar();if(c){state.fac=c.fac;state.rule=c.rule;state.reg=c.reg;["fac","rule","reg"].forEach(k=>store.set(k,state[k]))}}renderChip();
+ document.addEventListener("click",e=>{const t=e.target.closest("button,a[data-nav],[data-flip]");if(!t)return;const d=t.dataset;
+  if(d.tab&&!t.closest("#tabs")){setTimeout(()=>{const n=$("#tabs");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:"start"})},0)}
   if(d.share){doShare(t);return}
   if(d.dcopy){copyText(G.dc[d.dcopy]||"",t);return}
   if("gchar" in d){openChar(false);return}
+  if(d.gswitch){switchChar(d.gswitch);return}
+  if("gnew" in d){openChar(true);return}
+  if("gall" in d){openAll();return}
+  if(d.gstart){state.cls=d.gstart;openChar(false);return}
   if(d.gsess){G.sess=+d.gsess;store.set("gsess",G.sess);VIEWS[state.tab]();return}
   if(d.goatlas){state.tab="atlas";state.atype="all";G.scrollTo="finder";render();return}
   if(d.gprofgo){state.prof=d.gprofgo;store.set("prof",state.prof);render();syncHash();return}
-  if(d.graid){state.raid=d.graid;vRaids();syncHash();return}
+  if(d.tbr){G.tbr=d.tbr;store.set("tbr",G.tbr);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
+  if(d.graid){state.raid=d.graid;if(state.tab!=="raids"){state.tab="raids";render();syncHash();scrollTo(0,0);return}vRaids();syncHash();return}
   if(d.grlvl){G.rlvl=+d.grlvl;store.set("rlvl",G.rlvl);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(d.pst&&state.tab==="raids"){setTimeout(()=>{const y=scrollY;vRaids();scrollTo(0,y)},0);return}
   if(d.gotobis){state.tab="bis";state.bph=d.gotobis;render();syncHash();scrollTo(0,0);return}
@@ -291,8 +390,8 @@ function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.cla
   if(t.id==="gGold"){const v=parseGold(t.value);goalSet(g=>{g.gold=v;g.at=Date.now()});const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gAmt"){const v=parseGold(t.value);goalSet(g=>g.amt=v);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y);return}
   if(t.id==="gHon"){goalSet(g=>g.hon=t.checked);const y=scrollY;VIEWS[state.tab]();scrollTo(0,y)}});
- document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="gcLvlN"){e.preventDefault();e.target.blur();return}if(e.key==="Escape"){const b=$("#charbox");if(b&&!b.hidden)closeChar()}
+ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="gcLvlN"){e.preventDefault();e.target.blur();return}if(e.key==="Escape"){const a=$("#gallchars");if(a&&!a.hidden){closeAll();return}const b=$("#charbox");if(b&&!b.hidden)closeChar()}
   if(e.key==="Enter"&&(e.target.id==="gGold"||e.target.id==="gAmt"))e.target.blur()});
  document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("g-more"))G.more=e.target.open},true);
  setInterval(()=>{document.querySelectorAll("[data-until]").forEach(s=>{const ms=+s.dataset.until-Date.now();s.textContent=dur(ms,!!s.dataset.short)})},30000)}
-function syncHash(){try{const h=curHash();if(location.hash.slice(1)!==h)history.replaceState(null,"","#"+h)}catch(_){}}
+function syncHash(){navSync()}

@@ -1,35 +1,38 @@
 <header class="top">
  <div class="wrap">
   <div class="toprow">
-   <div class="brand"><div class="btxt"><div class="fhcrest"><img class="femb ally" src="emb-alliance.webp" alt="Alliance emblem" width="235" height="300" decoding="async"><h1 class="title"><img class="wordmark" src="wordmark.webp" alt="Forever Stacks" width="1200" height="235" fetchpriority="high"></h1><img class="femb horde" src="emb-horde.webp" alt="Horde emblem" width="235" height="300" decoding="async"></div><p class="tag"><span><b>Live auction house prices, flips, and gold guides for WoW Forever,</b> <b>for every ruleset, faction, class, and spec.</b></span></p></div></div>
-   <div class="controls">
-    <div class="market">
-     <div><label for="selRule">Ruleset</label><select id="selRule"><option value="normal">Normal (PvE)</option><option value="pvp">PvP</option><option value="rp">Roleplay</option><option value="rppvp">Roleplay PvP</option></select></div>
-     <div><label for="selRegion">Region</label><select id="selRegion"><option value="us">Americas</option><option value="eu">Europe</option></select></div>
-     <div><label>Faction</label><div class="seg" id="segFaction"><button type="button" data-f="alliance" aria-pressed="true">Alliance</button><button type="button" data-f="horde" aria-pressed="false">Horde</button></div></div>
-    </div>
-    <div class="scan" id="scanLine">Loading prices…</div>
-    <div class="refresh"><span id="freshLine">Checking when prices were last refreshed…</span> <button type="button" class="rbtn" id="refreshBtn">Refresh prices now</button></div>
-    <div class="scan" id="refreshMsg" role="status"></div>
-   </div>
+   <div class="brand"><div class="btxt"><div class="fhcrest"><img class="femb ally" src="emb-alliance.webp" alt="Alliance emblem" width="235" height="300" decoding="async"><h1 class="title"><span class="sr" id="pageH"></span><img class="wordmark" src="wordmark.webp" alt="Forever Stacks" width="1200" height="235" fetchpriority="high"></h1><img class="femb horde" src="emb-horde.webp" alt="Horde emblem" width="235" height="300" decoding="async"></div><p class="tag"><span><b>Live auction house prices, flips, and gold guides for WoW Forever,</b> <b>for every ruleset, faction, class, and spec.</b></span></p></div></div>
   </div>
   <nav class="tabs" role="tablist" id="tabs">
-   <button role="tab" data-tab="today" aria-selected="true">Today</button>
-   <button role="tab" data-tab="flip" aria-selected="false">Flips</button>
-   <button role="tab" data-tab="prices" aria-selected="false">Tracked items</button>
-   <button role="tab" data-tab="cons" aria-selected="false">Consumables</button>
-   <button role="tab" data-tab="ench" aria-selected="false">Enchants</button>
-   <button role="tab" data-tab="bis" aria-selected="false">BIS Lists</button>
-   <button role="tab" data-tab="raids" aria-selected="false">Raids</button>
-   <button role="tab" data-tab="profit" aria-selected="false">Profit Assistant</button>
-   <button role="tab" data-tab="classes" aria-selected="false">Class gold guides</button>
-   <button role="tab" data-tab="prof" aria-selected="false">Professions</button>
-   <button role="tab" data-tab="atlas" aria-selected="false">Farm atlas</button>
-   <button role="tab" data-tab="passive" aria-selected="false">Spending guide</button>
+   <a role="tab" data-nav data-tab="today" href="/" aria-selected="true">Today</a>
+   <a role="tab" data-nav data-tab="flip" href="/flips/" aria-selected="false">Flips</a>
+   <a role="tab" data-nav data-tab="prices" href="/tracked-items/" aria-selected="false">Tracked items</a>
+   <a role="tab" data-nav data-tab="cons" href="/consumables/paladin/" aria-selected="false">Consumables</a>
+   <a role="tab" data-nav data-tab="ench" href="/enchants/paladin/" aria-selected="false">Enchants</a>
+   <a role="tab" data-nav data-tab="bis" href="/bis/paladin/holy/" aria-selected="false">BIS Lists</a>
+   <a role="tab" data-nav data-tab="raids" href="/raids/barrow-deeps/" aria-selected="false">Raids</a>
+   <a role="tab" data-nav data-tab="profit" href="/profit-assistant/alchemy/" aria-selected="false">Profit Assistant</a>
+   <a role="tab" data-nav data-tab="classes" href="/classes/" aria-selected="false">Class gold guides</a>
+   <a role="tab" data-nav data-tab="prof" href="/professions/mining/" aria-selected="false">Professions</a>
+   <a role="tab" data-nav data-tab="atlas" href="/farm-atlas/" aria-selected="false">Farm atlas</a>
+   <a role="tab" data-nav data-tab="passive" href="/spending-guide/" aria-selected="false">Spending guide</a>
   </nav>
  </div>
 </header>
 <main class="wrap">
+ <div class="controls">
+    <div class="market">
+     <div><label for="selRule">Ruleset</label><select id="selRule"><option value="normal">Normal (PvE)</option><option value="pvp">PvP</option><option value="rp">Roleplay</option><option value="rppvp">Roleplay PvP</option></select></div>
+     <div><label for="selRegion">Region</label><select id="selRegion"><option value="us">Americas</option><option value="eu">Europe</option></select></div>
+     <div><label>Faction</label><div class="seg" id="segFaction"><button type="button" data-f="alliance" aria-pressed="true">Alliance</button><button type="button" data-f="horde" aria-pressed="false">Horde</button></div></div>
+     <div class="mchar"><label for="barChar">Character</label><button type="button" id="barChar" class="g-barc" data-gall></button></div>
+    </div>
+    <div class="cstat">
+    <div class="scan" id="scanLine">Loading prices…</div>
+    <div class="refresh"><span id="freshLine">Checking when prices were last refreshed…</span> <button type="button" class="rbtn" id="refreshBtn">Refresh prices now</button></div>
+    <div class="scan" id="refreshMsg" role="status"></div>
+    </div>
+  </div>
  <section id="v-today" class="view"></section>
  <section id="v-raids" class="view" hidden></section>
  <section id="v-flip" class="view" hidden><div class="loading">Loading the flip list…</div></section>
