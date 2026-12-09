@@ -2,11 +2,11 @@
    Same gold as "Explore the tools" on Today, with a metallic sheen. Loaded last so it wins. */
 .chero{position:relative;text-align:center;max-width:860px;margin:10px auto 22px;padding:6px 12px 0;isolation:isolate}
 .chero::before{content:"";position:absolute;z-index:-1;left:50%;top:-8px;width:min(720px,100%);height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(245,197,66,.13),rgba(245,197,66,.04) 60%,transparent);pointer-events:none}
-.chero h2{display:block;margin:0 auto;max-width:34ch;font:700 clamp(23px,2.5vw,31px)/1.22 Cinzel,Georgia,serif;letter-spacing:.015em;text-wrap:balance;overflow-wrap:anywhere;
- color:var(--gold);background:linear-gradient(180deg,#fff3c4 0%,#f8d76a 38%,#f5c542 58%,#d9a032 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
- filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 12px rgba(245,197,66,.28))}
-.chero h2::after{content:"";display:block;width:min(260px,62%);height:12px;margin:10px auto 0;-webkit-text-fill-color:initial;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 12'%3E%3Cdefs%3E%3ClinearGradient id='l' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f0c65a' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f0c65a'/%3E%3C/linearGradient%3E%3ClinearGradient id='r' x1='1' x2='0'%3E%3Cstop offset='0' stop-color='%23f0c65a' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f0c65a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0' y='5.25' width='114' height='1.5' fill='url(%23l)'/%3E%3Crect x='146' y='5.25' width='114' height='1.5' fill='url(%23r)'/%3E%3Cpath d='M130 0.5 L135.5 6 L130 11.5 L124.5 6Z' fill='%23f5c542'/%3E%3Cpath d='M119 6 L121.5 3.5 L124 6 L121.5 8.5Z M136 6 L138.5 3.5 L141 6 L138.5 8.5Z' fill='%23c9a24a'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.chero h2{display:block;margin:0 auto;max-width:34ch;font:800 clamp(25px,2.8vw,35px)/1.2 Cinzel,Georgia,serif;letter-spacing:.025em;text-wrap:balance;overflow-wrap:anywhere;
+ color:#f5c542;background:linear-gradient(180deg,#fff4c2 0%,#ffdc72 26%,#f6bd45 46%,#b8700f 52%,#d9912a 70%,#f7c650 90%,#ffe08a 100%) 0 0/100% 1.2em repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 -1px 0 #3a1e02) drop-shadow(1px 0 0 #3a1e02) drop-shadow(-1px 0 0 #3a1e02) drop-shadow(0 1px 0 #3a1e02) drop-shadow(0 2px 0 #1c0e00) drop-shadow(0 4px 8px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(245,180,60,.22))}
+.chero h2::after{content:"";display:block;width:min(440px,86%);height:20px;margin:8px auto 0;-webkit-text-fill-color:initial;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 20'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff0b0'/%3E%3Cstop offset='.45' stop-color='%23f7c95a'/%3E%3Cstop offset='.55' stop-color='%23c8841c'/%3E%3Cstop offset='1' stop-color='%23f0b543'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.08' stop-color='%23fff'/%3E%3Cstop offset='.92' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='420' height='20' fill='url%28%23f%29'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url%28%23m%29' stroke='%233a1e02' stroke-width='1.2' stroke-linejoin='round' fill='url%28%23g%29'%3E%3Cpath d='M2 6.5 L190 4.5 L210 1.5 L230 4.5 L418 6.5 L230 8.8 L210 18.5 L190 8.8 Z'/%3E%3C/g%3E%3Cpath d='M196 5.6 L210 3.2 L224 5.6' fill='none' stroke='%23fff6d0' stroke-width='.9' opacity='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .chero .chsub,.chero p.chsub{margin:12px auto 0;max-width:62ch;color:#d6cfbd;font-size:16px;line-height:1.62;text-wrap:pretty}
 /* In-section heroes (e.g. Consumables "Raids opening Dec 9") */
 .chero.sec{margin-top:34px}
@@ -20,8 +20,8 @@
 @media(max-width:640px){
  .chero{margin:6px auto 16px;padding:2px 4px 0}
  .chero::before{height:96px}
- .chero h2{font-size:clamp(20px,5.6vw,24px);max-width:none}
- .chero h2::after{margin-top:8px;width:min(200px,60%);height:10px}
+ .chero h2{font-size:clamp(21px,6vw,26px);max-width:none;letter-spacing:.015em}
+ .chero h2::after{margin-top:6px;width:min(300px,88%);height:15px}
  .chero .chsub,.chero p.chsub{font-size:14.5px;line-height:1.55;margin-top:10px}
  .chero.sec{margin-top:26px}
 }
