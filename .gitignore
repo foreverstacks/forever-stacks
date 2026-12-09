@@ -2,3 +2,7 @@ app/dist/
 public/
 node_modules/
 prev-assets/
+app/site/item/
+app/site/items/
+app/site/item-ids.json
+app/site/ip.json

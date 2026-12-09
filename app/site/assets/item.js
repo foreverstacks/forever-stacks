@@ -1,0 +1,48 @@
+// Item price pages and the /items/ hub: loads /ip.json (rewritten every hour) and shows prices for the player's
+// own auction house. The same money(), num() and chart() also run at build time (app/mkitems.js) so pages work without JS.
+(function(){
+const DAY0=Date.UTC(2026,10,1);
+const money=c=>{c=Math.round(c||0);if(c<=0)return"–";const g=Math.floor(c/1e4),s=Math.floor(c%1e4/100),k=c%100;return g?`${g.toLocaleString("en-US")}g${g<100&&s?" "+s+"s":""}`:s?`${s}s${k?" "+k+"c":""}`:`${k}c`};
+const num=n=>n>=100?Math.round(n).toLocaleString("en-US"):n>=10?String(Math.round(n)):n>0?(+n).toFixed(1).replace(/\.0$/,""):"0";
+const dlabel=d=>new Date(DAY0+d*864e5).toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+// x: daily medians in copper (0 = no data), ending on day `end`
+function chart(x,end){const pts=x?x.map((v,i)=>[i,v]).filter(p=>p[1]>0):[];
+ if(pts.length<2)return`<p class="note">Not enough price history on this auction house yet.</p>`;
+ const W=600,H=100,lo0=Math.min(...pts.map(p=>p[1])),hi0=Math.max(...pts.map(p=>p[1])),pad=(hi0-lo0||hi0*.1||1)*.12,lo=lo0-pad,hi=hi0+pad,sp=hi-lo,n=x.length-1||1;
+ const X=i=>i/n*W,Y=v=>(1-(v-lo)/sp)*H;
+ const d=pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("");
+ const last=pts[pts.length-1],first=pts[0],ch=(last[1]-first[1])/first[1]*100;
+ const days=x.map((v,i)=>`<span title="${v>0?money(v):"No sales data"}">${dlabel(end-x.length+1+i).replace(/^[A-Z][a-z]+ /,i===0||dlabel(end-x.length+1+i).endsWith(" 1")?"$&":"")}</span>`).join("");
+ return`<div class="ichh"><span>Last ${x.length} days</span><b class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(Math.abs(ch)<10?1:0)}%</b><span>High ${money(hi0)} · Low ${money(lo0)}</span></div><div class="ichbox"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="ich" role="img" aria-label="Daily median price over the last ${x.length} days, from ${money(first[1])} to ${money(last[1])}">
+<defs><linearGradient id="ichg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5c542" stop-opacity=".3"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/></linearGradient></defs>
+<path d="${d}L${X(last[0]).toFixed(1)} ${H}L${X(first[0]).toFixed(1)} ${H}Z" fill="url(#ichg)"/><path d="${d}" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div><div class="ichd">${days}</div>`}
+const api={money,num,chart};
+if(typeof module!=="undefined"){module.exports=api;return}
+const live=document.querySelector(".ilive");if(!live)return;
+const RUL={normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"},FAC={alliance:"Alliance",horde:"Horde",blackwater:"Blackwater"};
+const get=k=>{try{const v=localStorage.getItem("fgl:"+k);return v==null?null:JSON.parse(v)}catch(e){return null}};
+const set=(k,v)=>{try{localStorage.setItem("fgl:"+k,JSON.stringify(v))}catch(e){}};
+const sel={r:RUL[get("rule")]?get("rule"):"normal",f:get("ipbw")?"blackwater":get("fac")==="horde"?"horde":"alliance",g:get("reg")==="eu"?"eu":"us"};
+const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)];
+let IP=null;
+function cell(el,r){if(el)el.textContent=r}
+function draw(){if(!IP)return;const h=`${sel.r}-${sel.f}-${sel.g}`,hi=IP.houses.indexOf(h);
+ const name=`${RUL[sel.r]} ${FAC[sel.f]} ${sel.g.toUpperCase()}`;
+ $$(".ihn").forEach(e=>e.textContent=name);
+ const id=live.dataset.id;
+ if(id&&IP.p[id]){const r=IP.p[id][hi];cell($(".fp-m",live),r?money(r[0]):"–");cell($(".fp-l",live),r?money(r[1]):"–");cell($(".fp-s",live),r?num(r[2]):"–");cell($(".fp-u",live),r?num(r[3]):"–");
+  const w=$(".ichw",live);if(w)w.innerHTML=r?chart(IP.d[id]&&IP.d[id][hi],IP.day):`<p class="note">Nobody has this listed on ${name} right now.</p>`;
+  // every-house table
+  const all=IP.p[id].filter(r=>r&&r[0]>0).map(r=>r[0]),lo=Math.min(...all),mx=Math.max(...all);
+  $$("td[data-h]").forEach(td=>{const r=IP.p[id][IP.houses.indexOf(td.dataset.h)];td.className=(r&&r[0]===lo?"lo":r&&r[0]===mx&&mx>lo?"hi":"")+(td.dataset.h===h?" me":"");
+   td.innerHTML=r&&r[0]>0?`<b>${money(r[0])}</b><small>${num(r[2])} sold a day</small>`:`<span class="na">Not listed</span>`})}
+ $$(".irel a[data-id]").forEach(a=>{const r=IP.p[a.dataset.id]&&IP.p[a.dataset.id][hi];cell($(".rp",a),r?money(r[0]):"–")});
+ $$("tr[data-id]").forEach(tr=>{const r=IP.p[tr.dataset.id]&&IP.p[tr.dataset.id][hi];cell($(".c-m",tr),r?money(r[0]):"–");cell($(".c-s",tr),r?num(r[2]):"–");cell($(".c-u",tr),r?num(r[3]):"–")});
+ const u=$(".iupd");if(u&&IP.made){const m=Math.max(0,Math.round((Date.now()/1e3-IP.made)/60));u.textContent=`Prices from Blizzard's auction house data, updated ${m<2?"just now":m<90?m+" minutes ago":Math.round(m/60)+" hours ago"}. The chart shows the daily median.`}}
+const pick=$(".ipick",live);
+if(pick){pick.hidden=false;const R=$(".ip-r",pick),F=$(".ip-f",pick),G=$(".ip-g",pick);R.value=sel.r;F.value=sel.f;G.value=sel.g;
+ pick.addEventListener("change",()=>{sel.r=R.value;sel.f=F.value;sel.g=G.value;set("rule",sel.r);set("reg",sel.g);if(sel.f==="blackwater")set("ipbw",true);else{set("ipbw",false);set("fac",sel.f)}draw()})}
+const find=$(".ifind");
+if(find)find.addEventListener("input",()=>{const q=find.value.trim().toLowerCase();$$("tr[data-id]").forEach(tr=>tr.hidden=q&&!tr.dataset.n.includes(q));$$(".tbl",live).forEach(t=>{const any=$$("tr[data-id]",t).some(tr=>!tr.hidden);t.hidden=!any;const h=t.previousElementSibling;if(h&&h.tagName==="H2")h.hidden=!any})});
+fetch("/ip.json?h="+Math.floor(Date.now()/36e5)).then(r=>r.json()).then(d=>{IP=d;draw()}).catch(()=>{});
+})();
