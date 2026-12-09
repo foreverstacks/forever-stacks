@@ -13,9 +13,6 @@ on:
         description: Publish the new prices to foreverstacks.com
         type: boolean
         default: true
-  push:
-    branches: ['claude/project-thread-i06asq']   # test runs of this branch; they never publish
-    paths: ['collector/**', '.github/workflows/prices.yml']
 permissions:
   contents: write
 concurrency:
@@ -48,13 +45,10 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: |
           set +e
-          python3 collector/forever_prices.py --out out --state collector/state ${{ github.event_name == 'push' && '--force' || '' }}
+          python3 collector/forever_prices.py --out out --state collector/state
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ "$code" = 0 ] || [ "$code" = 3 ]   # 3 = Blizzard has no new snapshot yet: nothing to do
-      - name: TEMP compare with last night's prices
-        if: steps.collect.outputs.code == '0'
-        run: python3 collector/tmpcheck/check.py out
       - name: Save the auction snapshots for next hour
         if: steps.collect.outputs.code == '0'
         uses: actions/cache/save@v4
@@ -69,7 +63,7 @@ jobs:
           path: out
           retention-days: 3
       - name: Publish to the live branch
-        if: steps.collect.outputs.code == '0' && github.event_name != 'push' && (github.event_name == 'schedule' || inputs.publish)
+        if: steps.collect.outputs.code == '0' && (github.event_name == 'schedule' || inputs.publish)
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
