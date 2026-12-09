@@ -7,6 +7,7 @@ name: Update prices
 on:
   schedule:
     - cron: '28 * * * *'   # Blizzard posts new snapshots about :17 (US) and :19 (EU)
+    - cron: '52 * * * *'   # backup: GitHub sometimes delays or drops scheduled runs; a run with no new snapshot exits early
   workflow_dispatch:
     inputs:
       publish:
