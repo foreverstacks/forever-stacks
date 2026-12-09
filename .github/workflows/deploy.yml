@@ -26,7 +26,7 @@ jobs:
       - name: Keep the newest prices (the hourly price job writes them straight to the live branch)
         run: |
           mkdir -p live-prices
-          for f in data.json history.json meta.json flips.json fp.json status.json fl; do
+          for f in data.json history.json meta.json flips.json fp.json status.json fl pa; do
             git archive FETCH_HEAD "$f" 2>/dev/null | tar -x -C live-prices || true
           done
           if [ -f live-prices/meta.json ] && python3 -c "import json,sys;r=lambda p:json.load(open(p)).get('refreshed','');sys.exit(0 if r('live-prices/meta.json')>r('data/meta.json') else 1)"; then

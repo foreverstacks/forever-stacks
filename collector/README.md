@@ -6,7 +6,9 @@ the new price files straight to the `live` branch, which Hostinger deploys. No s
 - Source: Blizzard's WoW Forever auction house API (`/data/wow/ruleset/2/auctions/{house}` and `/commodities`,
   namespace `dynamic-forever-us|eu`). Key: repository secrets `BLIZZARD_CLIENT_ID` / `BLIZZARD_CLIENT_SECRET`. Never commit it.
 - Houses (checked Dec 9 2026): PvP 110/113/116, Normal 111/114/117, RP 119/120/121, RP-PvP 123/124/125 (Alliance/Horde/Blackwater). Hardcore 112/115/118 is empty.
-- Writes: `data.json`, `history.json`, `meta.json`, `flips.json`, `fp.json`, `fl/<house>.json`, `status.json`.
+- Writes: `data.json`, `history.json`, `meta.json`, `flips.json`, `fp.json`, `fl/<house>.json`, `pa/<house>.json`, `status.json`.
+- Which items get prices is read from the app itself (cons.js CID, track.js, ench.js EMAT, proj.js loot, pa-data.json), plus `ids.json`.
+  `fl/<house>.json` "c" holds every one of them, so consumables, enchants, tracked items, farm projections and the Profit Assistant all use the hourly prices.
 - Market price = average of the cheapest 15% of listed units. Sales a day = auctions that vanish between hourly snapshots
   (less 15% for cancels; SHORT counts as expired, MEDIUM half). Until 24 h of own counts exist, the last published figures are blended in.
 - The last snapshot of every house and the 7-day sales counts live in the Actions cache (`collector/state`), not git.

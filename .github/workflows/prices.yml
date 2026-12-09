@@ -1,6 +1,6 @@
 # Hourly prices: reads every WoW Forever auction house from Blizzard's API (collector/forever_prices.py)
 # and writes the new price files straight onto the `live` branch, which Hostinger deploys to foreverstacks.com.
-# No rebuild is needed: the app loads data.json, history.json, meta.json, flips.json, fp.json and fl/*.json at runtime.
+# No rebuild is needed: the app loads data.json, history.json, meta.json, flips.json, fp.json, fl/*.json and pa/*.json at runtime.
 # Blizzard key: repository secrets BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
 # The last snapshot of every house (needed to count sales) is kept in the Actions cache, not in git.
 name: Update prices
@@ -78,6 +78,7 @@ jobs:
             rm -rf ../live; git worktree prune; git fetch --depth=1 origin live && git worktree add -f --detach ../live FETCH_HEAD
             cp out/data.json out/history.json out/meta.json out/flips.json out/fp.json out/status.json ../live/
             mkdir -p ../live/fl && cp out/fl/*.json ../live/fl/
+            mkdir -p ../live/pa && cp out/pa/*.json ../live/pa/
             cd ../live
             git add -A
             if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi

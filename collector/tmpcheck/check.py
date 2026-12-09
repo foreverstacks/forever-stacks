@@ -12,3 +12,10 @@ for f in sorted(glob.glob(os.path.join(here, '*-*-us.json'))):
 for i in sorted(common)[:5]: print('  row', a[i], b[i], n['names'].get(str(i)))
 d = json.load(open(os.path.join(out, 'data.json'))); print(json.dumps(list(d['items'].items())[:2])[:1200])
 print(open(os.path.join(out, 'status.json')).read()[:600])
+for k in ('normal-alliance-us', 'rp-horde-eu'):
+    p = json.load(open(os.path.join(out, 'pa', k + '.json'))); f = json.load(open(os.path.join(out, 'fl', k + '.json')))
+    print(k, 'pa p', len(p['p']), 'r', len(p['r']), 'fl c', len(f['c']), 'hist', len(f['hist']), 'size', os.path.getsize(os.path.join(out, 'fl', k + '.json')))
+fpj = json.load(open(os.path.join(out, 'fp.json'))); print('fp items', {k: len(v) for k, v in list(fpj['h'].items())[:3]})
+old = json.load(open(os.path.join(os.path.dirname(here), '..', 'app', 'pa', 'normal-alliance-us.json')))
+new = json.load(open(os.path.join(out, 'pa', 'normal-alliance-us.json'))); cm = set(old['p']) & set(new['p'])
+print('pa vs Dec 6 file: common', len(cm), 'median price ratio %.2f' % st.median(new['p'][i][0] / old['p'][i][0] for i in cm if old['p'][i][0]))

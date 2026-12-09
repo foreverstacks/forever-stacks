@@ -39,6 +39,27 @@ FK = {'A': 'alliance', 'H': 'horde', 'N': 'blackwater'}
 LBL_RULE = {'normal': 'Normal', 'pvp': 'PvP', 'rp': 'RP', 'rppvp': 'RP-PvP'}
 LBL_FAC = {'A': 'Alliance', 'H': 'Horde', 'N': 'Blackwater'}
 IDS = json.load(open(os.path.join(HERE, 'ids.json')))
+APP = os.path.join(HERE, '..', 'app')
+
+def app_ids():
+    """Every item the app shows a price for, read from the app's own source so new items get prices without editing ids.json:
+    consumables (cons.js CID), tracked items (track.js), enchanting mats (ench.js EMAT), farm loot (proj.js) and every
+    Profit Assistant reagent and craft (pa-data.json). ids.json stays as a floor."""
+    import re
+    def src(f):
+        try: return open(os.path.join(APP, f), encoding='utf-8').read()
+        except Exception: return ''
+    def block(t, start):
+        i = t.find(start); return t[i:].split('};')[0] if i >= 0 else ''
+    cons, trk, ench, proj = src('cons.js'), src('track.js'), src('ench.js'), src('proj.js')
+    cid = {int(x) for x in re.findall(r'":\s*(\d{3,6})', block(cons, 'const CID='))}
+    track = {int(x) for x in re.findall(r'\{id:(\d+)', trk)}
+    emat = {int(x) for x in re.findall(r'(\d{4,6}):"', block(ench, 'const EMAT='))}
+    farm = {int(x) for x in re.findall(r'"(\d+)":"', block(proj, 'const PJN='))} | {int(x) for x in re.findall(r'\[(\d+),[\d.]+,\d+\]', proj)}
+    try: pa = {int(x) for x in json.load(open(os.path.join(APP, 'pa-data.json')))['items']}
+    except Exception: pa = set()
+    return {'cid': set(IDS['cid']) | cid | emat, 'track': set(IDS['track']) | track, 'fp': set(IDS['fp']) | farm,
+            'pa': pa, 'gid': set(IDS['gid'])}
 
 def log(*a): print(*a, flush=True)
 
@@ -248,7 +269,8 @@ def names_for(tok, ids):
 def build(tok, H, hours):
     at = NOW.strftime('%Y-%m-%dT%H:%M:%SZ'); made = NOWS
     BASE = dt.date(2026, 11, 1); day = (NOW.date() - BASE).days
-    CID, GID = IDS['cid'], IDS['gid']
+    A = app_ids(); CID, GID = A['cid'], A['gid']
+    PRICED = A['cid'] | A['track'] | A['fp'] | A['pa']   # every item any tab shows a price for
     TOP, MIN_G, CAP = 150, 0.5, 2000
     houses = {}
     seen = set()
@@ -278,7 +300,7 @@ def build(tok, H, hours):
             a = alt.get(i) if alt else None
             seen.add(i)
             out_rows.append([i, M, L, S, U, round(med), a[0] if a else None, a[2] if a else None])
-        c = {str(i): [d[i][0], d[i][1], d[i][2], d[i][3]] for i in CID if i in d}
+        c = {str(i): [d[i][0], d[i][1], d[i][2], d[i][3]] for i in sorted(PRICED) if i in d}
         gg = {str(i): [d[i][0], d[i][1], d[i][2], d[i][3]] for i in GID if i in d}
         houses[key] = (out_rows, c, gg)
 
@@ -288,7 +310,7 @@ def build(tok, H, hours):
     for key, (rows, c, gg) in houses.items():
         old = jload(os.path.join(OUT, 'fl', key + '.json'), {}).get('hist', {})
         Hh = {}; done = set()
-        for iid, mv in [(str(r[0]), r[1]) for r in rows] + [(i, v[0]) for i, v in c.items()]:
+        for iid, mv in [(str(r[0]), r[1]) for r in rows] + [(i, v[0]) for i, v in c.items() if int(i) in CID]:
             if iid in done: continue
             done.add(iid); pts = {}
             if iid in old:
@@ -305,13 +327,27 @@ def build(tok, H, hours):
     jsave(os.path.join(OUT, 'flips.json'), idx)
 
     # fp.json: market price per item on every house, for projected gold an hour
-    fp = {'at': {'us': at, 'eu': at}, 'h': {hk: {str(i): d[i][0] for i in IDS['fp'] if i in d} for hk, d in H.items()}}
+    fp = {'at': {'us': at, 'eu': at}, 'made': made, 'h': {hk: {str(i): d[i][0] for i in sorted(A['fp']) if i in d} for hk, d in H.items()}}
     jsave(os.path.join(OUT, 'fp.json'), fp)
+
+    # pa/<house>.json: Profit Assistant prices for every reagent and craft: p = [market, sold a day, listed] on the house,
+    # r = middle market price across the region's houses (used where the house has none listed).
+    os.makedirs(os.path.join(OUT, 'pa'), exist_ok=True)
+    for region in REGIONS:
+        R = {hk: d for hk, d in H.items() if hk.startswith(region + '|')}
+        reg = {}
+        for i in A['pa']:
+            v = [d[i][0] for d in R.values() if i in d]
+            if v: reg[str(i)] = round(st.median(v))
+        for hk, d in R.items():
+            _, rule, side = hk.split('|')
+            jsave(os.path.join(OUT, 'pa', f'{HK[rule]}-{FK[side]}-{region}.json'),
+                  {'at': at, 'made': made, 'own': 1, 'p': {str(i): [d[i][0], d[i][2], d[i][3]] for i in sorted(A['pa']) if i in d}, 'r': reg})
 
     # data.json / history.json: tracked items + biggest sellers, in update.py's report format
     rep = []
     tn = jload(os.path.join(HERE, 'names-seed.json'), {})
-    for i in IDS['track']:
+    for i in sorted(A['track']):
         parts = [f'ITEM {i} | {tn.get(str(i), nm.get(str(i), ""))}']
         for region in REGIONS:
             ps = [d[i] for hk, d in H.items() if hk.startswith(region + '|') and i in d]
