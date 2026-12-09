@@ -48,7 +48,7 @@ jobs:
           BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
         run: |
           set +e
-          python3 collector/forever_prices.py --out out --state collector/state
+          python3 collector/forever_prices.py --out out --state collector/state ${{ github.event_name == 'push' && '--force' || '' }}
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ "$code" = 0 ] || [ "$code" = 3 ]   # 3 = Blizzard has no new snapshot yet: nothing to do
