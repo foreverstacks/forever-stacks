@@ -95,7 +95,7 @@ const paStamp=at=>{if(!at)return"";try{return new Date(at).toLocaleString(undefi
 
 function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk();
  if(PAX.err&&!PAX.d){el.innerHTML=`<div class="empty">${esc(PAX.err)}</div>`;return}
- if(!PAX.d){el.innerHTML=`<div class="pa-hero"><h2>Profit Assistant</h2><p class="chsub">Loading every WoW Forever recipe…</p></div>`;return}
+ if(!PAX.d){el.innerHTML=`<div class="chero pa-hero"><h2>Profit Assistant</h2><p class="chsub">Loading every WoW Forever recipe…</p></div>`;return}
  const H=paHouse(k);if(!PAX.d.profs[cfg.prof])cfg.prof="alchemy";
  const c=typeof curChar==="function"?curChar():null;
  const P=PAX.d.profs[cfg.prof];cfg.from=Math.max(1,Math.min(299,cfg.from|0||1));cfg.to=Math.max(cfg.from+1,Math.min(300,cfg.to|0||300));
@@ -118,8 +118,8 @@ function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk
    <label>Bartering ${sel("paBart",cfg.bart,[0,1,2].map(x=>[x,x?`Rank ${x} (vendor prices −${x*5}%)`:"None"]))}</label>
    ${cfg.prof==="cooking"?`<label>Master Chef ${sel("paChef",cfg.chef,[0,1,2,3,4,5].map(x=>[x,x?`Rank ${x} (${x*10}% chance of an extra dish)`:"None"]))}</label>`:""}</div></details>
  </section>`;
- const head=`<div class="pa-hero"><div class="pa-h1"><span class="pa-badge">${pico(cfg.prof,"xl")}</span><div><h2>Profit Assistant</h2><p class="chsub">Pick a profession and a skill range. The assistant prices every WoW Forever recipe on your auction house and builds the cheapest way to level, with what to sell and what to vendor, then shows the crafts that make the most gold once you get there.</p>
-  <p class="pa-for">${c?`Planning for <b>${esc(c.name||"your character")}</b> · `:""}<span class="fac ${state.fac}">${esc(hname(k))}</span> auction house <span class="pa-mut">(change it at the top of the page)</span></p></div></div></div>`;
+ const head=`<div class="chero pa-hero"><span class="pa-badge">${pico(cfg.prof,"xl")}</span><div><h2>Profit Assistant</h2><p class="chsub">Pick a profession and a skill range. The assistant prices every WoW Forever recipe on your auction house and builds the cheapest way to level, with what to sell and what to vendor, then shows the crafts that make the most gold once you get there.</p>
+  <p class="pa-for">${c?`Planning for <b>${esc(c.name||"your character")}</b> · `:""}<span class="fac ${state.fac}">${esc(hname(k))}</span> auction house <span class="pa-mut">(change it at the top of the page)</span></p></div></div>`;
  if(!H){el.innerHTML=head+setup+`<div class="loading">Loading ${esc(hname(k))} prices…</div>`;return}
  const sig=JSON.stringify([cfg,k,H.at,FL&&FL.made]);let R=PAX.C&&PAX.C.sig===sig?PAX.C.R:null;if(!R){R={plan:cfg.prof==="mining"?null:paPlan(cfg),best:paBest(cfg,cfg.to)};PAX.C={sig,R}}
  const {plan,best}=R;
