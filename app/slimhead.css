@@ -42,3 +42,14 @@ body.slim header.top nav.tabs button img.ticon{width:20px!important;height:20px!
 /* Jumps (farm links, spec buttons, the chip) land below the sticky bar */
 body.slim [id]{scroll-margin-top:160px}
 @media(max-width:1080px){body.slim [id]{scroll-margin-top:132px}}
+/* Today: a shorter big header, and the slim bar slides in once it scrolls away (hdr.js) */
+body:not(.slim) header.top .fhcrest{padding-top:clamp(36px,4.4vw,58px)!important}
+body:not(.slim) header.top .femb{width:clamp(36px,7vw,88px)!important}
+body:not(.slim) header.top .wordmark{max-width:470px!important}
+body:not(.slim) header.top h1.title .logo{width:clamp(140px,18vw,205px)!important}
+body:not(.slim) header.top p.tag span{font-size:clamp(12px,1.25vw,15.5px)!important}
+body:not(.slim) header.top nav.tabs{margin-top:12px!important}
+@media(max-width:600px){body:not(.slim) header.top .fhcrest{padding-top:46px!important}body:not(.slim) header.top h1.title .logo{width:150px!important}}
+body.tfix header.top{position:fixed!important;left:0;right:0;top:0;animation:tslide .28s ease-out}
+@keyframes tslide{from{transform:translateY(-100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){body.tfix header.top{animation:none}}
