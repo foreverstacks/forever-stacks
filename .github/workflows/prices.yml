@@ -1,0 +1,83 @@
+# Hourly prices: reads every WoW Forever auction house from Blizzard's API (collector/forever_prices.py)
+# and writes the new price files straight onto the `live` branch, which Hostinger deploys to foreverstacks.com.
+# No rebuild is needed: the app loads data.json, history.json, meta.json, flips.json, fp.json, fl/*.json and pa/*.json at runtime.
+# Blizzard key: repository secrets BLIZZARD_CLIENT_ID and BLIZZARD_CLIENT_SECRET.
+# The last snapshot of every house (needed to count sales) is kept in the Actions cache, not in git.
+name: Update prices
+on:
+  schedule:
+    - cron: '28 * * * *'   # Blizzard posts new snapshots about :17 (US) and :19 (EU)
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the new prices to foreverstacks.com
+        type: boolean
+        default: true
+permissions:
+  contents: write
+concurrency:
+  group: prices
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore the last auction snapshots
+        uses: actions/cache/restore@v4
+        with:
+          path: collector/state
+          key: collector-state-${{ github.run_id }}
+          restore-keys: collector-state-
+      - name: Start from the prices on the live site (keeps price history)
+        run: |
+          mkdir -p out
+          git fetch --depth=1 origin live
+          for f in data.json history.json meta.json flips.json fp.json fl; do
+            git archive FETCH_HEAD "$f" 2>/dev/null | tar -x -C out || true
+          done
+          ls out out/fl | head -40
+      - name: Read Blizzard's auction houses
+        id: collect
+        env:
+          BLIZZARD_CLIENT_ID: ${{ secrets.BLIZZARD_CLIENT_ID }}
+          BLIZZARD_CLIENT_SECRET: ${{ secrets.BLIZZARD_CLIENT_SECRET }}
+        run: |
+          set +e
+          python3 collector/forever_prices.py --out out --state collector/state
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 3 ]   # 3 = Blizzard has no new snapshot yet: nothing to do
+      - name: Save the auction snapshots for next hour
+        if: steps.collect.outputs.code == '0'
+        uses: actions/cache/save@v4
+        with:
+          path: collector/state
+          key: collector-state-${{ github.run_id }}
+      - name: Keep a copy of the new price files on this run
+        if: steps.collect.outputs.code == '0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: prices
+          path: out
+          retention-days: 3
+      - name: Publish to the live branch
+        if: steps.collect.outputs.code == '0' && (github.event_name == 'schedule' || inputs.publish)
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          at=$(python3 -c "import json;print(json.load(open('out/meta.json'))['refreshed'])")
+          for i in 1 2 3 4; do
+            rm -rf ../live; git worktree prune; git fetch --depth=1 origin live && git worktree add -f --detach ../live FETCH_HEAD
+            cp out/data.json out/history.json out/meta.json out/flips.json out/fp.json out/status.json ../live/
+            mkdir -p ../live/fl && cp out/fl/*.json ../live/fl/
+            mkdir -p ../live/pa && cp out/pa/*.json ../live/pa/
+            cd ../live
+            git add -A
+            if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+            git commit -q -m "Prices $at"
+            if git push origin HEAD:live; then echo "published prices $at"; exit 0; fi
+            cd "$GITHUB_WORKSPACE"; git worktree remove --force ../live; sleep $((i * 15))
+          done
+          exit 1

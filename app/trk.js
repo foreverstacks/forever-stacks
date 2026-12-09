@@ -117,11 +117,11 @@ function tkList(R){const q=state.q.toLowerCase().trim(),cat=state.tkcat||"all",s
   <label class="tk-sort"><span>Sort by</span><select id="tkSort" aria-label="Sort tracked items">${TKSORT.map(([k,l])=>`<option value="${k}"${k===so?" selected":""}>${l}</option>`).join("")}</select></label></div>
  <div class="chips tk-chips" role="group" aria-label="Category"><button type="button" data-tkcat="all" aria-pressed="${cat==="all"}">All <small>${TRACK.length}</small></button>${stars.length?`<button type="button" data-tkcat="star" aria-pressed="${cat==="star"}">★ Watchlist <small>${stars.length}</small></button>`:""}${cats.map(c=>`<button type="button" data-tkcat="${esc(c)}" aria-pressed="${cat===c}">${esc(tkCatN(c))} <small>${TRACK.filter(t=>t.cat===c).length}</small></button>`).join("")}</div>
  <div id="tkBody">${body}</div>
- <p class="g-fn">Market price, cheapest listing, sold a day and listed come from Blizzard's auction data for this auction house, read about every 2 hours. Vs usual compares today's price with the middle of the past few days; the bar shows the low to high range with the usual price as a tick. <sup>*</sup> nobody has it listed here right now, so the latest regional market price is shown.</p></section>`}
+ <p class="g-fn">Market price, cheapest listing, sold a day and listed come from Blizzard's auction house API for this auction house, read every hour. Vs usual compares today's price with the middle of the past few days; the bar shows the low to high range with the usual price as a tick. <sup>*</sup> nobody has it listed here right now, so the latest regional market price is shown.</p></section>`}
 
 function vPrices(){const el=$("#v-prices");if(state.tksort==null)state.tksort=store.get("tksort","gold");flHouse(hk());const R=tkRows();
  el.innerHTML=`${tkHero(R)}${tkBoard(R)}${tkWatch(R)}${tkMap(R)}${tkList(R)}
- <details class="card srcs"><summary>Sources <small>1</small></summary><div class="srcl"><a href="https://foreverdb.net/auction-house" target="_blank" rel="noopener">ForeverDB.net: Blizzard's auction house feed</a></div></details>`;
+ <details class="card srcs"><summary>Sources <small>1</small></summary><div class="srcl"><a href="https://develop.battle.net/documentation/world-of-warcraft-classic/game-data-apis" target="_blank" rel="noopener">Blizzard's auction house API (read hourly)</a></div></details>`;
  tkBind(el)}
 function tkRedraw(keepY){const y=window.scrollY;vPrices();if(keepY!==false)window.scrollTo(0,y)}
 function tkBind(el){
