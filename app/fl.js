@@ -35,7 +35,9 @@ function fcalc(r,key){const [id,Mc,Lc,S,U,Medc,aMc,aS]=r,m=fmeta(id),M=cg(Mc),L=
  const real=S*.85;                                                // the feed counts cancels as sales
  const q=m.cat==="Gear"||m.stk<=1?1:Math.max(1,Math.min(m.stk,Math.round(real/6)));  // one post: about 4 hours of sales, at most a stack
  const p=fclamp(real/(real+U*.5+q),.03,.97);                         // chance a post at the lowest price sells within a day
- const sLo=Math.max(Math.min(M,F)*.98,m.v*1.1),sHi=Math.max(M,F)*(U/Math.max(S,.1)<.5?1.12:1.05);
+ // Vendor floor only when the vendor value is plausible: a vendor value above the market price means the item data is wrong (or players would vendor them all), so never promise a sell price above the market from it.
+ const vFloor=m.v>0&&m.v<=M?m.v*1.1:0;
+ const sLo=Math.max(Math.min(M,F)*.98,vFloor),sHi=Math.max(M,F)*(U/Math.max(S,.1)<.5?1.12:1.05);
  const dep=m.v*.20,net=sLo*(1-cut)-dep*(1-p);
  const bMax=Math.max(0,net/1.15),bGreat=net/1.35;
  const profit=net-bMax,pct=bMax>0?profit/bMax:0;
