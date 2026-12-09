@@ -52,6 +52,9 @@ jobs:
           code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
           [ "$code" = 0 ] || [ "$code" = 3 ]   # 3 = Blizzard has no new snapshot yet: nothing to do
+      - name: TEMP compare with last night's prices
+        if: steps.collect.outputs.code == '0'
+        run: python3 collector/tmpcheck/check.py out
       - name: Save the auction snapshots for next hour
         if: steps.collect.outputs.code == '0'
         uses: actions/cache/save@v4
