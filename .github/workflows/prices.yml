@@ -73,6 +73,7 @@ jobs:
             cp out/data.json out/history.json out/meta.json out/flips.json out/fp.json out/status.json ../live/
             mkdir -p ../live/fl && cp out/fl/*.json ../live/fl/
             mkdir -p ../live/pa && cp out/pa/*.json ../live/pa/
+            node scripts/itemprices.js ../live   # ip.json: live prices for the /item/ pages
             cd ../live
             git add -A
             if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
