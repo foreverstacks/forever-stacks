@@ -72,7 +72,7 @@ function pageHtml(h,view){const M=meta(h),u=SITE+addr(h),[t]=h.split("/");const 
 ${head.trim()}
 <link rel="stylesheet" href="/${cssName}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,"\\u003c")}</script>
-</head><body>
+</head><body${tab!=="today"?' class="slim"':""}>
 ${b}
 </body></html>
 `}
