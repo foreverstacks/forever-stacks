@@ -411,7 +411,7 @@ function render(){const S=DATA.sellers[mkey()];$("#scanLine").textContent=hname(
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+state.tab);
  document.querySelectorAll("#segFaction button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.fac));
  $("#selRule").value=state.rule;$("#selRegion").value=state.reg;
- VIEWS[state.tab]();growAfter()}
+ VIEWS[state.tab]();growAfter();hdrSync()}
 
 document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");if(fr&&!e.target.closest("button,a,input")){openFlip(fr.dataset.flip);return}
  const t=e.target.closest("button,a[data-nav],tr,th");if(!t)return;
@@ -449,7 +449,7 @@ if(rStart==="today"){const c=curChar();if(c)applyChar(c)}
 growInit();paInit();render();routeInit();
 const TRIG="trig_01GMSnBZddQKZCtp7PqVHtnC",FTRIG="trig_018SjCa3Vi5KKoKwHrRKoLTx";let lastRef=null;
 const ago=iso=>{const m=Math.round((Date.now()-Date.parse(iso))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":(Math.round(m/1440)===1?"1 day ago":Math.round(m/1440)+" days ago")};
-function showFresh(){$("#freshLine").textContent=lastRef?"Prices refreshed "+ago(lastRef)+" · auto-refresh every hour.":"Auto-refresh every hour."}
+function showFresh(){$("#freshLine").textContent=lastRef?"Prices refreshed "+ago(lastRef)+" · auto-refresh every hour.":"Auto-refresh every hour.";if(typeof hdrSync==="function")hdrSync()}
 function loadMeta(){return fetch("meta.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{const changed=lastRef&&m.refreshed!==lastRef;lastRef=m.refreshed;showFresh();if(changed){$("#refreshMsg").textContent="New prices loaded.";return loadData()}}).catch(()=>{})}
 loadMeta();const metaTimer=setInterval(()=>{loadMeta();showFresh()},60000);
 const btn=$("#refreshBtn"),msg=$("#refreshMsg");

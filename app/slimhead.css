@@ -1,0 +1,44 @@
+/* Slim header (Dec 9, desktop A + phone A). hdr.js puts body.slim on every tab but Today. */
+/* All 12 tabs in one row on desktop, on every tab */
+@media(min-width:1081px){
+header.top nav.tabs{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:6px!important;margin-top:14px;padding-bottom:12px}
+header.top nav.tabs button{min-height:58px!important;padding:7px 3px 6px!important;gap:4px!important;font-size:11.5px!important;line-height:1.12!important;border-radius:9px!important}
+header.top nav.tabs button img.ticon{width:24px!important;height:24px!important}
+}
+@media(min-width:1081px) and (max-width:1240px){header.top nav.tabs{gap:4px!important}header.top nav.tabs button{font-size:10.5px!important}}
+/* Phones and tablets: one strip you swipe sideways */
+@media(max-width:1080px){
+header.top nav.tabs{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:6px!important;margin:12px calc(-1*max(4vw,16px)) 0!important;padding:2px max(4vw,16px) 12px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+header.top nav.tabs::-webkit-scrollbar{display:none}
+header.top nav.tabs button{flex:0 0 auto!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;min-width:74px!important;max-width:96px;min-height:54px!important;padding:6px 8px 5px!important;gap:4px!important;font-size:10.5px!important;line-height:1.12!important;white-space:normal!important;text-align:center!important;scroll-snap-align:start;border-radius:9px!important}
+header.top nav.tabs button img.ticon{width:22px!important;height:22px!important;margin:0!important}
+}
+/* The house chip (hdr.js) shows only in the slim bar */
+.hhouse{display:none}
+body.slim .hhouse{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;flex:none;margin-left:auto;background:rgba(245,197,66,.07);border:1px solid var(--trim);border-radius:10px;padding:5px 12px;color:#ffe7a6;cursor:pointer;font:inherit;text-align:left;line-height:1.2}
+body.slim .hhouse b{font-size:13px;font-weight:700;white-space:nowrap}body.slim .hhouse b::after{content:" ▾";color:var(--gold2)}
+body.slim .hhouse small{font-size:11px;color:var(--muted,#a59f8e);white-space:nowrap}
+body.slim .hhouse:hover{border-color:var(--gold2);background:rgba(245,197,66,.12)}
+.controls.hflash{animation:hflash 1.4s ease}
+@keyframes hflash{0%,40%{box-shadow:0 0 0 2px var(--gold),0 0 24px rgba(245,197,66,.35)}100%{box-shadow:none}}
+/* Slim sticky bar */
+body.slim header.top{position:sticky;top:0;z-index:30;padding-top:calc(8px + env(safe-area-inset-top,0px))!important;background:linear-gradient(180deg,#07080d,#111624)!important}
+body.slim header.top .toprow{flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;text-align:left!important}
+body.slim header.top .brand,body.slim header.top .btxt{flex-direction:row!important;width:auto!important;align-items:center!important;min-width:0}
+body.slim header.top .fhcrest{padding:0!important;gap:0!important;width:auto!important;justify-content:flex-start!important}
+body.slim header.top .femb,body.slim header.top p.tag{display:none!important}
+body.slim header.top h1.title{flex:none!important;display:flex;align-items:center;gap:8px;line-height:0}
+body.slim header.top h1.title .logo{position:static!important;transform:none!important;width:42px!important;height:auto;opacity:1!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))!important;z-index:auto!important}
+body.slim header.top .wordmark{width:200px!important;max-width:none!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))!important}
+body.slim header.top nav.tabs{margin-top:10px!important}
+@media(max-width:1080px){body.slim header.top nav.tabs{margin-top:8px!important;padding-bottom:9px!important}}
+@media(max-width:600px){
+body.slim header.top{padding-top:calc(6px + env(safe-area-inset-top,0px))!important}
+body.slim header.top h1.title{gap:5px}body.slim header.top h1.title .logo{width:32px!important}body.slim header.top .wordmark{width:clamp(118px,36vw,150px)!important}
+body.slim .hhouse{padding:4px 9px}body.slim .hhouse b{font-size:11.5px}body.slim .hhouse small{font-size:10px}
+body.slim header.top nav.tabs button{min-height:50px!important;min-width:70px!important;font-size:10px!important}
+body.slim header.top nav.tabs button img.ticon{width:20px!important;height:20px!important}
+}
+/* Jumps (farm links, spec buttons, the chip) land below the sticky bar */
+body.slim [id]{scroll-margin-top:160px}
+@media(max-width:1080px){body.slim [id]{scroll-margin-top:132px}}
