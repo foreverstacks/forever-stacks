@@ -55,7 +55,7 @@
  <div class="chc"><h4>What each row shows</h4><p>What to pay, what to sell for, your profit after fees, how often one sells, and how likely it is to sell.</p></div>
  <div class="chc bud"><h4>How to use it</h4><p>Filter by category or price to dig deeper. Tap an item for its full plan: buy price, sell price, chart and when to post.</p></div></div>
  <div class="flside"><div class="seg fside" role="group" aria-label="Which auction house"><button data-fside="own" aria-pressed="true">Alliance auction house</button><button data-fside="bw" aria-pressed="false">Blackwater (both factions)</button></div></div>
- <p class="chsrc">Prices read 3 days ago · refreshed about every 2 hours</p>
+ <p class="chsrc">Prices read 4 days ago · refreshed about every 2 hours</p>
  
  <div class="fkpis">
   <div class="fkpi"><span>Buy now</span><b>47</b><small>items listed under their buy price right now</small></div>
@@ -890,7 +890,7 @@
    <li><b>Sells in a day</b> is our estimate that one post at the lowest price sells within a day: real sales a day against the stock ahead of you plus your post. <b>Risk</b> adds up crowding, price, category, price swings, low volume and that chance.</li>
    <li><b>Rank</b> weighs gold traded a day, speed, crowding, how many houses agree on the price, and how cheap it is here now. The list holds the top 150 by rank plus every other item where a flipper taking a tenth of the trade clears 50 silver a day after the cut (up to 2,000 per house). Items under 20s, under 3 sales a day or priced far off every other auction house (likely a mistake or a manipulated price) are left out.</li>
    <li>The list refreshes every 3 hours.</li></ul></div>
- <details class="card srcs"><summary>Sources <small>3</small></summary><div class="srcl"><a href="https://foreverdb.net/auction-house" target="_blank" rel="noopener">ForeverDB.net: Blizzard's auction house feed</a><a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead: WoW Forever item tooltips</a><a href="https://wowfah.com/guides/wow-forever-auction-house-guide" target="_blank" rel="noopener">wowfah: auction house guide (fees and sell-through)</a></div></details>
+ <details class="card srcs"><summary>Sources <small>3</small></summary><div class="srcl"><a href="https://develop.battle.net/documentation/world-of-warcraft-classic/game-data-apis" target="_blank" rel="noopener">Blizzard's auction house API (read hourly)</a><a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead: WoW Forever item tooltips</a><a href="https://wowfah.com/guides/wow-forever-auction-house-guide" target="_blank" rel="noopener">wowfah: auction house guide (fees and sell-through)</a></div></details>
  </div></section>
  <section id="v-prices" class="view" hidden></section>
  <section id="v-profit" class="view" hidden></section>
@@ -904,7 +904,7 @@
 </main>
 <div class="drawer" id="drawer" hidden></div>
 <button type="button" class="totop" id="toTop" aria-label="Scroll to the top of the page"><span aria-hidden="true">↑</span> To the top</button>
-<footer class="wrap">Prices and sales come from <a href="https://foreverdb.net/auction-house/us-normal-alliance/best-sellers" target="_blank" rel="noopener">ForeverDB</a>, which reads every auction house from Blizzard about hourly: market price is what the cheapest tenth of listings sells for, and sold per day counts auctions that vanish between reads. This page re-reads the tracked items every hour and keeps its own price history from Dec 3, 2026. Gold-per-hour figures are as reported by guide sites and are not tested. Fan-made tool, not affiliated with Blizzard. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc.</footer>
-<script>window.FS_PATHS=true</script><script src="/assets/app.9a86a8fc25.js" onerror="try{var t=+sessionStorage.fsr||0;if(Date.now()-t>60000){sessionStorage.fsr=Date.now();location.reload()}}catch(e){}"></script><script>(function(){var b=document.getElementById("refreshBtn");if(b&&!/claude/.test(location.hostname))b.hidden=true})()</script>
+<footer class="wrap">Prices and sales come straight from <a href="https://develop.battle.net/documentation/world-of-warcraft-classic/game-data-apis" target="_blank" rel="noopener">Blizzard's auction house API</a>, read every hour for all 24 WoW Forever auction houses: market price is the average of the cheapest 15% of listed units, and sold per day counts auctions that vanish between reads before they could expire. This page updates every hour and keeps its own price history from Dec 3, 2026. Gold-per-hour figures are as reported by guide sites and are not tested. Fan-made tool, not affiliated with Blizzard. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc.</footer>
+<script>window.FS_PATHS=true</script><script src="/assets/app.e11c9e6ba2.js" onerror="try{var t=+sessionStorage.fsr||0;if(Date.now()-t>60000){sessionStorage.fsr=Date.now();location.reload()}}catch(e){}"></script><script>(function(){var b=document.getElementById("refreshBtn");if(b&&!/claude/.test(location.hostname))b.hidden=true})()</script>
 
 </body></html>
