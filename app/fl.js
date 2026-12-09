@@ -1,5 +1,5 @@
 /* ---------- Flips: every item worth flipping on every auction house ----------
-   Data: flips.json (built from ForeverDB.net's addon market file = Blizzard's AH feed, read about hourly)
+   Data: flips.json (built hourly from Blizzard's auction house API by collector/forever_prices.py)
    and flipmeta.json (item facts from the WoW Forever tooltips on Wowhead, and ForeverDB's item data). */
 let FL=null,FM=null,FLERR="";
 const FCAT=[["all","All"],["Material","Materials"],["Consumable","Consumables"],["Food","Food"],["Gear","Gear"],["Recipe","Recipes"],["Bag","Bags"],["other","Pets, cards & more"]];
@@ -117,7 +117,7 @@ function vFlip(){const el=$("#v-flip");
    <li><b>Sells in a day</b> is our estimate that one post at the lowest price sells within a day: real sales a day against the stock ahead of you plus your post. <b>Risk</b> adds up crowding, price, category, price swings, low volume and that chance.</li>
    <li><b>Rank</b> weighs gold traded a day, speed, crowding, how many houses agree on the price, and how cheap it is here now. The list holds the top 150 by rank plus every other item where a flipper taking a tenth of the trade clears 50 silver a day after the cut (up to 2,000 per house). Items under 20s, under 3 sales a day or priced far off every other auction house (likely a mistake or a manipulated price) are left out.</li>
    <li>The list refreshes every 3 hours.</li></ul></div>
- <details class="card srcs"><summary>Sources <small>3</small></summary><div class="srcl"><a href="https://foreverdb.net/auction-house" target="_blank" rel="noopener">ForeverDB.net: Blizzard's auction house feed</a><a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead: WoW Forever item tooltips</a><a href="https://wowfah.com/guides/wow-forever-auction-house-guide" target="_blank" rel="noopener">wowfah: auction house guide (fees and sell-through)</a></div></details>
+ <details class="card srcs"><summary>Sources <small>3</small></summary><div class="srcl"><a href="https://develop.battle.net/documentation/world-of-warcraft-classic/game-data-apis" target="_blank" rel="noopener">Blizzard's auction house API (read hourly)</a><a href="https://www.wowhead.com/forever" target="_blank" rel="noopener">Wowhead: WoW Forever item tooltips</a><a href="https://wowfah.com/guides/wow-forever-auction-house-guide" target="_blank" rel="noopener">wowfah: auction house guide (fees and sell-through)</a></div></details>
  </div>`;
  const f=$("#fq");if(f){f.oninput=e=>{state.fq=e.target.value;state.fshow=100;const pos=e.target.selectionStart;vFlip();const n=$("#fq");n.focus();try{n.setSelectionRange(pos,pos)}catch(_){}}}
  $("#fsort").onchange=e=>{state.fsort=e.target.value;state.fshow=100;vFlip()};$("#fbud").onchange=e=>{state.fbud=e.target.value;state.fshow=100;vFlip()};$("#fnow").onchange=e=>{state.fnow=e.target.checked;state.fshow=100;vFlip()}}

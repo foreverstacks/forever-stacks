@@ -23,6 +23,15 @@ jobs:
         run: |
           mkdir -p prev-assets
           if git fetch --depth=1 origin live; then git archive FETCH_HEAD assets | tar -x -C prev-assets || true; fi
+      - name: Keep the newest prices (the hourly price job writes them straight to the live branch)
+        run: |
+          mkdir -p live-prices
+          for f in data.json history.json meta.json flips.json fp.json status.json fl; do
+            git archive FETCH_HEAD "$f" 2>/dev/null | tar -x -C live-prices || true
+          done
+          if [ -f live-prices/meta.json ] && python3 -c "import json,sys;r=lambda p:json.load(open(p)).get('refreshed','');sys.exit(0 if r('live-prices/meta.json')>r('data/meta.json') else 1)"; then
+            cp -r live-prices/. data/; echo "using the live site's newer prices"
+          else echo "using the prices in data/"; fi
       - name: Build app and search pages
         env:
           PREV_ASSETS: ${{ github.workspace }}/prev-assets/assets

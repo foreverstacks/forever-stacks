@@ -12,7 +12,7 @@ script holding the client id on line 1 and the secret on line 2. Never commit or
 usage: python3 forever_prices.py [--out DIR] [--state DIR] [--force]
 Exit codes: 0 new data written, 3 Blizzard has no new snapshot since last run, 1 error (old files kept).
 """
-import gzip, json, math, os, statistics as st, sys, time, urllib.parse, urllib.request, datetime as dt, base64
+import gzip, hashlib, json, math, os, statistics as st, sys, time, urllib.parse, urllib.request, datetime as dt, base64
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARGS = sys.argv[1:]
@@ -26,7 +26,8 @@ NOW = dt.datetime.now(dt.timezone.utc)
 NOWS = int(NOW.timestamp())
 
 # House ids are the same in every ruleset; each economy is Alliance / Horde / Blackwater.
-# Community mapping (Hardcore 112/115/118 is empty and skipped).
+# Checked Dec 9 2026 against a ForeverDB snapshot (lowest prices match). Every ruleset id (1, 2, 3, 5, 15) serves the same houses.
+# Hardcore 112/115/118 is empty and skipped.
 HOUSES = {110: ('pvp', 'A'), 113: ('pvp', 'H'), 116: ('pvp', 'N'),
           111: ('normal', 'A'), 114: ('normal', 'H'), 117: ('normal', 'N'),
           119: ('rp', 'A'), 120: ('rp', 'H'), 121: ('rp', 'N'),
@@ -91,36 +92,33 @@ def jsave(p, o, gz=False):
     os.replace(tmp, p)
 
 # ---------- collect ----------
-def collect():
-    tok = token()
-    snap, mods = {}, {}
-    for region in REGIONS:
-        idx, _ = get(tok, region, f'/data/wow/ruleset/{RULESET}/auctions/')
-        listed = {a['id'] for a in (idx or {}).get('auctions', [])} if idx else set()
-        if idx and listed and not set(HOUSES) <= listed:
-            log('warning: house index differs from mapping:', sorted(listed))
-        for hid, (rule, side) in HOUSES.items():
-            hk = f'{region}|{rule}|{side}'
-            a, lm1 = get(tok, region, f'/data/wow/ruleset/{RULESET}/auctions/{hid}')
-            c, lm2 = get(tok, region, f'/data/wow/ruleset/{RULESET}/auctions/{hid}/commodities')
-            rows = {}
-            for x in (a or {}).get('auctions', []):
-                q = x.get('quantity', 1) or 1
-                unit = x.get('unit_price') or (x['buyout'] / q if x.get('buyout') else None)
-                if not unit: continue  # bid-only
-                rows[str(x['id'])] = [x['item']['id'], q, round(unit), x.get('time_left', ''), x['item'].get('rand') or x['item'].get('suffix') or 0]
-            for x in (c or {}).get('auctions', []):
-                if not x.get('unit_price'): continue
-                rows['c' + str(x['id'])] = [x['item']['id'], x.get('quantity', 1), x['unit_price'], x.get('time_left', ''), 0]
-            snap[hk] = rows
-            mods[hk] = lm1 + '|' + lm2
-            log(f'{hk}: {len(rows)} auctions')
-    return tok, snap, mods
+def fetch_house(tok, region, hid):
+    """One auction house -> {auction id: [item id, quantity, unit price copper, time left]} (buyout auctions only)."""
+    a, _ = get(tok, region, f'/data/wow/ruleset/{RULESET}/auctions/{hid}')
+    c, _ = get(tok, region, f'/data/wow/ruleset/{RULESET}/auctions/{hid}/commodities')
+    rows = {}
+    for x in (a or {}).get('auctions', []):
+        q = x.get('quantity', 1) or 1
+        unit = x.get('unit_price') or (x['buyout'] / q if x.get('buyout') else None)
+        if not unit: continue  # bid-only
+        rows[str(x['id'])] = [x['item']['id'], q, round(unit), TL.get(x.get('time_left'), 3)]
+    for x in (c or {}).get('auctions', []):
+        if not x.get('unit_price'): continue
+        rows['c' + str(x['id'])] = [x['item']['id'], x.get('quantity', 1), x['unit_price'], TL.get(x.get('time_left'), 3)]
+    return rows
+
+TL = {'SHORT': 0, 'MEDIUM': 1, 'LONG': 2, 'VERY_LONG': 3}
+
+def fingerprint(rows):
+    # Blizzard sends no Last-Modified header for Forever, so a new snapshot is spotted by its auction ids and quantities.
+    h = hashlib.sha1()
+    for k in sorted(rows): h.update(f'{k}:{rows[k][1]};'.encode())
+    return h.hexdigest()[:16]
 
 def market(rows):
     """item -> [M market (avg of cheapest 15% of units), L lowest, U units]"""
     by = {}
-    for iid, q, unit, _, _ in rows.values(): by.setdefault(iid, []).append((unit, q))
+    for iid, q, unit, _ in rows.values(): by.setdefault(iid, []).append((unit, q))
     out = {}
     for iid, xs in by.items():
         xs.sort(); U = sum(q for _, q in xs); need = max(1, math.ceil(U * 0.15)); tot = n = 0
@@ -130,53 +128,76 @@ def market(rows):
         out[iid] = [round(tot / n), xs[0][0], U]
     return out
 
-def sales(prev, cur, prev_t):
-    """Auctions gone before expiry count as sales (less 15% for cancels); gone while SHORT count as expired."""
+def sales(prev, cur):
+    """Compare two hourly snapshots of one house. An auction that vanished is a sale (less 15% for cancels),
+    unless it could have run out: SHORT (under 30 min left) counts as expired, MEDIUM (30 min to 2 h) half and half.
+    A commodity stack that got smaller had part of it bought."""
     sold, exp = {}, {}
-    for aid, (iid, q, unit, tl, _) in prev.items():
+    def add_sold(iid, q, unit):
+        s = sold.setdefault(iid, [0, 0]); s[0] += q; s[1] += q * unit
+    for aid, (iid, q, unit, tl) in prev.items():
         now = cur.get(aid)
         if now is not None:
-            if now[1] < q:  # part of a commodity stack bought
-                s = sold.setdefault(iid, [0, 0]); s[0] += q - now[1]; s[1] += (q - now[1]) * unit
+            if now[1] < q: add_sold(iid, q - now[1], unit)
             continue
-        if tl == 'SHORT': exp[iid] = exp.get(iid, 0) + q
-        else:
-            s = sold.setdefault(iid, [0, 0]); s[0] += q * .85; s[1] += q * .85 * unit
+        if tl == 0: exp[iid] = exp.get(iid, 0) + q
+        elif tl == 1: add_sold(iid, q * .5 * .85, unit); exp[iid] = exp.get(iid, 0) + q * .5
+        else: add_sold(iid, q * .85, unit)
     return sold, exp
 
 # ---------- main ----------
 def main():
-    os.makedirs(STATE, exist_ok=True)
+    os.makedirs(STATE, exist_ok=True); os.makedirs(os.path.join(STATE, 'snap'), exist_ok=True)
     if not os.path.exists(os.path.join(OUT, 'flips.json')) and os.path.isdir(os.path.join(HERE, 'seed')):
         import shutil; shutil.copytree(os.path.join(HERE, 'seed'), OUT, dirs_exist_ok=True)  # carry over the site's price history
     os.makedirs(OUT, exist_ok=True)
     st_meta = jload(os.path.join(STATE, 'meta.json'), {})
-    tok, snap, mods = collect()
-    if not FORCE and st_meta.get('mods') == mods and st_meta.get('mods'):
-        log('No new Blizzard snapshot since last run.'); return 3
-    if sum(len(v) for v in snap.values()) < 1000:
-        log('Blizzard returned almost nothing; keeping old files.'); return 1
-    prev = jload(os.path.join(STATE, 'snap.json.gz'), {})
     oldmods, ht = st_meta.get('mods', {}), st_meta.get('ht', {})
+    cover = st_meta.get('cover', {})  # house -> [[start, end], ...] time spans the sales counts cover
     # sales buckets: house -> item -> [[hour, sold_units, sold_value, expired_units], ...] (7 days)
     sb = jload(os.path.join(STATE, 'sales.json.gz'), {})
-    cover = st_meta.get('cover', {})  # house -> [[start, end], ...] time spans the sales counts cover
-    for hk in list(snap):
-        cur, old = snap[hk], prev.get(hk) or {}
-        if old and len(cur) < 0.3 * len(old):   # house came back empty or broken: keep last good snapshot
-            log(f'{hk}: only {len(cur)} auctions (was {len(old)}), keeping last snapshot')
-            snap[hk] = old; mods[hk] = oldmods.get(hk, ''); continue
-        if mods[hk] == oldmods.get(hk) and old:  # this house has no new snapshot yet
-            snap[hk] = old; continue
-        gap = NOWS - ht.get(hk, 0)
-        if old and 0 < gap <= 9000:
-            sold, exp = sales(old, cur, ht[hk])
-            hb = sb.setdefault(hk, {}); hr = NOWS // 3600
-            for iid in set(sold) | set(exp):
-                s_ = sold.get(iid, [0, 0])
-                hb.setdefault(str(iid), []).append([hr, round(s_[0], 1), round(s_[1]), exp.get(iid, 0)])
-            cover.setdefault(hk, []).append([ht[hk], NOWS])
-        ht[hk] = NOWS
+    tok = token()
+    mods, M = {}, {}
+    total = new = 0
+    for region in REGIONS:
+        idx, _ = get(tok, region, f'/data/wow/ruleset/{RULESET}/auctions/')
+        listed = {a['id'] for a in (idx or {}).get('auctions', [])}
+        if listed and not set(HOUSES) <= listed:
+            log('warning: house index differs from mapping:', sorted(listed))
+        for hid, (rule, side) in HOUSES.items():
+            hk = f'{region}|{rule}|{side}'
+            sp = os.path.join(STATE, 'snap', hk.replace('|', '-') + '.json.gz')
+            try:
+                cur = fetch_house(tok, region, hid)
+            except Exception as e:
+                log(f'{hk}: fetch failed ({e!r}), keeping last snapshot'); cur = None
+            old = jload(sp, {}) if (cur is None or oldmods.get(hk)) else {}
+            if cur is not None and old and len(cur) < 0.3 * len(old):   # came back empty or broken
+                log(f'{hk}: only {len(cur)} auctions (was {len(old)}), keeping last snapshot'); cur = None
+            if cur is None:
+                if not old: log(f'{hk}: no data at all'); continue
+                mods[hk] = oldmods.get(hk, ''); M[hk] = market(old); total += len(old); continue
+            fpr = fingerprint(cur); mods[hk] = fpr; total += len(cur)
+            if fpr == oldmods.get(hk) and not FORCE:   # no new snapshot for this house yet
+                M[hk] = market(cur); log(f'{hk}: {len(cur)} auctions (unchanged)'); continue
+            new += 1
+            gap = NOWS - ht.get(hk, 0)
+            if old and 0 < gap <= 9000 and fpr != oldmods.get(hk):
+                sold, exp = sales(old, cur)
+                hb = sb.setdefault(hk, {}); hr = NOWS // 3600
+                for iid in set(sold) | set(exp):
+                    s_ = sold.get(iid, [0, 0])
+                    hb.setdefault(str(iid), []).append([hr, round(s_[0], 1), round(s_[1]), round(exp.get(iid, 0), 1)])
+                cover.setdefault(hk, []).append([ht[hk], NOWS])
+            ht[hk] = NOWS
+            M[hk] = market(cur)
+            jsave(sp, cur, gz=True)
+            log(f'{hk}: {len(cur)} auctions (new snapshot)')
+            del cur, old
+    if total < 1000:
+        log('Blizzard returned almost nothing; keeping old files.'); return 1
+    if not new and not FORCE:
+        log('No new Blizzard snapshot since last run.'); return 3
     cut = NOWS - 7 * 86400
     for hk in sb:
         for iid in list(sb[hk]):
@@ -186,10 +207,9 @@ def main():
 
     # per house: item -> [M, L, S sold/day, U, sell-through %, avg sale copper]
     H = {}
-    for hk, cur in snap.items():
-        m = market(cur)
+    for hk, m in M.items():
         secs = sum(min(e, NOWS) - max(s, cut) for s, e in cover.get(hk, []))
-        days = max(secs / 86400, 0.25)
+        days = max(secs / 86400, 1 / 24)
         # Until a full day of our own sales counts exists, blend in the sales a day last published for this house.
         region, rule, side = hk.split('|')
         oldf = jload(os.path.join(OUT, 'fl', f'{HK[rule]}-{FK[side]}-{region}.json'), {})
@@ -198,16 +218,15 @@ def main():
             for i, v in (oldf.get(part) or {}).items(): oldS.setdefault(int(i), v[2])
         w = min(1, secs / 86400)
         d = {}
-        for iid, (M, L, U) in m.items():
+        for iid, (Mk, L, U) in m.items():
             b = sb.get(hk, {}).get(str(iid), [])
             su = sum(x[1] for x in b); sv = sum(x[2] for x in b); ex = sum(x[3] for x in b)
             S = su / days if secs else 0
             if w < 1 and iid in oldS: S = w * S + (1 - w) * (oldS[iid] or 0)
-            d[iid] = [M, L, round(S, 1), U, round(100 * su / (su + ex)) if su + ex else None, round(sv / su) if su else None]
+            d[iid] = [Mk, L, round(S, 1), U, round(100 * su / (su + ex)) if su + ex else None, round(sv / su) if su else None]
         H[hk] = d
-    hours = {hk: round(sum(min(e, NOWS) - max(s, cut) for s, e in cover.get(hk, [])) / 3600, 1) for hk in snap}
+    hours = {hk: round(sum(min(e, NOWS) - max(s, cut) for s, e in cover.get(hk, [])) / 3600, 1) for hk in M}
     build(tok, H, hours)
-    jsave(os.path.join(STATE, 'snap.json.gz'), snap, gz=True)
     jsave(os.path.join(STATE, 'sales.json.gz'), sb, gz=True)
     jsave(os.path.join(STATE, 'meta.json'), {'mods': mods, 't': NOWS, 'ht': ht, 'cover': cover})
     return 0
@@ -322,6 +341,7 @@ def build(tok, H, hours):
     log(r.stdout.strip() or r.stderr.strip())
     jsave(os.path.join(OUT, 'status.json'), {'at': at, 'source': 'Blizzard auction house API', 'houses': len(H),
           'items': sum(len(d) for d in H.values()), 'sales_hours': hours})
+    jsave(os.path.join(OUT, 'meta.json'), {'refreshed': at, 'items': len(IDS['track']), 'houses': len(H), 'source': 'blizzard'})
     log(f'Wrote {len(houses)} houses, {sum(idx["houses"].values())} flip rows, at {at}')
 
 def coin(c):
