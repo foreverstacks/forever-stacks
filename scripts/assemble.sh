@@ -34,6 +34,8 @@ node scripts/searchindex.js "$OUT"
 node scripts/ogitems.js "$OUT"
 # The app's header (wordmark, house chip, search, 12 icon tabs) on the static farm, zone and item pages
 node scripts/statichead.js "$OUT"
+# One footer on every page: link columns plus About us, Contact us and Privacy policy
+node scripts/sitefooter.js "$OUT"
 # 7. Analytics, ads, ads.txt and community links from site.config.json (each off while its value is empty)
 node scripts/integrations.js "$OUT"
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"

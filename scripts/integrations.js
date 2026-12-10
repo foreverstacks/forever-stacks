@@ -61,7 +61,10 @@ for (const file of walk(out, [])) {
     if (/<\/head>/i.test(h)) h = h.replace(/<\/head>/i, head + '</head>');
     else h = h.replace(/(<link rel="canonical"[^>]*>)/, '$1\n' + head);
   }
-  if (/<footer class="wrap"><nav>/.test(h)) {
+  if (h.includes('<nav class="fsf-site"')) {
+    // Site footer (scripts/sitefooter.js): community links join the Forever Stacks column; the Blizzard credit is already there.
+    if (links.length) h = h.replace(/(<nav class="fsf-site"[\s\S]*?)(<\/nav>)/, (m, x, y) => x + links.join('') + y);
+  } else if (/<footer class="wrap"><nav>/.test(h)) {
     // Static pages: links go in the footer nav (they already carry the Blizzard credit).
     if (links.length) h = h.replace(/(<footer class="wrap"><nav>[\s\S]*?)(<\/nav>)/, (m, x, y) => x + links.join('') + y);
   } else {
