@@ -109,6 +109,9 @@ plain("privacy","Privacy Policy – Forever Stacks","Privacy","How Forever Stack
 plain("contact","Contact Forever Stacks","Contact","Send corrections, farm reports and questions to Forever Stacks.",`<p>Found a wrong coordinate, a farm that stopped paying, or a drop that changed in Forever? Corrections make the site better for everyone.</p><p>Email: <a href="mailto:hello@foreverstacks.com">hello@foreverstacks.com</a></p><p>When you report a farm, include your level, class, how long you farmed and what you made, so it can be added to the reported numbers.</p>`);
 
 
+/* ---------- weekly market reports (/market-report/), from data/reports/*.json ---------- */
+require("./mkreports.js")({D,OUT,page,write,esc,IT,FARMS,PJ:ctx.PJ,PJMAP,money:FM.money});
+
 /* ---------- site search source: items and recipes (mkitems), farm spots; page titles are added by scripts/searchindex.js ---------- */
 fs.writeFileSync(path.join(OUT,"search-src.json"),JSON.stringify(Object.assign({},IT.srch,{fm:FARMS.map(f=>[f.n,`${f.zone} · ${f.br==="dng"?"dungeon, ":""}level ${f.lvl}`,"/farm/"+f._s+"/",[...f.drops,...f.also,...f.mobs.map(m=>m.n)].join(" ").replace(/\([^)]*\)/g,"")])})));
 /* ---------- sitemap, robots, og list ---------- */
