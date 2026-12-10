@@ -95,7 +95,7 @@ const paStamp=at=>{if(!at)return"";try{return new Date(at).toLocaleString(undefi
 
 function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk();
  if(PAX.err&&!PAX.d){el.innerHTML=`<div class="empty">${esc(PAX.err)}</div>`;return}
- if(!PAX.d){el.innerHTML=`<div class="chero pa-hero"><h2>Profit Assistant</h2><p class="chsub">Loading every WoW Forever recipe…</p></div>`;return}
+ if(!PAX.d){el.innerHTML=`<div class="chero pa-hero"><h2>Crafting Profits</h2><p class="chsub">Loading every WoW Forever recipe…</p></div>`;return}
  const H=paHouse(k);if(!PAX.d.profs[cfg.prof])cfg.prof="alchemy";
  const c=typeof curChar==="function"?curChar():null;
  const P=PAX.d.profs[cfg.prof];cfg.from=Math.max(1,Math.min(299,cfg.from|0||1));cfg.to=Math.max(cfg.from+1,Math.min(300,cfg.to|0||300));
@@ -118,12 +118,12 @@ function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk
    <label>Bartering ${sel("paBart",cfg.bart,[0,1,2].map(x=>[x,x?`Rank ${x} (vendor prices −${x*5}%)`:"None"]))}</label>
    ${cfg.prof==="cooking"?`<label>Master Chef ${sel("paChef",cfg.chef,[0,1,2,3,4,5].map(x=>[x,x?`Rank ${x} (${x*10}% chance of an extra dish)`:"None"]))}</label>`:""}</div></details>
  </section>`;
- const head=`<div class="chero pa-hero"><span class="pa-badge">${pico(cfg.prof,"xl")}</span><div><h2>Profit Assistant</h2><p class="chsub">Pick a profession and a skill range. The assistant prices every WoW Forever recipe on your auction house and builds the cheapest way to level, with what to sell and what to vendor, then shows the crafts that make the most gold once you get there.</p>
+ const head=`<div class="chero pa-hero"><span class="pa-badge">${pico(cfg.prof,"xl")}</span><div><h2>Crafting Profits</h2><p class="chsub">Pick a profession and a skill range. The assistant prices every WoW Forever recipe on your auction house and builds the cheapest way to level, with what to sell and what to vendor, then shows the crafts that make the most gold once you get there.</p>
   <p class="pa-for">${c?`Planning for <b>${esc(c.name||"your character")}</b> · `:""}<span class="fac ${state.fac}">${esc(hname(k))}</span> auction house <span class="pa-mut">(change it at the top of the page)</span></p></div></div>`;
  if(!H){el.innerHTML=head+setup+`<div class="loading">Loading ${esc(hname(k))} prices…</div>`;return}
  const sig=JSON.stringify([cfg,k,H.at,FL&&FL.made]);let R=PAX.C&&PAX.C.sig===sig?PAX.C.R:null;if(!R){R={plan:cfg.prof==="mining"?null:paPlan(cfg),best:paBest(cfg,cfg.to)};PAX.C={sig,R}}
  const {plan,best}=R;
- if(!plan){const bh=paBestHtml(cfg,best,k);el.innerHTML=head+setup+`<section class="card pa-note">${pico("mining","lg")}<div><h3>Mining levels from mining ore nodes</h3><p class="pa-mut">So this tab doesn't plan Mining. Below are the bars worth smelting at your skill, each priced against selling the ore as it is. For where to mine at each skill, open the Professions or Farm atlas tab.</p></div></section>`+bh;return}
+ if(!plan){const bh=paBestHtml(cfg,best,k);el.innerHTML=head+setup+`<section class="card pa-note">${pico("mining","lg")}<div><h3>Mining levels from mining ore nodes</h3><p class="pa-mut">So this tab doesn't plan Mining. Below are the bars worth smelting at your skill, each priced against selling the ore as it is. For where to mine at each skill, open the Profession Leveling or Farm Atlas tab.</p></div></section>`+bh;return}
  const T=plan.tot;
  const fresh=H.at?`Prices: ${esc(hname(k))} auction house, read ${esc(paStamp(H.at))} (${esc(paAgo(H.at))}).`:"";
  const ownNote=H.own?"":` This auction house had no file of its own in the latest read, so prices are the ${esc(RG[state.reg])} average.`;
@@ -159,7 +159,7 @@ function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk
  const shopHtml=`<section class="card pa-shop"><div class="pa-shh"><h3>${ic("scroll2")}Shopping list <small>${shop.length} materials</small></h3><button type="button" class="pa-copy" data-way="${esc(shopTxt)}" title="Copy the list to paste in a note or addon">${CPI}Copy list</button></div>
   <div class="pa-tw"><table class="pa-tb"><thead><tr><th>Material</th><th>Need</th><th>Each</th><th>Total</th><th>Buy or farm</th></tr></thead><tbody>${shop.map(x=>{const p=paPrice(x.id),f=x.c&&x.c.how!=="vendor"?paFarm(x.id):null;const supply=p&&p.sold!=null?`${paN(p.sold)} sell a day here`:"";
    return `<tr><td><span class="pa-it">${paIcon(x.id)}${paName(x.id)}</span></td><td class="num">${x.n.toLocaleString()}</td><td class="num">${x.c?coin(x.c.g):"–"}</td><td class="num">${x.c?coin(x.c.g*x.n):"–"}</td>
-   <td class="pa-bf">${x.c&&x.c.how==="vendor"?`<span class="pa-lrn vd">Vendor</span>`:`<span class="pa-lrn tr">Auction house</span>${supply?`<small>${supply}</small>`:""}`}${f?`<button type="button" class="pa-farm" data-goto="${esc(f.id)}" title="Open this farm on the Farm atlas">Farm it: ${esc(f.n)}</button>`:""}</td></tr>`}).join("")}</tbody></table></div>
+   <td class="pa-bf">${x.c&&x.c.how==="vendor"?`<span class="pa-lrn vd">Vendor</span>`:`<span class="pa-lrn tr">Auction house</span>${supply?`<small>${supply}</small>`:""}`}${f?`<button type="button" class="pa-farm" data-goto="${esc(f.id)}" title="Open this farm in the Farm Atlas">Farm it: ${esc(f.n)}</button>`:""}</td></tr>`}).join("")}</tbody></table></div>
   ${plan.made.size?`<p class="pa-mut pa-madeh">Make these yourself along the way, because it's cheaper than buying them: ${[...plan.made.entries()].map(([id,n])=>`${Math.ceil(n)} ${esc(paItem(id)[0])}`).join(", ")}. Their materials are in the list above.</p>`:""}</section>`;
  const bestHtml=paBestHtml(cfg,best,k);
  const how=`<details class="card pa-how"><summary>How the plan is worked out</summary><ul class="list">

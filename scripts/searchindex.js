@@ -4,7 +4,7 @@
 const fs=require("fs"),path=require("path");
 const OUT=process.argv[2]||"public";
 const src=JSON.parse(fs.readFileSync(path.join(OUT,"search-src.json"),"utf8"));
-const SEC={classes:"Class gold guide",bis:"BiS list",zone:"Zone",professions:"Profession guide","profit-assistant":"Profit Assistant",consumables:"Consumables",enchants:"Enchants",raids:"Raid",flips:"App","tracked-items":"App","farm-atlas":"App","spending-guide":"App",farms:"Farm spots",items:"Item prices"};
+const SEC={classes:"Class gold guide",bis:"BiS list",zone:"Zone",professions:"Profession guide","profit-assistant":"Crafting Profits",consumables:"Consumables",enchants:"Enchants",raids:"Raid",flips:"App","tracked-items":"App","farm-atlas":"App","spending-guide":"App",farms:"Farm spots",items:"Item prices"};
 const SKIP=new Set(["item","farm","about","privacy","contact"]);
 const dec=s=>s.replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">");
 const pg=[];

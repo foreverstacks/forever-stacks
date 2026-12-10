@@ -8,8 +8,8 @@ const out = process.argv[2] || 'public';
 const YEAR = new Date().getUTCFullYear();
 
 const COLS = [
-  ['Prices', [['Today', '/'], ['Flips', '/flips/'], ['Item prices', '/items/'], ['Tracked items', '/tracked-items/'], ['Weekly market report', '/market-report/']]],
-  ['Guides', [['Farm spots', '/farms/'], ['Farm atlas', '/farm-atlas/'], ['Class gold guides', '/classes/'], ['Professions', '/professions/mining/'], ['BiS lists', '/bis/paladin/holy/'], ['Raids', '/raids/barrow-deeps/']]],
+  ['Prices', [['Today', '/'], ['Flips', '/flips/'], ['Item prices', '/items/'], ['Prices', '/tracked-items/'], ['Weekly market report', '/market-report/']]],
+  ['Guides', [['Farm spots', '/farms/'], ['Farm atlas', '/farm-atlas/'], ['Class gold guides', '/classes/'], ['Profession leveling', '/professions/mining/'], ['BiS gear', '/bis/paladin/holy/'], ['Raids', '/raids/barrow-deeps/']]],
   ['Forever Stacks', [['About us', '/about/'], ['Contact us', '/contact/'], ['Privacy policy', '/privacy/'], ['How we calculate', '/how-we-calculate/']]],
 ];
 
