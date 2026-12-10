@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://foreverstacks.com/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/flips/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/tracked-items/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/prices/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/consumables/warrior/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/consumables/paladin/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/consumables/hunter/</loc><lastmod>2026-12-10</lastmod></url>
@@ -52,15 +52,15 @@
 <url><loc>https://foreverstacks.com/raids/barrow-deeps/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/raids/hyjal-summit/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/raids/onyxias-lair/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/alchemy/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/blacksmithing/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/enchanting/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/engineering/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/leatherworking/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/tailoring/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/cooking/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/firstaid/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/profit-assistant/mining/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/alchemy/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/blacksmithing/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/enchanting/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/engineering/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/leatherworking/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/tailoring/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/cooking/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/firstaid/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/crafting-profits/mining/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/classes/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/classes/warrior/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/classes/warrior/arms/</loc><lastmod>2026-12-10</lastmod></url>
@@ -110,7 +110,7 @@
 <url><loc>https://foreverstacks.com/professions/cooking/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/professions/firstaid/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/professions/fishing/</loc><lastmod>2026-12-10</lastmod></url>
-<url><loc>https://foreverstacks.com/farm-atlas/</loc><lastmod>2026-12-10</lastmod></url>
+<url><loc>https://foreverstacks.com/farm-spots/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/spending-guide/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/item/flask-of-supreme-power/</loc><lastmod>2026-12-10</lastmod></url>
 <url><loc>https://foreverstacks.com/item/black-lotus/</loc><lastmod>2026-12-10</lastmod></url>
