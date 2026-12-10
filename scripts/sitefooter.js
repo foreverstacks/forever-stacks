@@ -18,9 +18,9 @@ function footer(note) {
     `<nav${i === 2 ? ' class="fsf-site"' : ''} aria-label="${h}"><h2>${h}</h2>${links.map(([n, u]) => `<a href="${u}">${n}</a>`).join('')}</nav>`).join('');
   return `<footer class="wrap fsf">${note ? `<p class="fsf-note">${note}</p>` : ''}` +
     `<div class="fsf-grid"><div class="fsf-brand"><a href="/" aria-label="Forever Stacks home"><img src="/wordmark.webp" alt="Forever Stacks" width="1200" height="235" loading="lazy"></a>` +
-    `<p>Free gold-making guides and live auction house prices for World of Warcraft: Forever, read from Blizzard every hour.</p>` +
-    `<a class="fsf-mail" href="/contact/">Questions or corrections? Contact us</a></div>${cols}</div>` +
-    `<div class="fsf-legal"><span>© ${YEAR} Forever Stacks. Fan-made and free. Not affiliated with or endorsed by Blizzard Entertainment.</span>` +
+    `<p>Forever Stacks offers free gold-making guides and live auction house prices for World of Warcraft: Forever, with prices read from Blizzard every hour.</p>` +
+    `<a class="fsf-mail" href="/contact/">Have a question or a correction? Contact us.</a></div>${cols}</div>` +
+    `<div class="fsf-legal"><span>© ${YEAR} Forever Stacks. This free fan site is not affiliated with or endorsed by Blizzard Entertainment.</span>` +
     `<span>World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc.</span></div></footer>`;
 }
 
