@@ -83,6 +83,6 @@ ${order.map(k=>`<h2 class="sec" id="${slug(k)}">${CATN[k]} <small>${groups[k].le
  const ic=id=>{const m=meta[id],q=pa.items&&pa.items[id];return m&&m[2]!=null?"f"+m[2]:q&&q[1]!=null?"p"+q[1]:""};
  const srch={it:pick.map(id=>[+id,names[id],S[id],(meta[id]||[])[1]??1,ic(id)]),rc:[]};
  const seenR={};for(const [pk,pr] of Object.entries(pa.profs))for(const r of pr.r){const k=pk+"|"+r[1];if(seenR[k])continue;seenR[k]=1;
-  srch.rc.push([r[1],pr.n,r[2],S[r[6]]?"/item/"+S[r[6]]+"/":"/profit-assistant/"+pk+"/",ic(r[6]),r[6]&&(meta[r[6]]||[])[1]!=null?meta[r[6]][1]:1])}
+  srch.rc.push([r[1],pr.n,r[2],S[r[6]]?"/item/"+S[r[6]]+"/":"/crafting-profits/"+pk+"/",ic(r[6]),r[6]&&(meta[r[6]]||[])[1]!=null?meta[r[6]][1]:1])}
  return{S,names,icon,qc,srch};
 };

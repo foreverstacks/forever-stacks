@@ -104,12 +104,14 @@ async function launch(){let pw;try{pw=require("playwright");return await pw.chro
 
  /* ---------- 3. sitemap + redirects ---------- */
  const sm=path.join(OUT,"sitemap.xml");const old=fs.existsSync(sm)?[...fs.readFileSync(sm,"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]):[];
- const all=[...new Set([...ROUTES.map(h=>SITE+addr(h)),...old])];
+ const all=[...new Set([...ROUTES.map(h=>SITE+addr(h)),...old.filter(u=>!/\/(farm-atlas|tracked-items|profit-assistant)\//.test(u))])];
  fs.writeFileSync(sm,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(u=>`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
  const R=[];const rr=(from,to)=>R.push(`RewriteRule ^${from}$ ${to} [L,R=301]`);
  // tab roots that always show one class/profession/raid go to the default one
- rr("consumables/?","/consumables/paladin/");rr("enchants/?","/enchants/paladin/");rr("bis/?","/bis/paladin/holy/");rr("raids/?","/raids/barrow-deeps/");rr("profit-assistant/?","/profit-assistant/alchemy/");rr("professions/?","/professions/mining/");
+ rr("consumables/?","/consumables/paladin/");rr("enchants/?","/enchants/paladin/");rr("bis/?","/bis/paladin/holy/");rr("raids/?","/raids/barrow-deeps/");rr("crafting-profits/?","/crafting-profits/alchemy/");rr("professions/?","/professions/mining/");
  for(const c of CCLS)rr(`bis/${c[0]}/?`,`/bis/${c[0]}/${R_BDEF[c[0]]}/`);
+ // tab addresses renamed Dec 10 (Jared): Tracked items -> Prices, Profit Assistant -> Crafting Profits, Farm atlas -> Farm Spots
+ rr("tracked-items/?","/prices/");rr("profit-assistant/?","/crafting-profits/alchemy/");rr("profit-assistant/(.+)","/crafting-profits/$1");rr("farm-atlas(/.*)?","/farm-spots/");
  // addresses of the old static pages (before Dec 7) go to the app page that replaced them
  rr("class/?","/classes/");rr("profession/?","/professions/mining/");rr("raid/?","/raids/barrow-deeps/");
  for(const C of CLASSES)rr(`class/${C.id}/?`,`/classes/${C.id}/`);

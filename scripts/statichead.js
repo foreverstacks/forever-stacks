@@ -15,7 +15,7 @@ const TABFOR=rel=>/^(farm|farms|zone)\//.test(rel)?"atlas":"";
 (async()=>{const srv=await serve(),port=srv.address().port;const br=await launch();
  try{
  const ctx=await br.newContext({viewport:{width:1366,height:900}});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());
- const pg=await ctx.newPage();await pg.goto(`http://127.0.0.1:${port}/farm-atlas/`,{waitUntil:"networkidle"});
+ const pg=await ctx.newPage();await pg.goto(`http://127.0.0.1:${port}/farm-spots/`,{waitUntil:"networkidle"});
  await pg.waitForFunction(()=>document.getElementById("hdrHouse")&&document.querySelectorAll("#tabs img.ticon").length>=10,null,{timeout:20000});
  const got=await pg.evaluate(()=>{
   const H=document.querySelector("header.top"),out=[],vars={};

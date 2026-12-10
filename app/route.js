@@ -3,7 +3,7 @@
    Anywhere else (the claude.ai preview) they stay #hash routes, still with Back/Forward.
    The route key is the same string growRoute()/curHash() use ("bis/druid/balance").
    mkroutes.js reads RSEG, rslug, R_BSPEC and rMeta from this file to prerender every page, so keep them plain data/functions. */
-const RSEG={today:"",flip:"flips",prices:"tracked-items",cons:"consumables",ench:"enchants",bis:"bis",raids:"raids",profit:"profit-assistant",classes:"classes",prof:"professions",atlas:"farm-atlas",passive:"spending-guide"};
+const RSEG={today:"",flip:"flips",prices:"prices",cons:"consumables",ench:"enchants",bis:"bis",raids:"raids",profit:"crafting-profits",classes:"classes",prof:"professions",atlas:"farm-spots",passive:"spending-guide"};
 const rslug=s=>String(s).toLowerCase().replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const R_BSPEC={"feral-cat":"Feral (cat)","feral":"Feral (bear)"};
 const R_BDEF={warrior:"arms",paladin:"holy",hunter:"beast-mastery",rogue:"assassination",priest:"discipline",shaman:"elemental",mage:"arcane",warlock:"affliction",druid:"balance"};
@@ -36,8 +36,8 @@ function rMeta(h,D){const [t,a,b]=String(h||"").split("/");const cn=id=>{const c
 /* route key -> address */
 function hToPath(h){const [t,a,b]=String(h||"").split("/");const seg=RSEG[t];if(!seg)return "/";
  if(t==="raids")return "/raids/"+(a&&TRAIDS[a]?rslug(TRAIDS[a].n)+"/":"");
- if(t==="profit")return "/profit-assistant/"+(a?a+"/":"")+(b&&b!=="1-300"?"?skill="+b:"");
- if(t==="atlas")return "/farm-atlas/"+(a?"#"+a:"");
+ if(t==="profit")return "/crafting-profits/"+(a?a+"/":"")+(b&&b!=="1-300"?"?skill="+b:"");
+ if(t==="atlas")return "/farm-spots/"+(a?"#"+a:"");
  return "/"+seg+"/"+[a,b].filter(Boolean).map(x=>x+"/").join("")}
 /* address -> route key ("today" for /; null = not an app page) */
 function pathToH(pathname,search,hash){const p=String(pathname||"/").split("/").filter(Boolean);const s=p[0]||"";
