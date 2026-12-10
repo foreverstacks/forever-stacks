@@ -58,7 +58,13 @@ body.tfix header.top{position:fixed!important;left:0;right:0;top:0;animation:tsl
 body.slim #hdrSearch{margin-left:auto;flex:0 1 340px}
 body.slim #hdrSearch+.hhouse{margin-left:0}
 body:not(.slim) header.top .toprow{position:relative}
-body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:300px;max-width:300px}
+body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:auto;max-width:none}
+/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (Jared picked C, Dec 10); it opens the search over the page */
+@media(min-width:761px){body:not(.slim) #hdrSearch .fss-box{display:none}
+ body:not(.slim) #hdrSearch .fss-btn{display:flex;width:auto;height:36px;gap:8px;padding:0 12px;border-radius:999px;background:rgba(12,16,30,.7);border-color:#6b5a2c}
+ body:not(.slim) #hdrSearch .fss-btn svg{width:16px;height:16px}
+ body:not(.slim) #hdrSearch .fss-bl{display:inline;font:600 14px Inter,system-ui,sans-serif;color:#e8dcc0}
+ body:not(.slim) #hdrSearch .fss-bk{display:inline;font:600 11px Inter,system-ui,sans-serif;color:#9a8f78;border:1px solid #4a3f22;border-radius:5px;padding:1px 6px;margin-left:4px}}
 @media(max-width:760px){body.slim #hdrSearch{flex:none}body:not(.slim) #hdrSearch{top:8px;right:4px;width:auto}}
 body:not(.slim) #hdrSearch .fss-dd,body.slim #hdrSearch .fss-dd{left:auto;right:0}
 /* Price status under Ruleset/Region/Faction on one line (Jared, Dec 10): "Normal Alliance US · sales read … | Prices refreshed … | New prices loaded" side by side, wrapping only when there's no room */

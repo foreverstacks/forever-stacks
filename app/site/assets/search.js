@@ -35,7 +35,7 @@ function row(e,i){let ic,sub=esc(e.sub||""),right="";
  return`<a class="fss-r" role="option" id="fss-o${i}" href="${esc(e.u)}">${ic}<span class="fss-t"><b${col}>${esc(e.n)}</b><small>${sub}</small></span>${right}</a>`}
 const TRY=["Arcanite Bar","Devilsaur","Black Lotus","Fire Mage","Stratholme","Mooncloth"];
 function mount(root){if(root.dataset.fssOn)return;root.dataset.fssOn=1;root.classList.add("fss");if(root.dataset.fss==="compact")root.classList.add("compact");
- root.innerHTML=`<button type="button" class="fss-btn" aria-label="Search">${SVG.q}</button><div class="fss-box"><span class="fss-ic">${SVG.q}</span><input type="search" class="fss-in" placeholder="Search items, farms, guides" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list"><kbd class="fss-k">/</kbd><button type="button" class="fss-x">Cancel</button><div class="fss-dd" role="listbox" hidden></div></div>`;
+ root.innerHTML=`<button type="button" class="fss-btn" aria-label="Search">${SVG.q}<span class="fss-bl">Search</span><kbd class="fss-bk">/</kbd></button><div class="fss-box"><span class="fss-ic">${SVG.q}</span><input type="search" class="fss-in" placeholder="Search items, farms, guides" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list"><kbd class="fss-k">/</kbd><button type="button" class="fss-x">Cancel</button><div class="fss-dd" role="listbox" hidden></div></div>`;
  const inp=root.querySelector(".fss-in"),dd=root.querySelector(".fss-dd");let sel=-1,last="",tm=0;
  const box=root.querySelector(".fss-box");let sheet=null;
  // phones, and headers too narrow for a box (data-fss="compact"): the box opens in a sheet at the top of the screen,
@@ -62,7 +62,8 @@ function mount(root){if(root.dataset.fssOn)return;root.dataset.fssOn=1;root.clas
  document.addEventListener("click",e=>{if(!sheet&&!root.contains(e.target))close()})}
 function all(){document.querySelectorAll("[data-fss]").forEach(mount)}
 document.addEventListener("keydown",e=>{if(e.key!=="/"||e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
- const i=[...document.querySelectorAll(".fss-in")].find(x=>x.offsetParent);if(i){e.preventDefault();i.focus()}});
+ const i=[...document.querySelectorAll(".fss-in")].find(x=>x.offsetParent);if(i){e.preventDefault();i.focus();return}
+ const b=[...document.querySelectorAll(".fss-btn")].find(x=>x.offsetParent);if(b){e.preventDefault();b.click()}});
 window.FSS={mount,all};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",all);else all();
 })();
