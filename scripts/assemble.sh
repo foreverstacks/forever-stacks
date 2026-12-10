@@ -28,6 +28,10 @@ true
 # 6. The app's pages: / plus /flips/, /bis/druid/balance/ ... prerendered in headless Chrome,
 #    with the app's CSS and JS split into cached files under /assets/; adds them to sitemap.xml and the redirects to .htaccess
 node app/mkroutes.js "$OUT"
+# Site search index (/search.json) from the items, recipes and farm spots mkpages listed, plus every page heading
+node scripts/searchindex.js "$OUT"
+# The app's header (wordmark, house chip, search, 12 icon tabs) on the static farm, zone and item pages
+node scripts/statichead.js "$OUT"
 # 7. Analytics, ads, ads.txt and community links from site.config.json (each off while its value is empty)
 node scripts/integrations.js "$OUT"
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"

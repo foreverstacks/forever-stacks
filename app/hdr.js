@@ -5,6 +5,7 @@ function hdrSync(){
  const slim=state.tab!=="today";if(slim)hdrUnpin();document.body.classList.toggle("slim",slim||hdrPinned);
  let c=document.getElementById("hdrHouse");
  if(!c){const row=document.querySelector("header.top .toprow");if(!row)return;
+  row.insertAdjacentHTML("beforeend",`<div data-fss id="hdrSearch"></div>`);if(window.FSS)FSS.mount(document.getElementById("hdrSearch"));
   row.insertAdjacentHTML("beforeend",`<button type="button" id="hdrHouse" class="hhouse" aria-label="Change auction house"><b></b><small></small></button>`);c=document.getElementById("hdrHouse");
   c.addEventListener("click",()=>{const el=document.querySelector(".controls");if(!el)return;const top=el.getBoundingClientRect().top+scrollY-(document.querySelector("header.top").offsetHeight+10);
    scrollTo({top:Math.max(0,top),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});el.classList.remove("hflash");void el.offsetWidth;el.classList.add("hflash");setTimeout(()=>{const s=document.getElementById("selRule");s&&s.focus({preventScroll:true})},450)})}

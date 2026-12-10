@@ -29,9 +29,9 @@ function page({rel,title,desc,h1,kick,crumbs,body,app,og,schema}){
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Forever Stacks"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogi}"><meta name="theme-color" content="#0b0d14">
-<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/assets/page.css">
+<link rel="icon" href="/favicon.ico?v=2" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=2"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=2"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/assets/page.css"><link rel="stylesheet" href="/assets/search.css"><script src="/assets/search.js" defer></script>
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,"\\u003c")}</script></head><body>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/wordmark.webp" alt="Forever Stacks" width="1200" height="235"></a><nav>${NAV.map(([n,u])=>`<a href="${u}">${n}</a>`).join("")}<a class="app" href="/">Open the app</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/wordmark.webp" alt="Forever Stacks" width="1200" height="235"></a><div data-fss="compact"></div><nav>${NAV.map(([n,u])=>`<a href="${u}">${n}</a>`).join("")}<a class="app" href="/">Open the app</a></nav></div></header>
 <main class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a>${crumbs.map(([n,u],i)=>i<crumbs.length-1?` › <a href="${u}">${esc(n)}</a>`:` › <span>${esc(n)}</span>`).join("")}</nav>
 <div class="hero">${kick?`<span class="kick">${esc(kick)}</span>`:""}<h1>${esc(h1)}</h1></div>
 ${body}
@@ -109,6 +109,8 @@ plain("privacy","Privacy Policy – Forever Stacks","Privacy","How Forever Stack
 plain("contact","Contact Forever Stacks","Contact","Send corrections, farm reports and questions to Forever Stacks.",`<p>Found a wrong coordinate, a farm that stopped paying, or a drop that changed in Forever? Corrections make the site better for everyone.</p><p>Email: <a href="mailto:hello@foreverstacks.com">hello@foreverstacks.com</a></p><p>When you report a farm, include your level, class, how long you farmed and what you made, so it can be added to the reported numbers.</p>`);
 
 
+/* ---------- site search source: items and recipes (mkitems), farm spots; page titles are added by scripts/searchindex.js ---------- */
+fs.writeFileSync(path.join(OUT,"search-src.json"),JSON.stringify(Object.assign({},IT.srch,{fm:FARMS.map(f=>[f.n,`${f.zone} · ${f.br==="dng"?"dungeon, ":""}level ${f.lvl}`,"/farm/"+f._s+"/",[...f.drops,...f.also,...f.mobs.map(m=>m.n)].join(" ").replace(/\([^)]*\)/g,"")])})));
 /* ---------- sitemap, robots, og list ---------- */
 const all=[SITE+"/",...urls];
 fs.writeFileSync(path.join(OUT,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(u=>`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);

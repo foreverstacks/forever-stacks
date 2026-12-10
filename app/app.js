@@ -450,7 +450,7 @@ growInit();paInit();render();routeInit();
 const TRIG="trig_01GMSnBZddQKZCtp7PqVHtnC",FTRIG="trig_018SjCa3Vi5KKoKwHrRKoLTx";let lastRef=null;
 const ago=iso=>{const m=Math.round((Date.now()-Date.parse(iso))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":(Math.round(m/1440)===1?"1 day ago":Math.round(m/1440)+" days ago")};
 function showFresh(){$("#freshLine").textContent=lastRef?"Prices refreshed "+ago(lastRef)+" · auto-refresh every hour.":"Auto-refresh every hour.";if(typeof hdrSync==="function")hdrSync()}
-function loadMeta(){return fetch("meta.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{const changed=lastRef&&m.refreshed!==lastRef;lastRef=m.refreshed;showFresh();if(changed){$("#refreshMsg").textContent="New prices loaded.";return loadData()}}).catch(()=>{})}
+function loadMeta(){return fetch("meta.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{const changed=lastRef&&m.refreshed!==lastRef;lastRef=m.refreshed;showFresh();if(changed){const rm=$("#refreshMsg");rm.textContent="New prices loaded.";setTimeout(()=>{if(rm.textContent==="New prices loaded.")rm.textContent=""},8000);return loadData()}}).catch(()=>{})}
 loadMeta();const metaTimer=setInterval(()=>{loadMeta();showFresh()},60000);
 const btn=$("#refreshBtn"),msg=$("#refreshMsg");
 btn.onclick=async()=>{btn.disabled=true;msg.textContent="Starting a refresh…";let mcp=null;try{mcp=await window.claude?.use?.("mcp")}catch(e){}
