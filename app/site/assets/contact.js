@@ -19,7 +19,7 @@
   if (q.get('sent')) done(); else if (q.get('error')) show(false, 'Sorry, your message could not be sent. Please try again, or email us at hello@foreverstacks.com.');
   function done() {
     form.classList.add('sent');
-    form.innerHTML = '<div class="tr-done"><div class="tr-mail-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thanks! Your message is on its way.</h2><p>We read every message and aim to reply within a few days. Replies come from hello@foreverstacks.com, so please check your spam folder if you don\'t see one.</p><a class="tr-btn ghost" href="/contact/#write">Send another message</a></div>';
+    form.innerHTML = '<div class="tr-done"><div class="tr-mail-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thanks! Your message is on its way.</h2><p>We read every message and aim to reply within a few days. Replies come from hello@foreverstacks.com, so please check your spam folder if you don\'t see one.</p><a class="tr-btn ghost" href="' + location.pathname + '#write">Send another message</a></div>';
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();

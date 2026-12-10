@@ -19,7 +19,9 @@ function done($ok, $msg, $code = 200) {
     header('Cache-Control: no-store');
     echo json_encode(['ok' => $ok, 'message' => $msg]);
   } else {
-    header('Location: /contact/?' . ($ok ? 'sent=1' : 'error=1') . '#write', true, 303);
+    $back = parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?: '';
+    if (!preg_match('#^/contact/([a-z-]+/)?$#', $back)) $back = '/contact/';
+    header('Location: ' . $back . '?' . ($ok ? 'sent=1' : 'error=1') . '#write', true, 303);
   }
   exit;
 }
@@ -52,7 +54,7 @@ $hits[] = time();
 @file_put_contents($file, json_encode(array_values($hits)), LOCK_EX);
 
 $subject = 'Forever Stacks contact: ' . $topic . ($name !== '' ? ' from ' . $name : '');
-$body = "Topic: $topic\nName: " . ($name !== '' ? $name : '(not given)') . "\nEmail: $email\nPage: https://foreverstacks.com/contact/\nSent: " . gmdate('Y-m-d H:i') . " UTC\n\n" . $message . "\n";
+$body = "Topic: $topic\nName: " . ($name !== '' ? $name : '(not given)') . "\nEmail: $email\nPage: " . (parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?: '/contact/') . "\nSent: " . gmdate('Y-m-d H:i') . " UTC\n\n" . $message . "\n";
 $headers = [
   'From: Forever Stacks <' . FROM . '>',
   'Reply-To: ' . ($name !== '' ? '"' . $name . '" ' : '') . '<' . $email . '>',
