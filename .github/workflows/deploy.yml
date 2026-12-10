@@ -22,7 +22,7 @@ jobs:
       - name: Fetch the script files of the current live site (kept so pages cached before this deploy still work)
         run: |
           mkdir -p prev-assets
-          if git fetch --depth=1 origin live; then git archive FETCH_HEAD assets | tar -x -C prev-assets || true; fi
+          if git fetch --depth=1 origin live; then git archive FETCH_HEAD assets | tar -x -C prev-assets || true; git archive FETCH_HEAD og | tar -x -C prev-assets || true; fi
       - name: Keep the newest prices (the hourly price job writes them straight to the live branch)
         run: |
           mkdir -p live-prices
@@ -35,6 +35,7 @@ jobs:
       - name: Build app and search pages
         env:
           PREV_ASSETS: ${{ github.workspace }}/prev-assets/assets
+          PREV_OG: ${{ github.workspace }}/prev-assets/og
         run: sh scripts/assemble.sh public
       - name: Publish to the live branch
         uses: peaceiris/actions-gh-pages@v4

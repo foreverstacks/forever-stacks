@@ -30,6 +30,8 @@ true
 node app/mkroutes.js "$OUT"
 # Site search index (/search.json) from the items, recipes and farm spots mkpages listed, plus every page heading
 node scripts/searchindex.js "$OUT"
+# Share preview cards (og/item-<slug>.jpg) with each item's price, for links pasted in Discord, Reddit and X
+node scripts/ogitems.js "$OUT"
 # The app's header (wordmark, house chip, search, 12 icon tabs) on the static farm, zone and item pages
 node scripts/statichead.js "$OUT"
 # 7. Analytics, ads, ads.txt and community links from site.config.json (each off while its value is empty)
