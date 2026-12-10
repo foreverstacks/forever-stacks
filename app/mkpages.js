@@ -44,11 +44,38 @@ const lvRange=s=>{const m=String(s||"").match(/\d+/g);return m?[+m[0],m[1]?+m[1]
 /* ---------- farm spots ---------- */
 const fslug=f=>slug(f.n);const seen={};FARMS.forEach(f=>{let s=fslug(f);if(seen[s])s+="-"+f.id;seen[s]=1;f._s=s});
 const zones={};FARMS.forEach(f=>(zones[f.zone]=zones[f.zone]||[]).push(f));
+/* item price pages (/item/<slug>/ and the /items/ hub); built first so farm drops can link to them */
+for(const d of ["item","items"])fs.rmSync(path.join(OUT,d),{recursive:true,force:true});
+const IT=require("./mkitems.js")({D,OUT,SITE,page,write,esc,slug,FARMS,PJ:ctx.PJ,ogs});
+/* Live gold an hour on farm pages: same model as the app's atlas (app.js proj), priced at build on Normal Alliance US and
+   repriced in the browser from /fp.json for the visitor's own auction house (assets/farm.js) */
+const FM=require("./site/assets/farm.js");
+const PJMAP={d1:"r_mara",d3:"r_brd",d4:"r_mastiff",d5:"r_strat",d6:"r_st",y10:"g_clam",y19:"g_wreck"};
+const FP=(()=>{try{return JSON.parse(fs.readFileSync(path.join(D,"..","data","fp.json"),"utf8"))}catch(e){return null}})();
+const FPCAP=FP?FM.caps(FP.h):{};const FPDEF=FP?FM.prices(FP,"us|normal|A",FPCAP):{};
+const RULN={normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"};
+function farmLive(f){const id=PJMAP[f.id]||f.id,m0=ctx.PJ[id];if(!m0||!FP)return"";
+ const m=Object.assign({},m0,{u:m0.u||(id.startsWith("g_")?"node":"kill")});
+ const ids=[...m.it.map(x=>x[0]),...(m.s?m.s.it.map(x=>x[0]):[])];const N={};for(const i of ids)N[i]=ctx.PJN[i]||IT.names[i]||"Item "+i;
+ const r=FM.calc(m,N,FPDEF);if(!(r.g>0))return"";
+ const per=m.u==="node"?"node":m.u==="run"?"run":"kill";
+ const ch=q=>q>=1?"× "+(q>=10?Math.round(q):q.toFixed(1).replace(/\.0$/,"")):q>=0.1?Math.round(q*100)+"%":q>=0.01?(q*100).toFixed(1).replace(/\.0$/,"")+"%":(q*100).toFixed(2)+"%";
+ const nm=i=>IT.S[i]?`<a class="il" href="/item/${IT.S[i]}/">${IT.icon(i)}<span style="color:${IT.qc(i)}">${esc(N[i])}</span></a>`:`<span class="il">${IT.icon(i)}<span style="color:${IT.qc(i)}">${esc(N[i])}</span></span>`;
+ const show=r.rows.filter(x=>x.hr>=0.005||x.q>=0.05);
+ const row=x=>`<tr data-fid="${x.id}"${x.rare?' class="rare"':""}><td><div class="ic">${nm(x.id)}${x.rare?'<span class="tag">rare</span>':""}${x.skin?'<span class="tag sk">skinning</span>':""}</div><small class="mq">${ch(x.q)} per ${x.skin?"skin":per}</small></td><td class="c-q">${ch(x.q)} <small>per ${x.skin?"skin":per}</small></td><td class="c-p">${x.ven||!x.mkt?"vendor "+FM.money(x.u):FM.money(x.mkt)}</td><td class="c-h">${FM.gph(x.hr)}</td></tr>`;
+ const extra=[r.coin>0.005?["Coin from kills",r.coin]:0,r.vend>0.005?["Gray items, sold to a vendor",r.vend]:0].filter(Boolean);
+ const pick=`<div class="ipick" hidden><select class="ip-r" aria-label="Ruleset">${Object.entries(RULN).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><select class="ip-f" aria-label="Faction"><option value="alliance">Alliance</option><option value="horde">Horde</option></select><select class="ip-g" aria-label="Region"><option value="us">US</option><option value="eu">EU</option></select></div>`;
+ return `<link rel="stylesheet" href="/assets/item.css"><section class="card flive" data-pj="${esc(JSON.stringify(m))}" data-n="${esc(JSON.stringify(N))}"><div class="ihead"><h2>Gold an hour at today's prices on <span class="ihn fl-hn">Normal Alliance US</span></h2>${pick}</div>
+ <div class="flg"><b class="fl-g">${FM.head(r)[0]}</b><span>an hour</span><small class="fl-sk">${FM.head(r)[1]}</small></div>
+ <p class="fl-t">${esc(FM.text(r,N))}</p>
+ <h3>What drops here, priced on your auction house</h3><div class="tbl"><table class="fdt"><thead><tr><th>Item</th><th>Chance</th><th>Price</th><th>Gold an hour</th></tr></thead><tbody>${show.slice(0,10).map(row).join("")}${extra.map(([n,v])=>`<tr class="misc"><td>${n}</td><td></td><td></td><td>${FM.gph(v)}</td></tr>`).join("")}</tbody></table></div>
+ ${show.length>10?`<details class="more"><summary>Show ${show.length-10} more drops</summary><div class="tbl"><table class="fdt"><tbody>${show.slice(10).map(row).join("")}</tbody></table></div></details>`:""}
+ <p class="note">Worked out from the Classic loot tables (Forever mostly kept them) and Blizzard's auction house prices after the 5% auction cut, or the vendor price when that pays more. <span class="fl-upd"></span> The reported figure above is what players measured in timed runs.</p></section><script src="/assets/farm.js" defer></script>`}
 for(const f of FARMS){const ws=farmWays(f);const rel="farm/"+f._s;const g=f.gph?String(f.gph).replace(/\s*\(.*\)/,""):f.pk?`about ${Math.round(f.pk*100)} silver a kill`:null;
  const lvl=f.br==="dng"?"Dungeon, level "+f.lvl:"Level "+f.lvl;
  const rel2=FARMS.filter(x=>x!==f&&(x.zone===f.zone||x.br===f.br)).sort((a,b)=>(b.zone===f.zone)-(a.zone===f.zone)).slice(0,6);
  const desc=`${f.n} in ${f.zone}, WoW Forever: ${lvl.toLowerCase()}${g?", "+g:""}. Map, /way coordinates, mobs, drops and tips.`;
- const body=`<div class="lead"><div class="facts"><div><small>Zone</small><b><a href="/zone/${slug(f.zone)}/">${esc(f.zone)}</a></b></div><div><small>${f.br==="dng"?"Dungeon level":"Mob level"}</small><b>${esc(f.lvl)}</b></div><div><small>Reported</small><b>${esc(g||"No player test yet")}</b></div><div><small>Map accuracy</small><b>${CONF[f.conf]||"–"}</b></div></div></div>
+ const body=`<div class="lead"><div class="facts"><div><small>Zone</small><b><a href="/zone/${slug(f.zone)}/">${esc(f.zone)}</a></b></div><div><small>${f.br==="dng"?"Dungeon level":"Mob level"}</small><b>${esc(f.lvl)}</b></div><div><small>Reported</small><b>${esc(g||"No player test yet")}</b></div><div><small>Map accuracy</small><b>${CONF[f.conf]||"–"}</b></div></div></div>${farmLive(f)}
  <div class="two"><div>${zmap(f.map,f.zone,f.pins,f.area,true)}${wayBtns(ws)}<p class="note">Paste the /way line into chat in game. It needs the TomTom addon.</p></div>
  <div class="card"><h2>Why farm here</h2>${f.at?`<p class="at">${esc(f.at)}</p>`:""}<p>${esc(f.why)}</p>
  ${f.who?`<h3>Who can farm it</h3><p>${esc({any:"Any class",best:"Any class, some faster",cls:"Class specific"}[f.who[0]])}. ${esc(f.who[1])}</p>`:""}
@@ -81,9 +108,6 @@ plain("how-we-calculate","How Forever Stacks Calculates Gold an Hour and Prices"
 plain("privacy","Privacy Policy – Forever Stacks","Privacy","How Forever Stacks handles your data.",`<p>Updated ${TODAY}.</p><h2>What we store</h2><p>Your characters, goals, cooldown timers and settings are saved in your own browser (local storage). They never leave your device and we can't see them. Clearing your browser data removes them.</p><h2>Analytics and ads</h2><p>We may use privacy-friendly analytics to count visits, and may show ads from an advertising partner. Ad partners can use cookies to show and measure ads. Visitors in the EU and UK are asked for consent before any such cookies are set, and can change their choice at any time.</p><h2>Links</h2><p>Pages link to other sites such as Wowhead. Their own privacy policies apply there.</p><h2>Contact</h2><p>Questions about privacy: see the <a href="/contact/">contact page</a>.</p>`);
 plain("contact","Contact Forever Stacks","Contact","Send corrections, farm reports and questions to Forever Stacks.",`<p>Found a wrong coordinate, a farm that stopped paying, or a drop that changed in Forever? Corrections make the site better for everyone.</p><p>Email: <a href="mailto:hello@foreverstacks.com">hello@foreverstacks.com</a></p><p>When you report a farm, include your level, class, how long you farmed and what you made, so it can be added to the reported numbers.</p>`);
 
-/* ---------- item price pages (/item/<slug>/ and the /items/ hub) ---------- */
-for(const d of ["item","items"])fs.rmSync(path.join(OUT,d),{recursive:true,force:true});
-require("./mkitems.js")({D,OUT,SITE,page,write,esc,slug,FARMS,PJ:ctx.PJ,ogs});
 
 /* ---------- sitemap, robots, og list ---------- */
 const all=[SITE+"/",...urls];
