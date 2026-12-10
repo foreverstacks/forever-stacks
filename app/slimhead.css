@@ -59,11 +59,12 @@ body.slim #hdrSearch{margin-left:auto;flex:0 1 340px}
 body.slim #hdrSearch+.hhouse{margin-left:0}
 body:not(.slim) header.top .toprow{position:relative}
 body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:auto;max-width:none}
-/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (Jared picked C, Dec 10); it opens the search over the page */
+/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (Jared picked C, then the gold-glow look, Dec 10); it opens the search over the page */
 @media(min-width:761px){body:not(.slim) #hdrSearch .fss-box{display:none}
- body:not(.slim) #hdrSearch .fss-btn{display:flex;width:auto;height:36px;gap:8px;padding:0 12px;border-radius:999px;background:rgba(12,16,30,.7);border-color:#6b5a2c}
- body:not(.slim) #hdrSearch .fss-btn svg{width:16px;height:16px}
- body:not(.slim) #hdrSearch .fss-bl{display:inline;font:600 14px Inter,system-ui,sans-serif;color:#e8dcc0}
+ body:not(.slim) #hdrSearch .fss-btn{display:flex;width:auto;height:42px;gap:8px;padding:0 16px;border-radius:999px;border:1.5px solid #f5c542;background:rgba(20,18,12,.85);box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08);transition:box-shadow .2s}
+ body:not(.slim) #hdrSearch .fss-btn:hover{box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12)}
+ body:not(.slim) #hdrSearch .fss-btn svg{width:18px;height:18px}
+ body:not(.slim) #hdrSearch .fss-bl{display:inline;font:700 15.5px Inter,system-ui,sans-serif;color:#f5c542}
  body:not(.slim) #hdrSearch .fss-bk{display:inline;font:600 11px Inter,system-ui,sans-serif;color:#9a8f78;border:1px solid #4a3f22;border-radius:5px;padding:1px 6px;margin-left:4px}}
 @media(max-width:760px){body.slim #hdrSearch{flex:none}body:not(.slim) #hdrSearch{top:8px;right:4px;width:auto}}
 body:not(.slim) #hdrSearch .fss-dd,body.slim #hdrSearch .fss-dd{left:auto;right:0}
