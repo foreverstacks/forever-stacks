@@ -38,4 +38,6 @@ node scripts/statichead.js "$OUT"
 node scripts/sitefooter.js "$OUT"
 # 7. Analytics, ads, ads.txt and community links from site.config.json (each off while its value is empty)
 node scripts/integrations.js "$OUT"
+# 8. Content hash on /assets/*.js and *.css links so a changed file is never served from an old cache
+node scripts/assetver.js "$OUT"
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"
