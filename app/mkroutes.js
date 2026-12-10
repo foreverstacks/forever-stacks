@@ -26,7 +26,7 @@ const ROUTES=["today","flip","prices",...CCLS.map(c=>"cons/"+c[0]),...CCLS.map(c
  ...Object.keys(TRAIDS).map(k=>"raids/"+k),...PA_ORDER.map(p=>"profit/"+p),"classes",...CLASSES.flatMap(C=>["classes/"+C.id,...C.specs.map(s=>"classes/"+C.id+"/"+rslug(s.name))]),
  ...PROF.map(p=>"prof/"+p.id),"atlas","passive"];
 const addr=h=>hToPath(h).replace(/[?#].*$/,"");
-const TABN={today:"Today",flip:"Flips",prices:"Prices",cons:"Consumables",ench:"Enchants",bis:"BiS Gear",raids:"Raids",profit:"Crafting Profits",classes:"Class Gold Guides",prof:"Profession Leveling",atlas:"Farm Atlas",passive:"Spending Guide"};
+const TABN={today:"Today",flip:"Flips",prices:"Prices",cons:"Consumables",ench:"Enchants",bis:"BiS Gear",raids:"Raids",profit:"Crafting Profits",classes:"Class Gold Guides",prof:"Profession Leveling",atlas:"Farm Spots",passive:"Spending Guide"};
 function crumbs(h){const [t,a,b]=h.split("/");if(t==="today")return [["Forever Stacks","/"]];const L=[["Forever Stacks","/"]];
  if(t==="classes"){L.push(["Class Gold Guides","/classes/"]);if(a){const C=CLASSES.find(c=>c.id===a);L.push([C.name,"/classes/"+a+"/"]);if(b)L.push([C.specs.find(s=>rslug(s.name)===b).name,addr(h)])}return L}
  L.push([meta(h).h1,addr(h)]);return L}
