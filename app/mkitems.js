@@ -8,7 +8,7 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
  const meta=JSON.parse(fs.readFileSync(path.join(DATA,"flipmeta.json"),"utf8")).items;
  const pa=JSON.parse(fs.readFileSync(path.join(D,"pa-data.json"),"utf8"));
  const fl=IP.readHouses(path.join(DATA,"fl"));
- if(!Object.keys(fl).length){console.log("items: no fl/*.json, skipped");return{S:{},names:{},icon:()=>`<span class="ii none"></span>`,qc:()=>"#fff"}}
+ if(!Object.keys(fl).length){console.log("items: no fl/*.json, skipped");return{S:{},names:{},icon:()=>`<span class="ii none"></span>`,qc:()=>"#fff",srch:{it:[],rc:[]}}}
  const names={};for(const h of Object.values(fl))Object.assign(names,h.names||{});
  for(const [id,m] of Object.entries(meta))names[id]=m[0];
  // Rank by gold traded a day across every house (market price x sold a day)
@@ -79,5 +79,10 @@ ${rel2.length?`<h2 class="sec">Other ${esc((CATN[cat]||cat).toLowerCase())} peop
 <nav class="icats">${order.map(k=>`<a href="#${slug(k)}">${CATN[k]} <small>${groups[k].length}</small></a>`).join("")}</nav>
 ${order.map(k=>`<h2 class="sec" id="${slug(k)}">${CATN[k]} <small>${groups[k].length}</small></h2><div class="tbl"><table class="ihub"><thead><tr><th>Item</th><th>Price</th><th>Sold a day</th><th>Listed</th></tr></thead><tbody>${groups[k].map(id=>{const r=cur(id,DEF);return`<tr data-id="${id}" data-n="${esc(names[id].toLowerCase())}"><td>${ilink(id)}</td><td class="c-m">${r?money(r[0]):"–"}</td><td class="c-s">${r?num(r[2]):"–"}</td><td class="c-u">${r?num(r[3]):"–"}</td></tr>`}).join("")}</tbody></table></div>`).join("")}</div>${JS}`}));
  console.log("items",pick.length);
- return{S,names,icon,qc};
+ // Site search source (scripts/searchindex.js adds the page titles and writes /search.json)
+ const ic=id=>{const m=meta[id],q=pa.items&&pa.items[id];return m&&m[2]!=null?"f"+m[2]:q&&q[1]!=null?"p"+q[1]:""};
+ const srch={it:pick.map(id=>[+id,names[id],S[id],(meta[id]||[])[1]??1,ic(id)]),rc:[]};
+ const seenR={};for(const [pk,pr] of Object.entries(pa.profs))for(const r of pr.r){const k=pk+"|"+r[1];if(seenR[k])continue;seenR[k]=1;
+  srch.rc.push([r[1],pr.n,r[2],S[r[6]]?"/item/"+S[r[6]]+"/":"/profit-assistant/"+pk+"/",ic(r[6]),r[6]&&(meta[r[6]]||[])[1]!=null?meta[r[6]][1]:1])}
+ return{S,names,icon,qc,srch};
 };

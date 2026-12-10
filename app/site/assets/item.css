@@ -64,3 +64,4 @@
 @media(max-width:640px){.flg .fl-g{font-size:34px}.fdt{font-size:13px}.fdt td,.fdt th{padding:6px 5px}.fdt td:nth-child(2) small{display:none}}
 .fdt .ic{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}.fdt .tag{margin-left:0}.fdt .mq{display:none}
 @media(max-width:640px){.fdt th:nth-child(2),.fdt td:nth-child(2){display:none}.fdt .mq{display:block;margin:3px 0 0 28px;font-size:12px}.fdt td:first-child{white-space:normal}.fdt .ii{width:22px;height:22px;background-size:calc(var(--w)*22/36) auto;background-position:calc(var(--x)*-22px) calc(var(--y)*-22px)}}
+.card.hflash,.ipick.hflash{animation:hflash 1.4s ease}@keyframes hflash{0%,40%{box-shadow:0 0 0 2px var(--gold),0 0 24px rgba(245,197,66,.35)}100%{box-shadow:none}}

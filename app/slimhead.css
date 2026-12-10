@@ -54,3 +54,18 @@ body:not(.slim) header.top nav.tabs{margin-top:12px!important}
 body.tfix header.top{position:fixed!important;left:0;right:0;top:0;animation:tslide .28s ease-out}
 @keyframes tslide{from{transform:translateY(-100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){body.tfix header.top{animation:none}}
+/* Site search in the app header (assets/search.css styles the box): beside the house chip on slim tabs, top right on Today's big header */
+body.slim #hdrSearch{margin-left:auto;flex:0 1 340px}
+body.slim #hdrSearch+.hhouse{margin-left:0}
+body:not(.slim) header.top .toprow{position:relative}
+body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:300px;max-width:300px}
+@media(max-width:760px){body.slim #hdrSearch{flex:none}body:not(.slim) #hdrSearch{top:8px;right:4px;width:auto}}
+body:not(.slim) #hdrSearch .fss-dd,body.slim #hdrSearch .fss-dd{left:auto;right:0}
+/* Price status under Ruleset/Region/Faction on one line (Jared, Dec 10): "Normal Alliance US · sales read … | Prices refreshed … | New prices loaded" side by side, wrapping only when there's no room */
+main .controls .cstat{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:center!important;text-align:center!important;column-gap:0;row-gap:2px;width:100%}
+main .controls .cstat>*{display:flex;align-items:center}
+main .controls .cstat>*+*:not(:empty)::before{content:"";width:1px;height:12px;background:rgba(245,197,66,.35);margin:0 12px}
+main .controls .cstat #refreshMsg{color:#8fd16a}
+@media(max-width:600px){main .controls #scanLine{display:none!important}main .controls .cstat>*+*:not(:empty)::before{display:none}main .controls .cstat #refreshMsg{margin-left:6px}main .controls .cstat .refresh{font-size:11.5px}}
+/* phones: the search button needs the room the small coin logo used in the slim bar */
+@media(max-width:440px){body.slim header.top h1.title .logo{display:none!important}body.slim header.top .toprow{gap:8px!important}}

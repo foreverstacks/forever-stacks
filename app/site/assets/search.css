@@ -1,0 +1,46 @@
+/* Site search (assets/search.js): box in the header with a drop-down of items, recipes, farm spots and guides */
+.fss{position:relative;flex:1 1 240px;max-width:380px;min-width:0;font-family:Inter,system-ui,sans-serif;z-index:40}
+.fss-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;border:1px solid #4a3f22;background:rgba(245,197,66,.07);color:#f5c542;cursor:pointer;padding:0}
+.fss-btn svg{width:20px;height:20px}.fss-btn:hover{border-color:#f5c542}
+.fss-box{position:relative;display:flex;align-items:center}
+.fss-ic{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#b8a46a;pointer-events:none}.fss-ic svg{width:100%;height:100%;display:block}
+.fss-in{width:100%;height:40px;border-radius:11px;border:1px solid #4a3f22;background:#10131c;color:#f1ead6;font:500 14.5px Inter,system-ui,sans-serif;padding:0 34px 0 36px;outline:none;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none;appearance:none}
+.fss-in::placeholder{color:#8f876f}.fss-in::-webkit-search-cancel-button{display:none}
+.fss-in:focus{border-color:#f5c542;box-shadow:0 0 0 3px rgba(245,197,66,.16)}
+.fss-k{position:absolute;right:9px;top:50%;transform:translateY(-50%);font:600 11.5px Inter,sans-serif;color:#9b9174;border:1px solid #3a3424;border-radius:5px;padding:1px 6px;pointer-events:none}
+.fss-in:focus~.fss-k{display:none}
+.fss-x{display:none;margin-left:8px;background:none;border:0;color:#f5c542;font:600 15px Inter,sans-serif;cursor:pointer;padding:8px 2px}
+.fss-dd{position:absolute;top:calc(100% + 8px);left:0;width:max(100%,430px);max-height:min(70vh,560px);overflow-y:auto;background:#0f121b;border:1px solid #4a3f22;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.6);padding:6px;text-align:left}
+.fss-dd[hidden]{display:none}
+.fss-g{font:700 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#a99f84;padding:10px 10px 5px}
+.fss-r{display:flex;align-items:center;gap:11px;padding:7px 10px;border-radius:9px;color:#eee6cf;text-decoration:none!important}
+.fss-r:hover,.fss-r.on{background:rgba(245,197,66,.1)}
+.fss-t{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25}
+.fss-t b{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fss-t small{font-size:12px;color:#988f76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fss-p{font-weight:700;font-size:14px;color:#f5c542;white-space:nowrap;margin-left:8px}
+.fss-i{flex:none;width:30px;height:30px;border-radius:7px;border:1px solid #3a3322;--w:864px;background:url(/fsprite.webp) calc(var(--x)*-30px) calc(var(--y)*-30px)/calc(var(--w)*30/36) auto;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.fss-i.pa{--w:1152px;background-image:url(/pa-icons.webp)}
+.fss-i.none{background:#1b1f2b}
+.fss-i.g{display:flex;align-items:center;justify-content:center;background:#1a1d27;color:#d9b85a}.fss-i.g svg{width:17px;height:17px}
+.fss-m{margin:0;padding:14px 12px;color:#b3aa90;font-size:14px;line-height:1.9}
+.fss-try{background:#1a1d27;border:1px solid #3a3424;color:#eee6cf;border-radius:999px;font:500 13px Inter,sans-serif;padding:3px 11px;margin:2px 2px;cursor:pointer}.fss-try:hover{border-color:#f5c542}
+.fss-h{display:flex;justify-content:space-between;gap:10px;margin:6px 4px 2px;padding:9px 6px 4px;border-top:1px solid #23252f;font-size:11.5px;color:#857d66;text-transform:none}
+/* the app's own input styles must not reach the search box */
+.fss .fss-in{width:100%!important;height:40px!important;margin:0!important;padding:0 34px 0 38px!important;border-radius:11px!important;border:1px solid #4a3f22!important;background:#10131c!important;color:#f1ead6!important;font:500 14.5px Inter,system-ui,sans-serif!important;box-shadow:none;letter-spacing:0!important;text-transform:none!important}
+.fss .fss-in:focus{border-color:#f5c542!important;box-shadow:0 0 0 3px rgba(245,197,66,.16)!important}
+/* compact headers and phones: a search button that opens a sheet at the top of the screen */
+.fss.compact{flex:none;max-width:none}.fss.compact .fss-btn{display:flex}.fss.compact .fss-box{display:none}
+.fss-sheet{position:fixed!important;inset:0;z-index:1000;max-width:none!important;background:rgba(5,6,10,.72);backdrop-filter:blur(3px);padding:14px 14px 0}
+.fss-sheet .fss-box{display:flex!important;flex-wrap:wrap;max-width:680px;margin:0 auto}
+.fss-sheet .fss-in{flex:1 1 0;min-width:0;width:auto!important;height:46px!important;font-size:16px!important}
+.fss-sheet .fss-box{flex-wrap:wrap}.fss-sheet .fss-box>.fss-in{order:0}.fss-sheet .fss-ic{left:12px;top:23px}.fss-sheet .fss-k{display:none}.fss-sheet .fss-x{display:block}
+.fss-sheet .fss-dd{position:static;flex-basis:100%;width:auto;margin-top:8px;max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px)}
+html.fss-lock,html.fss-lock body{overflow:hidden}
+@media(max-width:760px){
+ .fss{flex:none;max-width:none;margin-left:auto}
+ .fss-btn{display:flex;width:36px;height:36px}.fss-box{display:none}
+ .fss-sheet{background:#0b0d14;padding:10px 10px 0}
+ .fss-sheet .fss-dd{border:0;box-shadow:none;background:transparent;padding:0 0 30px;max-height:calc(100dvh - 70px);border-radius:0}
+ .fss-r{padding:10px 8px}.fss-h span:first-child{display:none}
+}
