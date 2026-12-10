@@ -3531,7 +3531,9 @@ function fcalc(r,key){const [id,Mc,Lc,S,U,Medc,aMc,aS]=r,m=fmeta(id),M=cg(Mc),L=
  const real=S*.85;                                                // the feed counts cancels as sales
  const q=m.cat==="Gear"||m.stk<=1?1:Math.max(1,Math.min(m.stk,Math.round(real/6)));  // one post: about 4 hours of sales, at most a stack
  const p=fclamp(real/(real+U*.5+q),.03,.97);                         // chance a post at the lowest price sells within a day
- const sLo=Math.max(Math.min(M,F)*.98,m.v*1.1),sHi=Math.max(M,F)*(U/Math.max(S,.1)<.5?1.12:1.05);
+ // Vendor floor only when the vendor value is plausible: a vendor value above the market price means the item data is wrong (or players would vendor them all), so never promise a sell price above the market from it.
+ const vFloor=m.v>0&&m.v<=M?m.v*1.1:0;
+ const sLo=Math.max(Math.min(M,F)*.98,vFloor),sHi=Math.max(M,F)*(U/Math.max(S,.1)<.5?1.12:1.05);
  const dep=m.v*.20,net=sLo*(1-cut)-dep*(1-p);
  const bMax=Math.max(0,net/1.15),bGreat=net/1.35;
  const profit=net-bMax,pct=bMax>0?profit/bMax:0;
@@ -3697,7 +3699,7 @@ function tkHero(R){const k=hk(),live=R.filter(x=>x.lv),traded=live.reduce((s,x)=
  const my=tkMy(),hits=stars.filter(n=>{const x=R.find(y=>y.t.n===n),g=my[n];return x&&g&&x.r.p!=null&&((g.b!=null&&x.r.p<=g.b)||(g.s!=null&&x.r.p>=g.s))}).length;
  const tile=(cls,ico,lab,val,sub,attr)=>`<${attr?"button type=\"button\"":"div"} class="t-stat ${cls}"${attr||""}>${ico}<span class="t-stx"><small>${lab}</small><b>${val}</b><em>${sub}</em></span></${attr?"button":"div"}>`;
  return `<section class="t-hero tk-hero">
- <div class="t-hl"><span class="g-kick">Tracked items · ${esc(hname(k))}</span>
+ <div class="t-hl"><span class="g-kick">Prices · ${esc(hname(k))}</span>
   <h2>${TRACK.length} items that sell every day</h2>
   <p>Live prices for the herbs, bars, cloth, flasks and reagents players buy daily, with what's cheap, what's expensive and what's about to sell out on your auction house. Star the ones you trade and set a buy and sell price.</p>
   <div class="t-cta"><button type="button" class="rbtn" data-tkjump="tkList">Browse all ${TRACK.length}</button><button type="button" class="g-go" data-tkjump="tkWatch">${slot("watch","sm")}Your watchlist${stars.length?" ("+stars.length+")":""}</button></div></div>
@@ -4233,7 +4235,7 @@ function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(to
  return{top,rest:all.filter(x=>!top.includes(x)).slice(0,9),n:all.length}}
 const firstSent=s=>{s=String(s||"");const m=s.match(/^.{40,220}?[.!?](\s|$)/);return m?m[0].trim():s.slice(0,200)};
 function pickWay(x){const f=x.f||x.mf;return f?wayList(f)[0]:null}
-function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm atlas →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
+function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm Spots →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
 function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?esc(x.repT||pjg(x.rep))+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modelled"}</b></div></div>`}
 function pickCard(x,i,big){const w=pickWay(x),hrs=SESS.find(s=>s[0]===G.sess)||SESS[1];const tot=x.v*G.sess;
  const tl=x.t==="grind"&&x.key==="f"?"Mob farm":MTN[x.t]||"Farm";
@@ -4322,7 +4324,7 @@ function raidShop(){const c=curChar();const cls=c?c.cls:(state.pcls||state.ccls|
  <div class="g-shc"><div class="g-seg2 sm" role="group" aria-label="How much to bring">${[[1,"Must have"],[2,"+ Recommended"],[3,"+ Luxury"]].map(([v,l])=>`<button type="button" data-grlvl="${v}" aria-pressed="${lvl===v}"><b>${l}</b></button>`).join("")}</div>
  <div class="g-seg2 sm" role="group" aria-label="Raid style">${PSTYLE.map((x,i)=>`<button type="button" data-pst="${i}" aria-pressed="${i===st}"><b>${x[0]}</b></button>`).join("")}</div></div>
  <ul class="g-shl">${rows.map(r=>`<li>${islot(r.n,"sm")}<span class="g-shn"><b>${r.q}×</b> ${esc(r.n)}${r.est?` <small>priced like ${esc(r.est)}</small>`:""}</span><span class="g-shp">${r.p!=null?coin(r.cost):'<span class="mut">no price yet</span>'}</span></li>`).join("")}</ul>
- <div class="g-ff">${dcBtn("shop",txt)}<button type="button" class="g-go" data-tab="passive">Full planner in the Spending guide →</button><span class="g-fn">Live prices on ${esc(hname(hk()))}. Raids: ${raids.map(r=>PRAIDS.find(x=>x[0]===r)[1]).join(", ")} (change them in the Spending guide).</span></div></section>`}
+ <div class="g-ff">${dcBtn("shop",txt)}<button type="button" class="g-go" data-tab="passive">Full planner in the Spending Guide →</button><span class="g-fn">Live prices on ${esc(hname(hk()))}. Raids: ${raids.map(r=>PRAIDS.find(x=>x[0]===r)[1]).join(", ")} (change them in the Spending guide).</span></div></section>`}
 function raidClock(){const open=Date.now()<RAIDOPEN,rs=nextReset(state.reg);
  return `<div class="g-clock"><div class="g-ck">${open?`<small>Raids open in</small><b>${until(RAIDOPEN)}</b><span>${esc(fmtWhen(RAIDOPEN))} your time · 3:00 PM Pacific, Dec 9</span>`:`<small>Weekly raid reset in</small><b>${until(rs)}</b><span>${esc(fmtWhen(rs))} your time</span>`}</div>
  <div class="g-ck2"><div><small>Americas reset</small><b>Tuesday 7:00 AM Pacific</b></div><div><small>Europe reset</small><b>Wednesday 5:00 AM CET</b></div><div><small>${state.reg==="eu"?"Your next (Europe)":"Your next (Americas)"}</small><b>${esc(fmtWhen(rs))}</b></div></div></div>`}
@@ -4335,7 +4337,7 @@ function vRaids(){const el=$("#v-raids");const k=TRAIDS[state.raid]?state.raid:"
  <div class="g-facts"><div><small>Players</small><b>${R.sz}</b></div><div><small>Bosses</small><b>${R.bosses.length}</b></div><div><small>Attunement</small><b>${esc(R.att)}</b></div><div><small>Lockout</small><b>Weekly</b></div></div>
  <div class="g-rgrid"><div class="g-rmap">${raidMap(k)}</div><div><h4 class="g-h4">Entrances</h4><ul class="g-ent">${ways}</ul></div></div></section>
  <div class="g-r2"><section class="card"><h4 class="g-h4">Bosses</h4><ol class="g-boss">${R.bosses.map((b,i)=>`<li><span class="g-bn">${i+1}</span><b>${esc(b)}</b></li>`).join("")}</ol><p class="g-gn">${esc(R.bnote)}</p></section>
- <section class="card"><h4 class="g-h4">What's known to drop</h4><ul class="g-loot">${R.loot.map(([n,d])=>`<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join("")}</ul><p class="g-gn">Boss loot tables live on Blizzard's servers until the first kills, so full drop lists by boss arrive here after December 9. Your class's Tier 1 set bonuses and crafted piece are already on <button type="button" class="g-link" data-gotobis="t1">BIS Lists, Raid tier 1</button>.</p></section></div>
+ <section class="card"><h4 class="g-h4">What's known to drop</h4><ul class="g-loot">${R.loot.map(([n,d])=>`<li><b>${esc(n)}</b><span>${esc(d)}</span></li>`).join("")}</ul><p class="g-gn">Boss loot tables live on Blizzard's servers until the first kills, so full drop lists by boss arrive here after December 9. Your class's Tier 1 set bonuses and crafted piece are already on <button type="button" class="g-link" data-gotobis="t1">BiS Gear, Raid tier 1</button>.</p></section></div>
  <section class="card g-prep"><h4 class="g-h4">Before raid night</h4><ul>${R.prep.map(p=>`<li>${esc(p)}</li>`).join("")}</ul></section>
  ${raidShop()}`}
 
@@ -4343,7 +4345,7 @@ function vRaids(){const el=$("#v-raids");const k=TRAIDS[state.raid]?state.raid:"
 /* The front page. It has to be useful before anyone sets up a character: live market board, raid week, best farms by level,
    cooldown profits and a map of the site. A saved character swaps the generic farms for the personal Farm finder and adds a goal. */
 const TRAIDCONS=["Flask of the Titans","Flask of Supreme Power","Elixir of the Mongoose","Greater Arcane Elixir","Major Healing Potion","Major Mana Potion","Greater Fire Protection Potion","Greater Stoneshield Potion","Smoked Desert Dumplings","Major Rejuvenation Potion"];
-const TEXPL=[["flip","Flips","Items listed under what they resell for, with a buy-under price for each."],["prices","Tracked items","Hourly prices and history for the items you care about."],["atlas","Farm atlas","Every farm spot on a map, with /way points and gold an hour."],["classes","Class gold guides","The best ways each class and spec makes gold, level 10 to 60."],["profit","Profit Assistant","Level a profession cheaply, then see which crafts sell."],["prof","Professions","Trainers, steps and a shopping list from 1 to 300."],["cons","Consumables","What your spec brings to a raid and what it costs today."],["ench","Enchants","Every enchant your spec wants, with live material costs."],["bis","BIS Lists","Pre-raid and Tier 1 gear for all 28 specs."],["raids","Raids","Tier 1 bosses, entrances, loot and your raid week cost."],["passive","Spending guide","Plan mounts, raid costs and one-time spends."]];
+const TEXPL=[["flip","Flips","Items listed under what they resell for, with a buy-under price for each."],["prices","Prices","Hourly prices and history for the items you care about."],["atlas","Farm Spots","Every farm spot on a map, with /way points and gold an hour."],["classes","Class Gold Guides","The best ways each class and spec makes gold, level 10 to 60."],["profit","Crafting Profits","Level a profession cheaply, then see which crafts sell."],["prof","Profession Leveling","Trainers, steps and a shopping list from 1 to 300."],["cons","Consumables","What your spec brings to a raid and what it costs today."],["ench","Enchants","Every enchant your spec wants, with live material costs."],["bis","BiS Gear","Pre-raid and Tier 1 gear for all 28 specs."],["raids","Raids","Tier 1 bosses, entrances, loot and your raid week cost."],["passive","Spending Guide","Plan mounts, raid costs and one-time spends."]];
 function tMarket(){const k=hk();if(typeof FL==="undefined"||!FL||FL.v!==2||!flHouse(k))return null;
  if(G.tmk&&G.tmk.k===k&&G.tmk.made===FL.made&&G.tmk.n===(FL.h[k]||[]).length)return G.tmk;
  const rows=(FL.h[k]||[]).map(r=>{try{return fcalc(r,k)}catch(_){return null}}).filter(Boolean);
@@ -4402,7 +4404,7 @@ function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
   <div class="t-fb"><h4>${esc(f.n)}</h4><div class="g-tags"><span class="pill">${esc(f.zone)}</span><span class="pill">Level ${esc(f.lvl)}</span></div>
   <div class="t-fv"><b>≈ ${pjg(x.v)}</b><small>an hour · ${x.rep&&x.pj?(typeof blendG==="function"?"players' reports and drop rates":x.rep>=x.pj?"reported by players":"projected at today's prices"):x.rep?"reported by players":"projected at today's prices"}</small></div>
   <div class="t-fa">${w?`<button class="way sm" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom"><code>${esc(w.cmd.replace(/^\/way /,"/way "))}</code><span class="cp">${CPI}</span></button>`:""}<button type="button" class="g-go sm" data-goto="${f.id}">Details →</button></div></div></article>`};
- return `<section class="card t-farms" id="finder"><div class="g-gh">${gimg("finder","lg")}<div><h3 class="g-title">Best Current Gold Per Hour Farms by Level</h3></div><button type="button" class="g-go" data-tab="atlas">Farm atlas →</button></div>
+ return `<section class="card t-farms" id="finder"><div class="g-gh">${gimg("finder","lg")}<div><h3 class="g-title">Best Current Gold Per Hour Farms by Level</h3></div><button type="button" class="g-go" data-tab="atlas">Farm Spots →</button></div>
  <div class="t-pick"><span class="t-plab">Your level</span><div class="t-seg" role="group" aria-label="Level range">${TBR.map(([k,l])=>`<button type="button" data-tbr="${k}" aria-pressed="${k===br}">${l}</button>`).join("")}</div></div>
  ${top.length?`<div class="t-fgrid">${top.map(card).join("")}</div>`:`<div class="loading">Pricing the farms…</div>`}
  <div class="g-ff"><button type="button" class="rbtn" data-gchar>Rank them for my class and professions</button><span class="g-fn">Reported is what players measured; projected is drop chances times today's prices on your auction house. Time one hour yourself before you commit.</span></div></section>`}
@@ -4429,8 +4431,15 @@ function tBalance(){const box=document.querySelector("#v-today .t-bal");if(!box)
  const two=getComputedStyle(box).gridTemplateColumns.split(" ").length>1;items.forEach(x=>c1.appendChild(x));if(!two)return;
  let h1=0,h2=0;const gap=16;items.forEach((x,i)=>{const h=x.getBoundingClientRect().height+gap;if(i===0||h1<=h2){c1.appendChild(x);h1+=h}else{c2.appendChild(x);h2+=h}})}
 let tBalT;addEventListener("resize",()=>{clearTimeout(tBalT);tBalT=setTimeout(()=>{if(state.tab==="today")tBalance()},120)});
+/* Weekly market report link (Jared picked A on desktop, A1 on phones): a thin strip above the Hello box for the week
+   after each report comes out. market-report/latest.json is written at deploy by mkreports.js. */
+let WRL=null,WRLL=false;
+function tReport(){if(!WRLL){WRLL=true;fetch("/market-report/latest.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;WRL=d;const el=document.querySelector("#v-today .t-hero");if(el&&!document.querySelector("#v-today .wrA"))el.insertAdjacentHTML("beforebegin",tReport())}).catch(()=>{})}
+ if(!WRL||Date.now()>Date.parse(WRL.end+"T00:00:00Z")+8*864e5)return"";
+ const mv=WRL.movers.map(([n,c])=>`${esc(n)} ${c>0?"up":"down"} ${Math.abs(c)}%`);
+ return`<a class="wrA" href="${esc(WRL.url)}"><b>Weekly market report</b><span class="wr-d">${esc(WRL.label)}</span><span class="wr-t">${mv.join(", ")}${mv.length?", and the rest of the week's biggest movers":"The week's biggest risers and fallers"}</span><span class="wr-go">Read it →</span></a>`}
 function vToday(){const el=$("#v-today");const c=curChar();loadFP();const M=tMarket();
- el.innerHTML=`${tHero(c,M)}
+ el.innerHTML=`${tReport()}${tHero(c,M)}
  ${tBoard(M)}
  ${c?`${finderHtml(true)}<div class="t-two t-bal eq"><div class="t-stack t-c1">${goalHtml()}${tRaidWeek(c,M)}${cdHtml()}<section class="card t-qlc">${quickLinks(c)}</section></div><div class="t-stack t-c2"></div></div>`
   :`<div class="t-two t-bal"><div class="t-stack t-c1">${tFarms()}${tRaidWeek(c,M)}${cdHtml()}</div><div class="t-stack t-c2"></div></div>`}
@@ -4584,7 +4593,7 @@ const paStamp=at=>{if(!at)return"";try{return new Date(at).toLocaleString(undefi
 
 function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk();
  if(PAX.err&&!PAX.d){el.innerHTML=`<div class="empty">${esc(PAX.err)}</div>`;return}
- if(!PAX.d){el.innerHTML=`<div class="chero pa-hero"><h2>Profit Assistant</h2><p class="chsub">Loading every WoW Forever recipe…</p></div>`;return}
+ if(!PAX.d){el.innerHTML=`<div class="chero pa-hero"><h2>Crafting Profits</h2><p class="chsub">Loading every WoW Forever recipe…</p></div>`;return}
  const H=paHouse(k);if(!PAX.d.profs[cfg.prof])cfg.prof="alchemy";
  const c=typeof curChar==="function"?curChar():null;
  const P=PAX.d.profs[cfg.prof];cfg.from=Math.max(1,Math.min(299,cfg.from|0||1));cfg.to=Math.max(cfg.from+1,Math.min(300,cfg.to|0||300));
@@ -4607,12 +4616,12 @@ function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk
    <label>Bartering ${sel("paBart",cfg.bart,[0,1,2].map(x=>[x,x?`Rank ${x} (vendor prices −${x*5}%)`:"None"]))}</label>
    ${cfg.prof==="cooking"?`<label>Master Chef ${sel("paChef",cfg.chef,[0,1,2,3,4,5].map(x=>[x,x?`Rank ${x} (${x*10}% chance of an extra dish)`:"None"]))}</label>`:""}</div></details>
  </section>`;
- const head=`<div class="chero pa-hero"><span class="pa-badge">${pico(cfg.prof,"xl")}</span><div><h2>Profit Assistant</h2><p class="chsub">Pick a profession and a skill range. The assistant prices every WoW Forever recipe on your auction house and builds the cheapest way to level, with what to sell and what to vendor, then shows the crafts that make the most gold once you get there.</p>
+ const head=`<div class="chero pa-hero"><span class="pa-badge">${pico(cfg.prof,"xl")}</span><div><h2>Crafting Profits</h2><p class="chsub">Pick a profession and a skill range. The assistant prices every WoW Forever recipe on your auction house and builds the cheapest way to level, with what to sell and what to vendor, then shows the crafts that make the most gold once you get there.</p>
   <p class="pa-for">${c?`Planning for <b>${esc(c.name||"your character")}</b> · `:""}<span class="fac ${state.fac}">${esc(hname(k))}</span> auction house <span class="pa-mut">(change it at the top of the page)</span></p></div></div>`;
  if(!H){el.innerHTML=head+setup+`<div class="loading">Loading ${esc(hname(k))} prices…</div>`;return}
  const sig=JSON.stringify([cfg,k,H.at,FL&&FL.made]);let R=PAX.C&&PAX.C.sig===sig?PAX.C.R:null;if(!R){R={plan:cfg.prof==="mining"?null:paPlan(cfg),best:paBest(cfg,cfg.to)};PAX.C={sig,R}}
  const {plan,best}=R;
- if(!plan){const bh=paBestHtml(cfg,best,k);el.innerHTML=head+setup+`<section class="card pa-note">${pico("mining","lg")}<div><h3>Mining levels from mining ore nodes</h3><p class="pa-mut">So this tab doesn't plan Mining. Below are the bars worth smelting at your skill, each priced against selling the ore as it is. For where to mine at each skill, open the Professions or Farm atlas tab.</p></div></section>`+bh;return}
+ if(!plan){const bh=paBestHtml(cfg,best,k);el.innerHTML=head+setup+`<section class="card pa-note">${pico("mining","lg")}<div><h3>Mining levels from mining ore nodes</h3><p class="pa-mut">So this tab doesn't plan Mining. Below are the bars worth smelting at your skill, each priced against selling the ore as it is. For where to mine at each skill, open the Profession Leveling or Farm Spots tab.</p></div></section>`+bh;return}
  const T=plan.tot;
  const fresh=H.at?`Prices: ${esc(hname(k))} auction house, read ${esc(paStamp(H.at))} (${esc(paAgo(H.at))}).`:"";
  const ownNote=H.own?"":` This auction house had no file of its own in the latest read, so prices are the ${esc(RG[state.reg])} average.`;
@@ -4648,7 +4657,7 @@ function vProfit(){const el=$("#v-profit");paLoad();const cfg=paCfg();const k=hk
  const shopHtml=`<section class="card pa-shop"><div class="pa-shh"><h3>${ic("scroll2")}Shopping list <small>${shop.length} materials</small></h3><button type="button" class="pa-copy" data-way="${esc(shopTxt)}" title="Copy the list to paste in a note or addon">${CPI}Copy list</button></div>
   <div class="pa-tw"><table class="pa-tb"><thead><tr><th>Material</th><th>Need</th><th>Each</th><th>Total</th><th>Buy or farm</th></tr></thead><tbody>${shop.map(x=>{const p=paPrice(x.id),f=x.c&&x.c.how!=="vendor"?paFarm(x.id):null;const supply=p&&p.sold!=null?`${paN(p.sold)} sell a day here`:"";
    return `<tr><td><span class="pa-it">${paIcon(x.id)}${paName(x.id)}</span></td><td class="num">${x.n.toLocaleString()}</td><td class="num">${x.c?coin(x.c.g):"–"}</td><td class="num">${x.c?coin(x.c.g*x.n):"–"}</td>
-   <td class="pa-bf">${x.c&&x.c.how==="vendor"?`<span class="pa-lrn vd">Vendor</span>`:`<span class="pa-lrn tr">Auction house</span>${supply?`<small>${supply}</small>`:""}`}${f?`<button type="button" class="pa-farm" data-goto="${esc(f.id)}" title="Open this farm on the Farm atlas">Farm it: ${esc(f.n)}</button>`:""}</td></tr>`}).join("")}</tbody></table></div>
+   <td class="pa-bf">${x.c&&x.c.how==="vendor"?`<span class="pa-lrn vd">Vendor</span>`:`<span class="pa-lrn tr">Auction house</span>${supply?`<small>${supply}</small>`:""}`}${f?`<button type="button" class="pa-farm" data-goto="${esc(f.id)}" title="Open this farm in Farm Spots">Farm it: ${esc(f.n)}</button>`:""}</td></tr>`}).join("")}</tbody></table></div>
   ${plan.made.size?`<p class="pa-mut pa-madeh">Make these yourself along the way, because it's cheaper than buying them: ${[...plan.made.entries()].map(([id,n])=>`${Math.ceil(n)} ${esc(paItem(id)[0])}`).join(", ")}. Their materials are in the list above.</p>`:""}</section>`;
  const bestHtml=paBestHtml(cfg,best,k);
  const how=`<details class="card pa-how"><summary>How the plan is worked out</summary><ul class="list">
@@ -4686,7 +4695,7 @@ function rMeta(h,D){const [t,a,b]=String(h||"").split("/");const cn=id=>{const c
  const tc=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");const pn=id=>{const p=D.PROF.find(x=>x.id===id);return p?p.name:tc(id)};
  const m=(title,desc,h1)=>({title,desc,h1});
  if(t==="flip")return m("WoW Forever AH Flips: Items Listed Under Their Usual Price, Updated Hourly","Live WoW Forever auction house flips on all 24 auction houses: items listed under what they usually sell for, with buy price, sell price, profit after the AH cut and how fast each one sells.","WoW Forever auction house flips");
- if(t==="prices")return m("WoW Forever Auction House Prices: Tracked Items, Updated Hourly","Live WoW Forever auction house prices for herbs, ore, cloth, leather, flasks and raid materials on every realm type, region and faction, with price history and what sells fastest.","WoW Forever auction house prices");
+ if(t==="prices")return m("WoW Forever Auction House Prices: Live Item Prices, Updated Hourly","Live WoW Forever auction house prices for herbs, ore, cloth, leather, flasks and raid materials on every realm type, region and faction, with price history and what sells fastest.","WoW Forever auction house prices");
  if(t==="cons"&&a)return m(`Best ${cn(a)} Consumables in WoW Forever: Flasks, Elixirs, Food and Live Prices`,`The consumables every ${cn(a)} spec uses in WoW Forever, from must-haves to budget picks: flasks, elixirs, potions, food and buffs, with what each one does and today's auction house price.`,`${cn(a)} consumables`);
  if(t==="cons")return m("WoW Forever Consumables by Class: Flasks, Elixirs, Food and Live Prices","The best consumables for every WoW Forever class and spec, with budget picks and live auction house prices.","Consumables by class");
  if(t==="ench"&&a)return m(`Best ${cn(a)} Enchants in WoW Forever: Every Slot With Live Costs`,`The best enchant for every slot on a WoW Forever ${cn(a)}, by spec, with budget options and what each one costs in materials at today's auction house prices.`,`${cn(a)} enchants`);
@@ -4696,14 +4705,14 @@ function rMeta(h,D){const [t,a,b]=String(h||"").split("/");const cn=id=>{const c
  if(t==="raids"&&a&&D.TRAIDS[a]){const R=D.TRAIDS[a];return m(`${R.n} Raid Guide for WoW Forever: Bosses, Entrance, Loot and Prep`,`${R.n} in WoW Forever: ${R.sz}-player raid with ${R.bosses.length} boss${R.bosses.length>1?"es":""}. Entrances with /way coordinates, bosses, known loot, weekly reset and what to bring.`,`${R.n} raid guide`)}
  if(t==="raids")return m("WoW Forever Raids: Barrow Deeps, Hyjal Summit and Onyxia's Lair","The WoW Forever Tier 1 raids: sizes, bosses, entrances, attunement, reset times and what each one drops.","Tier 1 raids");
  if(t==="profit"&&a)return m(`WoW Forever ${pn(a)} Leveling and Profit Planner: Cheapest Path to 300`,`Plan ${pn(a)} in WoW Forever at live auction house prices: the cheapest recipes to level 1-300, what you can sell along the way and which crafts make a profit right now.`,`${pn(a)} profit planner`);
- if(t==="profit")return m("WoW Forever Profit Assistant: Cheapest Profession Leveling and Crafting Profit","Level any WoW Forever profession for the least gold and find which crafts make a profit, using live auction house prices.","Profit Assistant");
+ if(t==="profit")return m("WoW Forever Crafting Profits: Cheapest Profession Leveling and What to Craft for Gold","Level any WoW Forever profession for the least gold and find which crafts make a profit, using live auction house prices.","Profit Assistant");
  if(t==="classes"&&a&&D.CLASSES.some(c=>c.id===a)){const C=D.CLASSES.find(c=>c.id===a);const S=b&&C.specs.find(s=>rslug(s.name)===b);
   if(S)return m(`${S.name} ${C.name} Gold Farming Guide for WoW Forever: Best Methods`,`How a ${S.name} ${C.name} makes gold in WoW Forever: the best farms and methods for ${S.name}, where to go, what you need and what each one earns an hour.`,`${S.name} ${C.name} gold guide`);
   return m(`WoW Forever ${C.name} Gold Farming Guide: ${C.methods.length} Methods by Spec`,`How a ${C.name} makes gold in WoW Forever: ${C.methods.length} methods for ${C.specs.map(s=>s.name).join(", ")}, with where to go, what you need and what each one earns an hour.`,`${C.name} gold farming guide`)}
  if(t==="classes")return m("WoW Forever Class Gold Guides: Best Gold Farms for Every Class and Spec","The best way to make gold in WoW Forever for every class: Warrior, Paladin, Hunter, Rogue, Priest, Shaman, Mage, Warlock and Druid, by spec.","Class gold guides");
  if(t==="prof"&&a)return m(`WoW Forever ${pn(a)} Guide 1-300: Trainers, Leveling Steps and Gold`,`Level ${pn(a)} from 1 to 300 in WoW Forever: every trainer for Alliance and Horde with /way coordinates, the fastest leveling steps, what to buy, Forever changes and how ${pn(a)} makes gold.`,`${pn(a)} 1-300 guide`);
  if(t==="prof")return m("WoW Forever Profession Guides 1-300: Every Profession, Trainers and Gold","Leveling guides for all 12 WoW Forever professions from 1 to 300, with trainers for both factions, shopping lists and how each one makes gold.","Profession guides 1-300");
- if(t==="atlas")return m("WoW Forever Gold Farming Spots: Farm Atlas With Maps and Gold an Hour","Every WoW Forever gold farming spot from level 10 to 60 and dungeons, on real zone maps with /way coordinates, what drops and projected gold an hour at live prices.","WoW Forever farm atlas");
+ if(t==="atlas")return m("WoW Forever Gold Farming Spots: Maps, Coordinates and Gold an Hour","Every WoW Forever gold farming spot from level 10 to 60 and dungeons, on real zone maps with /way coordinates, what drops and projected gold an hour at live prices.","WoW Forever farm spots");
  if(t==="passive")return m("WoW Forever Spending Guide: Raid Night Costs, One-Time Costs and Gold Rules","What WoW Forever really costs: a raid night consumables planner at live prices, one-time costs like mounts and training, and the gold rules that save the most.","WoW Forever spending guide");
  return m("Forever Stacks: WoW Forever Gold, Auction House Prices & Farming Guides","Forever Stacks tracks live WoW Forever auction house prices on all 24 auction houses, with flips, gold farming spots, class gold guides, professions 1-300, consumables and enchants.","Forever Stacks: WoW Forever gold guide and live auction house prices")}
 /* route key -> address */
@@ -4797,6 +4806,31 @@ function shareInit(){const b=document.getElementById("shareFab");if(!b||b._sh)re
  document.addEventListener("keydown",e=>{if(e.key==="Escape")shClose(true)});
  window.addEventListener("popstate",()=>shClose(false))}
 shareInit();
+// Slim header (Dec 9, Jared picked desktop A + phone A): every tab but Today gets a slim sticky bar
+// (small logo and wordmark, plus a chip showing the chosen auction house) above one row of all 12 tabs.
+// On phones the tabs are a strip you swipe sideways. The chip jumps to the Ruleset/Region/Faction bar.
+function hdrSync(){
+ const slim=state.tab!=="today";if(slim)hdrUnpin();document.body.classList.toggle("slim",slim||hdrPinned);
+ let c=document.getElementById("hdrHouse");
+ if(!c){const row=document.querySelector("header.top .toprow");if(!row)return;
+  row.insertAdjacentHTML("beforeend",`<div data-fss id="hdrSearch"></div>`);if(window.FSS)FSS.mount(document.getElementById("hdrSearch"));
+  row.insertAdjacentHTML("beforeend",`<button type="button" id="hdrHouse" class="hhouse" aria-label="Change auction house"><b></b><small></small></button>`);c=document.getElementById("hdrHouse");
+  c.addEventListener("click",()=>{const el=document.querySelector(".controls");if(!el)return;const top=el.getBoundingClientRect().top+scrollY-(document.querySelector("header.top").offsetHeight+10);
+   scrollTo({top:Math.max(0,top),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});el.classList.remove("hflash");void el.offsetWidth;el.classList.add("hflash");setTimeout(()=>{const s=document.getElementById("selRule");s&&s.focus({preventScroll:true})},450)})}
+ const R={normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"};
+ c.querySelector("b").textContent=`${R[state.rule]||"Normal"} · ${state.fac==="horde"?"Horde":"Alliance"} · ${(state.reg||"us").toUpperCase()}`;
+ let fr="live prices";try{if(lastRef)fr="prices "+ago(lastRef)}catch(e){}c.querySelector("small").textContent=fr;
+ // keep the chosen tab in view in the phone strip
+ const t=document.querySelector('#tabs [aria-selected="true"]'),nav=document.getElementById("tabs");
+ if(t&&nav&&nav.scrollWidth>nav.clientWidth+4){const x=t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2;nav.scrollLeft=Math.max(0,x)}}
+setInterval(()=>{try{hdrSync()}catch(e){}},60000);
+// Today keeps the big header; once it scrolls out of view the slim bar slides in (fixed), and goes away again near the top.
+let hdrPinned=false,hdrBigH=0;
+function hdrUnpin(){if(!hdrPinned)return;hdrPinned=false;const b=document.body;b.classList.remove("tfix","slim");b.style.paddingTop=""}
+function hdrScroll(){if(state.tab!=="today"){hdrUnpin();return}const h=document.querySelector("header.top");if(!h)return;
+ if(!hdrPinned){hdrBigH=h.offsetHeight;if(scrollY>hdrBigH+40){hdrPinned=true;const b=document.body;b.style.paddingTop=hdrBigH+"px";b.classList.add("slim","tfix");hdrSync()}}
+ else if(scrollY<hdrBigH){hdrUnpin()}}
+addEventListener("scroll",hdrScroll,{passive:true});
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store={get(k,d){try{const v=localStorage.getItem("fgl:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("fgl:"+k,JSON.stringify(v))}catch(e){}}};
@@ -4985,7 +5019,7 @@ const tIco=(k,cid)=>k==="gather"?"_p_herbalism":k==="aoe"&&cid&&INAME["_a_"+cid]
 const locById=id=>{if(id==="m_cap")id=state.fac==="horde"?"m_cap_h":"m_cap_a";return FARMS.find(f=>f.id===id)||(typeof MLOC!=="undefined"?MLOC.find(f=>f.id===id):null)};
 const mLocIds=m=>[...new Set([...(m.farm?[].concat(m.farm):[]),...(m.loc?[].concat(m.loc):[])])];
 function mLoc(m){const all=mLocIds(m).map(locById).filter(Boolean);if(!all.length)return "";const fs=all.slice(0,2),more=all.slice(2);
- return `<div class="mloc">${fs.map(f=>{const W=wayList(f);return `<div class="mlr"><button class="fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button><div class="mlw"><span class="k">${fs.length>1||!FARMS.includes(f)?esc(f.n):"Spot on the map"}</span>${f.at?`<p class="mlat">${esc(f.at)}</p>`:""}<div class="coords">${W.map((w,i)=>`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom">${W.length>1?`<i>${i+1}</i>`:""}<code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}</div>${FARMS.includes(f)?`<button class="mlgo" data-goto="${f.id}">Open in Farm atlas →</button>`:`<span class="conf ${f.conf}">${CONF[f.conf]}</span>`}</div></div>`}).join("")}${more.length?`<p class="note mlmore">Also: ${more.map(x=>`<button class="lnk" data-zoom="${x.id}">${esc(x.n)} (${esc(x.zone)}) map</button>`).join(", ")}</p>`:""}</div>`}
+ return `<div class="mloc">${fs.map(f=>{const W=wayList(f);return `<div class="mlr"><button class="fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button><div class="mlw"><span class="k">${fs.length>1||!FARMS.includes(f)?esc(f.n):"Spot on the map"}</span>${f.at?`<p class="mlat">${esc(f.at)}</p>`:""}<div class="coords">${W.map((w,i)=>`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom">${W.length>1?`<i>${i+1}</i>`:""}<code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}</div>${FARMS.includes(f)?`<button class="mlgo" data-goto="${f.id}">Open in Farm Spots →</button>`:`<span class="conf ${f.conf}">${CONF[f.conf]}</span>`}</div></div>`}).join("")}${more.length?`<p class="note mlmore">Also: ${more.map(x=>`<button class="lnk" data-zoom="${x.id}">${esc(x.n)} (${esc(x.zone)}) map</button>`).join(", ")}</p>`:""}</div>`}
 function vClasses(){const el=$("#v-classes");
  const sel=state.cls==="all"?null:CLASSES.find(c=>c.id===state.cls);
  const spec=sel&&state.cspec&&sel.specs.some(s=>s.name===state.cspec)?state.cspec:"all";
@@ -5129,7 +5163,7 @@ function vAtlas(){const el=$("#v-atlas");const A=state.atype&&BRL[state.atype]?s
  const GL=GATHER.filter(r=>A==="all"||(A!=="dng"&&(!r.zl||r.zl[0]<=(A==="60"?60:+A+5)))&&inBand(blendG(r.g?r.g[0]:null,r.gm?pjFor(["g_"+r.gm],false):null),GB));
  const groups=sort==="gold"?[["",list.slice().sort((a,b)=>gv(b)-gv(a))]]:Object.keys(BRL).map(k=>[k,list.filter(f=>f.br===k)]).filter(g=>g[1].length);
  const nPin=FARMS.filter(f=>f.pins.length).length;
- el.innerHTML=`<div class="chero"><h2>Farm atlas: ${FARMS.length} spots from level 10 to 60</h2><p class="chsub">Where to farm gold at every level, pinned on the real WoW Forever zone maps, with what drops there and how much it earns.</p></div>
+ el.innerHTML=`<div class="chero"><h2>${FARMS.length} farm spots from level 10 to 60</h2><p class="chsub">Where to farm gold at every level, pinned on the real WoW Forever zone maps, with what drops there and how much it earns.</p></div>
 ${finderHtml(false)}
 <div class="chow"><div class="chc"><h4>What it is</h4><p>Each card is one farm: the zone and camp, the mobs to kill, what they drop, and the gold an hour or silver a kill it earns. Filter by level range or sort by gold. Every mob name opens its Forever loot table on Wowhead.</p></div>
 <div class="chc"><h4>How to read the maps</h4><ul class="chl"><li><span class="conf high">Forever source</span>Red pin from a WoW Forever guide.</li><li><span class="conf medium">Checked on Forever map</span>Red pin from the wiki or a guide that lands on the right camp.</li><li><span class="conf low">Approximate area</span>Dashed ring placed from the map's labels. Check it in game.</li></ul><p>Tap a map to enlarge it.</p></div>
@@ -5209,7 +5243,7 @@ function render(){const S=DATA.sellers[mkey()];$("#scanLine").textContent=hname(
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+state.tab);
  document.querySelectorAll("#segFaction button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.fac));
  $("#selRule").value=state.rule;$("#selRegion").value=state.reg;
- VIEWS[state.tab]();growAfter()}
+ VIEWS[state.tab]();growAfter();hdrSync()}
 
 document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");if(fr&&!e.target.closest("button,a,input")){openFlip(fr.dataset.flip);return}
  const t=e.target.closest("button,a[data-nav],tr,th");if(!t)return;
@@ -5247,8 +5281,8 @@ if(rStart==="today"){const c=curChar();if(c)applyChar(c)}
 growInit();paInit();render();routeInit();
 const TRIG="trig_01GMSnBZddQKZCtp7PqVHtnC",FTRIG="trig_018SjCa3Vi5KKoKwHrRKoLTx";let lastRef=null;
 const ago=iso=>{const m=Math.round((Date.now()-Date.parse(iso))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":(Math.round(m/1440)===1?"1 day ago":Math.round(m/1440)+" days ago")};
-function showFresh(){$("#freshLine").textContent=lastRef?"Prices refreshed "+ago(lastRef)+" · auto-refresh every hour.":"Auto-refresh every hour."}
-function loadMeta(){return fetch("meta.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{const changed=lastRef&&m.refreshed!==lastRef;lastRef=m.refreshed;showFresh();if(changed){$("#refreshMsg").textContent="New prices loaded.";return loadData()}}).catch(()=>{})}
+function showFresh(){$("#freshLine").textContent=lastRef?"Prices refreshed "+ago(lastRef)+" · auto-refresh every hour.":"Auto-refresh every hour.";if(typeof hdrSync==="function")hdrSync()}
+function loadMeta(){return fetch("meta.json",{cache:"no-store"}).then(r=>r.json()).then(m=>{const changed=lastRef&&m.refreshed!==lastRef;lastRef=m.refreshed;showFresh();if(changed){const rm=$("#refreshMsg");rm.textContent="New prices loaded.";setTimeout(()=>{if(rm.textContent==="New prices loaded.")rm.textContent=""},8000);return loadData()}}).catch(()=>{})}
 loadMeta();const metaTimer=setInterval(()=>{loadMeta();showFresh()},60000);
 const btn=$("#refreshBtn"),msg=$("#refreshMsg");
 btn.onclick=async()=>{btn.disabled=true;msg.textContent="Starting a refresh…";let mcp=null;try{mcp=await window.claude?.use?.("mcp")}catch(e){}
@@ -5260,5 +5294,5 @@ btn.onclick=async()=>{btn.disabled=true;msg.textContent="Starting a refresh…";
   msg.textContent=c==="server_not_connected"?"Add the Claude Code Remote connector in claude.ai Settings, Connectors, then try again.":c==="needs_reauth"?"Reconnect Claude Code Remote in claude.ai Settings, Connectors.":c==="not_in_manifest"||c==="approval_required"||c==="consent_required"?"The refresh needs your OK. Press the button again and allow it when claude.ai asks.":c==="blocked_by_policy"?"Your organization blocks starting refreshes from a page. Prices still update every hour.":c==="tool_error"?"The refresh couldn't start: "+String(e.message||"").slice(0,160):"The refresh couldn't start right now. Try again in a minute."}};
 function loadData(){return Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()),fetch("history.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:{},sold:{}}))]).then(([d,h])=>{DATA=d;HIST=h;render()})}
 loadFlips();setInterval(loadFlips,15*60000);
-loadData().catch(()=>{($("#v-flip")||{}).innerHTML='<div class="empty">The price data could not load. Class guides, professions and the farm atlas still work.</div>'});
+loadData().catch(()=>{($("#v-flip")||{}).innerHTML='<div class="empty">The price data could not load. Class guides, professions and the farm spots still work.</div>'});
 }
