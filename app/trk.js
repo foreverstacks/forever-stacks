@@ -35,7 +35,7 @@ function tkHero(R){const k=hk(),live=R.filter(x=>x.lv),traded=live.reduce((s,x)=
  const my=tkMy(),hits=stars.filter(n=>{const x=R.find(y=>y.t.n===n),g=my[n];return x&&g&&x.r.p!=null&&((g.b!=null&&x.r.p<=g.b)||(g.s!=null&&x.r.p>=g.s))}).length;
  const tile=(cls,ico,lab,val,sub,attr)=>`<${attr?"button type=\"button\"":"div"} class="t-stat ${cls}"${attr||""}>${ico}<span class="t-stx"><small>${lab}</small><b>${val}</b><em>${sub}</em></span></${attr?"button":"div"}>`;
  return `<section class="t-hero tk-hero">
- <div class="t-hl"><span class="g-kick">Tracked items · ${esc(hname(k))}</span>
+ <div class="t-hl"><span class="g-kick">Prices · ${esc(hname(k))}</span>
   <h2>${TRACK.length} items that sell every day</h2>
   <p>Live prices for the herbs, bars, cloth, flasks and reagents players buy daily, with what's cheap, what's expensive and what's about to sell out on your auction house. Star the ones you trade and set a buy and sell price.</p>
   <div class="t-cta"><button type="button" class="rbtn" data-tkjump="tkList">Browse all ${TRACK.length}</button><button type="button" class="g-go" data-tkjump="tkWatch">${slot("watch","sm")}Your watchlist${stars.length?" ("+stars.length+")":""}</button></div></div>
