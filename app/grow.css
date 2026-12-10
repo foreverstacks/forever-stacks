@@ -540,3 +540,8 @@ main .controls .market .mchar{min-width:0}
  #gallchars{align-items:flex-end;padding:0}
  .ga-box{width:100%;border-radius:14px 14px 0 0;max-height:85vh;max-height:85dvh;padding:14px 12px calc(14px + env(safe-area-inset-bottom,0px))}
  .ga-list{grid-template-columns:1fr}}
+/* Weekly market report link on Today (grow.js tReport): A on desktop, one line (A1) on phones */
+.wrA{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:8px 16px;border:1px solid rgba(245,197,66,.35);border-radius:10px;background:linear-gradient(90deg,rgba(245,197,66,.12),rgba(245,197,66,.03));color:#ece6d6;text-decoration:none;font:500 14px Inter,sans-serif}
+.wrA:hover{border-color:rgba(245,197,66,.7);text-decoration:none}
+.wrA b{color:#f5c542;font-weight:700;white-space:nowrap}.wrA .wr-d{color:#a59f8e;white-space:nowrap}.wrA .wr-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wrA .wr-go{color:#f5c542;font-weight:700;white-space:nowrap;margin-left:auto}
+@media(max-width:600px){.wrA{gap:8px;padding:7px 12px;font-size:13px;margin-bottom:10px}.wrA .wr-t{display:none}.wrA .wr-d{margin-left:-4px}.wrA .wr-d::before{content:"· ";color:#a59f8e}}

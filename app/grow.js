@@ -337,8 +337,15 @@ function tBalance(){const box=document.querySelector("#v-today .t-bal");if(!box)
  const two=getComputedStyle(box).gridTemplateColumns.split(" ").length>1;items.forEach(x=>c1.appendChild(x));if(!two)return;
  let h1=0,h2=0;const gap=16;items.forEach((x,i)=>{const h=x.getBoundingClientRect().height+gap;if(i===0||h1<=h2){c1.appendChild(x);h1+=h}else{c2.appendChild(x);h2+=h}})}
 let tBalT;addEventListener("resize",()=>{clearTimeout(tBalT);tBalT=setTimeout(()=>{if(state.tab==="today")tBalance()},120)});
+/* Weekly market report link (Jared picked A on desktop, A1 on phones): a thin strip above the Hello box for the week
+   after each report comes out. market-report/latest.json is written at deploy by mkreports.js. */
+let WRL=null,WRLL=false;
+function tReport(){if(!WRLL){WRLL=true;fetch("/market-report/latest.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;WRL=d;const el=document.querySelector("#v-today .t-hero");if(el&&!document.querySelector("#v-today .wrA"))el.insertAdjacentHTML("beforebegin",tReport())}).catch(()=>{})}
+ if(!WRL||Date.now()>Date.parse(WRL.end+"T00:00:00Z")+8*864e5)return"";
+ const mv=WRL.movers.map(([n,c])=>`${esc(n)} ${c>0?"up":"down"} ${Math.abs(c)}%`);
+ return`<a class="wrA" href="${esc(WRL.url)}"><b>Weekly market report</b><span class="wr-d">${esc(WRL.label)}</span><span class="wr-t">${mv.join(", ")}${mv.length?", and the rest of the week's biggest movers":"The week's biggest risers and fallers"}</span><span class="wr-go">Read it →</span></a>`}
 function vToday(){const el=$("#v-today");const c=curChar();loadFP();const M=tMarket();
- el.innerHTML=`${tHero(c,M)}
+ el.innerHTML=`${tReport()}${tHero(c,M)}
  ${tBoard(M)}
  ${c?`${finderHtml(true)}<div class="t-two t-bal eq"><div class="t-stack t-c1">${goalHtml()}${tRaidWeek(c,M)}${cdHtml()}<section class="card t-qlc">${quickLinks(c)}</section></div><div class="t-stack t-c2"></div></div>`
   :`<div class="t-two t-bal"><div class="t-stack t-c1">${tFarms()}${tRaidWeek(c,M)}${cdHtml()}</div><div class="t-stack t-c2"></div></div>`}
