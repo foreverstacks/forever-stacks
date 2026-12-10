@@ -69,7 +69,7 @@ ${sources.length?`<h2 class="sec">How to get it</h2><div class="card">${sources.
 ${ui.length?`<h2 class="sec">Used to make <small>${ui.length} recipe${ui.length>1?"s":""}</small></h2><ul class="recs grid2">${ui.slice(0,6).map(r=>recipeRow(r,id)).join("")}</ul>${ui.length>6?`<details class="more"><summary>Show ${ui.length-6} more recipe${ui.length>7?"s":""}</summary><ul class="recs grid2">${ui.slice(6).map(r=>recipeRow(r,id)).join("")}</ul></details>`:""}`:""}
 ${rel2.length?`<h2 class="sec">Other ${esc((CATN[cat]||cat).toLowerCase())} people trade most</h2><div class="irel">${rel2.map(x=>{const r=cur(x,DEF);return`<a href="/item/${S[x]}/" data-id="${x}">${icon(x)}<span><b style="color:${qc(x)}">${esc(names[x])}</b><small class="rp">${r?money(r[0]):"–"}</small></span></a>`}).join("")}</div>`:""}
 <a class="cta" href="/flips/"><b>Find flips and price everything in the live app</b><span>Buy-low sell-high flips, crafting profit with live costs, and a watchlist with price targets for your own auction house.</span></a>${JS}`;
-  write(rel,page({rel,title:`${n} Price – WoW Forever Auction House`,desc,h1:`${n} price`,kick:"",crumbs:[["Item prices","/items/"],[CATN[cat]||cat,"/items/#"+slug(cat)],[n,"/"+rel+"/"]],body}))}
+  write(rel,page({rel,title:`${n} Price – WoW Forever Auction House`,desc,h1:`${n} price`,kick:"",crumbs:[["Item prices","/items/"],[CATN[cat]||cat,"/items/#"+slug(cat)],[n,"/"+rel+"/"]],body,og:"item-"+S[id]}))}
  // Hub
  const groups={};for(const id of pick)(groups[catOf(id)]=groups[catOf(id)]||[]).push(id);
  const order=["Material","Consumable","Food","Gear","Recipe","Usable","Bag","Pet","Darkmoon card","Other"].filter(k=>groups[k]);
