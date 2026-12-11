@@ -105,6 +105,7 @@ header.top nav.tabs{padding-bottom: 16px;}
 @media (min-width: 1081px) and (max-width: 1240px){header.top nav.tabs a:where([data-nav]) img.ticon{width: 26px; height: 26px;}}
 header.top .brand p.tag span b{background: linear-gradient(rgb(255, 247, 214) 0%, rgb(255, 224, 138) 30%, rgb(242, 185, 58) 55%, rgb(196, 127, 24) 78%, rgb(240, 194, 78) 100%) padding-box text; -webkit-text-fill-color: transparent; color: rgb(245, 197, 66); filter: drop-shadow(rgb(42, 22, 0) 0px 1px 0px) drop-shadow(rgb(42, 22, 0) 0px -1px 0px) drop-shadow(rgb(42, 22, 0) 1px 0px 0px) drop-shadow(rgb(42, 22, 0) -1px 0px 0px) drop-shadow(rgba(0, 0, 0, 0.9) 0px 2px 5px); text-shadow: none;}
 header.top .brand p.tag span{text-shadow: none;}
+header.top .tabind{display: none;}
 @media (min-width: 1081px){header.top nav.tabs{margin-top: 14px; padding-bottom: 12px; display: grid !important; grid-template-columns: repeat(12, minmax(0px, 1fr)) !important; gap: 6px !important;}}
 @media (min-width: 1081px){header.top nav.tabs a:where([data-nav]){min-height: 58px !important; padding: 7px 3px 6px !important; gap: 4px !important; font-size: 11.5px !important; line-height: 1.12 !important; border-radius: 9px !important;}}
 @media (min-width: 1081px){header.top nav.tabs a:where([data-nav]) img.ticon{width: 24px !important; height: 24px !important;}}
@@ -112,6 +113,9 @@ header.top .brand p.tag span{text-shadow: none;}
 @media (min-width: 1081px) and (max-width: 1240px){header.top nav.tabs a:where([data-nav]){font-size: 10.5px !important;}}
 @media (max-width: 1080px){header.top nav.tabs{overscroll-behavior-x: contain; scroll-snap-type: x; scrollbar-width: none; mask-image: linear-gradient(90deg, rgb(0, 0, 0) calc(100% - 28px), transparent); display: flex !important; flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; gap: 6px !important; margin: 12px calc(-1 * max(4vw, 16px)) 0px !important; padding: 2px max(4vw, 16px) 12px !important;}}
 @media (max-width: 1080px){header.top nav.tabs::-webkit-scrollbar{display: none;}}
+@media (max-width: 1080px){header.top nav.tabs.atE{mask-image: none !important;}}
+@media (max-width: 1080px){header.top .tabind{position: relative; width: 96px; height: 2px; margin: -7px auto 5px; border-radius: 2px; background: rgba(255, 255, 255, 0.12); display: block !important;}}
+@media (max-width: 1080px){header.top .tabind i{position: absolute; left: 0px; top: 0px; height: 100%; border-radius: 2px; background: rgb(245, 197, 66); box-shadow: rgba(245, 197, 66, 0.6) 0px 0px 5px; transition: transform 0.08s linear;}}
 @media (max-width: 1080px){header.top nav.tabs a:where([data-nav]){max-width: 96px; scroll-snap-align: start; flex: 0 0 auto !important; flex-direction: column !important; justify-content: center !important; align-items: center !important; min-width: 74px !important; min-height: 54px !important; padding: 6px 8px 5px !important; gap: 4px !important; font-size: 10.5px !important; line-height: 1.12 !important; white-space: normal !important; text-align: center !important; border-radius: 9px !important;}}
 @media (max-width: 1080px){header.top nav.tabs a:where([data-nav]) img.ticon{width: 22px !important; height: 22px !important; margin: 0px !important;}}
 header.top .hhouse{display: none;}
