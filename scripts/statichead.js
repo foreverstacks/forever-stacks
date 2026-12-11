@@ -35,7 +35,7 @@ const TABFOR=rel=>/^(farm|farms|zone)\//.test(rel)?"atlas":"";
   const s=c.querySelector("#hdrSearch");if(s){s.innerHTML="";s.removeAttribute("data-fss-on");s.className=""}
   c.querySelectorAll("#tabs a").forEach(a=>a.setAttribute("aria-selected","false"));
   const pH=c.querySelector("#pageH");if(pH)pH.remove();
-  const h1=c.querySelector("h1.title");if(h1){const d=document.createElement("div");d.className="title";while(h1.firstChild)d.appendChild(h1.firstChild);h1.replaceWith(d)}
+  const h1=c.querySelector("h1.title");/* the wordmark is a div since Dec 11; kept for old builds */if(h1){const d=document.createElement("div");d.className="title";while(h1.firstChild)d.appendChild(h1.firstChild);h1.replaceWith(d)}
   const b=c.querySelector(".brand");if(b){const a=document.createElement("a");a.className=b.className;a.href="/";a.setAttribute("aria-label","Forever Stacks home");while(b.firstChild)a.appendChild(b.firstChild);b.replaceWith(a)}
   c.querySelectorAll("img").forEach(i=>{const v=i.getAttribute("src")||"";if(v&&!/^(data:|\/|https?:)/.test(v))i.setAttribute("src","/"+v);i.removeAttribute("fetchpriority")});
   const hh=c.querySelector("#hdrHouse");if(hh){hh.querySelector("b").textContent="Normal · Alliance · US";hh.querySelector("small").textContent="live prices"}

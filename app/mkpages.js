@@ -2,6 +2,7 @@
 // Usage: node mkpages.js   (run from gold-app/). Reads the same data files as the app.
 // Output: site/<type>/<slug>/index.html, hubs, about/privacy/contact/how-we-calculate, sitemap.xml, robots.txt, og-list.json
 const fs=require("fs"),vm=require("vm"),path=require("path");
+const {GAME,webPage}=require("./game.js");
 const D=__dirname,OUT=path.join(D,"site"),SITE="https://foreverstacks.com",TODAY=new Date().toISOString().slice(0,10);
 const ctx={IIMG:{},INAME:{},TABIMG:{},SPIMG:{},CLSIMG:{},GIMG:{}};vm.createContext(ctx);
 for(const f of ["guides.js","farms.js","mlocs.js","cons.js","ench.js","prof.js","proj.js"]){vm.runInContext(fs.readFileSync(path.join(D,f),"utf8").replace(/^(const|let) /gm,"var "),ctx)}
@@ -25,7 +26,8 @@ const wayBtns=ws=>ws.length?`<div class="ways">${ws.map(w=>`<button class="way" 
 const NAV=[["Item prices","/items/"],["Farm spots","/farms/"],["Class gold guides","/classes/"],["Professions","/professions/mining/"],["BiS lists","/bis/paladin/holy/"],["Raids","/raids/barrow-deeps/"]];
 function page({rel,title,desc,h1,kick,crumbs,body,app,og,schema,head}){
  const canon=SITE+"/"+rel+(rel?"/":"");const ogi=SITE+"/og/"+(og||"home")+".jpg";
- const ld=[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Forever Stacks",SITE+"/"],...crumbs].map(([n,u],i)=>({"@type":"ListItem",position:i+1,name:n,item:u.startsWith("http")?u:SITE+u}))}].concat(schema||[]);
+ const own=[].concat(schema||[]);const hasPage=own.some(x=>/Page$/.test(x["@type"]||""));
+ const ld=[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Forever Stacks",SITE+"/"],...crumbs].map(([n,u],i)=>({"@type":"ListItem",position:i+1,name:n,item:u.startsWith("http")?u:SITE+u}))}].concat(hasPage||/^(contact|privacy|about)(\/|$)/.test(rel)?own:[webPage(title,desc,canon),...own]);
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Forever Stacks"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogi}"><meta name="theme-color" content="#0b0d14">
@@ -39,7 +41,7 @@ ${app?`<a class="cta" href="${app}"><b>Open this in the live app</b><span>Projec
 </main><footer class="wrap"><nav><a href="/about/">About</a><a href="/how-we-calculate/">How we calculate</a><a href="/privacy/">Privacy</a><a href="/contact/">Contact</a></nav><p>Forever Stacks is a fan-made guide to World of Warcraft: Forever, updated ${TODAY}. Not affiliated with or endorsed by Blizzard Entertainment. World of Warcraft is a trademark of Blizzard Entertainment, Inc.</p></footer>
 <script>document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=b.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.classList.add("ok");setTimeout(()=>b.classList.remove("ok"),1200)}).catch(()=>{prompt("Copy this:",t)})})</script></body></html>`}
 const srcList=src=>src&&src.length?`<details class="src"><summary>Sources</summary>${src.filter(s=>/^https:/.test(s[1])).map(s=>`<a href="${esc(s[1])}" rel="noopener nofollow" target="_blank">${esc(s[0])}</a>`).join(" · ")}</details>`:"";
-const lvRange=s=>{const m=String(s||"").match(/\d+/g);return m?[+m[0],m[1]?+m[1]:+m[0]]:[1,60]};
+const lvRange=s=>{const t=String(s||"").replace(/\(.*?\)/g,"");const m=t.match(/\d+/g);if(!m)return [1,60];const a=Math.min(+m[0],60);return [a,m[1]?Math.min(+m[1],60):/\+/.test(t)?60:a]};
 
 /* ---------- farm spots ---------- */
 const fslug=f=>slug(f.n);const seen={};FARMS.forEach(f=>{let s=fslug(f);if(seen[s])s+="-"+f.id;seen[s]=1;f._s=s});
@@ -84,18 +86,27 @@ for(const f of FARMS){const ws=farmWays(f);const rel="farm/"+f._s;const g=f.gph?
  ${f.also.length?`<h3>Also worth looting</h3><ul>${f.also.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>`:""}
  ${f.tips?`<p class="tip"><b>Tip.</b> ${esc(f.tips)}</p>`:""}</div></div>${srcList(f.src)}
  ${rel2.length?`<h2 class="sec">More farm spots nearby and at this level</h2><div class="grid">${rel2.map(card).join("")}</div>`:""}`;
- write(rel,page({rel,title:`${f.n} – WoW Forever Gold Farm (${f.zone})`,desc,h1:f.n,kick:`${f.zone} · ${lvl}`,crumbs:[["Farm spots","/farms/"],[f.zone,"/zone/"+slug(f.zone)+"/"],[f.n,"/"+rel+"/"]],body,app:"/farm-spots/#"+f.id,og:"farm-"+f.id}));
+ write(rel,page({rel,title:(f.n+f.zone).length>40?`${f.n} – WoW Forever Gold Farm`:`${f.n} – WoW Forever Gold Farm (${f.zone})`,desc,h1:f.n,kick:`${f.zone} · ${lvl}`,crumbs:[["Farm spots","/farms/"],[f.zone,"/zone/"+slug(f.zone)+"/"],[f.n,"/"+rel+"/"]],body,app:"/farm-spots/#"+f.id,og:"farm-"+f.id}));
  ogs.push({id:"farm-"+f.id,title:f.n,sub:`${f.zone} · ${lvl}${g?" · "+g:""}`,map:f.map,pins:f.pins,area:f.area})}
 function card(f){const g=f.gph?String(f.gph).replace(/\s*\(.*\)/,""):f.pk?`~${Math.round(f.pk*100)}s a kill`:"";return `<a class="fc" href="/farm/${f._s}/">${zmap(f.map,f.zone,f.pins,f.area)}<span class="fcb"><b>${esc(f.n)}</b><small>${esc(f.zone)} · ${f.br==="dng"?"dungeon":"level"} ${esc(f.lvl)}${g?" · "+esc(g):""}</small></span></a>`}
 // hub
-write("farms",page({rel:"farms",title:"WoW Forever Gold Farming Spots: 87 Farms From Level 10 to 60",desc:"Every WoW Forever gold farming spot on one page: level 10 to 60 and dungeons, on real zone maps with /way coordinates, mobs, drops and gold an hour.",h1:"WoW Forever gold farming spots",kick:`${FARMS.length} farms on real zone maps`,crumbs:[["Farm spots","/farms/"]],
+write("farms",page({rel:"farms",title:`All ${FARMS.length} WoW Forever Gold Farms, by Level and Zone`,desc:`Every WoW Forever gold farm in one list: ${FARMS.length} spots from level 10 to 60 plus dungeons, sorted by level and zone, with maps, /way coordinates, drops and gold an hour.`,h1:"WoW Forever gold farms by level and zone",kick:`${FARMS.length} farms on real zone maps`,crumbs:[["Farm spots","/farms/"]],
  body:`<p class="intro">Every farm we track, sorted by level. Each one has a zone map, /way coordinates, the mobs to kill, what drops, and the gold an hour players measured. Open the live app for gold an hour priced on your own auction house.</p>${Object.keys(BRL).map(k=>{const L=FARMS.filter(f=>f.br===k);return L.length?`<h2 class="sec">${BRL[k]} <small>${L.length}</small></h2><div class="grid">${L.map(card).join("")}</div>`:""}).join("")}
  <h2 class="sec">Gathering routes</h2><div class="tbl"><table><thead><tr><th>Route</th><th>Zone</th><th>Skill</th><th>Player test</th></tr></thead><tbody>${GATHER.map(s=>`<tr><td><b>${esc(s.n)}</b><br><small>${esc(s.note)}</small></td><td>${esc(s.zone)}</td><td>${esc(s.skill)}</td><td>${!s.g?"Not timed (see the app's projection)":s.g[0]===s.g[1]?s.g[0]+"g an hour":s.g[0]+"-"+s.g[1]+"g an hour"}</td></tr>`).join("")}</tbody></table></div>
  <h2 class="sec">By zone</h2><ul class="zl">${Object.keys(zones).sort().map(z=>`<li><a href="/zone/${slug(z)}/">${esc(z)} <small>${zones[z].length}</small></a></li>`).join("")}</ul>`,app:"/farm-spots/"}));
 for(const [z,L] of Object.entries(zones)){const rel="zone/"+slug(z);const m=L[0].map;const [lo,hi]=[Math.min(...L.map(f=>lvRange(f.lvl)[0])),Math.max(...L.map(f=>lvRange(f.lvl)[1]))];
- const pins=L.flatMap(f=>(f.pins||[]).map(p=>[p[0],p[1]])),area=L.flatMap(f=>f.area||[]);
- write(rel,page({rel,title:`${z} Gold Farming in WoW Forever: ${L.length} Spot${L.length>1?"s":""}, Levels ${lo}-${hi}`,desc:`Where to farm gold in ${z} on WoW Forever: ${L.map(f=>f.n).slice(0,4).join(", ")}${L.length>4?" and more":""}. Maps, /way coordinates and gold an hour.`,h1:`${z} gold farming`,kick:`${L.length} farm spot${L.length>1?"s":""} · levels ${lo}-${hi}`,crumbs:[["Farm spots","/farms/"],[z,"/"+rel+"/"]],
-  body:`<div class="two"><div>${zmap(m,z,pins,area,true)}</div><div class="card"><h2>Farms in ${esc(z)}</h2><ol class="zl2">${L.map(f=>`<li><a href="/farm/${f._s}/"><b>${esc(f.n)}</b></a><small>${f.br==="dng"?"Dungeon":"Level"} ${esc(f.lvl)}${f.gph?" · "+esc(String(f.gph).replace(/\s*\(.*\)/,"")):""}</small></li>`).join("")}</ol></div></div><div class="grid">${L.map(card).join("")}</div>`,app:"/farm-spots/",og:"farm-"+L[0].id}))}
+ const LV=lo===hi?`Level ${lo}`:`Levels ${lo}-${hi}`;const pins=L.flatMap(f=>(f.pins||[]).map(p=>[p[0],p[1]])),area=L.flatMap(f=>f.area||[]);
+ // A short written intro from the zone's own data (thin pages rank poorly), and links to zones at the same levels
+ const gTop=x=>{const m=String(x.gph||"").match(/\d+/g);return m?+m[m.length-1]:0};
+ const best=L.filter(x=>x.gph).sort((a,b)=>gTop(b)-gTop(a))[0];
+ const dropN={},dropS={};L.forEach(x=>x.drops.forEach(d=>{const k=d.replace(/\s*\(.*\)/,"").trim(),n=k.toLowerCase().replace(/[^a-z]/g,"");if(k&&k.length<40&&!/^(coin|gold|money|blues and greens|greens)$/i.test(k)){dropN[n]=(dropN[n]||0)+1;dropS[n]=dropS[n]||k}}));
+ const topDrops=Object.keys(dropN).sort((a,b)=>dropN[b]-dropN[a]).slice(0,5).map(n=>dropS[n]);
+ const nDng=L.filter(x=>x.br==="dng").length;
+ const intro=`<p class="intro">${esc(z)} has ${L.length} gold farming spot${L.length>1?"s":""} on World of Warcraft: Forever, for characters at ${LV.toLowerCase().replace("levels ","levels ")}${nDng?`, including ${nDng===1?"a dungeon run":nDng+" dungeon runs"}`:""}. ${best?`The best measured farm here is <a href="/farm/${best._s}/">${esc(best.n)}</a> at ${esc(String(best.gph).replace(/\s*\(.*\)/,""))}. `:""}${topDrops.length?`The main things to sell from ${esc(z)} are ${esc(topDrops.slice(0,-1).join(", "))}${topDrops.length>1?" and ":""}${esc(topDrops[topDrops.length-1])}. `:""}Each spot below has a zone map, /way coordinates, the mobs to kill and what drops, with gold an hour priced on your own WoW Forever auction house in the app.</p>`;
+ const near=Object.entries(zones).filter(([z2])=>z2!==z).map(([z2,L2])=>{const a=Math.min(...L2.map(f=>lvRange(f.lvl)[0])),b=Math.max(...L2.map(f=>lvRange(f.lvl)[1]));return [z2,a,b,L2.length,Math.abs(a-lo)+Math.abs(b-hi)]}).filter(x=>x[1]<=hi&&x[2]>=lo).sort((a,b)=>a[4]-b[4]).slice(0,8);
+ const nearHtml=near.length?`<h2 class="sec">Other zones to farm at ${LV.toLowerCase()}</h2><ul class="zl">${near.map(([z2,a,b,n])=>`<li><a href="/zone/${slug(z2)}/">${esc(z2)} <small>${n} spot${n>1?"s":""} · ${a}-${b}</small></a></li>`).join("")}</ul>`:"";
+ write(rel,page({rel,title:`${z} Gold Farming in WoW Forever: ${L.length} Spot${L.length>1?"s":""}, ${LV}`,desc:`Where to farm gold in ${z} on WoW Forever: ${L.map(f=>f.n).slice(0,4).join(", ")}${L.length>4?" and more":""}. Maps, /way coordinates and gold an hour.`,h1:`${z} gold farming in WoW Forever`,kick:`${L.length} farm spot${L.length>1?"s":""} · ${LV.toLowerCase()}`,crumbs:[["Farm spots","/farms/"],[z,"/"+rel+"/"]],
+  body:`${intro}<div class="two"><div>${zmap(m,z,pins,area,true)}</div><div class="card"><h2>Farms in ${esc(z)}</h2><ol class="zl2">${L.map(f=>`<li><a href="/farm/${f._s}/"><b>${esc(f.n)}</b></a><small>${f.br==="dng"?"Dungeon":"Level"} ${esc(f.lvl)}${f.gph?" · "+esc(String(f.gph).replace(/\s*\(.*\)/,"")):""}</small></li>`).join("")}</ol></div></div><div class="grid">${L.map(card).join("")}</div>${nearHtml}`,app:"/farm-spots/",og:"farm-"+L[0].id}))}
 
 /* Class guides, professions, BiS lists and raids are pages of the app itself now (mkroutes.js prerenders them at /classes/, /professions/, /bis/, /raids/).
  Their old static pages (/class/, /profession/, /bis/<class>-<spec>/, /raid/) redirect there from .htaccess. */
