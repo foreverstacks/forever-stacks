@@ -60,7 +60,7 @@ head=head.replace(/<title>[\s\S]*?<\/title>\s*/,"").replace(/<meta name="descrip
 const HIDE_REFRESH='<script>(function(){var b=document.getElementById("refreshBtn");if(b&&!/claude/.test(location.hostname))b.hidden=true})()</script>';
 function pageHtml(h,view){const M=meta(h),u=SITE+addr(h),[t]=h.split("/");const tab=t;
  const ld=[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbs(h).map(([n,p],i)=>({"@type":"ListItem",position:i+1,name:n,item:SITE+p}))}];
- if(t==="today")ld.push({"@context":"https://schema.org","@type":"WebSite",name:"Forever Stacks",url:SITE+"/"},{"@context":"https://schema.org","@type":"Organization",name:"Forever Stacks",url:SITE+"/",logo:SITE+"/favicon.png",...(SAMEAS.length?{sameAs:SAMEAS}:{})});
+ if(t==="today")ld.push({"@context":"https://schema.org","@type":"WebSite",name:"Forever Stacks",url:SITE+"/"},{"@context":"https://schema.org","@type":"Organization",name:"Forever Stacks",url:SITE+"/",logo:SITE+"/icons/icon-512.png",...(SAMEAS.length?{sameAs:SAMEAS}:{})});
  let b=body;
  // the right tab selected and its view shown before the script runs
  b=b.replace(/(<a role="tab" data-nav data-tab="(\w+)" href="[^"]*" aria-selected=")(true|false)"/g,(m,pre,tt)=>pre+(tt===tab)+'"');

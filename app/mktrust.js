@@ -33,7 +33,7 @@ const head='<link rel="stylesheet" href="/assets/trust.css">';
 const items=IT&&IT.S?Object.keys(IT.S).length:0;
 const ld=(type,name,desc,url,extra)=>Object.assign({"@context":"https://schema.org","@type":type,name,description:desc,url:"https://foreverstacks.com"+url,isPartOf:{"@type":"WebSite",name:"Forever Stacks",url:"https://foreverstacks.com/"}},extra||{});
 const {SOCIAL,icon:sic,sameAs}=require("./social.js");
-const org={"@type":"Organization",name:"Forever Stacks",url:"https://foreverstacks.com/",logo:"https://foreverstacks.com/favicon.png",email:EMAIL,...(sameAs.length?{sameAs}:{}),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:EMAIL,availableLanguage:"English"}};
+const org={"@type":"Organization",name:"Forever Stacks",url:"https://foreverstacks.com/",logo:"https://foreverstacks.com/icons/icon-512.png",email:EMAIL,...(sameAs.length?{sameAs}:{}),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:EMAIL,availableLanguage:"English"}};
 
 /* ---------------- About us ---------------- */
 const stats=[["24","auction houses","We read every one from Blizzard each hour."],[String(FARMS.length),"farm spots","Each one has a map and /way coordinates."],[items?String(items):"500","item price pages","They update as prices move."],[String(CLASSES.length),"classes","Every spec has its own gold guide."]];
