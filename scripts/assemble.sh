@@ -22,8 +22,9 @@ cp static/.htaccess static/404.html "$OUT/"
 # Contact form handler (PHP on Hostinger): /contact/send.php
 cp static/contact-send.php "$OUT/contact/send.php"
 # Browser tab, home screen and app icons (favicon.ico at the root is what browsers ask for first)
-cp static/favicon.ico static/favicon.png static/favicon-16x16.png static/favicon-32x32.png static/apple-touch-icon.png static/site.webmanifest "$OUT/"
+cp static/apple-touch-icon-precomposed.png static/favicon.ico static/favicon.png static/favicon-16x16.png static/favicon-32x32.png static/apple-touch-icon.png static/site.webmanifest "$OUT/"
 cp -r static/icons "$OUT/icons"
+cp -r static/brand "$OUT/brand"
 # Search engine verification files (google*.html, BingSiteAuth.xml) go in static/ too
 for f in static/google*.html static/BingSiteAuth.xml; do [ -f "$f" ] && cp "$f" "$OUT/"; done
 true
