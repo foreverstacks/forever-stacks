@@ -32,7 +32,8 @@ const ic=(n,c="")=>`<svg class="tr-ic${c?" "+c:""}" viewBox="0 0 24 24" aria-hid
 const head='<link rel="stylesheet" href="/assets/trust.css">';
 const items=IT&&IT.S?Object.keys(IT.S).length:0;
 const ld=(type,name,desc,url,extra)=>Object.assign({"@context":"https://schema.org","@type":type,name,description:desc,url:"https://foreverstacks.com"+url,isPartOf:{"@type":"WebSite",name:"Forever Stacks",url:"https://foreverstacks.com/"}},extra||{});
-const org={"@type":"Organization",name:"Forever Stacks",url:"https://foreverstacks.com/",logo:"https://foreverstacks.com/favicon.png",email:EMAIL,contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:EMAIL,availableLanguage:"English"}};
+const {SOCIAL,icon:sic,sameAs}=require("./social.js");
+const org={"@type":"Organization",name:"Forever Stacks",url:"https://foreverstacks.com/",logo:"https://foreverstacks.com/favicon.png",email:EMAIL,...(sameAs.length?{sameAs}:{}),contactPoint:{"@type":"ContactPoint",contactType:"customer support",email:EMAIL,availableLanguage:"English"}};
 
 /* ---------------- About us ---------------- */
 const stats=[["24","auction houses","We read every one from Blizzard each hour."],[String(FARMS.length),"farm spots","Each one has a map and /way coordinates."],[items?String(items):"500","item price pages","They update as prices move."],[String(CLASSES.length),"classes","Every spec has its own gold guide."]];
@@ -54,6 +55,7 @@ const aboutBody=`<p class="tr-lead">Forever Stacks is a free, fan-made gold-maki
  <div class="card"><h2>How the site is funded</h2><p>Forever Stacks is free to use and is paid for by ads. Ads never decide what we recommend: rankings, farm spots and prices come only from the data. We block gold-selling and gambling ads, and any sponsored link will always be clearly labeled.</p></div>
  <div class="card tr-legal"><h2>Not affiliated with Blizzard</h2><p>Forever Stacks is an unofficial fan site. It is not affiliated with, or endorsed, sponsored or approved by, Blizzard Entertainment. World of Warcraft, Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc. Game data is used under Blizzard's API terms.</p></div>
 </section>
+${SOCIAL.length?`<h2 class="sec">Follow Forever Stacks<small>Gold tips, farm routes and site news.</small></h2><div class="tr-socials">${SOCIAL.map(s=>`<a class="tr-social" href="${s.url}" rel="noopener me" target="_blank"><span class="tr-soc-ic">${sic(s)}</span><div><b>${esc(s.name)}</b><em>${esc(s.handle)}</em><span>${esc(s.blurb)}</span></div><i aria-hidden="true">↗</i></a>`).join("")}</div>`:""}
 <div class="tr-band"><div><b>Did you spot a mistake or find a better farm?</b><span>Corrections and player reports help the site improve, and we read every message.</span></div><a class="tr-btn" href="/contact/">${ic("mail")}Contact us</a></div>`;
 write("about",page({rel:"about",title:"About Us – Forever Stacks, the WoW Forever Gold Guide",desc:"Who makes Forever Stacks, the free fan-made WoW Forever gold guide: what's on the site, where the prices come from and what we stand for.",h1:"About Forever Stacks",kick:"Free, fan-made and updated every hour",crumbs:[["About us","/about/"]],body:aboutBody,head,schema:[ld("AboutPage","About Forever Stacks","Who makes Forever Stacks and how it works.","/about/",{mainEntity:org})]}));
 
@@ -87,11 +89,12 @@ function form(top){
   <div class="tr-send"><button class="tr-btn" type="submit">${ic("mail")}<span>Send message</span></button><p>We use your email address only to reply to you. See our <a href="/privacy/">Privacy policy</a>.</p></div>
   <div class="tr-status" role="status" aria-live="polite" hidden></div>
  </form>`}
+const followMini=SOCIAL.length?`<div class="card tr-follow-mini"><h2>Follow us</h2><p>Get gold tips and site news on social media.</p><ul>${SOCIAL.map(s=>`<li><a href="${s.url}" rel="noopener me" target="_blank"><span class="tr-soc-ic">${sic(s)}</span><b>${esc(s.name)}</b><em>${esc(s.handle)}</em></a></li>`).join("")}</ul></div>`:"";
 const chead=head+'<script src="/assets/contact.js" defer></script>';
 const contactBody=`<p class="tr-lead">Questions, corrections, farm reports and ideas all reach the same inbox, and a real person reads every message. Choose a topic to open its form, or write to us below.</p>
 <h2 class="sec">What can we help with?<small>Each topic opens a short form on its own page.</small></h2>
 <div class="tr-topics">${topics.map(x=>`<a class="tr-topic" href="/contact/${x.slug}/">${wic(x.slug)}<b>${esc(x.t)}</b><span>${esc(x.d)}</span><em>Open the form →</em></a>`).join("")}</div>
-<section class="tr-contact" id="write">${form(null)}<aside class="tr-aside">${mailMini}${goodToKnow}</aside></section>
+<section class="tr-contact" id="write">${form(null)}<aside class="tr-aside">${mailMini}${followMini}${goodToKnow}</aside></section>
 <section class="tr-faq tr-faq-wide"><h2 class="sec">Common questions</h2>${faq.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</section>
 <p class="tr-more">To learn who runs the site, read <a href="/about/">About us</a>. To learn how we handle your data, read our <a href="/privacy/">Privacy policy</a>.</p>
 <script>window.FS_CONTACT_TPL=${tpl}</script>`;
