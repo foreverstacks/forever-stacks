@@ -99,7 +99,7 @@ for(const [z,L] of Object.entries(zones)){const rel="zone/"+slug(z);const m=L[0]
  // A short written intro from the zone's own data (thin pages rank poorly), and links to zones at the same levels
  const gTop=x=>{const m=String(x.gph||"").match(/\d+/g);return m?+m[m.length-1]:0};
  const best=L.filter(x=>x.gph).sort((a,b)=>gTop(b)-gTop(a))[0];
- const dropN={},dropS={};L.forEach(x=>x.drops.forEach(d=>{const k=d.replace(/\s*\(.*\)/,"").trim(),n=k.toLowerCase().replace(/[^a-z]/g,"");if(k&&k.length<40){dropN[n]=(dropN[n]||0)+1;dropS[n]=dropS[n]||k}}));
+ const dropN={},dropS={};L.forEach(x=>x.drops.forEach(d=>{const k=d.replace(/\s*\(.*\)/,"").trim(),n=k.toLowerCase().replace(/[^a-z]/g,"");if(k&&k.length<40&&!/^(coin|gold|money|blues and greens|greens)$/i.test(k)){dropN[n]=(dropN[n]||0)+1;dropS[n]=dropS[n]||k}}));
  const topDrops=Object.keys(dropN).sort((a,b)=>dropN[b]-dropN[a]).slice(0,5).map(n=>dropS[n]);
  const nDng=L.filter(x=>x.br==="dng").length;
  const intro=`<p class="intro">${esc(z)} has ${L.length} gold farming spot${L.length>1?"s":""} on World of Warcraft: Forever, for characters at ${LV.toLowerCase().replace("levels ","levels ")}${nDng?`, including ${nDng===1?"a dungeon run":nDng+" dungeon runs"}`:""}. ${best?`The best measured farm here is <a href="/farm/${best._s}/">${esc(best.n)}</a> at ${esc(String(best.gph).replace(/\s*\(.*\)/,""))}. `:""}${topDrops.length?`The main things to sell from ${esc(z)} are ${esc(topDrops.slice(0,-1).join(", "))}${topDrops.length>1?" and ":""}${esc(topDrops[topDrops.length-1])}. `:""}Each spot below has a zone map, /way coordinates, the mobs to kill and what drops, with gold an hour priced on your own WoW Forever auction house in the app.</p>`;

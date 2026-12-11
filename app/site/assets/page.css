@@ -65,3 +65,8 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;padding
 @media(max-width:480px){.wrap{padding:0 12px}.card{padding:14px}.grid{grid-template-columns:1fr 1fr;gap:10px}.fcb small{font-size:12px}.steps li{flex-direction:column;gap:6px}th,td{padding:8px 10px}}
 details.src{margin:4px 0 16px}details.src summary{cursor:pointer;color:var(--muted);font-size:13px}details.src[open] summary{margin-bottom:6px}
 @media(max-width:600px){.intro{font-size:15px}table.bis thead{display:none}table.bis tr{display:block;border-bottom:1px solid var(--line);padding:10px 12px}table.bis td{display:block;border:0;padding:2px 0}table.bis td:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold2)}table.bis td:last-child{margin-top:4px}}
+
+/* Dec 11 (Jared): every heading in Title Case, each word starting with a capital letter */
+h1,h2,h3,h4,h5,h6{text-transform:capitalize}
+h1 code,h2 code,h3 code,h4 code,h5 code,h6 code{text-transform:none}
+.zl2 b,.fc .fcb b{text-transform:capitalize}
