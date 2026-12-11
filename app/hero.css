@@ -34,6 +34,3 @@
 .tk-hero .g-kick{color:var(--muted)}
 @media(max-width:640px){.chero.pa-hero .pa-mut{display:block}}
 
-/* Dec 11 (Jared): every heading in Title Case, each word starting with a capital letter */
-h1,h2,h3,h4,h5,h6{text-transform:capitalize}
-h1 code,h2 code,h3 code,h4 code,h5 code,h6 code{text-transform:none}
