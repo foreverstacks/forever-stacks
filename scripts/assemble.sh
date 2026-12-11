@@ -13,7 +13,7 @@ node app/mkpages.js
 cp -r app/site/. "$OUT/"
 rm -f "$OUT/og-tpl.html" "$OUT/og-list.json"
 # 3. Static assets the app loads by relative path
-cp app/bis.json app/pa-data.json app/pa-icons.webp app/bis-icons.webp app/emb-alliance.webp app/emb-horde.webp "$OUT/"
+cp app/bis.json app/pa-data.json app/pa-icons.webp app/bis-icons.webp app/emb-alliance.webp app/emb-horde.webp app/logo.webp "$OUT/"
 cp -r app/pa "$OUT/pa"
 # 4. Price data (data/ in main; the hourly collector will keep these fresh)
 cp -r data/. "$OUT/"
