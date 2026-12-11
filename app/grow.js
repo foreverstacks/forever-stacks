@@ -142,10 +142,8 @@ function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(to
 const firstSent=s=>{s=String(s||"");const m=s.match(/^.{40,220}?[.!?](\s|$)/);return m?m[0].trim():s.slice(0,200)};
 function pickWay(x){const f=x.f||x.mf;return f?wayList(f)[0]:null}
 function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm Spots →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
-/* One gold "Expect" number (Dec 11); the evidence sits under it in small type. */
-function pickBadges(x){const gxv=x.key==="m"?mGx(x.m):x.key==="f"?gxMid(x.f.gx):x.r?gxMid(x.r.gx):null;
- const how=[x.repT?`Best test ${esc(x.repT)}`:"No timed test",x.pj?`drop-rate math ${pjg(x.pj)}`:"no loot model",gxv!=null?`players' average ${pjg(gxv)}`:""].filter(Boolean).join(" · ");
- return `<div class="g-bs g-ex"><div class="fg ex"><span class="pjl">Expect</span><b>≈ ${pjg(x.v)} <span>an hour</span></b></div><small class="g-how">${how}</small></div>`}
+/* One gold "Estimated" number (Dec 11). */
+function pickBadges(x){return `<div class="g-bs g-ex"><div class="fg ex"><span class="pjl">Estimated</span><b>≈ ${pjg(x.v)} <span>an hour</span></b></div></div>`}
 function pickCard(x,i,big){const w=pickWay(x),hrs=SESS.find(s=>s[0]===G.sess)||SESS[1];const tot=x.v*G.sess;
  const tl=x.t==="grind"&&x.key==="f"?"Mob farm":MTN[x.t]||"Farm";
  return `<article class="g-pick${big?" big":""}${i===0?" first":""}">
@@ -167,7 +165,7 @@ function finderHtml(compact){const c=curChar();
  ${top.length?`<div class="g-picks">${top.map((x,i)=>pickCard(x,i,!compact&&i===0)).join("")}</div>
  ${rest.length&&!compact?`<details class="g-more"${G.more?" open":""}><summary>${rest.length} more options for this character</summary><ol class="g-list">${rest.map(x=>{const w=pickWay(x);return `<li><div><b>${esc(x.n)}</b><small>${esc(x.zone)} · ${/^\d/.test(x.lvl)?"level ":""}${esc(x.lvl)}${x.cls?" · class method":""}</small></div><span class="g-lg">${pjg(x.v)}<small>an hour</small></span>${x.f?`<button type="button" class="g-go sm" data-goto="${x.f.id}">Map →</button>`:x.cls?`<button type="button" class="g-go sm" data-tab="classes">Guide →</button>`:""}${w?`<button class="way sm" data-way="${esc(w.cmd)}" title="Copy /way">${CPI}</button>`:""}</li>`}).join("")}</ol></details>`:""}`
  :`<div class="g-none"><b>No farms fit this character yet.</b> Farms start at level 10. Raise the level, add a gathering profession, or turn on group runs.</div>`}
- <div class="g-ff">${dcBtn("finder",txt)}${compact?`<button type="button" class="g-go" data-goatlas="finder">All picks and options →</button>`:""}<span class="g-fn">Expect is what most players should make: the best player test repriced to today, checked against drop rates times today's prices and, where measured, many players' average. Time one hour yourself before you commit.</span></div></section>`}
+ <div class="g-ff">${dcBtn("finder",txt)}${compact?`<button type="button" class="g-go" data-goatlas="finder">All picks and options →</button>`:""}<span class="g-fn">Estimated is what most players should make at today's prices, not the best hour anyone posted. Time one hour yourself before you commit.</span></div></section>`}
 
 /* ---------- Gold goals ---------- */
 function goalList(c){const P=PONCE.flatMap(g=>g.items);const cost=n=>{const r=P.find(x=>x[0].startsWith(n));const m=r&&String(r[1]).match(/\d[\d,]*/);return m?+m[0].replace(/,/g,""):null};
@@ -311,12 +309,12 @@ function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
   ${f.map?`<button class="fmap t-fmap" data-zoom="${f.id}" aria-label="Enlarge the ${esc(f.zone)} map">${zoneMap(f)}</button>`:`<div class="t-fmap t-nomap">${gimg("finder","xl")}<span>${esc(f.zone)}</span></div>`}
   <span class="t-rk">${i+1}</span>
   <div class="t-fb"><h4>${esc(f.n)}</h4><div class="g-tags"><span class="pill">${esc(f.zone)}</span><span class="pill">Level ${esc(f.lvl)}</span></div>
-  <div class="t-fv"><b>≈ ${pjg(x.v)}</b><small>an hour expected · ${x.rep&&x.pj?"player tests and drop rates":x.rep?"player tests, less a quarter":"drop rates at today's prices"}${x.f.gx?", checked against many players":""}</small></div>
+  <div class="t-fv"><small>Estimated</small><b>≈ ${pjg(x.v)}</b><small>an hour</small></div>
   <div class="t-fa">${w?`<button class="way sm" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom"><code>${esc(w.cmd.replace(/^\/way /,"/way "))}</code><span class="cp">${CPI}</span></button>`:""}<button type="button" class="g-go sm" data-goto="${f.id}">Details →</button></div></div></article>`};
  return `<section class="card t-farms" id="finder"><div class="g-gh">${gimg("finder","lg")}<div><h3 class="g-title">Best Current Gold Per Hour Farms by Level</h3></div><button type="button" class="g-go" data-tab="atlas">Farm Spots →</button></div>
  <div class="t-pick"><span class="t-plab">Your level</span><div class="t-seg" role="group" aria-label="Level range">${TBR.map(([k,l])=>`<button type="button" data-tbr="${k}" aria-pressed="${k===br}">${l}</button>`).join("")}</div></div>
  ${top.length?`<div class="t-fgrid">${top.map(card).join("")}</div>`:`<div class="loading">Pricing the farms…</div>`}
- <div class="g-ff"><button type="button" class="rbtn" data-gchar>Rank them for my class and professions</button><span class="g-fn">Expect is what most players should make at today's prices on your auction house, not the best hour anyone posted. Time one hour yourself before you commit.</span></div></section>`}
+ <div class="g-ff"><button type="button" class="rbtn" data-gchar>Rank them for my class and professions</button><span class="g-fn">Estimated is what most players should make at today's prices on your auction house, not the best hour anyone posted. Time one hour yourself before you commit.</span></div></section>`}
 function tRaidWeek(c,M){const open=Date.now()<RAIDOPEN;
  const cons=TRAIDCONS.map(n=>M&&M.byName[n]).filter(Boolean).slice(0,8);
  const crow=x=>{const prev=x.hv.length>=2?fmed(x.hv.slice(0,-1)):null,d=prev?(x.M-prev)/prev*100:null;return `<li data-flip="${x.id}" tabindex="0">${ficon(x.m)}<span class="t-mn"><b>${esc(x.m.n)}</b><small>${Math.round(x.real).toLocaleString()} sold a day</small></span><span class="t-mv"><b>${cn(x.M)}</b><small>${d==null?"":pct(d)}</small></span></li>`};
