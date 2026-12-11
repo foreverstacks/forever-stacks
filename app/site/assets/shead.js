@@ -13,4 +13,9 @@ if(chip){fill();chip.addEventListener("click",()=>{const p=document.querySelecto
  document.addEventListener("change",e=>{if(e.target.closest&&e.target.closest(".ipick"))setTimeout(fill,0)})}
 const t=document.querySelector('#tabs [aria-selected="true"]'),nav=document.getElementById("tabs");
 if(t&&nav&&nav.scrollWidth>nav.clientWidth+4)nav.scrollLeft=Math.max(0,t.offsetLeft-(nav.clientWidth-t.offsetWidth)/2);
+function tabInd(){const nav=document.getElementById("tabs"),ind=document.getElementById("tabInd");if(!nav||!ind||ind._on)return;ind._on=1;const bar=ind.firstElementChild;
+ const up=()=>{const max=nav.scrollWidth-nav.clientWidth,on=max>4;ind.style.visibility=on?"visible":"hidden";nav.classList.toggle("atE",!on||nav.scrollLeft>=max-4);if(!on)return;
+  const tw=ind.clientWidth,th=Math.max(16,tw*nav.clientWidth/nav.scrollWidth);bar.style.width=th+"px";bar.style.transform="translateX("+Math.min(tw-th,Math.max(0,nav.scrollLeft/max*(tw-th)))+"px)"};
+ nav.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);up();setTimeout(up,300)}
+tabInd();
 })();

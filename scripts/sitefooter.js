@@ -13,7 +13,7 @@ const FOLLOW = SOCIAL.length ? `<div class="fsf-follow"><span>Follow us</span><d
 
 const COLS = [
   ['Prices', [['Today', '/'], ['Flips', '/flips/'], ['Item prices', '/items/'], ['Prices', '/prices/'], ['Weekly market report', '/market-report/']]],
-  ['Guides', [['Farm spots', '/farm-spots/'], ['All farm spots list', '/farms/'], ['Class gold guides', '/classes/'], ['Profession leveling', '/professions/mining/'], ['BiS gear', '/bis/paladin/holy/'], ['Raids', '/raids/barrow-deeps/']]],
+  ['Guides', [['Farm spots', '/farm-spots/'], ['All farm spots list', '/farms/'], ['Class gold guides', '/classes/'], ['BiS gear', '/bis/paladin/holy/'], ['Profession leveling', '/professions/mining/'], ['Raids', '/raids/barrow-deeps/']]],
   ['Forever Stacks', [['About us', '/about/'], ['Contact us', '/contact/'], ['Privacy policy', '/privacy/'], ['How we calculate', '/how-we-calculate/']]],
 ];
 
