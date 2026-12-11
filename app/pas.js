@@ -109,7 +109,7 @@ function vPassive(){const el=$("#v-passive");flHouse(hk());const hn=esc(hname(hk
   ["Weekly","Pix Xizzix's In Demand quest",`This weekly quest pays an Undermine Satchel worth 10g, 20g, 40g or 100g at level 60.`]
  ];
  const sec=(id,icon,t,sub)=>`<div class="pv-sec" id="${id}"><h3 class="sech">${ic(icon)}${t}</h3>${sub?`<p class="pv-sub">${sub}</p>`:""}</div>`;
- el.innerHTML=`<div class="chero"><h2>Spending guide: what things cost and how to pay for them</h2><p class="chsub">What raiding, mounts and training really cost, the cooldowns that pay for it while you farm, and the Forever-specific tricks most players miss.</p></div>
+ el.innerHTML=`<div class="chero"><h1>WoW Forever spending guide: what things cost and how to pay for them</h1><p class="chsub">What raiding, mounts and training really cost, the cooldowns that pay for it while you farm, and the Forever-specific tricks most players miss.</p></div>
  <nav class="pv-nav">${[["pv-cd","Cooldowns"],["pv-spend","Raid and mount costs"],["pv-tips","Tips"],["pv-rules","Rules"]].map(([j,n])=>`<button data-jump="${j}">${n}</button>`).join("")}</nav>
  <div class="pv-tiles">${tile("a","Best cooldown",best&&best.week>0?Math.round(best.week).toLocaleString()+"g<small>/wk</small>":"–",best?esc(best.item):"")}
  ${tile("b","Dedicated Study",eavg?"~"+Math.round(eavg*3)+"g<small>/day</small>":"–","per maxed character")}

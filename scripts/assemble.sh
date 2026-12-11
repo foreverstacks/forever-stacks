@@ -39,6 +39,8 @@ node scripts/ogitems.js "$OUT"
 node scripts/statichead.js "$OUT"
 # One footer on every page: link columns plus About us, Contact us and Privacy policy
 node scripts/sitefooter.js "$OUT"
+# Headings in Title Case (small words like "in" and "for" stay lowercase), on every page (app/tcase.js)
+node scripts/titlecase.js "$OUT"
 # 7. Analytics, ads, ads.txt and community links from site.config.json (each off while its value is empty)
 node scripts/integrations.js "$OUT"
 # 8. Content hash on /assets/*.js and *.css links so a changed file is never served from an old cache

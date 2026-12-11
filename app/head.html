@@ -342,7 +342,7 @@ header.top{background:radial-gradient(ellipse 60% 120% at 50% 0%,rgba(245,197,66
 .brand{flex-direction:column;align-items:center;gap:0;width:100%}
 .brand .logo{width:70px;margin-bottom:-8px;position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(245,197,66,.18))}
 .btxt{display:flex;flex-direction:column;align-items:center;width:100%}
-h1.title{margin:0;line-height:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.title{margin:0;line-height:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
 .wordmark{display:block;width:min(600px,92vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(245,170,50,.16))}
 .brand p.tag{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 0;width:min(1080px,100%);color:#d9cfb2;font-size:14px;letter-spacing:.01em}
 .brand p.tag::before,.brand p.tag::after{content:"";flex:1 1 40px;min-width:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,198,90,.7));position:relative}
@@ -358,7 +358,7 @@ nav.tabs{justify-content:safe center;margin-top:16px}
 .cbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cbl{display:inline-flex;align-items:center;gap:5px;font-family:Cinzel,serif;font-weight:700;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#86e0a2}.cbl svg{width:13px;height:13px}.cbs{font-size:11.5px;color:var(--muted)}
 .cbud ul{margin:0}.cbn{margin:2px 0 8px;font-size:12.5px;color:var(--muted)}
 .tre{display:block;font-size:12px;line-height:1.35;color:#c9c3b0;margin-top:1px}
-.chero{text-align:center;max-width:760px;margin:4px auto 18px}.chero h2{margin-bottom:6px}.chsub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 auto;max-width:600px}
+.chero{text-align:center;max-width:760px;margin:4px auto 18px}.chero :is(h1,h2){margin-bottom:6px}.chsub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 auto;max-width:600px}
 .chow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 10px}
 .chc{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:linear-gradient(180deg,rgba(26,33,51,.75),rgba(15,20,32,.75));border-top:3px solid var(--gold2)}
 .chc.bud{border-top-color:#6ed68c}.chc h4{margin:0 0 8px;font-family:Cinzel,serif;font-size:14.5px;color:var(--gold)}.chc.bud h4{color:#8fe3a6}
@@ -488,8 +488,8 @@ nav.tabs button{line-height:1.2}
 
 /* Header v2: logo behind the wordmark, faction emblems either side */
 .fhcrest{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px);width:100%;padding:clamp(70px,9vw,118px) 0 6px}
-h1.title{position:relative;isolation:isolate;flex:0 1 600px;min-width:0}
-h1.title .logo{position:absolute;left:50%;top:50%;width:clamp(176px,26vw,300px);height:auto;margin:0;transform:translate(-50%,-50%);z-index:-1;opacity:1;filter:brightness(.58) saturate(.95) drop-shadow(0 0 30px rgba(245,190,70,.22));pointer-events:none}
+.title{position:relative;isolation:isolate;flex:0 1 600px;min-width:0}
+.title .logo{position:absolute;left:50%;top:50%;width:clamp(176px,26vw,300px);height:auto;margin:0;transform:translate(-50%,-50%);z-index:-1;opacity:1;filter:brightness(.58) saturate(.95) drop-shadow(0 0 30px rgba(245,190,70,.22));pointer-events:none}
 .brand .logo{width:auto}
 .wordmark{position:relative;width:100%;max-width:600px}
 .femb{flex:none;width:clamp(44px,9.5vw,118px);height:auto;transition:transform .25s ease}

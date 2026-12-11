@@ -237,7 +237,7 @@ function raidClock(){const open=Date.now()<RAIDOPEN,rs=nextReset(state.reg);
  <div class="g-ck2"><div><small>Americas reset</small><b>Tuesday 7:00 AM Pacific</b></div><div><small>Europe reset</small><b>Wednesday 5:00 AM CET</b></div><div><small>${state.reg==="eu"?"Your next (Europe)":"Your next (Americas)"}</small><b>${esc(fmtWhen(rs))}</b></div></div></div>`}
 function vRaids(){const el=$("#v-raids");const k=TRAIDS[state.raid]?state.raid:"bd",R=TRAIDS[k];
  const ways=R.ent.map(e=>{const w=e[2]!=null?`/way ${e[4]} ${(+e[2]).toFixed(1)} ${(+e[3]).toFixed(1)} ${e[0].includes("flight")?e[0]:R.n+" entrance"}`:"";return `<li><div><b>${esc(e[0])}</b><span>${esc(e[1])}</span></div>${w?`<button class="way" data-way="${esc(w)}" title="Copy this /way command for TomTom"><code>${esc(w)}</code><span class="cp">${CPI}Copy</span></button>`:""}<span class="conf ${e[6]}">${CONF[e[6]]}</span></li>`}).join("");
- el.innerHTML=`<div class="chero"><h2>Tier 1 raids</h2><p class="chsub">Barrow Deeps, Hyjal Summit and Onyxia's Lair open together on December 9. Bosses, entrances with waypoints, what's known to drop, how to get in, and what your raid week costs.</p></div>
+ el.innerHTML=`<div class="chero"><h1>${esc(R.n)} raid guide for WoW Forever</h1><p class="chsub">Barrow Deeps, Hyjal Summit and Onyxia's Lair open together on December 9. Bosses, entrances with waypoints, what's known to drop, how to get in, and what your raid week costs.</p></div>
  ${raidClock()}
  <div class="g-rtabs" role="tablist" aria-label="Raid">${Object.entries(TRAIDS).map(([id,r])=>`<a data-nav href="${rHref("raids/"+id)}" role="tab" data-graid="${id}" aria-selected="${id===k}">${gimg(r.ic)}<span><b>${esc(r.n)}</b><small>${r.sz} players · ${r.bosses.length} boss${r.bosses.length>1?"es":""}</small></span></a>`).join("")}</div>
  <section class="card g-raid"><div class="g-rh">${gimg(R.ic,"xl")}<div class="g-rht"><h3 class="g-title">${esc(R.n)} · ${esc(R.zone)}</h3><p>${esc(R.blurb)}</p></div>${shareBtn("raids/"+k,R.n+": bosses, entrances and prep")}</div>
@@ -274,7 +274,7 @@ function tHero(c,M){
  const tile=(cls,ico,lab,val,sub,attr)=>{const bt=/data-tab/.test(attr||"");return `<${bt?"button type=\"button\"":"div"} class="t-stat ${cls}"${attr||""}>${ico}<span class="t-stx"><small>${lab}</small><b>${val}</b><em>${sub}</em></span></${bt?"button":"div"}>`};
  return `<section class="t-hero${c?"":" nochar"}">
  <div class="t-hl">
-  <h2>${c?`Hello${c.name?", "+esc(c.name):"!"}`:`Hello! <span class="t-h2s">Make more gold in WoW Forever today</span>`}</h2>
+  <h1>${c?`Hello${c.name?", "+esc(c.name):"!"}`:`Hello! <span class="t-h2s">Make more gold in WoW Forever today</span>`}</h1>
   <p>${c?`Here's your best farm, gold goal, cooldowns and auction house movers for your level ${esc(charLine(c))} on ${esc(houseLine(c))}.`:"Live flips, auction house movers, the best farms for your level and raid week prep. Set up your character first and all of it is tuned to you."}</p>
   ${c?`<div id="charSlot" class="t-chars">${chipHtml()}</div><div class="t-cta"><button type="button" class="rbtn" data-goatlas="finder">My best farms</button><button type="button" class="g-go" data-tab="flip">Today's flips →</button></div>`
   :`<div class="t-start" role="group" aria-labelledby="tStartH"><div class="t-sth"><span class="t-step">1</span><div><b id="tStartH">Start here: pick your class</b><small>Then your level, spec and professions. Every farm, flip, gold goal and guide on the site follows your character.</small></div></div>
@@ -350,7 +350,14 @@ function vToday(){const el=$("#v-today");const c=curChar();loadFP();const M=tMar
  ${tBoard(M)}
  ${c?`${finderHtml(true)}<div class="t-two t-bal eq"><div class="t-stack t-c1">${goalHtml()}${tRaidWeek(c,M)}${cdHtml()}<section class="card t-qlc">${quickLinks(c)}</section></div><div class="t-stack t-c2"></div></div>`
   :`<div class="t-two t-bal"><div class="t-stack t-c1">${tFarms()}${tRaidWeek(c,M)}${cdHtml()}</div><div class="t-stack t-c2"></div></div>`}
- ${tExplore()}`;tBalance()}
+ ${tExplore()}${c?"":tAbout()}`;tBalance()}
+/* Dec 11 (SEO): a short plain-language intro to the site at the bottom of Today for visitors without a character,
+   so the home page says in words what Forever Stacks is and links the most searched guides. */
+function tAbout(){const L=[["atlas","Best gold farms by level"],["flip","AH flips"],["prices","Auction house prices"],["classes/mage","Mage gold guide"],["prof/alchemy","Alchemy 1-300"],["bis/warrior/fury","Fury Warrior BiS"],["raids/ony","Onyxia's Lair guide"],["passive","Mount and raid costs"]];
+ return `<section class="t-about"><h2 class="g-title">A WoW Forever gold guide built on live prices</h2>
+ <p>Forever Stacks is a free gold-making site for World of Warcraft: Forever. Every price here comes from Blizzard's own auction house data for all 24 WoW Forever auction houses (Normal, PvP, RP and RP-PvP, each with Alliance, Horde and Blackwater, in the US and EU), refreshed every hour. That is why the gold per hour on each farm, the flips and the crafting profits match what you will see in game.</p>
+ <p>Pick the farm that fits your level, check what your loot is worth before you sell it, and plan your professions, BiS gear and raid consumables around what they cost on your own auction house.</p>
+ <nav class="t-alinks" aria-label="Popular guides">${L.map(([h,n])=>`<a href="${rHref(h)}">${esc(n)}</a>`).join("")}<a href="/farms/">All farms by zone</a><a href="/items/">Item price lookup</a></nav></section>`}
 
 /* ---------- Routing, sharing and wiring ---------- */
 function growRoute(h){h=decodeURIComponent(h||"");if(h==="watch")h="prices";if(h==="gear")h="profit";const [t,a,b]=h.split("/");if(!VIEWS[t])return;state.tab=t;

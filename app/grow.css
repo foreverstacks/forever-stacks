@@ -296,7 +296,7 @@ body.g-noscroll{overflow:hidden}
  background:radial-gradient(520px 260px at 0% 0%,rgba(245,197,66,.14),transparent 70%),radial-gradient(520px 260px at 100% 100%,rgba(163,22,26,.22),transparent 70%),linear-gradient(180deg,#161c2e,#0b0f1a);
  box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 rgba(245,197,66,.18),0 10px 30px rgba(0,0,0,.4)}
 .t-hero::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.18);border-radius:8px;pointer-events:none}
-.t-hl h2{margin:4px 0 8px;font:700 clamp(24px,2.6vw,34px)/1.15 Cinzel,Georgia,serif;color:#fff;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.18);justify-content:flex-start}
+.t-hl :is(h1,h2){margin:4px 0 8px;font:700 clamp(24px,2.6vw,34px)/1.15 Cinzel,Georgia,serif;color:#fff;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.18);justify-content:flex-start}
 .t-hl p{margin:0 0 16px;color:#cfc6b0;font-size:15px;line-height:1.55;max-width:560px}
 .t-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .t-cta .rbtn{font-size:15px;padding:10px 18px;min-height:44px}
@@ -410,7 +410,7 @@ button.t-stat:focus-visible,.t-stat[data-flip]:focus-visible{outline:2px solid v
 @media(max-width:380px){.t-stats{grid-template-columns:1fr}}
 @media(max-height:500px) and (orientation:landscape){.t-hero{grid-template-columns:1fr 1.2fr}.t-stats{grid-template-columns:1fr 1fr}.t-stat{flex-direction:row}}
 @media(max-width:640px){.t-stat{flex-direction:column;align-items:flex-start;gap:6px}.t-stat .slot.lg,.t-fic{width:30px;height:30px}.t-fic .fic{transform:none}.t-stx small{font-size:9.5px;letter-spacing:.1em}
- .t-cols .t-ml li:nth-child(n+4){display:none}.t-hl h2{font-size:24px}}
+ .t-cols .t-ml li:nth-child(n+4){display:none}.t-hl :is(h1,h2){font-size:24px}}
 @media(max-width:640px){.t-farm{display:grid;grid-template-columns:132px minmax(0,1fr)}.t-fmap{align-self:start}.t-fmap .zmap{border-bottom:0;border-right:1px solid var(--line)}.t-fmap .zmap .zoom,.t-fmap .zmap .zname{display:none}
  .t-nomap{border-bottom:0;border-right:1px solid var(--line)}.t-fb{padding:9px 10px;gap:5px}.t-fb h4{font-size:13.5px}.t-fv b{font-size:17px}.t-rk{width:22px;height:22px;font-size:11px;top:5px;left:5px}
  .t-fa .way code{max-width:110px}.t-rclock{grid-template-columns:1fr 1fr}.t-rclock div:last-child:nth-child(odd){grid-column:1/-1}.t-rclock b{white-space:normal}
@@ -469,7 +469,7 @@ main .cstat #refreshMsg:empty{display:none}
 /* One gold title per section (Dec 7: Jared dropped the small gold kicker + white title pairs) */
 h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title,.t-xh h3.g-title{margin:0;font:700 23px/1.25 Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.01em;text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
 .t-xh h3.g-title{justify-content:center;text-align:center;font-size:26px}
-.t-hl h2{color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.3)}
+.t-hl :is(h1,h2){color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.3)}
 @media(max-width:640px){h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title{font-size:19px}}
 /* Today without a character: the setup step sits right under the headline, stats below */
 .t-hero.nochar{grid-template-columns:1fr;align-items:start}
@@ -497,7 +497,7 @@ main .controls{justify-content:center}main .cstat{align-items:center;text-align:
 @media(max-width:1000px) and (min-width:701px){.t-hero.nochar .t-cls{grid-template-columns:repeat(9,minmax(0,1fr))}.t-hero.nochar .t-cls button span{font-size:11px}}
 @media(max-width:700px){.t-hero.nochar .t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Dec 7 (Jared): market bar under the header line, character button in it, View all characters popup */
-.t-hero h2 .t-h2s{display:block;font-size:.62em;color:var(--ink);opacity:.92;margin-top:4px;letter-spacing:0}
+.t-hero :is(h1,h2) .t-h2s{display:block;font-size:.62em;color:var(--ink);opacity:.92;margin-top:4px;letter-spacing:0}
 main .controls .market .mchar{min-width:0}
 .g-barc{display:inline-flex;align-items:center;gap:8px;height:36px;max-width:230px;padding:0 12px 0 5px;border-radius:8px;border:1px solid color-mix(in srgb,var(--cc,var(--gold)) 70%,#2c3247);background:linear-gradient(180deg,rgba(28,35,53,.95),rgba(13,17,28,.95));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 0 12px color-mix(in srgb,var(--cc,var(--gold)) 22%,transparent)}
 .g-barc:hover,.g-barc:focus-visible{border-color:var(--cc,var(--gold));box-shadow:0 0 16px color-mix(in srgb,var(--cc,var(--gold)) 40%,transparent)}
@@ -565,3 +565,13 @@ main .controls .market .mchar{min-width:0}
  .t-farm .t-fa .way{flex:1 1 auto;min-width:0}
  .t-farm .t-fa .g-go{flex:none}
 }
+
+/* Today: short intro to the site for visitors without a character (Dec 11, SEO) */
+.t-about{margin:28px 0 6px;padding:20px 22px;border:1px solid rgba(240,198,90,.22);border-radius:14px;background:rgba(14,18,30,.55)}
+.t-about h2.g-title{margin:0 0 10px;font:700 22px/1.25 Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22)}
+.t-about p{margin:0 0 10px;color:#d6cfbd;font-size:15px;line-height:1.62}
+.t-alinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.t-alinks a{padding:6px 12px;border:1px solid rgba(240,198,90,.3);border-radius:999px;color:#f3e3b5;text-decoration:none;font-size:13.5px;background:rgba(10,13,22,.6)}
+.t-alinks a:hover{border-color:var(--gold);color:#fff}
+@media (max-width:560px){.t-about{padding:16px 14px}.t-about h2.g-title{font-size:19px}.t-about p{font-size:14.5px}}
+.t-hl h1{background:none}

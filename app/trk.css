@@ -4,7 +4,7 @@
 #v-prices .card{margin:0}
 #v-prices .g-gh h3{font-size:24px;letter-spacing:.01em}
 #v-prices .g-kick b{color:var(--gold)}
-.tk-hero h2{font-size:clamp(26px,2.9vw,38px)}
+.tk-hero :is(h1,h2){font-size:clamp(26px,2.9vw,38px)}
 .tk-hero .t-cta .g-go .slot{width:24px;height:24px;border:0;background:none;box-shadow:none}
 .tk-ico{display:grid;place-items:center;flex:none}
 .tk-ico .slot{border-color:transparent}

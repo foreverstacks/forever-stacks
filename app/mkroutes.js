@@ -8,6 +8,7 @@
 // 3. Adds the routes to sitemap.xml and writes the redirects for old addresses into .htaccess.
 // Chrome: Playwright's own if installed (require("playwright")), else playwright-core with CHROME_PATH or /usr/bin/google-chrome.
 const SAMEAS=require("./social.js").sameAs;
+const {GAME,webPage}=require("./game.js");
 const fs=require("fs"),vm=require("vm"),path=require("path"),http=require("http"),crypto=require("crypto");
 const D=__dirname,OUT=path.resolve(process.argv[2]||"public"),SITE="https://foreverstacks.com",TODAY=new Date().toISOString().slice(0,10);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -59,13 +60,12 @@ head=head.replace(/<title>[\s\S]*?<\/title>\s*/,"").replace(/<meta name="descrip
 // in-page links and fetches are relative ("data.json", "emb-horde.webp"): resolve them from the site root on every page
 const HIDE_REFRESH='<script>(function(){var b=document.getElementById("refreshBtn");if(b&&!/claude/.test(location.hostname))b.hidden=true})()</script>';
 function pageHtml(h,view){const M=meta(h),u=SITE+addr(h),[t]=h.split("/");const tab=t;
- const ld=[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbs(h).map(([n,p],i)=>({"@type":"ListItem",position:i+1,name:n,item:SITE+p}))}];
- if(t==="today")ld.push({"@context":"https://schema.org","@type":"WebSite",name:"Forever Stacks",url:SITE+"/"},{"@context":"https://schema.org","@type":"Organization",name:"Forever Stacks",url:SITE+"/",logo:SITE+"/brand/fs-icon-512.png",...(SAMEAS.length?{sameAs:SAMEAS}:{})});
+ const ld=[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbs(h).map(([n,p],i)=>({"@type":"ListItem",position:i+1,name:n,item:SITE+p}))},webPage(M.title,M.desc,u,t==="today"?"WebPage":t==="atlas"||t==="flip"||t==="prices"?"CollectionPage":"WebPage")];
+ if(t==="today")ld.push({"@context":"https://schema.org","@type":"WebSite",name:"Forever Stacks",alternateName:"Forever Stacks WoW Forever gold guide",url:SITE+"/",about:GAME},{"@context":"https://schema.org","@type":"Organization",name:"Forever Stacks",url:SITE+"/",logo:SITE+"/brand/fs-icon-512.png",...(SAMEAS.length?{sameAs:SAMEAS}:{})});
  let b=body;
  // the right tab selected and its view shown before the script runs
  b=b.replace(/(<a role="tab" data-nav data-tab="(\w+)" href="[^"]*" aria-selected=")(true|false)"/g,(m,pre,tt)=>pre+(tt===tab)+'"');
  b=b.replace(/<section id="v-(\w+)" class="view"( hidden)?>([\s\S]*?)<\/section>/g,(m,v,hid,inner)=>v===tab?`<section id="v-${v}" class="view">${view}</section>`:`<section id="v-${v}" class="view" hidden>${v===tab?"":inner}</section>`);
- b=b.replace('<span class="sr" id="pageH"></span>',`<span class="sr" id="pageH">${t==="today"?"":esc(M.h1)+" · "}</span>`);
  b=b.replace("@@APPJS@@",`<script>window.FS_PATHS=true</script><script src="/${jsName}" onerror="try{var t=+sessionStorage.fsr||0;if(Date.now()-t>60000){sessionStorage.fsr=Date.now();location.reload()}}catch(e){}"></script>${HIDE_REFRESH}`);
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><base href="/">
 <title>${esc(M.title)}</title><meta name="description" content="${esc(M.desc)}"><link rel="canonical" href="${u}">
@@ -73,7 +73,7 @@ function pageHtml(h,view){const M=meta(h),u=SITE+addr(h),[t]=h.split("/");const 
 ${head.trim()}
 <link rel="stylesheet" href="/${cssName}">
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,"\\u003c")}</script>
-</head><body${tab!=="today"?' class="slim"':""}>
+</head><body${tab!=="today"?' class="slim"':""} data-ph="${esc(M.h1)}">
 ${b}
 </body></html>
 `}
