@@ -548,3 +548,20 @@ main .controls .market .mchar{min-width:0}
 @media(max-width:600px){.wrA{gap:8px;padding:7px 12px;font-size:13px;margin-bottom:10px}.wrA .wr-t{display:none}.wrA .wr-d{margin-left:-4px}.wrA .wr-d::before{content:"· ";color:#a59f8e}}
 /* Phones: less dead space between the tab strip and the Ruleset / Region / Faction box (was 22px + 14px). */
 @media(max-width:620px){main{padding-top:12px}main .controls{margin-top:0}}
+/* Today farm cards, phone (Dec 11): map beside the name, then a full-width gold Estimated box and one action row, no dead space under the map */
+.t-fv{padding:7px 10px;border-radius:9px;border:1px solid rgba(201,162,74,.45);background:linear-gradient(180deg,rgba(201,162,74,.16),rgba(201,162,74,.05))}
+.t-fv small:first-child{flex-basis:auto;margin-right:2px}
+@media(max-width:640px){
+ .t-farm{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:0;align-items:start}
+ .t-farm .t-fb{display:contents}
+ .t-farm{grid-template-rows:auto 1fr}
+ .t-farm .t-fmap{grid-column:1;grid-row:1/3}
+ .t-farm .t-fb h4{grid-column:2;grid-row:1;padding:9px 10px 5px}
+ .t-farm .t-fb .g-tags{grid-column:2;grid-row:2;align-self:start;padding:0 10px}
+ .t-farm .t-fb .g-tags .pill{font-size:11.5px;padding:2px 7px}
+ .t-farm .t-fv{grid-column:1/-1;margin:10px 10px 0}
+ .t-farm .t-fv b{font-size:20px}
+ .t-farm .t-fa{grid-column:1/-1;flex-wrap:nowrap;padding:8px 10px 10px}
+ .t-farm .t-fa .way{flex:1 1 auto;min-width:0}
+ .t-farm .t-fa .g-go{flex:none}
+}
