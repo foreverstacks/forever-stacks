@@ -43,7 +43,7 @@ const CLASSES=[
 },
 {
 "name": "Fury",
-"line": "Fury, in a 31/20 hybrid with a shield, runs the solo Krol'dok Stronghold clear (about 45 to 55 gold an hour), and Raging Blows makes Whirlwind pulls in Zul'Farrak and Scarlet camps viable."
+"line": "Fury, in a 31/20 hybrid with a shield, runs the solo Krol'dok Stronghold clear (players estimate 45 to 55 gold an hour, not yet timed), and Raging Blows makes Whirlwind pulls in Zul'Farrak and Scarlet camps viable."
 },
 {
 "name": "Protection",
@@ -60,10 +60,8 @@ const CLASSES=[
 ],
 "where": "Krol'dok Stronghold",
 "lvl": "60",
-"g": [
-45,
-55
-],
+"g": null,
+"gn": "Players estimate 45-55g an hour for a full clear, but no timed hour yet.",
 "req": "31 Fury / 20 Protection: Gore Drinker, Bloodthirst, Blood Craze, Shield Specialization, Master of Defense, Improved Berserker Rage, Piercing Howl, Vanguard. A shield with about 150 block value, a fast one-hander, Elixir of Greater Defense and Troll's Blood Elixir.",
 "how": "Pull the roughly ten packs from the portal past Slavecrusher Grox, Commander Zarmok, War Handler Ashka and Tunk up to Overlord Mugg, holding the brute waves at the near end of the wooden bridge. Kill Twilight Peons first because they bring help, and watch for Lieutenants that disarm. After Mugg, follow the river down to the cliff above Riverglades and ride back. One clear takes about an hour, so the 5-entries-an-hour limit never matters.",
 "drops": "About 55 gold a clear: about 12g in coin, 25 to 30g in vendor loot and 15 to 20g in BoE plate. Krol'dok Warplate Legplates about 10g, Pauldrons about 9g, Gauntlets about 7g; Supreme Smasher 17 to 21g and Guise of Battle about 12g are rare.",
@@ -206,10 +204,8 @@ const CLASSES=[
 ],
 "where": "Blackmaw Hold, Azshara",
 "lvl": "60",
-"g": [
-45,
-55
-],
+"g": null,
+"gn": "Blizzard cut the loot here in the Nov 16 hotfix (non-elite furbolgs had been dropping elite loot). The old 45-55g figures came from before that; no timed test since.",
 "farm": "y39",
 "req": "The Maraudon Fury/Protection hybrid with Vanguard (charge in Defensive Stance) and two points in Improved Execute; at least 100 block value (the Dire Maul warrior trinket, an Alterac Valley exalted shield with a Thorium Shield Spike, or the Dire Maul tribute shield); Troll's Blood, Mongoose, Fortitude, Greater Strength and Greater Defense elixirs, Powerful Anti-Venom, Savory Turtle Stew, healing potions. An Arcane Censer buff adds a guaranteed 2s per kill.",
 "how": "Plan one instance per hour-long world buff (Warchief's Blessing or a city buff). Route A: clear the furbolgs up to the bridge, kill the ritualists and the boar boss (a chest always spawns there), then go back to the imp boss and kick his 2.5-second cast. Route B: skip a few packs and go down to the druid cave instead. Kill Berserkers first, then Thrashers, then Headhunters, and keep Headhunters in melee range so they cannot poison you. Never pull Champions near other packs (they fear) and avoid the owlbeasts.",
@@ -248,6 +244,7 @@ const CLASSES=[
 40,
 55
 ],
+"gk": [[8170, 0.2, 0.3], [15416, 0.77, 0.3]],
 "req": "Skinning 285+, any damage spec. Sweeping Strikes or Whirlwind for the whelp packs.",
 "how": "Loop the black dragonkin and whelps from Morgan's Vigil and skin every kill. Packs of two or three suit Sweeping Strikes.",
 "drops": "Black Dragonscale about 62 to 77s (2,800 sold a day), Rugged Leather about 18s.",
@@ -347,7 +344,7 @@ const CLASSES=[
 "req": "Protection AoE build, Mining; Legacy talent Bountiful Harvest.",
 "how": "Pull three Scarlet packs, AoE them down, mine the two nodes, then switch layer.",
 "drops": "Runecloth, Thorium, coin, greens; a very rare Crusader formula.",
-"gn": "Timed average with Mining; consumables cost 4-5g an hour.",
+"gn": "One player's timed average with Mining (Dec 4), before 4-5g an hour of consumables. The loot tables explain about 40g an hour at that pace plus a few Thorium nodes, so read 90-100g as a best case with good luck on greens.",
 "nopj": "No loot model for this spot yet",
 "src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm"
 },
@@ -361,13 +358,13 @@ const CLASSES=[
 "where": "The Stockades (Stormwind)",
 "lvl": "60",
 "g": [
-60,
-70
+40,
+45
 ],
 "req": "Alliance only. A Protection set; cheap Wizard Oil and Elixir of Holy Power help.",
 "how": "Pull whole rooms and AoE them. About 35-40 minutes of runs before the lockout.",
 "drops": "Zone blues, BoEs, vendor items.",
-"gn": "Reported at 60-70g an hour (one run at 71g); it scales with gear.",
+"gn": "One Paladin timed 60-70g an hour of runs (Nov 26), but the 5-instance lockout leaves only 35-40 minutes of runs in each hour, so a real hour makes about 40-45g. It scales with gear.",
 "nopj": "No loot model for this dungeon yet",
 "src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm"
 },
@@ -593,7 +590,8 @@ const CLASSES=[
 50,
 70
 ],
-"gn": "A 3-hour Burning Steppes mining test made 69g an hour with 7 Arcane Crystals and 51g in an hour with only 1 (Nov 21). Arcane Crystals sell for about 13g now.",
+"gk": [[12363, 14, 0.35]],
+"gn": "A 3-hour Burning Steppes mining test made 69g an hour with 7 Arcane Crystals and 51g in an hour with only 1 (Nov 21), when crystals sold for 13-15g. Thorium Ore now sells for about 20s, so the crystals are most of the gold.",
 "req": "Mining 245+. Pairs with the Fungal Vale and Noxious Glade farm.",
 "how": "Mine the veins around your undead camps. Players put the Fungal Vale and Noxious Glade farm at about 40 gold an hour alone and up to about 86 with Mining over a 2-hour test, mostly from Arcane Crystals in Rich Thorium Veins.",
 "drops": "Thorium Ore about 15s, Thorium Bar about 17s, Arcane Crystal about 14g.",
@@ -825,9 +823,11 @@ const CLASSES=[
 "where": "Mount Hyjal",
 "lvl": "57-58",
 "g": [
-30,
-60
+33,
+40
 ],
+"gk": [[8170, 0.16, 0.5]],
+"gn": "Timed with Skinning: 33g an hour on turtles and stags, about 40g on stags alone. A lucky hour with 7 Felhide made 68g.",
 "req": "Skinning. Forever-only zone and material.",
 "how": "Hunt the Predatory Hyjal Stags and skin them for Fel Hide, a new Forever material used in Leatherworking armor kits. Demonic Runes drop from the area as well.",
 "drops": "Fel Hide about 3 to 4g 40s, Fel Leather, Demonic Runes.",
@@ -1103,9 +1103,9 @@ const CLASSES=[
 "lvl": "57-60",
 "g": [
 50,
-80
+50
 ],
-"gn": "First hour 50g. A 10-hour test averaged 80g an hour with consumables and world buffs (Dec 2). Powerful Mojo has since fallen from 1 to 3g to about 60s, so expect the low end.",
+"gn": "First timed hour 50g (Dec 2), most of it Powerful Mojo at 1-3g. A 10-hour test averaged 80g with consumables and world buffs. Mojo now sells for well under 1g, so the same hour is worth far less today.",
 "req": "Any spec. Sap now holds two targets without Stealth in Forever.",
 "how": "Pickpocket each Mossflayer troll, then Sap the extra and kill the rest one at a time. Pull selection matters more than speed. One 148g hour has been reported, but that was a lucky streak; plan on the low end.",
 "drops": "Powerful Mojo, coin, pockets, chest loot, Runecloth.",
@@ -1162,10 +1162,11 @@ const CLASSES=[
 70,
 90
 ],
+"gk": [[11178, 2.55, 0.64]],
 "req": "Good dungeon gear and Enchanting to disenchant boss drops. Hearth set to Gadgetzan.",
 "how": "Clear the bosses, and do the pyramid event on the last run of the hour. Disenchant anything worth less than about 2.5g into Large Radiant Shards.",
 "drops": "Large Radiant Shards, Mageweave, vendor items, blues.",
-"gn": "One timed clear made 103g in 70 minutes: 26 Large Radiant Shards (about 66g), 36g of vendor loot and Mageweave.",
+"gn": "One timed clear made 103g in 70 minutes (Dec 3): 26 Large Radiant Shards (about 66g at 2.55g each), 36g of vendor loot and Mageweave. Shards now sell for under 2g.",
 "nopj": "Boss route with disenchanting, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+rogue+gold+farm"
 },
@@ -1698,12 +1699,13 @@ const CLASSES=[
 "lvl": "60",
 "g": [
 33,
-60
+40
 ],
+"gk": [[8170, 0.16, 0.5]],
 "req": "Skinning.",
 "how": "Kill the hyperspawning stags and turtles at the Cradle of Tranquility.",
 "drops": "Rugged and Fel Leather, Felhide (about 3.5% of skins).",
-"gn": "68g an hour with 7 Felhide, about 40g without; another test made 33g.",
+"gn": "Timed with Skinning: 33g an hour on turtles and stags, about 40g on stags alone. A lucky hour with 7 Felhide made 68g.",
 "nopj": "New Forever zone, no loot data yet",
 "src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
 },
@@ -1903,14 +1905,11 @@ const CLASSES=[
 ],
 "where": "Krol'dok Stronghold",
 "lvl": "60",
-"g": [
-80,
-100
-],
+"g": null,
 "req": "About 2,000 health, 5,000 mana and 200+ Spirit.",
 "how": "Gather 80 to 100 mobs and AoE them down.",
 "drops": "Coin, vendor loot, BoE plate.",
-"gn": "Several players report 80-100g an hour.",
+"gn": "Players report 80-100g an hour, but no timed hour yet, so it isn't shown as a test.",
 "nopj": "New Forever dungeon, no loot data yet",
 "src": "https://www.google.com/search?q=WoW+Forever+mage+gold+farm"
 },
@@ -1979,14 +1978,14 @@ const CLASSES=[
 "where": "Shaper's Terrace, Un'Goro Crater",
 "lvl": "60",
 "g": [
-60,
-80
+45,
+60
 ],
-"gn": "Mage only, with expert kiting: about 40g a 24-minute pull including Skinning (Nov 29). Looting, skinning and regathering add time, so a full hour is nearer 60 to 80g. Most players won't hold these pulls at first.",
+"gn": "Only one pull was timed: about 40g in 24 minutes with Skinning (Nov 29). Looting, skinning and regathering take time, so an expert Mage's hour is nearer 45-60g. Most players won't hold these pulls at first.",
 "farm": "y40",
 "req": "Frost with Improved Blizzard and Ice Block; Skinning adds most of the gold.",
 "how": "Gather the raptors and dinosaurs, kite them in a circle around a crystal and Blizzard them down. A full pull of 50 to 118 mobs takes 17 to 24 minutes. A hunter partner makes it safer.",
-"drops": "About 40 gold per 24-minute pull with skinning, about 60 to 80 gold over a full hour.",
+"drops": "About 40 gold per 24-minute pull with skinning, nearer 45 to 60 gold over a full hour.",
 "forever": "Blizzard caps AoE damage per tick in Forever, so pulls take longer than in Classic.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
 "nopj": "New Forever zone, no loot data yet"
@@ -2499,6 +2498,7 @@ const CLASSES=[
 65,
 75
 ],
+"gk": [],
 "req": "Feral gear; the Mallet of Zul'Farrak (from the Hinterlands) to summon Gahz'rilla; Enchanting adds about 30g an hour.",
 "how": "Solo the bosses, with the pyramid event once an hour. Five entries an hour.",
 "drops": "Boss greens and blues, Large Radiant Shards if you disenchant, coin.",
