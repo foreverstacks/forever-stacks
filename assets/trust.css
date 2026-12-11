@@ -130,3 +130,25 @@ button.tr-topic{font:inherit;text-align:left;cursor:pointer;width:100%}
 .tr-faq-wide{max-width:none;margin:8px 0 0}
 @media(max-width:820px){.tr-others{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.tr-topic .tr-wi{grid-row:span 3;width:42px;height:42px;margin:0}.tr-topic{grid-template-columns:42px minmax(0,1fr)!important}.tr-topic-hero{gap:14px}.tr-wi.big{width:56px;height:56px}.tr-others{grid-template-columns:1fr}}
+/* Follow us (About page tiles, Contact page card) */
+.tr-socials{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 6px}
+.tr-social{position:relative;display:flex;gap:14px;align-items:flex-start;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s}
+.tr-social:hover{text-decoration:none;border-color:var(--gold2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.tr-soc-ic{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:rgba(245,197,66,.09);border:1px solid var(--trim);color:#ffe7a6}
+.tr-soc-ic svg{width:21px;height:21px;display:block}
+.tr-social:hover .tr-soc-ic{color:var(--gold)}
+.tr-social b{display:block;font-size:16px;color:#ffe7a6}
+.tr-social em{display:block;font-style:normal;font-weight:600;font-size:14px;color:var(--gold);margin:1px 0 4px}
+.tr-social div>span{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+.tr-social>i{position:absolute;top:12px;right:14px;font-style:normal;color:var(--muted);font-size:15px;transition:color .15s}
+.tr-social:hover>i{color:var(--gold)}
+.tr-follow-mini h2{margin-bottom:4px}
+.tr-follow-mini p{color:var(--muted);font-size:14px;margin:0 0 10px}
+.tr-follow-mini ul{list-style:none;padding:0!important;margin:0;display:grid;gap:8px}
+.tr-follow-mini li{margin:0!important}
+.tr-follow-mini a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);color:var(--ink);transition:border-color .15s,background .15s}
+.tr-follow-mini a:hover{text-decoration:none;border-color:var(--gold2);background:rgba(245,197,66,.05)}
+.tr-follow-mini .tr-soc-ic{width:36px;height:36px;border-radius:10px}.tr-follow-mini .tr-soc-ic svg{width:17px;height:17px}
+.tr-follow-mini b{color:#ffe7a6;font-size:15px}
+.tr-follow-mini em{margin-left:auto;font-style:normal;color:var(--muted);font-size:14px}
+@media(max-width:820px){.tr-socials{grid-template-columns:1fr}}
