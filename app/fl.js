@@ -79,7 +79,7 @@ function vFlip(){const el=$("#v-flip");
  const nNow=all.filter(c=>c.now).length,gTr=all.reduce((s,c)=>s+c.M*c.real,0),fast=all.slice().sort((a,b)=>a.every-b.every)[0],best=all.slice().sort((a,b)=>b.gday-a.gday)[0];
  const at=FL.at&&FL.at[reg],side=state.fside==="bw"?"bw":"own";
  const hn=hname(key),days=FL.day!=null&&FL.hist?Math.max(...Object.values(FL.hist[key]||{}).map(h=>h[1].length),0):0;
- el.innerHTML=`<div class="chero"><h2>Flips: ${rows.length.toLocaleString()} items worth flipping on ${esc(hn)}</h2><p class="chsub">Buy low, relist higher. Every item here can make a flipper at least 50 silver a day after the auction house cut.</p></div>
+ el.innerHTML=`<div class="chero"><h1>WoW Forever AH flips: ${rows.length.toLocaleString()} items worth flipping on ${esc(hn)}</h1><p class="chsub">Buy low, relist higher. Every item here can make a flipper at least 50 silver a day after the auction house cut.</p></div>
  <div class="chow"><div class="chc"><h4>How items are ranked</h4><p>By gold traded each day, how fast they sell, how crowded the listings are, and how cheap they are here right now. The best are at the top.</p></div>
  <div class="chc"><h4>What each row shows</h4><p>What to pay, what to sell for, your profit after fees, how often one sells, and how likely it is to sell.</p></div>
  <div class="chc bud"><h4>How to use it</h4><p>Filter by category or price to dig deeper. Tap an item for its full plan: buy price, sell price, chart and when to post.</p></div></div>

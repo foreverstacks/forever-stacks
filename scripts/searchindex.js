@@ -12,10 +12,10 @@ const pg=[];
  if(e.isDirectory()){if(!rel&&SKIP.has(e.name))continue;walk(path.join(dir,e.name),rel+e.name+"/");continue}
  if(e.name!=="index.html"||!rel)continue;
  const h=fs.readFileSync(path.join(dir,e.name),"utf8");
- let t=(/id="pageH">([^<]*)/.exec(h)||[])[1];
+ let t=(/<body[^>]* data-ph="([^"]*)"/.exec(h)||[])[1];
  if(!t){const m=/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(h);if(m)t=m[1].replace(/<[^>]*>/g,"")}
  if(!t){const m=/<title>([^<]*)/.exec(h);if(m)t=m[1].split(/ [–|] /)[0]}
- t=dec((t||"").replace(/\s*·\s*$/,"").trim());if(!t)continue;
+ t=dec((t||"").replace(/\s*·\s*$/,"").replace(/ (in|for) WoW Forever$/i,"").trim());if(!t)continue;
  const top=rel.split("/")[0];pg.push([t.charAt(0).toUpperCase()+t.slice(1),SEC[top]||"Guide","/"+rel])}})(OUT,"");
 pg.sort((a,b)=>a[2].localeCompare(b[2]));
 const out={v:1,it:src.it,rc:src.rc,fm:src.fm,pg};

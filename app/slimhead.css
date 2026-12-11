@@ -31,14 +31,14 @@ body.slim header.top .toprow{flex-direction:row!important;flex-wrap:nowrap!impor
 body.slim header.top .brand,body.slim header.top .btxt{flex-direction:row!important;width:auto!important;align-items:center!important;min-width:0}
 body.slim header.top .fhcrest{padding:0!important;gap:0!important;width:auto!important;justify-content:flex-start!important}
 body.slim header.top .femb,body.slim header.top p.tag{display:none!important}
-body.slim header.top h1.title{flex:none!important;display:flex;align-items:center;gap:8px;line-height:0}
-body.slim header.top h1.title .logo{position:static!important;transform:none!important;width:42px!important;height:auto;opacity:1!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))!important;z-index:auto!important}
+body.slim header.top .title{flex:none!important;display:flex;align-items:center;gap:8px;line-height:0}
+body.slim header.top .title .logo{position:static!important;transform:none!important;width:42px!important;height:auto;opacity:1!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))!important;z-index:auto!important}
 body.slim header.top .wordmark{width:200px!important;max-width:none!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))!important}
 body.slim header.top nav.tabs{margin-top:10px!important}
 @media(max-width:1080px){body.slim header.top nav.tabs{margin-top:8px!important;padding-bottom:9px!important}}
 @media(max-width:600px){
 body.slim header.top{padding-top:calc(6px + env(safe-area-inset-top,0px))!important}
-body.slim header.top h1.title{gap:5px}body.slim header.top h1.title .logo{width:32px!important}body.slim header.top .wordmark{width:clamp(118px,36vw,150px)!important}
+body.slim header.top .title{gap:5px}body.slim header.top .title .logo{width:32px!important}body.slim header.top .wordmark{width:clamp(118px,36vw,150px)!important}
 body.slim .hhouse{padding:4px 9px}body.slim .hhouse b{font-size:11.5px}body.slim .hhouse small{font-size:10px}
 body.slim header.top nav.tabs button{min-height:50px!important;min-width:70px!important;font-size:10px!important}
 body.slim header.top nav.tabs button img.ticon{width:20px!important;height:20px!important}
@@ -50,11 +50,11 @@ body.slim [id]{scroll-margin-top:160px}
 body:not(.slim) header.top .fhcrest{padding-top:clamp(36px,4.4vw,58px)!important}
 body:not(.slim) header.top .femb{width:clamp(36px,7vw,88px)!important}
 body:not(.slim) header.top .wordmark{max-width:470px!important;margin:0 auto}
-body:not(.slim) header.top h1.title{flex:0 1 470px!important}
-body:not(.slim) header.top h1.title .logo{width:clamp(140px,18vw,205px)!important}
+body:not(.slim) header.top .title{flex:0 1 470px!important}
+body:not(.slim) header.top .title .logo{width:clamp(140px,18vw,205px)!important}
 body:not(.slim) header.top p.tag span{font-size:clamp(12px,1.25vw,15.5px)!important}
 body:not(.slim) header.top nav.tabs{margin-top:12px!important}
-@media(max-width:600px){body:not(.slim) header.top .fhcrest{padding-top:46px!important}body:not(.slim) header.top h1.title .logo{width:150px!important}}
+@media(max-width:600px){body:not(.slim) header.top .fhcrest{padding-top:46px!important}body:not(.slim) header.top .title .logo{width:150px!important}}
 body.tfix header.top{position:fixed!important;left:0;right:0;top:0;animation:tslide .28s ease-out}
 @keyframes tslide{from{transform:translateY(-100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){body.tfix header.top{animation:none}}
@@ -79,4 +79,4 @@ main .controls .cstat>*+*:not(:empty)::before{content:"";width:1px;height:12px;b
 main .controls .cstat #refreshMsg{color:#8fd16a}
 @media(max-width:600px){main .controls #scanLine{display:none!important}main .controls .cstat>*+*:not(:empty)::before{display:none}main .controls .cstat #refreshMsg{margin-left:6px}main .controls .cstat .refresh{font-size:11.5px}}
 /* phones: the search button needs the room the small coin logo used in the slim bar */
-@media(max-width:440px){body.slim header.top h1.title .logo{display:none!important}body.slim header.top .toprow{gap:8px!important}}
+@media(max-width:440px){body.slim header.top .title .logo{display:none!important}body.slim header.top .toprow{gap:8px!important}}
