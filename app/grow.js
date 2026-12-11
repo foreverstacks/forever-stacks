@@ -142,7 +142,7 @@ function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(to
 const firstSent=s=>{s=String(s||"");const m=s.match(/^.{40,220}?[.!?](\s|$)/);return m?m[0].trim():s.slice(0,200)};
 function pickWay(x){const f=x.f||x.mf;return f?wayList(f)[0]:null}
 function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm Spots →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
-function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?esc(x.repT||pjg(x.rep))+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modelled"}</b></div></div>`}
+function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?esc(x.repT||pjg(x.rep))+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modeled"}</b></div></div>`}
 function pickCard(x,i,big){const w=pickWay(x),hrs=SESS.find(s=>s[0]===G.sess)||SESS[1];const tot=x.v*G.sess;
  const tl=x.t==="grind"&&x.key==="f"?"Mob farm":MTN[x.t]||"Farm";
  return `<article class="g-pick${big?" big":""}${i===0?" first":""}">

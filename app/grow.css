@@ -545,3 +545,5 @@ main .controls .market .mchar{min-width:0}
 .wrA:hover{border-color:rgba(245,197,66,.7);text-decoration:none}
 .wrA b{color:#f5c542;font-weight:700;white-space:nowrap}.wrA .wr-d{color:#a59f8e;white-space:nowrap}.wrA .wr-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wrA .wr-go{color:#f5c542;font-weight:700;white-space:nowrap;margin-left:auto}
 @media(max-width:600px){.wrA{gap:8px;padding:7px 12px;font-size:13px;margin-bottom:10px}.wrA .wr-t{display:none}.wrA .wr-d{margin-left:-4px}.wrA .wr-d::before{content:"· ";color:#a59f8e}}
+/* Phones: less dead space between the tab strip and the Ruleset / Region / Faction box (was 22px + 14px). */
+@media(max-width:620px){main{padding-top:12px}main .controls{margin-top:0}}
