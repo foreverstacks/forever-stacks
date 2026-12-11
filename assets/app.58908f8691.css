@@ -1619,6 +1619,8 @@ main .controls .market .mchar{min-width:0}
 .wrA:hover{border-color:rgba(245,197,66,.7);text-decoration:none}
 .wrA b{color:#f5c542;font-weight:700;white-space:nowrap}.wrA .wr-d{color:#a59f8e;white-space:nowrap}.wrA .wr-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wrA .wr-go{color:#f5c542;font-weight:700;white-space:nowrap;margin-left:auto}
 @media(max-width:600px){.wrA{gap:8px;padding:7px 12px;font-size:13px;margin-bottom:10px}.wrA .wr-t{display:none}.wrA .wr-d{margin-left:-4px}.wrA .wr-d::before{content:"· ";color:#a59f8e}}
+/* Phones: less dead space between the tab strip and the Ruleset / Region / Faction box (was 22px + 14px). */
+@media(max-width:620px){main{padding-top:12px}main .controls{margin-top:0}}
 /* Profit Assistant */
 #v-profit{--o:#ff8040;--y:#ffff00;--g:#40c040}
 .pa-hero{margin:4px 0 14px}
@@ -1790,6 +1792,9 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 .fg b span,.pjb span,.gbadge span{white-space:nowrap}
 .g-tot b{white-space:normal;overflow-wrap:break-word;font-size:clamp(17px,4.6vw,22px)}
 .g-pv{flex-wrap:wrap}.g-bs{flex:1 1 200px}
+/* Phones: the Farm finder stacks "In 1 hour" above Reported/Projected (grow.css turns .g-pv into a column). In a column the
+   200px flex-basis above becomes a 200px height, so the badge row must size to its text there. */
+@media(max-width:640px){.g-pv .g-bs{flex:0 0 auto}}
 /* Tracked items tab (trk.js). Reuses the Today look: .t-hero, .t-stat, .t-board, .g-gh. */
 #v-prices{display:flex;flex-direction:column;gap:20px}
 #v-prices>[hidden]{display:none}
@@ -2006,6 +2011,7 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 .chero .nw{white-space:nowrap}
 .tk-hero .g-kick{color:var(--muted)}
 @media(max-width:640px){.chero.pa-hero .pa-mut{display:block}}
+header.top .tabind{display:none}
 /* Slim header (Dec 9, desktop A + phone A). hdr.js puts body.slim on every tab but Today. */
 /* All 12 tabs in one row on desktop, on every tab */
 @media(min-width:1081px){
@@ -2018,6 +2024,9 @@ header.top nav.tabs button img.ticon,header.top nav.tabs a:where([data-nav]) img
 @media(max-width:1080px){
 header.top nav.tabs{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:6px!important;margin:12px calc(-1*max(4vw,16px)) 0!important;padding:2px max(4vw,16px) 12px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 header.top nav.tabs::-webkit-scrollbar{display:none}
+header.top nav.tabs.atE{-webkit-mask-image:none!important;mask-image:none!important}
+header.top .tabind{display:block!important;position:relative;width:96px;height:2px;margin:-7px auto 5px;border-radius:2px;background:rgba(255,255,255,.12)}
+header.top .tabind i{position:absolute;left:0;top:0;height:100%;border-radius:2px;background:#f5c542;box-shadow:0 0 5px rgba(245,197,66,.6);transition:transform .08s linear}
 header.top nav.tabs button,header.top nav.tabs a:where([data-nav]){flex:0 0 auto!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;min-width:74px!important;max-width:96px;min-height:54px!important;padding:6px 8px 5px!important;gap:4px!important;font-size:10.5px!important;line-height:1.12!important;white-space:normal!important;text-align:center!important;scroll-snap-align:start;border-radius:9px!important}
 header.top nav.tabs button img.ticon,header.top nav.tabs a:where([data-nav]) img.ticon{width:22px!important;height:22px!important;margin:0!important}
 }
@@ -2066,7 +2075,14 @@ body.tfix header.top{position:fixed!important;left:0;right:0;top:0;animation:tsl
 body.slim #hdrSearch{margin-left:auto;flex:0 1 340px}
 body.slim #hdrSearch+.hhouse{margin-left:0}
 body:not(.slim) header.top .toprow{position:relative}
-body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:300px;max-width:300px}
+body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:auto;max-width:none}
+/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (Jared picked C, then the gold-glow look, Dec 10); it opens the search over the page */
+@media(min-width:761px){body:not(.slim) #hdrSearch .fss-box{display:none}
+ body:not(.slim) #hdrSearch .fss-btn{display:flex;width:auto;height:42px;gap:8px;padding:0 16px;border-radius:999px;border:1.5px solid #f5c542;background:rgba(20,18,12,.85);box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08);transition:box-shadow .2s}
+ body:not(.slim) #hdrSearch .fss-btn:hover{box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12)}
+ body:not(.slim) #hdrSearch .fss-btn svg{width:18px;height:18px}
+ body:not(.slim) #hdrSearch .fss-bl{display:inline;font:700 15.5px Inter,system-ui,sans-serif;color:#f5c542}
+ body:not(.slim) #hdrSearch .fss-bk{display:inline;font:600 11px Inter,system-ui,sans-serif;color:#9a8f78;border:1px solid #4a3f22;border-radius:5px;padding:1px 6px;margin-left:4px}}
 @media(max-width:760px){body.slim #hdrSearch{flex:none}body:not(.slim) #hdrSearch{top:8px;right:4px;width:auto}}
 body:not(.slim) #hdrSearch .fss-dd,body.slim #hdrSearch .fss-dd{left:auto;right:0}
 /* Price status under Ruleset/Region/Faction on one line (Jared, Dec 10): "Normal Alliance US · sales read … | Prices refreshed … | New prices loaded" side by side, wrapping only when there's no room */
