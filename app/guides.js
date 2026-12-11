@@ -157,7 +157,7 @@ const CLASSES=[
 "how": "At 55 to 60 the trolls (level 45-50) are low enough to gather several packs and Whirlwind and Cleave them down, or to skip most trash and kill only the bosses. Disenchant boss drops worth less than about 2.5g into Large Radiant Shards, then reset; you get 5 entries an hour. Only attempt it in solid gear, because deaths and repairs eat the profit.",
 "drops": "Large Radiant Shards from disenchanted boss drops, Mageweave and Silk Cloth, greens and blues, Troll Sweat, coin.",
 "src": "https://www.google.com/search?q=WoW+Forever+warrior+gold+farm",
-"nopj": "Boss route with disenchanting, not modelled yet",
+"nopj": "Boss route with disenchanting, not modeled yet",
 "farm": "z7",
 "gn": "A Fury Warrior with level-1 Enchanting (disenchanting boss drops into Large Radiant Shards) made a steady 85g an hour over 8 hours. Boss-only runs selling the loot made 50g+."
 },
@@ -734,7 +734,7 @@ const CLASSES=[
 "how": "Run the back half with trap pulls; kill the bats first because they silence. Five resets an hour.",
 "drops": "Coin, vendor items, greens.",
 "gn": "A timed run made 13g in 14 minutes, about 52g an hour; the player calls 40-65g the range.",
-"nopj": "Back-door route, not modelled yet",
+"nopj": "Back-door route, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+hunter+gold+farm"
 },
 {
@@ -1166,7 +1166,7 @@ const CLASSES=[
 "how": "Clear the bosses, and do the pyramid event on the last run of the hour. Disenchant anything worth less than about 2.5g into Large Radiant Shards.",
 "drops": "Large Radiant Shards, Mageweave, vendor items, blues.",
 "gn": "One timed clear made 103g in 70 minutes: 26 Large Radiant Shards (about 66g), 36g of vendor loot and Mageweave.",
-"nopj": "Boss route with disenchanting, not modelled yet",
+"nopj": "Boss route with disenchanting, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+rogue+gold+farm"
 },
 {
@@ -2503,7 +2503,7 @@ const CLASSES=[
 "how": "Solo the bosses, with the pyramid event once an hour. Five entries an hour.",
 "drops": "Boss greens and blues, Large Radiant Shards if you disenchant, coin.",
 "gn": "A timed 34-minute run made 42g with the pyramid event. 95-105g an hour with Enchanting, 65-75g without.",
-"nopj": "Boss route with disenchanting, not modelled yet",
+"nopj": "Boss route with disenchanting, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm"
 },
 {

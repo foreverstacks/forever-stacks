@@ -38,3 +38,6 @@
 .fg b span,.pjb span,.gbadge span{white-space:nowrap}
 .g-tot b{white-space:normal;overflow-wrap:break-word;font-size:clamp(17px,4.6vw,22px)}
 .g-pv{flex-wrap:wrap}.g-bs{flex:1 1 200px}
+/* Phones: the Farm finder stacks "In 1 hour" above Reported/Projected (grow.css turns .g-pv into a column). In a column the
+   200px flex-basis above becomes a 200px height, so the badge row must size to its text there. */
+@media(max-width:640px){.g-pv .g-bs{flex:0 0 auto}}
