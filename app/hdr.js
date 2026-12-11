@@ -23,3 +23,10 @@ function hdrScroll(){if(state.tab!=="today"){hdrUnpin();return}const h=document.
  if(!hdrPinned){hdrBigH=h.offsetHeight;if(scrollY>hdrBigH+40){hdrPinned=true;const b=document.body;b.style.paddingTop=hdrBigH+"px";b.classList.add("slim","tfix");hdrSync()}}
  else if(scrollY<hdrBigH){hdrUnpin()}}
 addEventListener("scroll",hdrScroll,{passive:true});
+
+// Phones: a short gold bar under the swipeable tab strip shows how far along you are; the right edge fades until the end
+function tabInd(){const nav=document.getElementById("tabs"),ind=document.getElementById("tabInd");if(!nav||!ind||ind._on)return;ind._on=1;const bar=ind.firstElementChild;
+ const up=()=>{const max=nav.scrollWidth-nav.clientWidth,on=max>4;ind.style.visibility=on?"visible":"hidden";nav.classList.toggle("atE",!on||nav.scrollLeft>=max-4);if(!on)return;
+  const tw=ind.clientWidth,th=Math.max(16,tw*nav.clientWidth/nav.scrollWidth);bar.style.width=th+"px";bar.style.transform="translateX("+Math.min(tw-th,Math.max(0,nav.scrollLeft/max*(tw-th)))+"px)"};
+ nav.addEventListener("scroll",up,{passive:true});addEventListener("resize",up);up();setTimeout(up,300)}
+tabInd();
