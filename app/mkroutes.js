@@ -7,6 +7,7 @@
 //    The app then starts on top of it exactly as before, so the page looks the same; search engines get real HTML.
 // 3. Adds the routes to sitemap.xml and writes the redirects for old addresses into .htaccess.
 // Chrome: Playwright's own if installed (require("playwright")), else playwright-core with CHROME_PATH or /usr/bin/google-chrome.
+const SAMEAS=require("./social.js").sameAs;
 const fs=require("fs"),vm=require("vm"),path=require("path"),http=require("http"),crypto=require("crypto");
 const D=__dirname,OUT=path.resolve(process.argv[2]||"public"),SITE="https://foreverstacks.com",TODAY=new Date().toISOString().slice(0,10);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -59,7 +60,7 @@ head=head.replace(/<title>[\s\S]*?<\/title>\s*/,"").replace(/<meta name="descrip
 const HIDE_REFRESH='<script>(function(){var b=document.getElementById("refreshBtn");if(b&&!/claude/.test(location.hostname))b.hidden=true})()</script>';
 function pageHtml(h,view){const M=meta(h),u=SITE+addr(h),[t]=h.split("/");const tab=t;
  const ld=[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:crumbs(h).map(([n,p],i)=>({"@type":"ListItem",position:i+1,name:n,item:SITE+p}))}];
- if(t==="today")ld.push({"@context":"https://schema.org","@type":"WebSite",name:"Forever Stacks",url:SITE+"/"});
+ if(t==="today")ld.push({"@context":"https://schema.org","@type":"WebSite",name:"Forever Stacks",url:SITE+"/"},{"@context":"https://schema.org","@type":"Organization",name:"Forever Stacks",url:SITE+"/",logo:SITE+"/favicon.png",...(SAMEAS.length?{sameAs:SAMEAS}:{})});
  let b=body;
  // the right tab selected and its view shown before the script runs
  b=b.replace(/(<a role="tab" data-nav data-tab="(\w+)" href="[^"]*" aria-selected=")(true|false)"/g,(m,pre,tt)=>pre+(tt===tab)+'"');

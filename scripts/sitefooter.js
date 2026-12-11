@@ -6,6 +6,10 @@ const fs = require('fs');
 const path = require('path');
 const out = process.argv[2] || 'public';
 const YEAR = new Date().getUTCFullYear();
+const { SOCIAL, icon } = require('../app/social.js');
+// "Follow us" row under the brand blurb: one icon button per profile in site.config.json
+const FOLLOW = SOCIAL.length ? `<div class="fsf-follow"><span>Follow us</span><div class="fsf-soc">` +
+  SOCIAL.map(s => `<a href="${s.url}" rel="noopener me" target="_blank" aria-label="Forever Stacks on ${s.name} (${s.handle})" title="${s.name} ${s.handle}">${icon(s, 'fsf-ic')}</a>`).join('') + `</div></div>` : '';
 
 const COLS = [
   ['Prices', [['Today', '/'], ['Flips', '/flips/'], ['Item prices', '/items/'], ['Prices', '/prices/'], ['Weekly market report', '/market-report/']]],
@@ -19,7 +23,7 @@ function footer(note) {
   return `<footer class="wrap fsf">${note ? `<p class="fsf-note">${note}</p>` : ''}` +
     `<div class="fsf-grid"><div class="fsf-brand"><a href="/" aria-label="Forever Stacks home"><img src="/wordmark.webp" alt="Forever Stacks" width="1200" height="235" loading="lazy"></a>` +
     `<p>Forever Stacks offers free gold-making guides and live auction house prices for World of Warcraft: Forever, with prices read from Blizzard every hour.</p>` +
-    `<a class="fsf-mail" href="/contact/">Have a question or a correction? Contact us.</a></div>${cols}</div>` +
+    `<a class="fsf-mail" href="/contact/">Have a question or a correction? Contact us.</a>${FOLLOW}</div>${cols}</div>` +
     `<div class="fsf-legal"><span>© ${YEAR} Forever Stacks. This free fan site is not affiliated with or endorsed by Blizzard Entertainment.</span>` +
     `<span>World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc.</span></div></footer>`;
 }
