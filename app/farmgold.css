@@ -14,6 +14,7 @@
 .empty-f{text-align:center;margin:10px 0 16px}.empty-f p{margin:6px 0}
 .lnk{font:inherit;color:var(--gold2);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 4px}
 .fmeta .typ{margin-left:auto;font-size:12px;font-weight:700;color:#e7d6a3;background:rgba(201,162,74,.10);border:1px solid rgba(201,162,74,.35);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.fmeta .typ.gxm{margin-left:0;color:#bfe3dc;background:rgba(80,170,150,.10);border-color:rgba(80,170,150,.38)}
 .fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .fg small.luck,.pjb small.luck{display:block;color:#b9d8cf;opacity:.9}
 .fg small.warn,.gbadge small.warn{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#ffb070;line-height:1.25;white-space:normal;cursor:help}

@@ -124,17 +124,17 @@ function finderPool(c){const L=c.lvl,sp=specOf(c),have=new Set([...c.profs,...(c
  for(const m of clsObj(c.cls).methods){if(!(m.spec.includes("Any")||m.spec.includes(sp)))continue;const t=tkey(m);if(t==="ah")continue;if(t==="group"&&!O.group)continue;if(t==="craft"&&!O.craft)continue;
   if(lvRange(m.lvl)[0]>L+1)continue;
   if(["gather","craft"].includes(t)){const nd=needProfs(m.req+" "+m.n);if(nd.some(p=>!have.has(p))||(m.t!=="craft"&&!nd.length&&t==="gather"&&!m.farm))continue}
-  const rep=m.g?(m.g[0]+m.g[1])/2:null,P=pjFor(mPids(m),m.t==="skin"||have.has("skinning")&&m.t!=="craft",m.kh),pj=P?P.hi:null;let v=blendG(m.g?m.g[0]:null,P)||0;if(!v)continue;if(m.unv)v*=.85;
+  const md=m.g?mDrift(m):1,rep=m.g?(m.g[0]+m.g[1])/2*md:null,P=pjFor(mPids(m),m.t==="skin"||have.has("skinning")&&m.t!=="craft",m.kh),pj=P?P.hi:null;let v=withGx(blendG(m.g?m.g[0]*md:null,P),mGx(m))||0;if(!v)continue;if(m.unv)v*=.85;
   const f=m.farm?FARMS.find(x=>x.id===[].concat(m.farm)[0]):null;if(f)[].concat(m.farm).forEach(id=>linked.add(id));
   const mf=f||mLocIds(m).map(locById).filter(Boolean)[0]||null;
-  out.push({key:"m",n:m.n,zone:f?f.zone:m.where,where:m.where,lvl:m.lvl,rep,repT:m.g?gtx(m.g):null,pj,v,t,m,f,mf,why:m.how,cls:true})}
+  out.push({key:"m",n:m.n,zone:f?f.zone:m.where,where:m.where,lvl:m.lvl,rep,repT:m.g?gScale(m.g[0],m.g[1],md)||gtx(m.g):null,pj,v,t,m,f,mf,why:m.how,cls:true})}
  for(const f of FARMS){if(f.br==="dng"||linked.has(f.id))continue;const [a]=lvRange(f.lvl);if(a>L+1)continue;if(/Fishing/.test(f.lvl)&&!have.has("fishing"))continue;
   const ez=enemy.includes(f.zone);if(ez&&!O.enemy)continue;
-  const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],have.has("skinning")),pj=P?P.hi:null;let v=blendG(f.gph?repLo(f.gph):null,P)||0;if(!v&&f.pk&&P)v=f.pk*P.rs[0].k;if(!v)continue;
-  out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,repT:f.gph?String(f.gph).replace(/\s*\(.*\)/,"").replace(/\s*an hour.*$/,""):null,pj,v,t:"grind",f,mf:f,why:f.why,ez})}
+  const fd=fDrift(f),rep=f.gph?gmid(f.gph)*fd:null,P=pjFor([f.id],have.has("skinning")),pj=P?P.hi:null;let v=withGx(blendG(f.gph?repLo(f.gph)*fd:null,P),gxMid(f.gx))||0;if(!v&&f.pk&&P)v=f.pk*P.rs[0].k;if(!v)continue;
+  out.push({key:"f",n:f.n,zone:f.zone,where:f.zone,lvl:f.lvl,rep,repT:f.gph?gScale(repLo(f.gph),gHi(f.gph),fd)||String(f.gph).replace(/\s*\(.*\)/,"").replace(/\s*an hour.*$/,""):null,pj,v,t:"grind",f,mf:f,why:f.why,ez})}
  for(const s of GATHER){const nd=needProfs(s.skill);if(!nd.length||nd.some(p=>!have.has(p)))continue;const sk=+(s.skill.match(/\d+/)||[0])[0];if(L<sk/5-5||s.zl&&L<s.zl[0])continue;
-  const P=s.gm&&pjFor(["g_"+s.gm],false);const rep=s.g?(s.g[0]+s.g[1])/2:null,pj=P?P.hi:null;
-  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,repT:s.g?gtx(s.g):null,pj,v:blendG(s.g?s.g[0]:null,P),t:"gather",r:s,mf:s.loc?locById(s.loc[0]):null,why:s.note})}
+  const P=s.gm&&pjFor(["g_"+s.gm],false),sd=gDrift(s.gk);const rep=s.g?(s.g[0]+s.g[1])/2*sd:null,pj=P?P.hi:null;
+  out.push({key:"r",n:s.n,zone:s.zone,where:s.zone,lvl:s.skill,rep,repT:s.g?gScale(s.g[0],s.g[1],sd)||gtx(s.g):null,pj,v:withGx(blendG(s.g?s.g[0]*sd:null,P),gxMid(s.gx)),t:"gather",r:s,mf:s.loc?locById(s.loc[0]):null,why:s.note})}
  const short=G.sess<1;out.forEach(x=>{x.s=x.v*(short&&["dungeon","group"].includes(x.t)?.8:1)*(x.ez?.9:1)});
  return out.sort((a,b)=>b.s-a.s)}
 function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(top.length>=3)break;if(top.some(y=>y.zone===x.zone||y.n===x.n))continue;top.push(x)}
@@ -142,7 +142,7 @@ function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(to
 const firstSent=s=>{s=String(s||"");const m=s.match(/^.{40,220}?[.!?](\s|$)/);return m?m[0].trim():s.slice(0,200)};
 function pickWay(x){const f=x.f||x.mf;return f?wayList(f)[0]:null}
 function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm Spots →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
-function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Reported</span><b>${x.rep?esc(x.repT||pjg(x.rep))+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modeled"}</b></div></div>`}
+function pickBadges(x){return `<div class="g-bs"><div class="fg rep${x.rep?"":" none"}"><span class="pjl">Player test</span><b>${x.rep?esc(x.repT||pjg(x.rep))+" <span>an hour</span>":"No test yet"}</b></div><div class="fg pj${x.pj?"":" none"}"><span class="pjl">Projected</span><b>${x.pj?pjg(x.pj)+" <span>an hour</span>":"Not modeled"}</b></div></div>`}
 function pickCard(x,i,big){const w=pickWay(x),hrs=SESS.find(s=>s[0]===G.sess)||SESS[1];const tot=x.v*G.sess;
  const tl=x.t==="grind"&&x.key==="f"?"Mob farm":MTN[x.t]||"Farm";
  return `<article class="g-pick${big?" big":""}${i===0?" first":""}">
@@ -164,7 +164,7 @@ function finderHtml(compact){const c=curChar();
  ${top.length?`<div class="g-picks">${top.map((x,i)=>pickCard(x,i,!compact&&i===0)).join("")}</div>
  ${rest.length&&!compact?`<details class="g-more"${G.more?" open":""}><summary>${rest.length} more options for this character</summary><ol class="g-list">${rest.map(x=>{const w=pickWay(x);return `<li><div><b>${esc(x.n)}</b><small>${esc(x.zone)} · ${/^\d/.test(x.lvl)?"level ":""}${esc(x.lvl)}${x.cls?" · class method":""}</small></div><span class="g-lg">${pjg(x.v)}<small>an hour</small></span>${x.f?`<button type="button" class="g-go sm" data-goto="${x.f.id}">Map →</button>`:x.cls?`<button type="button" class="g-go sm" data-tab="classes">Guide →</button>`:""}${w?`<button class="way sm" data-way="${esc(w.cmd)}" title="Copy /way">${CPI}</button>`:""}</li>`}).join("")}</ol></details>`:""}`
  :`<div class="g-none"><b>No farms fit this character yet.</b> Farms start at level 10. Raise the level, add a gathering profession, or turn on group runs.</div>`}
- <div class="g-ff">${dcBtn("finder",txt)}${compact?`<button type="button" class="g-go" data-goatlas="finder">All picks and options →</button>`:""}<span class="g-fn">Reported is what players measured; Projected is drop chances times today's prices. Time one hour yourself before you commit.</span></div></section>`}
+ <div class="g-ff">${dcBtn("finder",txt)}${compact?`<button type="button" class="g-go" data-goatlas="finder">All picks and options →</button>`:""}<span class="g-fn">Player test is one player's timed hour (a best case), repriced to today where we can; Projected is drop chances times today's prices. Time one hour yourself before you commit.</span></div></section>`}
 
 /* ---------- Gold goals ---------- */
 function goalList(c){const P=PONCE.flatMap(g=>g.items);const cost=n=>{const r=P.find(x=>x[0].startsWith(n));const m=r&&String(r[1]).match(/\d[\d,]*/);return m?+m[0].replace(/,/g,""):null};
@@ -300,7 +300,7 @@ function tBoard(M){const hd=(ic,t,s)=>`<div class="t-ch"><span class="t-dot ${ic
  </div>
  <p class="g-fn t-fn">Rising and falling compare today's market price with the past few days' median, for materials, consumables and food selling 15+ a day. Flip prices leave room for the 5% cut and the deposit.</p></section>`}
 const TBR=[["60","60"],["50","50–59"],["40","40–49"],["30","30–39"],["20","20–29"],["10","10–19"]];
-function tFarmVal(f){const rep=f.gph?gmid(f.gph):null,P=pjFor([f.id],false),pj=P?P.hi:null;const v=typeof blendG==="function"?blendG(f.gph&&typeof repLo==="function"?repLo(f.gph):rep,P)||0:Math.max(rep||0,pj||0);return{rep,pj,v}}
+function tFarmVal(f){const d=typeof fDrift==="function"?fDrift(f):1,rep=f.gph?gmid(f.gph)*d:null,P=pjFor([f.id],false),pj=P?P.hi:null;const v=typeof blendG==="function"?withGx(blendG(f.gph&&typeof repLo==="function"?repLo(f.gph)*d:rep,P),gxMid(f.gx))||0:Math.max(rep||0,pj||0);return{rep,pj,v}}
 function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
  const L=FARMS.filter(f=>f.br===br).map(f=>Object.assign({f},tFarmVal(f))).filter(x=>x.v>0).sort((a,b)=>b.v-a.v);const top=[];
  for(const x of L){if(top.length>=6)break;if(top.filter(y=>y.f.zone===x.f.zone).length>=2)continue;top.push(x)}
@@ -313,7 +313,7 @@ function tFarms(){const br=TBR.some(b=>b[0]===G.tbr)?G.tbr:"60";
  return `<section class="card t-farms" id="finder"><div class="g-gh">${gimg("finder","lg")}<div><h3 class="g-title">Best Current Gold Per Hour Farms by Level</h3></div><button type="button" class="g-go" data-tab="atlas">Farm Spots →</button></div>
  <div class="t-pick"><span class="t-plab">Your level</span><div class="t-seg" role="group" aria-label="Level range">${TBR.map(([k,l])=>`<button type="button" data-tbr="${k}" aria-pressed="${k===br}">${l}</button>`).join("")}</div></div>
  ${top.length?`<div class="t-fgrid">${top.map(card).join("")}</div>`:`<div class="loading">Pricing the farms…</div>`}
- <div class="g-ff"><button type="button" class="rbtn" data-gchar>Rank them for my class and professions</button><span class="g-fn">Reported is what players measured; projected is drop chances times today's prices on your auction house. Time one hour yourself before you commit.</span></div></section>`}
+ <div class="g-ff"><button type="button" class="rbtn" data-gchar>Rank them for my class and professions</button><span class="g-fn">Player test is one player's timed hour (a best case), repriced to today where we can; projected is drop chances times today's prices on your auction house. Time one hour yourself before you commit.</span></div></section>`}
 function tRaidWeek(c,M){const open=Date.now()<RAIDOPEN;
  const cons=TRAIDCONS.map(n=>M&&M.byName[n]).filter(Boolean).slice(0,8);
  const crow=x=>{const prev=x.hv.length>=2?fmed(x.hv.slice(0,-1)):null,d=prev?(x.M-prev)/prev*100:null;return `<li data-flip="${x.id}" tabindex="0">${ficon(x.m)}<span class="t-mn"><b>${esc(x.m.n)}</b><small>${Math.round(x.real).toLocaleString()} sold a day</small></span><span class="t-mv"><b>${cn(x.M)}</b><small>${d==null?"":pct(d)}</small></span></li>`};
