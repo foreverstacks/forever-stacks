@@ -42,3 +42,15 @@
 /* Phones: the Farm finder stacks "In 1 hour" above Reported/Projected (grow.css turns .g-pv into a column). In a column the
    200px flex-basis above becomes a 200px height, so the badge row must size to its text there. */
 @media(max-width:640px){.g-pv .g-bs{flex:0 0 auto}}
+/* One headline "Estimated" number on every farm, method and route card (Dec 11) */
+.hgx{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:10px 0 8px;padding:12px 16px;border-radius:12px;background:linear-gradient(180deg,rgba(201,162,74,.16),rgba(201,162,74,.05));border:1px solid rgba(201,162,74,.45);box-sizing:border-box;max-width:100%}
+.hgx .pjl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cdb77a;font-weight:700}
+.hgx b{font-size:30px;line-height:1;color:#f3c14b;font-weight:800}
+.hgx b.hgn{font-size:17px;color:#cdbf98;font-weight:700}
+.hgx .hgu{font-size:15px;color:#e7d6a3}
+.hgx.mx{margin:8px 0 10px}
+.g-bs.g-ex{display:block}
+.g-bs.g-ex .fg.ex{border:1px solid rgba(201,162,74,.5);background:rgba(201,162,74,.12);border-radius:10px;padding:6px 10px}
+.g-bs.g-ex .fg.ex .pjl{color:#cdb77a}
+.g-bs.g-ex .fg.ex b{color:#f3c14b;font-size:16px}
+@media(max-width:640px){.hgx b{font-size:26px}}

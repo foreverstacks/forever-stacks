@@ -24,7 +24,13 @@ function text(r,N){const U=r.u==="node"?"nodes":r.u==="run"?"runs":"kills";const
  return `About ${r.k} ${U} an hour.${top.length?" Most of it: "+top.join(", ")+".":""}${r.luck>=0.5?` Rare drops${rare.length?" such as "+rare.join(" or "):""} are left out, because most hours see none. Over many hours they add about ${gph(r.luck)} an hour.`:""}`}
 // headline: when skinning pays more than the loot (a skinning farm), show both together
 function head(r){const sk=r.skin||0;return sk>r.g?[gph(r.g+sk),"with Skinning ("+gph(r.g)+" without)"]:[gph(r.g),sk>0.05?"+"+gph(sk)+" with Skinning":""]}
-const api={money,gph,caps,prices,calc,text,head};
+// Expect: the one number most players should make (same rule as the app's fGold): the best player test repriced with today's prices (gk),
+// averaged with the drop-rate math but never above 1.25x (loot + skins); with no loot model, the test less a quarter; then averaged with
+// many players' measured average (gx) where there is one. x: {t: test low end in gold, h: test high end (Expect never passes the middle of the test), gk: [[id, test-day gold, share]], gx: [lo, hi]}
+function expect(x,r,P){let rep=null;if(x&&x.t!=null){let d=1;for(const [i,t,sh] of x.gk||[]){const n=P[i];if(!n||!t)continue;d-=sh*(1-Math.min(1.25,n/1e4/t))}rep=x.t*Math.max(0.2,d)}
+ const pj=r&&r.g>0?r.g:null;let v=rep==null?pj:pj==null?rep*0.75:Math.min((rep+pj)/2,1.25*(pj+(r.skin||0)),rep*(x.h||x.t)/x.t/2+rep/2);
+ const gx=x&&x.gx?(x.gx[0]+x.gx[x.gx.length-1])/2:null;return gx==null?v:v==null?gx:(v+gx)/2}
+const api={money,gph,caps,prices,calc,text,head,expect};
 if(typeof module!=="undefined"){module.exports=api;return}
 const box=document.querySelector(".flive");if(!box)return;
 const M=JSON.parse(box.dataset.pj),N=JSON.parse(box.dataset.n);
@@ -35,7 +41,7 @@ const sel={r:RUL[get("rule")]?get("rule"):"normal",f:get("fac")==="horde"?"horde
 let FP=null,CAP=null;
 function draw(){if(!FP)return;const key=`${sel.g}|${sel.r}|${sel.f==="horde"?"H":"A"}`,P=prices(FP,key,CAP),r=calc(M,N,P);
  const name=`${RUL[sel.r]} ${sel.f==="horde"?"Horde":"Alliance"} ${sel.g.toUpperCase()}`;
- const H=head(r);box.querySelector(".fl-g").textContent=H[0];const sk=box.querySelector(".fl-sk");if(sk)sk.textContent=H[1];
+ const H=head(r);const X=box.dataset.x?JSON.parse(box.dataset.x):null,ev=expect(X,r,P);box.querySelector(".fl-g").textContent="≈ "+gph(ev);const pv=box.querySelector(".fl-pj");if(pv)pv.textContent=H[0]+(H[1]?" ("+H[1]+")":"");
  const t=box.querySelector(".fl-t");if(t)t.textContent=text(r,N);
  document.querySelectorAll(".fl-hn").forEach(e=>e.textContent=name);
  document.querySelectorAll("tr[data-fid]").forEach(tr=>{const x=r.rows.find(y=>y.id==tr.dataset.fid);if(!x)return;tr.querySelector(".c-p").textContent=x.ven||!x.mkt?"vendor "+money(x.u):money(x.mkt);tr.querySelector(".c-h").textContent=gph(x.hr)});

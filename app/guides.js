@@ -524,6 +524,7 @@ const CLASSES=[
 "how": "Gather the lashers in the Warpwood Quarter and let Retribution Aura, Holy Shield and Consecration grind them down. Keep each pull near four lashers, the Consecration cap. Herbs grow along the route.",
 "drops": "About 17g a run by player estimates: greens, herbs, coin.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+every+level",
+"kh": 90,
 "pj": "r_lasher"
 },
 {
@@ -640,7 +641,7 @@ const CLASSES=[
 "id": "hunter",
 "name": "Hunter",
 "color": "#AAD372",
-"blurb": "Hunters have the best published solo dungeon farm in Forever, the Dire Maul North tribute run at about 55 to 90 gold an hour, and the pet makes them the easiest class for skinning elite and high-level beasts. Skinning with Leatherworking or Mining with Engineering (ammunition) are the natural profession pairs.",
+"blurb": "Hunters have one of the best solo dungeon farms in Forever, the Dire Maul North tribute run at about 40 to 50 gold an hour for most players, and the pet makes them the easiest class for skinning elite and high-level beasts. Skinning with Leatherworking or Mining with Engineering (ammunition) are the natural profession pairs.",
 "specs": [
 {
 "name": "Beast Mastery",
@@ -665,9 +666,10 @@ const CLASSES=[
 "where": "Dire Maul North",
 "lvl": "60",
 "g": [
-55,
-90
+40,
+50
 ],
+"gn": "A clean run is worth about 20 to 25g and takes 10 to 15 minutes, but with the walk in, resets and the odd failed run most hunters get about two an hour: 40-50g. The 90g claims assume perfect back-to-back runs.",
 "req": "Marksmanship with Lone Wolf, a Wind Serpent pet for pulls, Iron Grenades, Invisibility Potion, Major Mana Potions. A Seaforium Charge or Truesilver Skeleton Key for the inner door.",
 "how": "Sneak past the guards with Feign Death and pet pulls, kill King Gordok with all the guards alive, and loot the Gordok Tribute chest. Killing or resetting a guard removes one chest item, and if the King despawns you lose the tribute. A clean run takes 10 to 15 minutes and is worth about 20 to 25 gold.",
 "drops": "Tarnished Elven Ring (22%), Ogre Forged Hauberk (13%), tribute chest items, Dire Maul class books.",
@@ -2080,6 +2082,7 @@ const CLASSES=[
 "how": "Gather the lashers and AoE them with Flamestrike and Blizzard. Players estimate about 15 gold an hour from the route before herbs.",
 "drops": "Greens, coin, herbs along the route.",
 "src": "https://www.google.com/search?q=WoW+Forever+dungeon+farming+gold",
+"kh": 90,
 "pj": "r_lasher"
 },
 {
@@ -2495,14 +2498,14 @@ const CLASSES=[
 "where": "Zul'Farrak",
 "lvl": "58-60",
 "g": [
-65,
-75
+50,
+65
 ],
 "gk": [],
 "req": "Feral gear; the Mallet of Zul'Farrak (from the Hinterlands) to summon Gahz'rilla; Enchanting adds about 30g an hour.",
 "how": "Solo the bosses, with the pyramid event once an hour. Five entries an hour.",
 "drops": "Boss greens and blues, Large Radiant Shards if you disenchant, coin.",
-"gn": "A timed 34-minute run made 42g with the pyramid event. 95-105g an hour with Enchanting, 65-75g without.",
+"gn": "A timed 34-minute run made 42g, but that run had the pyramid event, which comes once an hour; the next run in the hour makes less. Without Enchanting an hour is nearer 50-65g, and 95-105g claims include disenchanting at launch-week shard prices.",
 "nopj": "Boss route with disenchanting, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm"
 },
