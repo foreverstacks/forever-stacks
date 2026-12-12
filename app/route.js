@@ -45,7 +45,7 @@ function pathToH(pathname,search,hash){const p=String(pathname||"/").split("/").
  let a=p[1]||"",b=p[2]||"";
  if(t==="raids"&&a){const id=Object.keys(TRAIDS).find(k=>rslug(TRAIDS[k].n)===a);a=id||""}
  if(t==="profit"){const m=/[?&]skill=(\d+-\d+)/.exec(search||"");b=m?m[1]:""}
- if(t==="atlas"){a=String(hash||"").slice(1);b=""}
+ if(t==="atlas"){a=String(hash||"").slice(1);if(/^google_/.test(a))a="";b=""} /* #google_vignette is the ad's, not a farm spot */
  return [t,a,b].filter(Boolean).join("/")}
 const PATHS=typeof window!=="undefined"&&window.FS_PATHS===true;
 const rHref=h=>PATHS?hToPath(h):"#"+h;
@@ -73,8 +73,16 @@ function routeStart(){let h=rHere();
 function routeGo(h){if(!h||h==="today"){state.tab="today";return}
  const [t,a]=h.split("/");if(t==="classes"&&!a){state.cls="all";state.cspec="all"}
  growRoute(h)}
+/* Google's full-screen vignette ads (AdSense auto ads) take over clicks on same-site links, because they expect each link to load a new page.
+   Our tabs and pickers only switch the view, so Chrome could swallow a tab click until the page was refreshed (Dec 12, Jared).
+   data-google-vignette="false" (Google's own opt-out) keeps every in-app link out of it; real page loads (farm, zone and item pages) still show vignettes. */
+/* draggable=false: tabs and pickers are links with an icon inside, and in desktop browsers a click where the mouse moves a hair
+   starts dragging the icon instead, so no click happens (the CSS in tabs.css does the same where JS hasn't run yet). */
+function rLinks(){document.querySelectorAll('a[data-nav]:not([data-google-vignette])').forEach(a=>a.setAttribute("data-google-vignette","false"));
+ document.querySelectorAll('a[data-nav]:not([draggable]),a[data-nav] img:not([draggable])').forEach(x=>x.setAttribute("draggable","false"))}
 function routeInit(){rLast=null;navSync();
- window.addEventListener("popstate",e=>{const h=rHere();if(h==null)return;routeGo(h);rLast=h;render();rHead(h);const y=(e.state&&e.state.y)||0;requestAnimationFrame(()=>scrollTo(0,y))});
- if(!PATHS)window.addEventListener("hashchange",()=>{const h=rHere();if(h===rLast)return;routeGo(h);rLast=h;render();rHead(h)});
+ rLinks();try{new MutationObserver(rLinks).observe(document.body,{childList:true,subtree:true})}catch(_){}
+ window.addEventListener("popstate",e=>{if(/^#google_/.test(location.hash))return;const h=rHere();if(h==null||h===rLast)return;routeGo(h);rLast=h;render();rHead(h);const y=(e.state&&e.state.y)||0;requestAnimationFrame(()=>scrollTo(0,y))});
+ if(!PATHS)window.addEventListener("hashchange",()=>{if(/^#google_/.test(location.hash))return;const h=rHere();if(h===rLast)return;routeGo(h);rLast=h;render();rHead(h)});
  /* Links that switch pages inside the app: keep the click in the app (Ctrl/Cmd-click still opens a new tab) */
  document.addEventListener("click",e=>{rY=scrollY;const a=e.target.closest&&e.target.closest("a[data-nav]");if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault()},true)}
