@@ -19,3 +19,5 @@ nav.tabs button img.ticon{width:26px;height:26px}
 @media(max-width:520px){.g-row2{grid-template-columns:1fr;gap:10px}}
 /* Profit Assistant profession tiles: long names wrap instead of cutting off */
 @media(max-width:620px){.pa-t span{white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-overflow:clip}}
+/* Tabs and pickers are links: clicking one with a tiny mouse wiggle must not start dragging the link or its icon (Dec 12) */
+a[data-nav],a[data-nav] img{-webkit-user-drag:none;user-drag:none}
