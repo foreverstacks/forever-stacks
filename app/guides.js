@@ -72,7 +72,12 @@ const CLASSES=[
 },
 {
 "n": "Tank level 60 five-mans",
-"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
+"loc": [
+"d5",
+"m_scholo",
+"m_lbrs",
+"d4"
+],
 "t": "group",
 "spec": [
 "Protection"
@@ -122,7 +127,9 @@ const CLASSES=[
 },
 {
 "n": "Ruins of Lordaeron undead loop",
-"loc": ["m_rol"],
+"loc": [
+"m_rol"
+],
 "t": "grind",
 "spec": [
 "Protection"
@@ -196,6 +203,26 @@ const CLASSES=[
 "pj": "r_princess"
 },
 {
+"n": "Shadowfang Keep big pull",
+"t": "aoe",
+"spec": [
+"Protection"
+],
+"where": "Shadowfang Keep, Silverpine Forest",
+"lvl": "60",
+"g": [
+25,
+30
+],
+"farm": "z9",
+"gn": "One Warrior timed 25-30g an hour gathering about 111 mobs a run (Nov 29). A Tanning Rack blueprint drop can lift an hour to 50g.",
+"req": "A shield and Protection talents, the Krol'dok Warplate four-piece (heal on block), Uther's Strength and the Chained Essence of Eranikus trinket.",
+"how": "Gather most of the keep's trash into one long pull, then hold it in a corner with Thunder Clap, Cleave and Revenge while the set heals you on blocks. A run takes 6-7 minutes, so you hit the 5-entries-an-hour limit; fill the rest of the hour selling and repairing.",
+"drops": "About 5.5g a run in coin and vendor loot, blues to sell or disenchant, and Tier 2 camp blueprints.",
+"src": "https://www.google.com/search?q=WoW+Forever+warrior+shadowfang+keep+farm",
+"nopj": "No loot model for this dungeon yet"
+},
+{
 "n": "Blackmaw Hold furbolg clear",
 "t": "dungeon",
 "spec": [
@@ -204,19 +231,25 @@ const CLASSES=[
 ],
 "where": "Blackmaw Hold, Azshara",
 "lvl": "60",
-"g": null,
-"gn": "Blizzard cut the loot here in the Nov 16 hotfix (non-elite furbolgs had been dropping elite loot). The old 45-55g figures came from before that; no timed test since.",
+"g": [
+50,
+55
+],
+"gn": "A geared Warrior averaged 50-55g an hour over about 10 runs (Dec 3), with 70-80g peaks; another made about 71g an hour over 90 minutes (Nov 25). Both were after the Nov 16 loot fix.",
 "farm": "y39",
 "req": "The Maraudon Fury/Protection hybrid with Vanguard (charge in Defensive Stance) and two points in Improved Execute; at least 100 block value (the Dire Maul warrior trinket, an Alterac Valley exalted shield with a Thorium Shield Spike, or the Dire Maul tribute shield); Troll's Blood, Mongoose, Fortitude, Greater Strength and Greater Defense elixirs, Powerful Anti-Venom, Savory Turtle Stew, healing potions. An Arcane Censer buff adds a guaranteed 2s per kill.",
 "how": "Plan one instance per hour-long world buff (Warchief's Blessing or a city buff). Route A: clear the furbolgs up to the bridge, kill the ritualists and the boar boss (a chest always spawns there), then go back to the imp boss and kick his 2.5-second cast. Route B: skip a few packs and go down to the druid cave instead. Kill Berserkers first, then Thrashers, then Headhunters, and keep Headhunters in melee range so they cannot poison you. Never pull Champions near other packs (they fear) and avoid the owlbeasts.",
-"drops": "45 to 55 gold an hour on average from coin, grays and greens, with 70 to 150 gold runs when a BoE drops. About one BoE blue a run; the Furbolg Berserker boots sell for 200 to 250 gold, and the druids in route B drop a Timbermaw tunic pattern worth 85 to 90 gold.",
-"forever": "Blackmaw Hold is a new Forever dungeon. An imp AoE exploit there was hotfixed in November; the furbolg clear is the normal way to farm it.",
+"drops": "Coin, grays and greens, with 70 to 150 gold runs when a BoE drops. About one BoE blue a run; the Furbolg Berserker boots sell for 200 to 250 gold, and the druids in route B drop a Timbermaw tunic pattern worth 85 to 90 gold.",
+"forever": "Blackmaw Hold is a new Forever dungeon. Blizzard fixed non-elite furbolgs dropping elite loot on Nov 16, and since Dec 4 Elder Bloodmane can no longer purge your buffs.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
 "nopj": "New Forever dungeon, no loot data yet"
 },
 {
 "n": "Thorium and Dark Iron mining",
-"loc": ["m_mine_bs", "m_mine_ws"],
+"loc": [
+"m_mine_bs",
+"m_mine_ws"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -232,7 +265,9 @@ const CLASSES=[
 },
 {
 "n": "Black dragonkin skinning",
-"loc": ["m_bsdrag"],
+"loc": [
+"m_bsdrag"
+],
 "t": "skin",
 "spec": [
 "Arms",
@@ -244,7 +279,18 @@ const CLASSES=[
 40,
 55
 ],
-"gk": [[8170, 0.2, 0.3], [15416, 0.77, 0.3]],
+"gk": [
+[
+8170,
+0.2,
+0.3
+],
+[
+15416,
+0.77,
+0.3
+]
+],
 "req": "Skinning 285+, any damage spec. Sweeping Strikes or Whirlwind for the whelp packs.",
 "how": "Loop the black dragonkin and whelps from Morgan's Vigil and skin every kill. Packs of two or three suit Sweeping Strikes.",
 "drops": "Black Dragonscale about 62 to 77s (2,800 sold a day), Rugged Leather about 18s.",
@@ -253,7 +299,9 @@ const CLASSES=[
 },
 {
 "n": "Mining + Blacksmithing",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -268,7 +316,9 @@ const CLASSES=[
 },
 {
 "n": "Mining + Engineering",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -294,7 +344,7 @@ const CLASSES=[
 "id": "paladin",
 "name": "Paladin",
 "color": "#F48CBA",
-"blurb": "Paladins have the most varied solo kit: Protection clears Scarlet Monastery rooms and Maraudon bosses, and every spec turns undead into Runecloth, Dark Runes and Essences of Undeath with Exorcism and Holy Wrath. Consecration's bonus now hits only the first four enemies, so the best farms use packs of three to four rather than mega-pulls.",
+"blurb": "Paladins have the most varied solo kit: Protection gathers whole rooms in Scarlet Monastery, Krol'dok Stronghold and the Stockade and lets block and reflect damage kill them, clears Maraudon bosses, and every spec turns undead into Runecloth, Dark Runes and Essences of Undeath with Exorcism and Holy Wrath. Consecration's bonus hits only the first four enemies, so in the open world packs of three to four work best.",
 "specs": [
 {
 "name": "Holy",
@@ -302,7 +352,7 @@ const CLASSES=[
 },
 {
 "name": "Protection",
-"line": "Protection is the strongest solo spec: about 45 to 70 gold an hour from Scarlet Monastery room pulls at 60, plus Maraudon bosses and Stratholme skeleton packs."
+"line": "Protection is the strongest solo spec: big AoE pulls in Scarlet Monastery, Krol'dok Stronghold and (Alliance) the Stockade with a block-value and reflect setup, plus Maraudon bosses and Stratholme skeleton packs."
 },
 {
 "name": "Retribution",
@@ -312,7 +362,6 @@ const CLASSES=[
 "methods": [
 {
 "n": "Scarlet Monastery Armory and Cathedral pulls",
-"loc": ["m_sm"],
 "t": "aoe",
 "spec": [
 "Protection"
@@ -320,13 +369,32 @@ const CLASSES=[
 "where": "Scarlet Monastery (Armory, Cathedral courtyard)",
 "lvl": "60",
 "g": null,
-"gn": "No timed test yet. Guides quote 45 to 70g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
+"gn": "No timed hour yet. Guides quote 45-70g an hour, and 80-100g with a full block-value setup, so the estimate comes from the loot tables at about 300 kills an hour.",
 "req": "13/33/5: Holy Conduit, Reverence, Divine Favor; Redoubt, Sacred Duty, Shield Specialization, Improved Righteous Fury, Holy Shield, Iron Creed, Shieldsworn; Deflection. Block-value gear (Krol'dok Warplate, Crest of Retribution or Barrier Shield), a slow weapon.",
 "how": "Gather the Armory into a window spot that breaks casters' line of sight so they stack on you, and let Holy Shield, Seal damage and Consecration grind them down. Clear only the outside of the Cathedral; the champions inside hit hard and heal. Loot the weapon crate and chest that respawn each pass, and bind interact to the mouse wheel to loot faster.",
 "drops": "Grey and green vendor loot, Silk and Mageweave Cloth, coin. Gold an hour depends mostly on trips to the vendor.",
 "src": "https://kami-labs.fr/en/wow-forever/farm-aoe-paladin-protection-wow-forever/",
-"forever": "Most dungeons count as Strongholds, which doubles the heal on block. At 60 you also gain about 5 defense per level above the mobs.",
-"pj": "r_smcath"
+"forever": "Most dungeons count as Strongholds, which doubles the Krol'dok set's heal on block. Since Dec 7 Holy Shield and Seal of Fury deal about 18% less damage, while Improved Righteous Fury now cuts damage taken by 4/8/12%.",
+"pj": "r_smaoe",
+"farm": "w2"
+},
+{
+"n": "Krol'dok Stronghold AoE pulls",
+"t": "aoe",
+"spec": [
+"Protection"
+],
+"where": "Krol'dok Stronghold, Riverglades",
+"lvl": "60",
+"g": null,
+"farm": "d2",
+"gn": "About 55g of loot a full clear at late-November prices. No Paladin has timed a full hour yet, so no figure is shown.",
+"req": "The 13/33/5 AoE build (Holy Conduit, Reverence; Redoubt, Shield Specialization, Improved Righteous Fury, Holy Shield, Iron Creed, Shieldsworn, Templar's Bulwark; Deflection). The Krol'dok Warplate set (its heal on block is doubled in here), about 105 block value so the ogres' blocked hits do nothing, a reflect item (Crest of Retribution, a Thorium Shield Spike, or the Girdle of Extracted Answers from The Questioner in Alcaz Prison) and a slow weapon.",
+"how": "Enter through the cave west of the fortress gates. Gather the welcome packs and the quarry around Slavecrusher Grox, hold them in a corner in Retribution Aura and Consecration, and use Holy Shield once they are stacked. Kill Twilight Peons first (they call help) and Twilight Warlocks early (casters take no reflect damage). Work through Zarmok, Ashka and the forge to Nar'gurk, who drops the Warplate Helmet and Chest, then hold the bridge brutes at the near end. After Overlord Mugg, jump in the river to leave.",
+"drops": "About 12g of coin, 25-30g of vendor loot and 15-20g of BoE Warplate a clear (Legplates about 10g, Pauldrons about 9g, Gauntlets about 7g). Supreme Smasher and Guise of Battle are rare.",
+"src": "https://www.google.com/search?q=WoW+Forever+paladin+kroldok+stronghold+farm",
+"forever": "Since Dec 7 Holy Shield and Seal of Fury deal about 18% less damage and Improved Righteous Fury cuts damage taken by 4/8/12%. Consecration's bonus reaches only the first four enemies, so most of the damage comes from block and reflect effects.",
+"nopj": "New Forever dungeon, no loot data yet"
 },
 {
 "n": "Hearthglen AoE with Mining",
@@ -349,13 +417,12 @@ const CLASSES=[
 "src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm"
 },
 {
-"n": "Stormwind Stockades AoE",
-"loc": ["m_cap_a"],
+"n": "The Stockade AoE runs",
 "t": "dungeon",
 "spec": [
 "Protection"
 ],
-"where": "The Stockades (Stormwind)",
+"where": "The Stockade (Stormwind)",
 "lvl": "60",
 "g": [
 40,
@@ -366,7 +433,8 @@ const CLASSES=[
 "drops": "Zone blues, BoEs, vendor items.",
 "gn": "One Paladin timed 60-70g an hour of runs (Nov 26), but the 5-instance lockout leaves only 35-40 minutes of runs in each hour, so a real hour makes about 40-45g. It scales with gear.",
 "nopj": "No loot model for this dungeon yet",
-"src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+paladin+gold+farm",
+"farm": "w1"
 },
 {
 "n": "Shadowfang Keep solo",
@@ -410,7 +478,9 @@ const CLASSES=[
 },
 {
 "n": "Stratholme skeleton packs",
-"loc": ["d5"],
+"loc": [
+"d5"
+],
 "t": "dungeon",
 "spec": [
 "Protection"
@@ -481,7 +551,9 @@ const CLASSES=[
 },
 {
 "n": "Tank Stratholme Scarlet side",
-"loc": ["d5"],
+"loc": [
+"d5"
+],
 "t": "group",
 "spec": [
 "Protection"
@@ -496,7 +568,12 @@ const CLASSES=[
 },
 {
 "n": "Heal level 60 five-mans",
-"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
+"loc": [
+"d5",
+"m_scholo",
+"m_lbrs",
+"d4"
+],
 "t": "group",
 "spec": [
 "Holy"
@@ -511,7 +588,9 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul East lasher run",
-"loc": ["d4"],
+"loc": [
+"d4"
+],
 "t": "dungeon",
 "spec": [
 "Protection",
@@ -529,7 +608,9 @@ const CLASSES=[
 },
 {
 "n": "Zul'Farrak graveyard",
-"loc": ["m_zf"],
+"loc": [
+"m_zf"
+],
 "t": "grind",
 "spec": [
 "Retribution"
@@ -541,7 +622,8 @@ const CLASSES=[
 "how": "Open the Shallow Graves and kill the undead that climb out, using Exorcism on each wave. Loot the cloth and coin, then reset when the graves are used up.",
 "drops": "About 5s of vendor value per kill. Mageweave Cloth (1 in 2.6 kills), Silk Cloth (1 in 3), Troll Sweat (1 in 3.4).",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+every+level",
-"pj": "r_zf"
+"pj": "r_zf",
+"gn": "Players reported on Nov 12 that the graveyard zombies stopped dropping loot and experience. Do one test run before you farm it."
 },
 {
 "n": "Humanoid camps while levelling",
@@ -561,7 +643,10 @@ const CLASSES=[
 },
 {
 "n": "Plaguelands herb loop",
-"loc": ["m_herb_epl", "m_herb_bs"],
+"loc": [
+"m_herb_epl",
+"m_herb_bs"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -580,7 +665,10 @@ const CLASSES=[
 },
 {
 "n": "Thorium mining",
-"loc": ["s30", "m_mine_ws"],
+"loc": [
+"s30",
+"m_mine_ws"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -591,7 +679,13 @@ const CLASSES=[
 50,
 70
 ],
-"gk": [[12363, 14, 0.35]],
+"gk": [
+[
+12363,
+14,
+0.35
+]
+],
 "gn": "A 3-hour Burning Steppes mining test made 69g an hour with 7 Arcane Crystals and 51g in an hour with only 1 (Nov 21), when crystals sold for 13-15g. Thorium Ore now sells for about 20s, so the crystals are most of the gold.",
 "req": "Mining 245+. Pairs with the Fungal Vale and Noxious Glade farm.",
 "how": "Mine the veins around your undead camps. Players put the Fungal Vale and Noxious Glade farm at about 40 gold an hour alone and up to about 86 with Mining over a 2-hour test, mostly from Arcane Crystals in Rich Thorium Veins.",
@@ -601,7 +695,9 @@ const CLASSES=[
 },
 {
 "n": "Mining + Blacksmithing",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -616,7 +712,9 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -632,7 +730,8 @@ const CLASSES=[
 ],
 "tips": [
 "Forever's game files show no Summon Warhorse or Summon Charger spell, though some players report a level 40 class mount quest for Paladins and Warlocks. Check your trainer and quest log before buying a mount.",
-"Hammer of the Righteous (40) hits the target and three more, which matches the Consecration cap. Pull four, not eight.",
+"Dec 7 class changes: Holy Shield, Seal of Fury and Judgement of Fury deal about 18% less damage, Righteous Fury's threat bonus rose to 80%, and Improved Righteous Fury cuts damage taken by 4/8/12%. AoE farms lean more on block and reflect gear now.",
+"Hammer of the Righteous (40) hits the target and three more, which matches the Consecration cap. In the open world pull four, not eight; the big dungeon pulls rely on block and reflect damage instead.",
 "Blessings last an hour in Forever, so a farm session needs few rebuffs. Buy Symbol of Kings from the vendor (30s for 20) rather than the auction house.",
 "Divine Shield halves your damage in Forever instead of slowing attacks, so you can keep killing while it is up."
 ]
@@ -721,8 +820,8 @@ const CLASSES=[
 "farm": "z8",
 "t": "aoe",
 "spec": [
-"Survival",
-"Beast Mastery"
+"Marksmanship",
+"Survival"
 ],
 "where": "Uldaman",
 "lvl": "60",
@@ -730,9 +829,9 @@ const CLASSES=[
 40,
 52
 ],
-"req": "Explosive Trap and Multi-Shot.",
-"how": "Run the back half with trap pulls; kill the bats first because they silence. Five resets an hour.",
-"drops": "Coin, vendor items, greens.",
+"req": "Marksmanship/Survival with Lone Wolf (15% more damage with no pet out since Dec 4), Barrage, Clever Traps and Survivalist's Discipline (Explosive Trap every 18 seconds). Fresh level 60 gear with some Intellect, and cheap mana potions.",
+"how": "Enter by the back door. Send the pet down with Eyes of the Beast to pull the bats, scorpids and basilisks (level 35-39), set it to Stay and drop Frost Trap halfway up the staircase. When the pack reaches the stairs, drop Explosive Trap, step behind the pillar and Volley. Let Stonevault Geomancers cast from the doorway, and pull the trogg room (about level 44) from the end of the hallway; skip the last pack of four until your gear is better. Horde can also kill three dwarf packs that Alliance can't. About 14-16 minutes a run.",
+"drops": "About 11-13g a run in coin, vendor items and greens.",
 "gn": "A timed run made 13g in 14 minutes (Nov 30), about 52g an hour; the player calls 40-65g the range. That was before the Dec 4 Hunter changes (Volley now has a 30-second cooldown), so expect less.",
 "nopj": "Back-door route, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+hunter+gold+farm"
@@ -828,7 +927,13 @@ const CLASSES=[
 33,
 40
 ],
-"gk": [[8170, 0.16, 0.5]],
+"gk": [
+[
+8170,
+0.16,
+0.5
+]
+],
 "gn": "Timed with Skinning: 33g an hour on turtles and stags, about 40g on stags alone. A lucky hour with 7 Felhide made 68g.",
 "req": "Skinning. Forever-only zone and material.",
 "how": "Hunt the Predatory Hyjal Stags and skin them for Fel Hide, a new Forever material used in Leatherworking armor kits. Demonic Runes drop from the area as well.",
@@ -908,7 +1013,10 @@ const CLASSES=[
 },
 {
 "n": "Mining with Feign Death",
-"loc": ["m_mine_ug", "m_mine_sil"],
+"loc": [
+"m_mine_ug",
+"m_mine_sil"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -924,7 +1032,9 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -939,7 +1049,9 @@ const CLASSES=[
 },
 {
 "n": "Mining + Engineering ammunition",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -955,7 +1067,7 @@ const CLASSES=[
 ],
 "tips": [
 "Feign Death lasts 6 minutes in Forever but kills you if you do not cancel it.",
-"Pet health was cut from 150% to 115% of normal on Nov 10, so elite pulls need more care than at launch.",
+"Dec 4 Hunter changes: Arcane Shot about 30% weaker, Volley on a 30-second cooldown, Hunter's Mark and Trueshot Aura give less attack power, and Lone Wolf is 15%. On Dec 8 pets got 25% more health and Mend Pet heals 25% more, but pets hit 20% softer, so pet-tanked farms are safer and slower.",
 "Skin everything while levelling: Thick Leather and Rugged Leather each sell over 20,000 a day.",
 "Wyvern Sting is not in Forever, so plan crowd control around Freezing Trap."
 ]
@@ -982,7 +1094,9 @@ const CLASSES=[
 "methods": [
 {
 "n": "BRD pickpocket and Plugger route",
-"loc": ["d3"],
+"loc": [
+"d3"
+],
 "t": "pick",
 "spec": [
 "Subtlety"
@@ -1000,7 +1114,9 @@ const CLASSES=[
 },
 {
 "n": "BRD pickpocket only",
-"loc": ["d3"],
+"loc": [
+"d3"
+],
 "t": "pick",
 "spec": [
 "Any"
@@ -1081,7 +1197,9 @@ const CLASSES=[
 },
 {
 "n": "Lower Blackrock Spire pickpocket",
-"loc": ["m_lbrs"],
+"loc": [
+"m_lbrs"
+],
 "t": "pick",
 "spec": [
 "Subtlety"
@@ -1136,7 +1254,10 @@ const CLASSES=[
 },
 {
 "n": "Levelling rares at 30",
-"loc": ["m_sm", "m_rfk"],
+"loc": [
+"m_sm",
+"m_rfk"
+],
 "t": "dungeon",
 "spec": [
 "Combat"
@@ -1164,7 +1285,13 @@ const CLASSES=[
 70,
 90
 ],
-"gk": [[11178, 2.55, 0.64]],
+"gk": [
+[
+11178,
+2.55,
+0.64
+]
+],
 "req": "Good dungeon gear and Enchanting to disenchant boss drops. Hearth set to Gadgetzan.",
 "how": "Clear the bosses, and do the pyramid event on the last run of the hour. Disenchant anything worth less than about 2.5g into Large Radiant Shards.",
 "drops": "Large Radiant Shards, Mageweave, vendor items, blues.",
@@ -1192,7 +1319,10 @@ const CLASSES=[
 },
 {
 "n": "Stealth mining",
-"loc": ["m_mine_bs", "d3"],
+"loc": [
+"m_mine_bs",
+"d3"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -1208,7 +1338,10 @@ const CLASSES=[
 },
 {
 "n": "Stealth herbalism",
-"loc": ["m_herb_fel", "m_herb_ws"],
+"loc": [
+"m_herb_fel",
+"m_herb_ws"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -1224,7 +1357,10 @@ const CLASSES=[
 },
 {
 "n": "Junkboxes and footlockers",
-"loc": ["y18", "d3"],
+"loc": [
+"y18",
+"d3"
+],
 "t": "pick",
 "spec": [
 "Any"
@@ -1240,7 +1376,9 @@ const CLASSES=[
 },
 {
 "n": "Cooking: Thistle Tea",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -1255,7 +1393,9 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -1270,7 +1410,9 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -1285,6 +1427,7 @@ const CLASSES=[
 }
 ],
 "tips": [
+"Dec 7 Rogue buffs: Eviscerate +11%, Deadly Poison +35%, Instant Poison +20%, Garrote and Rupture +18%, Mutilate 100% weapon damage, and Hemorrhage 210% with a dagger. Boss routes in Blackrock Depths and Dire Maul go faster than the tests below, which were timed before it.",
 "Junkbox reagents such as Blinding Powder and Flash Powder sell for coppers. Vendor them.",
 "Poisons in Forever have more charges and stack with sharpening stones, so one application lasts a whole farm lap.",
 "Garona: A Study on Stealth and Treachery, the Rogue class book, sells for about 10g.",
@@ -1344,12 +1487,13 @@ const CLASSES=[
 60,
 90
 ],
-"req": "Shadow spec with DoTs and self-healing; any caster with DoTs and sustain can do the same.",
-"how": "DoT and kite the satyrs and imps through East, looting herbs and chests on the way.",
-"drops": "Zone blues, imp drops (a Warlock trinket worth 2-3g), rare class books.",
-"gn": "Never below 60g an hour and about 90g over a long session; 150g+ hours were lucky drops.",
+"req": "Shadow with Vampiric Embrace and Power Word: Shield, pre-raid dungeon gear, Enchant Boots - Speed, 5-10 Swiftness Potions, Strong Anti-Venom and mana food.",
+"how": "Slip the two entrance patrols and wait out the third. Use Mind Vision on a Death Lash to check whether the second book spawn is up. Kill the Wildspawn Shadowstalkers, then kite Hydrospawn around the pool pillar (kill the two Hydrolings at 50% first) and Zevrim Thornhoof around the same pillar from max range, breaking line of sight on his Sacrifice. Kill Lethtendris's imp Pimgib before her, so he can't pull the Hellcaller pack. Skip Pusillin and Alzzin. Disenchant gear worth under about 3g, vendor the rest and reset. About 15-20 minutes a run.",
+"drops": "About 20g a run without a rare: Runecloth, Felcloth (about 1g), coin, greys, Essence of Water (14% from Hydrospawn, about 6g) and Large Brilliant Shards. Rare: the Ace of Elementals (about 4% from Hydrospawn) and class books (Nostro's Compendium about 290g, others 2-75g).",
+"gn": "Long sessions report 70-90g an hour; a run with no rare drop works out to about 60g an hour. Hours with a book or an Ace reach 100g+.",
 "pj": "r_satyr",
-"src": "https://www.google.com/search?q=WoW+Forever+priest+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+priest+gold+farm",
+"forever": "Dec 7: Shadow Weaving gives 3% Shadow damage a stack (was 2%) and Improved Mind Flay adds 18/25% a tick. Dec 11 buffed Power Word: Shield at its lower ranks only."
 },
 {
 "n": "Water elementals",
@@ -1448,7 +1592,12 @@ const CLASSES=[
 },
 {
 "n": "Heal level 60 five-mans",
-"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
+"loc": [
+"d5",
+"m_scholo",
+"m_lbrs",
+"d4"
+],
 "t": "group",
 "spec": [
 "Holy",
@@ -1464,7 +1613,9 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul tribute groups",
-"loc": ["d4"],
+"loc": [
+"d4"
+],
 "t": "group",
 "spec": [
 "Holy"
@@ -1479,7 +1630,10 @@ const CLASSES=[
 },
 {
 "n": "Herbalism loop",
-"loc": ["m_herb_fel", "m_herb_epl"],
+"loc": [
+"m_herb_fel",
+"m_herb_epl"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -1495,7 +1649,10 @@ const CLASSES=[
 },
 {
 "n": "Thorium mining",
-"loc": ["m_mine_ws", "m_mine_ug"],
+"loc": [
+"m_mine_ws",
+"m_mine_ug"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -1511,7 +1668,9 @@ const CLASSES=[
 },
 {
 "n": "Tailoring + Enchanting",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -1526,7 +1685,9 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -1568,7 +1729,12 @@ const CLASSES=[
 "methods": [
 {
 "n": "Heal level 60 five-mans",
-"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
+"loc": [
+"d5",
+"m_scholo",
+"m_lbrs",
+"d4"
+],
 "t": "group",
 "spec": [
 "Restoration"
@@ -1583,7 +1749,9 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul tribute groups",
-"loc": ["d4"],
+"loc": [
+"d4"
+],
 "t": "group",
 "spec": [
 "Restoration"
@@ -1703,7 +1871,13 @@ const CLASSES=[
 33,
 40
 ],
-"gk": [[8170, 0.16, 0.5]],
+"gk": [
+[
+8170,
+0.16,
+0.5
+]
+],
 "req": "Skinning.",
 "how": "Kill the hyperspawning stags and turtles at the Cradle of Tranquility.",
 "drops": "Rugged and Fel Leather, Felhide (about 3.5% of skins).",
@@ -1716,7 +1890,8 @@ const CLASSES=[
 "farm": "d1",
 "t": "dungeon",
 "spec": [
-"Elemental"
+"Elemental",
+"Enhancement"
 ],
 "where": "Maraudon",
 "lvl": "60",
@@ -1724,12 +1899,13 @@ const CLASSES=[
 50,
 55
 ],
-"req": "Elemental spec; Legacy talents Bountiful Harvest and Thrill of Adventure.",
-"how": "Kill the Princess and nearby bosses, keeping runs under 12 minutes.",
-"drops": "Boss loot, vendor items.",
-"gn": "50-55g an hour at the 5-run lockout.",
+"req": "A 14/26/11 hybrid: Mental Dexterity and Mental Quickness (Intellect into attack and spell power), Call of Flame, Reverberation, Improved Healing Wave, Mindfulness, Water Shield and one point in Maelstrom Weapon. Flametongue on a one-hander, the Scepter of Celebras, a Luffa for Rotgrip's bleeds, and Major Healing Potions.",
+"how": "From the Scepter landing go up the ramp to Tinkerer Gizlock (Fire Resistance and Tremor Totems, stay in melee, sidestep his fire cone), then Princess Theradras (she is Nature-immune: melee and Flame Shock, Tremor Totem against fear), then jump the waterfall to the lake at 90%+ health for Rotgrip and fight him in the water, using the Luffa at 5-6 bleed stacks. Add Landslide only when the run is under 10 minutes. About 8 minutes a run. Log out after leaving the lake, not in it.",
+"drops": "About 9g a run in vendor items and boss blues, 2g more with Landslide.",
+"gn": "50-55g an hour at the 5-run limit (Dec 2). Players report 45-60g in a 45-minute session.",
 "pj": "r_princess",
-"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm",
+"forever": "Dec 7: Call of Thunder halves the mana cost of Lightning Bolt and Chain Lightning, and Maelstrom Weapon now adds spell hit. Thrill of Adventure does not work in dungeons."
 },
 {
 "n": "Water elementals",
@@ -1793,7 +1969,10 @@ const CLASSES=[
 },
 {
 "n": "Herbalism with Ghost Wolf",
-"loc": ["m_herb_fel", "m_herb_bs"],
+"loc": [
+"m_herb_fel",
+"m_herb_bs"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -1809,7 +1988,9 @@ const CLASSES=[
 },
 {
 "n": "Mining while levelling",
-"loc": ["m_mine_lvl"],
+"loc": [
+"m_mine_lvl"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -1825,7 +2006,9 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -1840,7 +2023,9 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking (mail)",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -1937,7 +2122,9 @@ const CLASSES=[
 },
 {
 "n": "Zul'Farrak AoE",
-"loc": ["m_zf"],
+"loc": [
+"m_zf"
+],
 "t": "aoe",
 "spec": [
 "Frost"
@@ -1945,7 +2132,7 @@ const CLASSES=[
 "where": "Zul'Farrak",
 "lvl": "44-60",
 "g": null,
-"gn": "No timed test yet. Guides quote 40 to 50g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
+"gn": "No timed test yet. Guides quote 40 to 50g an hour, and players reported on Nov 12 that the graveyard zombies stopped dropping loot and experience, so treat that as a best case and test a run first.",
 "req": "Frost AoE build.",
 "how": "Pull the troll packs and graveyard undead and AoE them. Players call this the best Mage gold while levelling, at 40 to 50 an hour plus experience.",
 "drops": "Mageweave and Silk Cloth, Troll Sweat, greys, coin.",
@@ -1994,7 +2181,9 @@ const CLASSES=[
 },
 {
 "n": "Duskwood Plaguefang camp",
-"loc": ["m_dusk"],
+"loc": [
+"m_dusk"
+],
 "t": "aoe",
 "spec": [
 "Frost"
@@ -2031,7 +2220,11 @@ const CLASSES=[
 },
 {
 "n": "AoE behind a tank",
-"loc": ["m_zf", "m_sm", "d5"],
+"loc": [
+"m_zf",
+"m_sm",
+"d5"
+],
 "t": "group",
 "spec": [
 "Arcane",
@@ -2069,7 +2262,9 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul East lashers",
-"loc": ["d4"],
+"loc": [
+"d4"
+],
 "t": "aoe",
 "spec": [
 "Fire",
@@ -2087,7 +2282,10 @@ const CLASSES=[
 },
 {
 "n": "Skinning on AoE farms",
-"loc": ["d4", "d6"],
+"loc": [
+"d4",
+"d6"
+],
 "t": "skin",
 "spec": [
 "Frost"
@@ -2103,7 +2301,10 @@ const CLASSES=[
 },
 {
 "n": "Herbalism with Blink and Slow Fall",
-"loc": ["m_herb_fel", "m_herb_ws"],
+"loc": [
+"m_herb_fel",
+"m_herb_ws"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -2119,7 +2320,9 @@ const CLASSES=[
 },
 {
 "n": "Tailoring + Enchanting",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -2134,7 +2337,9 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -2149,7 +2354,9 @@ const CLASSES=[
 },
 {
 "n": "Mage-only scrolls and portals",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "ah",
 "spec": [
 "Any"
@@ -2211,7 +2418,9 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul East satyrs and imps",
-"loc": ["d4"],
+"loc": [
+"d4"
+],
 "t": "dungeon",
 "spec": [
 "Demonology",
@@ -2344,7 +2553,9 @@ const CLASSES=[
 },
 {
 "n": "Scarlet Monastery Graveyard",
-"loc": ["m_sm"],
+"loc": [
+"m_sm"
+],
 "t": "dungeon",
 "spec": [
 "Affliction",
@@ -2364,7 +2575,9 @@ const CLASSES=[
 },
 {
 "n": "Summoning service",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "group",
 "spec": [
 "Any"
@@ -2380,7 +2593,9 @@ const CLASSES=[
 },
 {
 "n": "Dire Maul runs for class books",
-"loc": ["d4"],
+"loc": [
+"d4"
+],
 "t": "dungeon",
 "spec": [
 "Any"
@@ -2396,7 +2611,9 @@ const CLASSES=[
 },
 {
 "n": "Felwood herb loop",
-"loc": ["m_herb_fel"],
+"loc": [
+"m_herb_fel"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -2412,7 +2629,9 @@ const CLASSES=[
 },
 {
 "n": "Tailoring cooldowns and bags",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -2427,7 +2646,9 @@ const CLASSES=[
 },
 {
 "n": "Enchanting",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -2442,6 +2663,7 @@ const CLASSES=[
 }
 ],
 "tips": [
+"Dec 8: demons have 25% more health and Health Funnel heals 25% more, but pets hit 20% softer. Dec 11 buffed Drain Life at ranks 1-5 only.",
 "Felcloth swings a lot week to week. Hold your Felwood farm and sell near the top of the range.",
 "Drain Soul can now grant a shard on damage, not only on kills, so you need fewer shard runs.",
 "Create Healthstone restores 20% more at every rank in Forever, which cuts potion costs on farms.",
@@ -2510,13 +2732,12 @@ const CLASSES=[
 "src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm"
 },
 {
-"n": "Stormwind Stockades AoE",
-"loc": ["m_cap_a"],
+"n": "The Stockade AoE runs",
 "t": "dungeon",
 "spec": [
 "Feral"
 ],
-"where": "The Stockades (Stormwind)",
+"where": "The Stockade (Stormwind)",
 "lvl": "60",
 "g": [
 30,
@@ -2527,7 +2748,8 @@ const CLASSES=[
 "drops": "Zone blues (about 40s each), random BoEs, vendor items.",
 "gn": "Reported at 30-40g an hour.",
 "nopj": "No loot model for this dungeon yet",
-"src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm",
+"farm": "w1"
 },
 {
 "n": "Maraudon with Landslide",
@@ -2550,7 +2772,9 @@ const CLASSES=[
 },
 {
 "n": "Uldaman boss route",
-"loc": ["m_ulda"],
+"loc": [
+"m_ulda"
+],
 "t": "dungeon",
 "spec": [
 "Feral"
@@ -2562,11 +2786,14 @@ const CLASSES=[
 "how": "A short route of about 12 minutes a run. Drops are worth less than Blackrock Depths, so use it while levelling or when BRD is locked.",
 "drops": "Greens and blues to disenchant, vendor items.",
 "src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm",
-"pj": "r_ulda"
+"pj": "r_ulda",
+"gn": "One Druid reports about 60g an hour from a longer route at 5 runs an hour (about 12g a run), but it wasn't timed."
 },
 {
 "n": "Scarlet Monastery rares in Prowl",
-"loc": ["m_sm"],
+"loc": [
+"m_sm"
+],
 "t": "dungeon",
 "spec": [
 "Feral"
@@ -2635,7 +2862,10 @@ const CLASSES=[
 },
 {
 "n": "Moonglade herb loop",
-"loc": ["m_herb_fel", "m_herb_ws"],
+"loc": [
+"m_herb_fel",
+"m_herb_ws"
+],
 "t": "gather",
 "spec": [
 "Balance",
@@ -2652,7 +2882,10 @@ const CLASSES=[
 },
 {
 "n": "Travel Form herb loop",
-"loc": ["m_herb_bs", "m_herb_ug"],
+"loc": [
+"m_herb_bs",
+"m_herb_ug"
+],
 "t": "gather",
 "spec": [
 "Restoration",
@@ -2669,7 +2902,9 @@ const CLASSES=[
 },
 {
 "n": "Aquatic Form herbing while levelling",
-"loc": ["m_kelp_wet"],
+"loc": [
+"m_kelp_wet"
+],
 "t": "gather",
 "spec": [
 "Any"
@@ -2685,7 +2920,12 @@ const CLASSES=[
 },
 {
 "n": "Heal level 60 five-mans",
-"loc": ["d5", "m_scholo", "m_lbrs", "d4"],
+"loc": [
+"d5",
+"m_scholo",
+"m_lbrs",
+"d4"
+],
 "t": "group",
 "spec": [
 "Restoration"
@@ -2700,7 +2940,9 @@ const CLASSES=[
 },
 {
 "n": "Skinning + Leatherworking",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -2715,7 +2957,9 @@ const CLASSES=[
 },
 {
 "n": "Herbalism + Alchemy",
-"loc": ["m_cap"],
+"loc": [
+"m_cap"
+],
 "t": "craft",
 "spec": [
 "Any"
@@ -2730,6 +2974,7 @@ const CLASSES=[
 }
 ],
 "tips": [
+"Dec 7 Bear changes: Natural Reaction gives up to 10% dodge (was 5%), Thick Hide adds more armor and Lacerate hits twice as hard, but Maul and Lacerate make less threat. Solo Bear farms got noticeably safer.",
 "Gift of the Wild covers the whole raid and Mark of the Wild lasts an hour in Forever, so group farms need fewer rebuffs.",
 "Revive (12) is an out-of-combat resurrection, which saves corpse runs when farming in a group.",
 "Swipe hits three targets from 16 and Faerie Fire (Feral) is not in Forever, so plan Bear pulls around three mobs."

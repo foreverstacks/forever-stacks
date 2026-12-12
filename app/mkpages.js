@@ -52,7 +52,7 @@ const IT=require("./mkitems.js")({D,OUT,SITE,page,write,esc,slug,FARMS,PJ:ctx.PJ
 /* Live gold an hour on farm pages: same model as the app's atlas (app.js proj), priced at build on Normal Alliance US and
    repriced in the browser from /fp.json for the visitor's own auction house (assets/farm.js) */
 const FM=require("./site/assets/farm.js");
-const PJMAP={z15:"g_mine60",d1:"r_mara",d3:"r_brd",d4:"r_mastiff",d5:"r_strat",d6:"r_st",y10:"g_clam",y19:"g_wreck"};
+const PJMAP={z15:"g_mine60",d1:"r_mara",d3:"r_brd",d4:"r_mastiff",d5:"r_strat",d6:"r_st",w2:"r_smaoe",y10:"g_clam",y19:"g_wreck"};
 const FP=(()=>{try{return JSON.parse(fs.readFileSync(path.join(D,"..","data","fp.json"),"utf8"))}catch(e){return null}})();
 const FPCAP=FP?FM.caps(FP.h):{};const FPDEF=FP?FM.prices(FP,"us|normal|A",FPCAP):{};
 const RULN={normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"};
