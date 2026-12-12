@@ -334,7 +334,7 @@ header.top{background:radial-gradient(ellipse 60% 120% at 50% 0%,rgba(245,197,66
 .brand{flex-direction:column;align-items:center;gap:0;width:100%}
 .brand .logo{width:70px;margin-bottom:-8px;position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.75)) drop-shadow(0 0 18px rgba(245,197,66,.18))}
 .btxt{display:flex;flex-direction:column;align-items:center;width:100%}
-h1.title{margin:0;line-height:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
+.title{margin:0;line-height:0;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit}
 .wordmark{display:block;width:min(600px,92vw);height:auto;filter:drop-shadow(0 6px 14px rgba(0,0,0,.8)) drop-shadow(0 0 26px rgba(245,170,50,.16))}
 .brand p.tag{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 0;width:min(1080px,100%);color:#d9cfb2;font-size:14px;letter-spacing:.01em}
 .brand p.tag::before,.brand p.tag::after{content:"";flex:1 1 40px;min-width:24px;height:1px;background:linear-gradient(90deg,transparent,rgba(240,198,90,.7));position:relative}
@@ -350,7 +350,7 @@ nav.tabs{justify-content:safe center;margin-top:16px}
 .cbh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.cbl{display:inline-flex;align-items:center;gap:5px;font-family:Cinzel,serif;font-weight:700;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:#86e0a2}.cbl svg{width:13px;height:13px}.cbs{font-size:11.5px;color:var(--muted)}
 .cbud ul{margin:0}.cbn{margin:2px 0 8px;font-size:12.5px;color:var(--muted)}
 .tre{display:block;font-size:12px;line-height:1.35;color:#c9c3b0;margin-top:1px}
-.chero{text-align:center;max-width:760px;margin:4px auto 18px}.chero h2{margin-bottom:6px}.chsub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 auto;max-width:600px}
+.chero{text-align:center;max-width:760px;margin:4px auto 18px}.chero :is(h1,h2){margin-bottom:6px}.chsub{color:var(--muted);font-size:15px;line-height:1.5;margin:0 auto;max-width:600px}
 .chow{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:0 0 10px}
 .chc{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:linear-gradient(180deg,rgba(26,33,51,.75),rgba(15,20,32,.75));border-top:3px solid var(--gold2)}
 .chc.bud{border-top-color:#6ed68c}.chc h4{margin:0 0 8px;font-family:Cinzel,serif;font-size:14.5px;color:var(--gold)}.chc.bud h4{color:#8fe3a6}
@@ -480,8 +480,8 @@ nav.tabs button,nav.tabs a:where([data-nav]){line-height:1.2}
 
 /* Header v2: logo behind the wordmark, faction emblems either side */
 .fhcrest{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,14px);width:100%;padding:clamp(70px,9vw,118px) 0 6px}
-h1.title{position:relative;isolation:isolate;flex:0 1 600px;min-width:0}
-h1.title .logo{position:absolute;left:50%;top:50%;width:clamp(176px,26vw,300px);height:auto;margin:0;transform:translate(-50%,-50%);z-index:-1;opacity:1;filter:brightness(.58) saturate(.95) drop-shadow(0 0 30px rgba(245,190,70,.22));pointer-events:none}
+.title{position:relative;isolation:isolate;flex:0 1 600px;min-width:0}
+.title .logo{position:absolute;left:50%;top:50%;width:clamp(176px,26vw,300px);height:auto;margin:0;transform:translate(-50%,-50%);z-index:-1;opacity:1;filter:brightness(.58) saturate(.95) drop-shadow(0 0 30px rgba(245,190,70,.22));pointer-events:none}
 .brand .logo{width:auto}
 .wordmark{position:relative;width:100%;max-width:600px}
 .femb{flex:none;width:clamp(44px,9.5vw,118px);height:auto;transition:transform .25s ease}
@@ -658,6 +658,16 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ptrain{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:7px;background:linear-gradient(90deg,rgba(245,197,66,.14),rgba(245,197,66,.03));border:1px solid rgba(245,197,66,.35);font-size:13.5px;line-height:1.5;color:#f3e3b5}
 .ptrain .slot.wi.sm{width:24px;height:24px;display:inline-block;margin:0;flex:none}.ptrain b{color:var(--gold)}
 .ptrain .ptb{flex:1;min-width:0}.ptr{margin-top:9px;padding-top:9px;border-top:1px solid rgba(245,197,66,.22)}.ptl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d9c28a;margin-bottom:6px}.ptr ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.ptr li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}.ptn{display:flex;flex-direction:column;min-width:0}.ptn b{color:#fff2cc;font-weight:700}.ptn span{font-size:12.5px;color:#c9b88f}.ptr .way{font-size:12px}
+.precp{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:7px;background:linear-gradient(90deg,rgba(96,170,255,.13),rgba(96,170,255,.03));border:1px solid rgba(110,170,240,.38);font-size:13.5px;line-height:1.5;color:#dbe7f7}
+.precp .slot.wi.sm{width:24px;height:24px;display:inline-block;margin:0;flex:none}.precp b{color:#9fcbff}
+.precp.vendor,.precp.quest{background:linear-gradient(90deg,rgba(80,200,120,.15),rgba(80,200,120,.03));border-color:rgba(95,205,130,.5);color:#dcf3e2}.precp.vendor b,.precp.quest b{color:#7fe3a0}
+.precp.known{opacity:.9}.precp .ptr{border-top-color:rgba(140,190,240,.25)}.precp.vendor .ptr,.precp.quest .ptr{border-top-color:rgba(95,205,130,.3)}
+.precp .ptl{color:#b9cce6}.precp.vendor .ptl,.precp.quest .ptl{color:#a9dcb8}.precp .ptn b{color:#f1f6ff}.precp .ptn span{color:#aebdd3}
+.pcost{display:inline-block;font-size:12px;font-weight:600;color:#ffe9b0;background:#1d1609;border:1px solid #6b5420;border-radius:10px;padding:0 8px;margin-left:4px;white-space:nowrap}
+.psd{margin-top:6px}.psd summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#9fcbff;list-style:revert}.psd[open] summary{margin-bottom:2px}
+.nway{font-size:12px;color:#8fa0b8;font-style:italic}
+.pvend{margin:0;font-size:13px;line-height:1.5;color:#cdbf9c}.pvend b{color:#e8d9b0}
+.precp .ptb{flex:1;min-width:0}
 
 @media(max-width:600px){.pst{grid-template-columns:52px minmax(0,1fr);gap:8px}.psteps::before{left:25px}.psk b{font-size:14px}.rkf{grid-template-columns:1fr 1fr 1fr}}
 .prt{padding:6px 10px;overflow-x:auto}.prt table{width:100%;border-collapse:collapse;font-size:13.5px}.prt th{text-align:left;font-family:Cinzel,serif;color:var(--gold2);font-size:12px;letter-spacing:.06em;padding:8px}.prt td{padding:8px;border-top:1px solid rgba(44,50,71,.7);vertical-align:top;line-height:1.5}
@@ -1370,7 +1380,7 @@ body.g-noscroll{overflow:hidden}
  background:radial-gradient(520px 260px at 0% 0%,rgba(245,197,66,.14),transparent 70%),radial-gradient(520px 260px at 100% 100%,rgba(163,22,26,.22),transparent 70%),linear-gradient(180deg,#161c2e,#0b0f1a);
  box-shadow:inset 0 0 0 1px #000,inset 0 1px 0 rgba(245,197,66,.18),0 10px 30px rgba(0,0,0,.4)}
 .t-hero::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.18);border-radius:8px;pointer-events:none}
-.t-hl h2{margin:4px 0 8px;font:700 clamp(24px,2.6vw,34px)/1.15 Cinzel,Georgia,serif;color:#fff;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.18);justify-content:flex-start}
+.t-hl :is(h1,h2){margin:4px 0 8px;font:700 clamp(24px,2.6vw,34px)/1.15 Cinzel,Georgia,serif;color:#fff;text-align:left;text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.18);justify-content:flex-start}
 .t-hl p{margin:0 0 16px;color:#cfc6b0;font-size:15px;line-height:1.55;max-width:560px}
 .t-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .t-cta .rbtn{font-size:15px;padding:10px 18px;min-height:44px}
@@ -1431,7 +1441,8 @@ button.t-stat:focus-visible,.t-stat[data-flip]:focus-visible,a:where([data-nav])
 .t-fb h4{margin:0;font:700 14.5px/1.3 Inter,sans-serif;color:#fff}
 .t-fb .g-tags{display:flex;flex-wrap:wrap;gap:5px}
 .t-fv{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-.t-fv b{font:700 20px Cinzel,Georgia,serif;color:var(--gold)}
+.t-fv b{font-size:22px;font-weight:800;line-height:1;color:#f3c14b}
+.t-fv small:first-child{flex-basis:100%;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cdb77a;font-weight:700}
 .t-fv small{font-size:12px;color:var(--muted)}
 .t-fa{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto}
 .t-fa .way{font-size:11px;padding:4px 6px;max-width:100%}
@@ -1483,7 +1494,7 @@ button.t-stat:focus-visible,.t-stat[data-flip]:focus-visible,a:where([data-nav])
 @media(max-width:380px){.t-stats{grid-template-columns:1fr}}
 @media(max-height:500px) and (orientation:landscape){.t-hero{grid-template-columns:1fr 1.2fr}.t-stats{grid-template-columns:1fr 1fr}.t-stat{flex-direction:row}}
 @media(max-width:640px){.t-stat{flex-direction:column;align-items:flex-start;gap:6px}.t-stat .slot.lg,.t-fic{width:30px;height:30px}.t-fic .fic{transform:none}.t-stx small{font-size:9.5px;letter-spacing:.1em}
- .t-cols .t-ml li:nth-child(n+4){display:none}.t-hl h2{font-size:24px}}
+ .t-cols .t-ml li:nth-child(n+4){display:none}.t-hl :is(h1,h2){font-size:24px}}
 @media(max-width:640px){.t-farm{display:grid;grid-template-columns:132px minmax(0,1fr)}.t-fmap{align-self:start}.t-fmap .zmap{border-bottom:0;border-right:1px solid var(--line)}.t-fmap .zmap .zoom,.t-fmap .zmap .zname{display:none}
  .t-nomap{border-bottom:0;border-right:1px solid var(--line)}.t-fb{padding:9px 10px;gap:5px}.t-fb h4{font-size:13.5px}.t-fv b{font-size:17px}.t-rk{width:22px;height:22px;font-size:11px;top:5px;left:5px}
  .t-fa .way code{max-width:110px}.t-rclock{grid-template-columns:1fr 1fr}.t-rclock div:last-child:nth-child(odd){grid-column:1/-1}.t-rclock b{white-space:normal}
@@ -1542,7 +1553,7 @@ main .cstat #refreshMsg:empty{display:none}
 /* One gold title per section (Dec 7: Jared dropped the small gold kicker + white title pairs) */
 h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title,.t-xh h3.g-title{margin:0;font:700 23px/1.25 Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.01em;text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
 .t-xh h3.g-title{justify-content:center;text-align:center;font-size:26px}
-.t-hl h2{color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.3)}
+.t-hl :is(h1,h2){color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.3)}
 @media(max-width:640px){h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title{font-size:19px}}
 /* Today without a character: the setup step sits right under the headline, stats below */
 .t-hero.nochar{grid-template-columns:1fr;align-items:start}
@@ -1570,7 +1581,7 @@ main .controls{justify-content:center}main .cstat{align-items:center;text-align:
 @media(max-width:1000px) and (min-width:701px){.t-hero.nochar .t-cls{grid-template-columns:repeat(9,minmax(0,1fr))}.t-hero.nochar .t-cls button span,.t-hero.nochar .t-cls a:where([data-nav]) span{font-size:11px}}
 @media(max-width:700px){.t-hero.nochar .t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Dec 7 (Jared): market bar under the header line, character button in it, View all characters popup */
-.t-hero h2 .t-h2s, character a:where([data-nav]) in it{display:block;font-size:.62em;color:var(--ink);opacity:.92;margin-top:4px;letter-spacing:0}
+.t-hero :is(h1,h2) .t-h2s, character a:where([data-nav]) in it{display:block;font-size:.62em;color:var(--ink);opacity:.92;margin-top:4px;letter-spacing:0}
 main .controls .market .mchar{min-width:0}
 .g-barc{display:inline-flex;align-items:center;gap:8px;height:36px;max-width:230px;padding:0 12px 0 5px;border-radius:8px;border:1px solid color-mix(in srgb,var(--cc,var(--gold)) 70%,#2c3247);background:linear-gradient(180deg,rgba(28,35,53,.95),rgba(13,17,28,.95));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 0 12px color-mix(in srgb,var(--cc,var(--gold)) 22%,transparent)}
 .g-barc:hover,.g-barc:focus-visible{border-color:var(--cc,var(--gold));box-shadow:0 0 16px color-mix(in srgb,var(--cc,var(--gold)) 40%,transparent)}
@@ -1619,6 +1630,35 @@ main .controls .market .mchar{min-width:0}
 .wrA:hover{border-color:rgba(245,197,66,.7);text-decoration:none}
 .wrA b{color:#f5c542;font-weight:700;white-space:nowrap}.wrA .wr-d{color:#a59f8e;white-space:nowrap}.wrA .wr-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wrA .wr-go{color:#f5c542;font-weight:700;white-space:nowrap;margin-left:auto}
 @media(max-width:600px){.wrA{gap:8px;padding:7px 12px;font-size:13px;margin-bottom:10px}.wrA .wr-t{display:none}.wrA .wr-d{margin-left:-4px}.wrA .wr-d::before{content:"· ";color:#a59f8e}}
+/* Phones: less dead space between the tab strip and the Ruleset / Region / Faction box (was 22px + 14px). */
+@media(max-width:620px){main{padding-top:12px}main .controls{margin-top:0}}
+/* Today farm cards, phone (Dec 11): map beside the name, then a full-width gold Estimated box and one action row, no dead space under the map */
+.t-fv{padding:7px 10px;border-radius:9px;border:1px solid rgba(201,162,74,.45);background:linear-gradient(180deg,rgba(201,162,74,.16),rgba(201,162,74,.05))}
+.t-fv small:first-child{flex-basis:auto;margin-right:2px}
+@media(max-width:640px){
+ .t-farm{display:grid;grid-template-columns:128px minmax(0,1fr);column-gap:0;align-items:start}
+ .t-farm .t-fb{display:contents}
+ .t-farm{grid-template-rows:auto 1fr}
+ .t-farm .t-fmap{grid-column:1;grid-row:1/3}
+ .t-farm .t-fb h4{grid-column:2;grid-row:1;padding:9px 10px 5px}
+ .t-farm .t-fb .g-tags{grid-column:2;grid-row:2;align-self:start;padding:0 10px}
+ .t-farm .t-fb .g-tags .pill{font-size:11.5px;padding:2px 7px}
+ .t-farm .t-fv{grid-column:1/-1;margin:10px 10px 0}
+ .t-farm .t-fv b{font-size:20px}
+ .t-farm .t-fa{grid-column:1/-1;flex-wrap:nowrap;padding:8px 10px 10px}
+ .t-farm .t-fa .way{flex:1 1 auto;min-width:0}
+ .t-farm .t-fa .g-go{flex:none}
+}
+
+/* Today: short intro to the site for visitors without a character (Dec 11, SEO) */
+.t-about{margin:28px 0 6px;padding:20px 22px;border:1px solid rgba(240,198,90,.22);border-radius:14px;background:rgba(14,18,30,.55)}
+.t-about h2.g-title{margin:0 0 10px;font:700 22px/1.25 Cinzel,Georgia,serif;color:var(--gold);text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22)}
+.t-about p{margin:0 0 10px;color:#d6cfbd;font-size:15px;line-height:1.62}
+.t-alinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.t-alinks a{padding:6px 12px;border:1px solid rgba(240,198,90,.3);border-radius:999px;color:#f3e3b5;text-decoration:none;font-size:13.5px;background:rgba(10,13,22,.6)}
+.t-alinks a:hover{border-color:var(--gold);color:#fff}
+@media (max-width:560px){.t-about{padding:16px 14px}.t-about h2.g-title{font-size:19px}.t-about p{font-size:14.5px}}
+.t-hl h1{background:none}
 /* Profit Assistant */
 #v-profit{--o:#ff8040;--y:#ffff00;--g:#40c040}
 .pa-hero{margin:4px 0 14px}
@@ -1750,6 +1790,16 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 @media(max-width:520px){.g-row2{grid-template-columns:1fr;gap:10px}}
 /* Profit Assistant profession tiles: long names wrap instead of cutting off */
 @media(max-width:620px){.pa-t span{white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-overflow:clip}}
+/* Live prices on Consumables, Enchants and Profession Leveling (livePrice in fl.js) */
+.ptag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.35;color:#a9bbff;border:1px solid rgba(120,145,255,.45);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:1px;cursor:help}
+.ptag.v{color:#d8c48f;border-color:rgba(216,196,143,.45)}
+.ea{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:3px}
+.emc i{font-style:normal;font-weight:700;color:var(--gold)}
+.emc.buy{border-style:dashed}
+.etot{margin-left:7px;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--gold);background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35);border-radius:5px;padding:1px 7px}
+.mat .mpr{font-style:normal;font-size:12px;font-weight:600;color:#f1e3b0;margin-left:2px;padding-left:7px;border-left:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.ptot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 2px;padding-top:10px;border-top:1px solid rgba(44,50,71,.9);font-size:13.5px}
+.ptot b{font-size:17px;color:var(--gold)}
 /* Farm gold realism (Dec 7): gold-an-hour picker, typical hour chip, rare-drop luck and claim warnings */
 .atl-pick .chips{margin:8px 0 12px}
 .atl-pick .chips button small,.atl-pick .chips a:where([data-nav]) small{color:var(--muted)}
@@ -1766,6 +1816,7 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 .empty-f{text-align:center;margin:10px 0 16px}.empty-f p{margin:6px 0}
 .lnk{font:inherit;color:var(--gold2);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0 4px}
 .fmeta .typ{margin-left:auto;font-size:12px;font-weight:700;color:#e7d6a3;background:rgba(201,162,74,.10);border:1px solid rgba(201,162,74,.35);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.fmeta .typ.gxm{margin-left:0;color:#bfe3dc;background:rgba(80,170,150,.10);border-color:rgba(80,170,150,.38)}
 .fmeta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .fg small.luck,.pjb small.luck{display:block;color:#b9d8cf;opacity:.9}
 .fg small.warn,.gbadge small.warn{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:#ffb070;line-height:1.25;white-space:normal;cursor:help}
@@ -1790,13 +1841,29 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 .fg b span,.pjb span,.gbadge span{white-space:nowrap}
 .g-tot b{white-space:normal;overflow-wrap:break-word;font-size:clamp(17px,4.6vw,22px)}
 .g-pv{flex-wrap:wrap}.g-bs{flex:1 1 200px}
+/* Phones: the Farm finder stacks "In 1 hour" above Reported/Projected (grow.css turns .g-pv into a column). In a column the
+   200px flex-basis above becomes a 200px height, so the badge row must size to its text there. */
+@media(max-width:640px){.g-pv .g-bs{flex:0 0 auto}}
+/* One headline "Estimated" number on every farm, method and route card (Dec 11) */
+.hgx{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:10px 0 8px;padding:12px 16px;border-radius:12px;background:linear-gradient(180deg,rgba(201,162,74,.16),rgba(201,162,74,.05));border:1px solid rgba(201,162,74,.45);box-sizing:border-box;max-width:100%}
+.hgx .pjl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cdb77a;font-weight:700}
+.hgx b{font-size:30px;line-height:1;color:#f3c14b;font-weight:800}
+.hgx b.hgn{font-size:17px;color:#cdbf98;font-weight:700}
+.hgx .hgu{font-size:15px;color:#e7d6a3}
+.hgx.mx{margin:8px 0 10px}
+.g-bs.g-ex{display:block}
+.g-bs.g-ex .fg.ex{border:1px solid rgba(201,162,74,.5);background:rgba(201,162,74,.12);border-radius:10px;padding:6px 10px}
+.g-bs.g-ex .fg.ex .pjl{color:#cdb77a}
+.g-bs.g-ex .fg.ex b{color:#f3c14b;font-size:16px}
+.g-bs.g-ex .fg.ex small.g-sess{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:#d8c08a}
+@media(max-width:640px){.hgx b{font-size:26px}}
 /* Tracked items tab (trk.js). Reuses the Today look: .t-hero, .t-stat, .t-board, .g-gh. */
 #v-prices{display:flex;flex-direction:column;gap:20px}
 #v-prices>[hidden]{display:none}
 #v-prices .card{margin:0}
 #v-prices .g-gh h3{font-size:24px;letter-spacing:.01em}
 #v-prices .g-kick b{color:var(--gold)}
-.tk-hero h2{font-size:clamp(26px,2.9vw,38px)}
+.tk-hero :is(h1,h2){font-size:clamp(26px,2.9vw,38px)}
 .tk-hero .t-cta .g-go .slot{width:24px;height:24px;border:0;background:none;box-shadow:none}
 .tk-ico{display:grid;place-items:center;flex:none}
 .tk-ico .slot{border-color:transparent}
@@ -1975,10 +2042,10 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
    Same gold as "Explore the tools" on Today, with a metallic sheen. Loaded last so it wins. */
 .chero{position:relative;text-align:center;max-width:860px;margin:10px auto 22px;padding:6px 12px 0;isolation:isolate}
 .chero::before{content:"";position:absolute;z-index:-1;left:50%;top:-8px;width:min(720px,100%);height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(245,197,66,.13),rgba(245,197,66,.04) 60%,transparent);pointer-events:none}
-.chero h2{display:block;margin:0 auto;max-width:34ch;font:800 clamp(25px,2.8vw,35px)/1.2 Cinzel,Georgia,serif;letter-spacing:.025em;text-wrap:balance;overflow-wrap:anywhere;
+.chero :is(h1,h2){display:block;margin:0 auto;max-width:34ch;font:800 clamp(25px,2.8vw,35px)/1.2 Cinzel,Georgia,serif;letter-spacing:.025em;text-wrap:balance;overflow-wrap:anywhere;
  color:#f5c542;background:linear-gradient(180deg,#fff4c2 0%,#ffdc72 26%,#f6bd45 46%,#b8700f 52%,#d9912a 70%,#f7c650 90%,#ffe08a 100%) 0 0/100% 1.2em repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
  filter:drop-shadow(0 -1px 0 #3a1e02) drop-shadow(1px 0 0 #3a1e02) drop-shadow(-1px 0 0 #3a1e02) drop-shadow(0 1px 0 #3a1e02) drop-shadow(0 2px 0 #1c0e00) drop-shadow(0 4px 8px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(245,180,60,.22))}
-.chero h2::after{content:"";display:block;width:min(440px,86%);height:20px;margin:8px auto 0;-webkit-text-fill-color:initial;
+.chero :is(h1,h2)::after{content:"";display:block;width:min(440px,86%);height:20px;margin:8px auto 0;-webkit-text-fill-color:initial;
  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 20'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff0b0'/%3E%3Cstop offset='.45' stop-color='%23f7c95a'/%3E%3Cstop offset='.55' stop-color='%23c8841c'/%3E%3Cstop offset='1' stop-color='%23f0b543'/%3E%3C/linearGradient%3E%3ClinearGradient id='f' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.08' stop-color='%23fff'/%3E%3Cstop offset='.92' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23fff' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cmask id='m'%3E%3Crect width='420' height='20' fill='url%28%23f%29'/%3E%3C/mask%3E%3C/defs%3E%3Cg mask='url%28%23m%29' stroke='%233a1e02' stroke-width='1.2' stroke-linejoin='round' fill='url%28%23g%29'%3E%3Cpath d='M2 6.5 L190 4.5 L210 1.5 L230 4.5 L418 6.5 L230 8.8 L210 18.5 L190 8.8 Z'/%3E%3C/g%3E%3Cpath d='M196 5.6 L210 3.2 L224 5.6' fill='none' stroke='%23fff6d0' stroke-width='.9' opacity='.8'/%3E%3C/svg%3E") center/100% 100% no-repeat}
 .chero .chsub,.chero p.chsub{margin:12px auto 0;max-width:62ch;color:#d6cfbd;font-size:16px;line-height:1.62;text-wrap:pretty}
 /* In-section heroes (e.g. Consumables "Raids opening Dec 9") */
@@ -1989,12 +2056,12 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 .chero.pa-hero .pa-badge .slot.wi.xl{width:56px;height:56px}
 .chero.pa-hero .pa-for{margin:12px auto 0;display:inline-block;max-width:100%;line-height:1.7;text-wrap:balance;padding:5px 14px;border:1px solid rgba(240,198,90,.28);border-radius:16px;background:rgba(14,18,30,.65);font-size:13.5px}
 /* Tracked items hero title in the same gold */
-.tk-hero .t-hl h2{color:var(--gold);background:linear-gradient(180deg,#fff3c4 0%,#f8d76a 38%,#f5c542 58%,#d9a032 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 12px rgba(245,197,66,.25))}
+.tk-hero .t-hl :is(h1,h2){color:var(--gold);background:linear-gradient(180deg,#fff3c4 0%,#f8d76a 38%,#f5c542 58%,#d9a032 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 12px rgba(245,197,66,.25))}
 @media(max-width:640px){
  .chero{margin:6px auto 16px;padding:2px 4px 0}
  .chero::before{height:96px}
- .chero h2{font-size:clamp(21px,6vw,26px);max-width:none;letter-spacing:.015em}
- .chero h2::after{margin-top:6px;width:min(300px,88%);height:15px}
+ .chero :is(h1,h2){font-size:clamp(21px,6vw,26px);max-width:none;letter-spacing:.015em}
+ .chero :is(h1,h2)::after{margin-top:6px;width:min(300px,88%);height:15px}
  .chero .chsub,.chero p.chsub{font-size:14.5px;line-height:1.55;margin-top:10px}
  .chero.sec{margin-top:26px}
 }
@@ -2006,6 +2073,8 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 .chero .nw{white-space:nowrap}
 .tk-hero .g-kick{color:var(--muted)}
 @media(max-width:640px){.chero.pa-hero .pa-mut{display:block}}
+
+header.top .tabind{display:none}
 /* Slim header (Dec 9, desktop A + phone A). hdr.js puts body.slim on every tab but Today. */
 /* All 12 tabs in one row on desktop, on every tab */
 @media(min-width:1081px){
@@ -2018,6 +2087,9 @@ header.top nav.tabs button img.ticon,header.top nav.tabs a:where([data-nav]) img
 @media(max-width:1080px){
 header.top nav.tabs{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:6px!important;margin:12px calc(-1*max(4vw,16px)) 0!important;padding:2px max(4vw,16px) 12px!important;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
 header.top nav.tabs::-webkit-scrollbar{display:none}
+header.top nav.tabs.atE{-webkit-mask-image:none!important;mask-image:none!important}
+header.top .tabind{display:block!important;position:relative;width:96px;height:2px;margin:-7px auto 5px;border-radius:2px;background:rgba(255,255,255,.12)}
+header.top .tabind i{position:absolute;left:0;top:0;height:100%;border-radius:2px;background:#f5c542;box-shadow:0 0 5px rgba(245,197,66,.6);transition:transform .08s linear}
 header.top nav.tabs button,header.top nav.tabs a:where([data-nav]){flex:0 0 auto!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;min-width:74px!important;max-width:96px;min-height:54px!important;padding:6px 8px 5px!important;gap:4px!important;font-size:10.5px!important;line-height:1.12!important;white-space:normal!important;text-align:center!important;scroll-snap-align:start;border-radius:9px!important}
 header.top nav.tabs button img.ticon,header.top nav.tabs a:where([data-nav]) img.ticon{width:22px!important;height:22px!important;margin:0!important}
 }
@@ -2035,14 +2107,14 @@ body.slim header.top .toprow{flex-direction:row!important;flex-wrap:nowrap!impor
 body.slim header.top .brand,body.slim header.top .btxt{flex-direction:row!important;width:auto!important;align-items:center!important;min-width:0}
 body.slim header.top .fhcrest{padding:0!important;gap:0!important;width:auto!important;justify-content:flex-start!important}
 body.slim header.top .femb,body.slim header.top p.tag{display:none!important}
-body.slim header.top h1.title{flex:none!important;display:flex;align-items:center;gap:8px;line-height:0}
-body.slim header.top h1.title .logo{position:static!important;transform:none!important;width:42px!important;height:auto;opacity:1!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))!important;z-index:auto!important}
+body.slim header.top .title{flex:none!important;display:flex;align-items:center;gap:8px;line-height:0}
+body.slim header.top .title .logo{position:static!important;transform:none!important;width:42px!important;height:auto;opacity:1!important;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))!important;z-index:auto!important}
 body.slim header.top .wordmark{width:200px!important;max-width:none!important;filter:drop-shadow(0 3px 6px rgba(0,0,0,.8))!important}
 body.slim header.top nav.tabs{margin-top:10px!important}
 @media(max-width:1080px){body.slim header.top nav.tabs{margin-top:8px!important;padding-bottom:9px!important}}
 @media(max-width:600px){
 body.slim header.top{padding-top:calc(6px + env(safe-area-inset-top,0px))!important}
-body.slim header.top h1.title{gap:5px}body.slim header.top h1.title .logo{width:32px!important}body.slim header.top .wordmark{width:clamp(118px,36vw,150px)!important}
+body.slim header.top .title{gap:5px}body.slim header.top .title .logo{width:32px!important}body.slim header.top .wordmark{width:clamp(118px,36vw,150px)!important}
 body.slim .hhouse{padding:4px 9px}body.slim .hhouse b{font-size:11.5px}body.slim .hhouse small{font-size:10px}
 body.slim header.top nav.tabs button,body.slim header.top nav.tabs a:where([data-nav]){min-height:50px!important;min-width:70px!important;font-size:10px!important}
 body.slim header.top nav.tabs button img.ticon,body.slim header.top nav.tabs a:where([data-nav]) img.ticon{width:20px!important;height:20px!important}
@@ -2054,11 +2126,11 @@ body.slim [id]{scroll-margin-top:160px}
 body:not(.slim) header.top .fhcrest{padding-top:clamp(36px,4.4vw,58px)!important}
 body:not(.slim) header.top .femb{width:clamp(36px,7vw,88px)!important}
 body:not(.slim) header.top .wordmark{max-width:470px!important;margin:0 auto}
-body:not(.slim) header.top h1.title{flex:0 1 470px!important}
-body:not(.slim) header.top h1.title .logo{width:clamp(140px,18vw,205px)!important}
+body:not(.slim) header.top .title{flex:0 1 470px!important}
+body:not(.slim) header.top .title .logo{width:clamp(140px,18vw,205px)!important}
 body:not(.slim) header.top p.tag span{font-size:clamp(12px,1.25vw,15.5px)!important}
 body:not(.slim) header.top nav.tabs{margin-top:12px!important}
-@media(max-width:600px){body:not(.slim) header.top .fhcrest{padding-top:46px!important}body:not(.slim) header.top h1.title .logo{width:150px!important}}
+@media(max-width:600px){body:not(.slim) header.top .fhcrest{padding-top:46px!important}body:not(.slim) header.top .title .logo{width:150px!important}}
 body.tfix header.top{position:fixed!important;left:0;right:0;top:0;animation:tslide .28s ease-out}
 @keyframes tslide{from{transform:translateY(-100%)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){body.tfix header.top{animation:none}}
@@ -2084,4 +2156,4 @@ main .controls .cstat #refreshMsg{color:#8fd16a}
 @media(max-width:600px){main .controls #scanLine{display:none!important}main .controls .cstat>*+*:not(:empty)::before{display:none}main .controls .cstat #refreshMsg{margin-left:6px}main .controls .cstat .refresh{font-size:11.5px}}
 /* phones: the search button needs the room the small coin logo used in the slim bar */
 @media(max-width:440px),/* phones: the search a:where([data-nav]) needs the room the small coin logo used in the slim bar */
-@media(max-width:440px){body.slim header.top h1.title .logo{display:none!important}body.slim header.top .toprow{gap:8px!important}}
+@media(max-width:440px){body.slim header.top .title .logo{display:none!important}body.slim header.top .toprow{gap:8px!important}}
