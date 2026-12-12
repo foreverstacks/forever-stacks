@@ -197,9 +197,9 @@ const CLASSES=[
 50,
 60
 ],
-"gn": "Timed by one Warrior over several runs (Nov 27), almost all of it from vendor items. The loot tables explain far less, so expect the low end or below until your gear is good.",
-"req": "Fury/Protection hybrid with Gore Drinker, Bloodthirst and Shield Specialization; the Scepter of Celebras; a fast main hand (Flurry Axe, or a cheap fast dagger); Elixir of Agility, Elixir of Ogre's Strength, Troll's Blood, Rumsey Rum Black Label, Diamond Flask, bandages and healing potions.",
-"how": "Teleport to the waterfall with the Scepter of Celebras and run the boss route in about 10 minutes: Tinkerer Gizlock, Landslide, Princess Theradras and Rotgrip, then log out and reset. Five runs an hour, then hearth to a capital for the city buff and ride back. Kite Princess around the rock to wait out bandage and potion cooldowns, and use the Loofah (removes all of Rotgrip's bleed stacks while you stand in water) and the Fingerbreaker Stamp trinket.",
+"gn": "Timed by one Warrior over several runs (Nov 27), almost all of it from vendor items. The loot tables explain far less, so expect the low end or below until your gear is good. December tests: a Fury/Protection Warrior clocked 45-65g an hour, about 50g typical (Dec 2), and a Protection Warrior about 60g (Dec 2).",
+"req": "Fury/Protection hybrid with Gore Drinker, Bloodthirst and Shield Specialization; the Scepter of Celebras; a fast main hand (Flurry Axe, or a cheap fast dagger); Elixir of Agility, Elixir of Ogre's Strength, Troll's Blood, Rumsey Rum Black Label, Diamond Flask, bandages and healing potions. Aim for about 5,000 health buffed (Stamina gives 15 health since Dec 1, which also boosts Gore Drinker), Valor set bonuses for passive healing and defense, Elixir of Defense and Elixir of Agility.",
+"how": "Teleport to the waterfall with the Scepter of Celebras and run the boss route in about 10 minutes: Tinkerer Gizlock, Landslide, Princess Theradras and Rotgrip, then log out and reset. Five runs an hour, then hearth to a capital for the city buff and ride back. Kite Princess around the rock to wait out bandage and potion cooldowns, and use the Loofah (removes all of Rotgrip's bleed stacks while you stand in water) and the Fingerbreaker Stamp trinket. Dual wield for Tinkerer Gizlock, since his channel can't be blocked. Gizlock drops the most (about 2g of loot every kill). Landslide calls adds at about 30%, so don't pull anything extra before then.",
 "drops": "50 to 60 gold an hour, all raw gold and vendor items. With full bags, boss loot is mailed to you.",
 "src": "https://www.google.com/search?q=WoW+Forever+warrior+gold+farm",
 "farm": "d1",
@@ -559,13 +559,17 @@ const CLASSES=[
 ],
 "where": "Eastern Plaguelands (Fungal Vale, Noxious Glade, Plaguewood)",
 "lvl": "55-60",
-"g": null,
-"gn": "No timed test yet. Guides quote 28 to 40g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
+"g": [
+70,
+75
+],
+"gn": "No timed test yet. Guides quote 28 to 40g an hour, but today's prices and drop rates point to far less, so treat that as a best case. A Retribution Paladin timed a 30-minute session at the Fungal Vale at over 75g an hour (Dec 10), with Runecloth, recipes, Mining and Solid Chests.",
 "req": "Holy Wrath (50), Exorcism, Consecration. Holy Conduit in the Holy tree cuts their mana cost by up to 40%.",
 "how": "Pull 3 to 4 undead. Consecrate, then Holy Wrath and Exorcism; Holy Wrath stuns undead and demons for 2 seconds. Drink between pulls or use Reverence, which keeps 30% of mana regeneration while casting.",
 "drops": "Runecloth, Essence of Undeath (about 48 to 65s), Dark Rune (about 2g 50s), greys.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+making+guide",
-"farm": "s30"
+"farm": "s30",
+"gk": []
 },
 {
 "n": "Sorrow Hill and Dalson's Tears AoE",
@@ -786,7 +790,8 @@ const CLASSES=[
 "Hammer of the Righteous (40) hits the target and three more, which matches the Consecration cap. In the open world pull four, not eight; the big dungeon pulls rely on block and reflect damage instead.",
 "Blessings last an hour in Forever, so a farm session needs few rebuffs. Buy Symbol of Kings from the vendor (30s for 20) rather than the auction house.",
 "Divine Shield halves your damage in Forever instead of slowing attacks, so you can keep killing while it is up.",
-"For AoE farming, take Pursuit of Justice, Deflection and Sacred Duty, plus one point in Reckoning (its proc has a 1.5-second cooldown, so one point is enough on low-level mobs). Three of the four Krol'dok Warplate pieces are BoE and the set is level 41, so you can buy it while levelling."
+"For AoE farming, take Pursuit of Justice, Deflection and Sacred Duty, plus one point in Reckoning (its proc has a 1.5-second cooldown, so one point is enough on low-level mobs). Three of the four Krol'dok Warplate pieces are BoE and the set is level 41, so you can buy it while levelling.",
+"Armorsmiths have an extra farm: kill the level 52-54 demons in Felwood for Demonic Runes (about 20 an hour, pulling Tricksters and Betrayers to the Hellcaller) and craft them into the Demon Forge chest, which sold for about 30g each in early December."
 ]
 },
 {
@@ -823,7 +828,7 @@ const CLASSES=[
 ],
 "gn": "A clean run is worth about 23-25g. A Dec 9 guide works out about 85g an hour at five 15-minute runs (92g with Enchanting, not counting books), and showed a 9-minute run. With the walk in, resets and the odd failed run most hunters get fewer runs, so 40-50g is the safe figure.",
 "req": "Marksmanship with Lone Wolf, a Wind Serpent pet for pulls, Iron Grenades, Invisibility Potion, Major Mana Potions. A Seaforium Charge or Truesilver Skeleton Key for the inner door.",
-"how": "Sneak past the guards with Feign Death and pet pulls, kill King Gordok with all the guards alive, and loot the Gordok Tribute chest. Killing or resetting a guard removes one chest item, and if the King despawns you lose the tribute. A clean run takes 10 to 15 minutes and is worth about 20 to 25 gold. In Forever, if you ever drop combat with King Gordok he resets and you lose chest loot, so keep him in combat. Hug the right side past the ogre that is sometimes level 58 (it pulls the pack); if you pull, jump on the railing to reset. Use a level 60 Wind Serpent (Dive and Lightning Breath) with /petstay and /petpassive macros, Viper Sting and rank 1 Distracting Shot on focus.",
+"how": "Sneak past the guards with Feign Death and pet pulls, kill King Gordok with all the guards alive, and loot the Gordok Tribute chest. Killing or resetting a guard removes one chest item, and if the King despawns you lose the tribute. A clean run takes 10 to 15 minutes and is worth about 20 to 25 gold. In Forever, if you ever drop combat with King Gordok he resets and you lose chest loot, so keep him in combat. Hug the right side past the ogre that is sometimes level 58 (it pulls the pack); if you pull, jump on the railing to reset. Use a level 60 Wind Serpent (Dive and Lightning Breath) with /petstay and /petpassive macros, Viper Sting and rank 1 Distracting Shot on focus. Send the pet at Cho'Rush first so it is in combat with both bosses. You can't drink during the fight, so Spirit gear, Wicked Smoothie and Kreeg's Stout Beatdown (sold by Stomper Kreeg in Dire Maul) save minutes each run.",
 "drops": "Tarnished Elven Ring (22%), Ogre Forged Hauberk (13%), tribute chest items, Dire Maul class books.",
 "src": "https://www.google.com/search?q=WoW+Forever+hunter+tribute+run",
 "forever": "Players report that Dire Maul East and North count as one dungeon for the 5-entries-an-hour limit. Since Dec 7 soulbound boss loot goes only to players who were present, but the tribute chest still works solo.",
@@ -1204,7 +1209,7 @@ const CLASSES=[
 "req": "Stealth, Vanish and Preparation; Relic Coffer Keys from the Dark Keepers; Enchanting helps.",
 "how": "Open the Relic Coffers before the bosses, kill 4 to 6 bosses (Dark Keepers count as the fifth), and disenchant the drops from Verek, Warder Stilgiss and Hurley Blackbreath.",
 "drops": "Coffer loot, boss greens and blues, Dark Keeper drops (10s to 20g).",
-"gn": "Coffer runs timed at 12g in 12 minutes (55-75g an hour); with 6 bosses and disenchanting players report close to 100g. A coffer once held a 60g item.",
+"gn": "Coffer runs timed at 12g in 12 minutes (55-75g an hour); with 6 bosses and disenchanting players report close to 100g. A coffer once held a 60g item. After the Dec 7 Rogue buffs, a Deathmark build without Slice and Dice showed 126g an hour after 42 minutes (Dec 5), with world buffs. Coffer keys cost about 40s.",
 "pj": "r_brd",
 "src": "https://www.google.com/search?q=WoW+Forever+rogue+gold+farm"
 },
@@ -1247,6 +1252,48 @@ const CLASSES=[
 "drops": "Timbermaw tunic pattern (the jackpot, about 150g at its peak), Furbolg Berserker boots, other patterns, pickpocket loot.",
 "src": "https://www.google.com/search?q=WoW+Forever+rogue+blackmaw+hold+druids",
 "nopj": "New Forever dungeon, no loot data yet"
+},
+{
+"n": "Uldaman stealth boss route",
+"t": "dungeon",
+"spec": [
+"Combat",
+"Subtlety"
+],
+"where": "Uldaman, Badlands",
+"lvl": "58-60",
+"g": [
+60,
+65
+],
+"gk": [],
+"loc": [
+"m_ulda"
+],
+"gn": "About 65g an hour with Enchanting (Nov 30). Rogues and Feral Druids can both run it in stealth.",
+"req": "Stealth, a boots speed enchant or a 50% speed buff, Enchanting to disenchant, attack power food. Gear from the auction house is enough.",
+"how": "Sneak past the trash and kill only the bosses, disenchanting their drops. Watch for the level 40-43 packs that can still kill you if you're caught. The old Obsidian Sentinel 10-minute trick was nerfed.",
+"drops": "Small and Large Radiant Shards, boss greens and blues, coin.",
+"src": "https://www.google.com/search?q=WoW+Forever+rogue+stealth+uldaman+farm",
+"nopj": "Boss route with disenchanting, not modeled yet"
+},
+{
+"n": "Hearthglen pickpocketing and chests",
+"t": "pick",
+"spec": [
+"Subtlety",
+"Combat"
+],
+"where": "Hearthglen, Western Plaguelands",
+"lvl": "60",
+"g": null,
+"farm": "z6",
+"gn": "One Rogue reported close to 100g an hour with Mining (Dec 5), but no timed hour, so no figure is shown.",
+"req": "Stealth, Pick Pocket, Mining (or Herbalism), a layer-switching add-on helps.",
+"how": "Stealth through Hearthglen pickpocketing the Scarlets, mine the Thorium and Rich Thorium nodes, check the fixed chest spawn spots, and kill the rares. Switch layers to find fresh chests and nodes. Avoid chests that lock you out.",
+"drops": "Pickpocket coin and junkboxes, Thorium Ore and Arcane Crystals, chest loot, rare drops.",
+"src": "https://www.google.com/search?q=WoW+Forever+rogue+hearthglen+gold",
+"nopj": "Pickpocket and chest route, not modeled"
 },
 {
 "n": "Dire Maul East",
@@ -2173,15 +2220,19 @@ const CLASSES=[
 ],
 "where": "Dire Maul North (Gordok Mastiffs, 57-59)",
 "lvl": "60",
-"g": null,
-"gn": "No timed test yet. Guides quote 35 to 50g an hour, but today's prices and drop rates point to far less, so treat that as a best case.",
+"g": [
+50,
+60
+],
+"gn": "No timed test yet. Guides quote 35 to 50g an hour, but today's prices and drop rates point to far less, so treat that as a best case. An upgraded pull from level 58 made 50-60g an hour (Dec 9).",
 "req": "Frost 33 / Arcane 18: Improved Blizzard, Permafrost, Ice Barrier, Ice Block, Arcane Meditation. Intellect and Stamina gear, Minor Speed on boots. Skinning supplies most of the gold.",
-"how": "Gather the hyenas, then Frost Nova, Blizzard and Cone of Cold while kiting. Space the casts, because Blizzard damage breaks Frost Nova in Forever. Use max-rank Blizzard, since low ranks no longer trigger Clearcasting. About 12 minutes a run.",
+"how": "Gather the hyenas, then Frost Nova, Blizzard and Cone of Cold while kiting. Space the casts, because Blizzard damage breaks Frost Nova in Forever. Use max-rank Blizzard, since low ranks no longer trigger Clearcasting. About 12 minutes a run. Aggro the boss once and let him reset, which opens the path to the pack beside him. Move along the ledge, drop down when Blink is nearly ready, let the mobs stack, and only Ice Block when your cooldown is under 10 seconds.",
 "drops": "Rugged Leather from Skinning (about 15 to 18s), greys, Runecloth.",
 "src": "https://www.google.com/search?q=WoW+Forever+mage+aoe+farming",
 "forever": "Nov 13 hotfix: Frost Nova now breaks correctly from proc damage and Blizzard ticks. Revelation crits only once per AoE wave since Nov 25.",
 "farm": "d4",
-"pj": "r_dmnhyena"
+"pj": "r_dmnhyena",
+"gk": []
 },
 {
 "n": "Krol'dok big pulls",
@@ -2930,7 +2981,7 @@ const CLASSES=[
 50
 ],
 "req": "Feral, Scepter of Celebras chain.",
-"how": "Bear-tank four bosses including Landslide. Runs take 15 to 17 minutes. Pick the herbs inside on the way.",
+"how": "Bear-tank four bosses including Landslide. Runs take 15 to 17 minutes. Pick the herbs inside on the way. At Rotgrip stay on the right side of the bridge or you can pull the Hydra.",
 "drops": "About 9g of vendor items a run plus herbs, Star Ruby (about 55s).",
 "src": "https://www.google.com/search?q=WoW+Forever+maraudon+solo+farm",
 "farm": "d1",
