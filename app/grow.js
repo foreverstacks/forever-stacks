@@ -142,15 +142,17 @@ function finderPicks(c){const all=finderPool(c),top=[];for(const x of all){if(to
 const firstSent=s=>{s=String(s||"");const m=s.match(/^.{40,220}?[.!?](\s|$)/);return m?m[0].trim():s.slice(0,200)};
 function pickWay(x){const f=x.f||x.mf;return f?wayList(f)[0]:null}
 function pickGo(x){return x.f?`<button type="button" class="g-go" data-goto="${x.f.id}">Open in Farm Spots →</button>`:x.cls?`<button type="button" class="g-go" data-tab="classes">Open the ${esc(clsObj(curChar().cls).name)} guide →</button>`:`<button type="button" class="g-go" data-tab="atlas">See gathering routes →</button>`}
-/* One gold "Estimated" number (Dec 11). */
-function pickBadges(x){return `<div class="g-bs g-ex"><div class="fg ex"><span class="pjl">Estimated</span><b>≈ ${pjg(x.v)} <span>an hour</span></b></div></div>`}
-function pickCard(x,i,big){const w=pickWay(x),hrs=SESS.find(s=>s[0]===G.sess)||SESS[1];const tot=x.v*G.sess;
+/* One gold "Estimated" box per pick (Dec 11/12). The 30 min / 3 hours session total lives inside the same box,
+   and is left out at 1 hour, where it would only repeat the hourly figure. */
+function pickBadges(x){const h=SESS.find(s=>s[0]===G.sess)||SESS[1];
+ return `<div class="g-bs g-ex"><div class="fg ex"><span class="pjl">Estimated</span><b>≈ ${pjg(x.v)} <span>an hour</span></b>${h[0]!==1?`<small class="g-sess">≈ ${pjg(x.v*h[0])} in ${esc(h[1])}</small>`:""}</div></div>`}
+function pickCard(x,i,big){const w=pickWay(x);
  const tl=x.t==="grind"&&x.key==="f"?"Mob farm":MTN[x.t]||"Farm";
  return `<article class="g-pick${big?" big":""}${i===0?" first":""}">
  ${x.f||x.mf?`<button class="fmap g-map" data-zoom="${(x.f||x.mf).id}" aria-label="Enlarge the ${esc((x.f||x.mf).zone)} map">${zoneMap(x.f||x.mf)}</button>`:`<div class="g-noimg">${kimg(tIco(x.t,curChar()&&curChar().cls),"xl")}</div>`}
  <div class="g-pb"><div class="g-ph"><span class="g-rank">${i===0?"Best pick":"Option "+(i+1)}</span><h4>${esc(x.n)}</h4>
  <div class="g-tags"><span class="pill">${esc(tl)}</span>${x.cls?`<span class="pill g-cp">${cic(curChar().cls)}Class method</span>`:""}<span class="pill">${esc(x.zone)}</span><span class="pill">${/^\d/.test(x.lvl)?"Level ":""}${esc(x.lvl)}</span>${x.ez?`<span class="pill g-ez">Other faction's land</span>`:""}</div></div>
- <div class="g-pv"><div class="g-tot"><small>In ${esc(hrs[1])}</small><b>≈ ${pjg(tot)}</b></div>${pickBadges(x)}</div>
+ <div class="g-pv">${pickBadges(x)}</div>
  <p class="g-why">${esc(firstSent(x.why))}</p>
  <div class="g-pa">${w?`<button class="way" data-way="${esc(w.cmd)}" title="Copy this /way command for TomTom"><code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`:""}${pickGo(x)}</div></div></article>`}
 function finderHtml(compact){const c=curChar();
