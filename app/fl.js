@@ -14,12 +14,12 @@ const cn=(v,up)=>coin(rnd(v,up));
 const fdur=h=>h<1/60?"under a minute":h<1?Math.round(h*60)+" min":h<48?(h<10?h.toFixed(1):Math.round(h))+" h":Math.round(h/24)+" days";
 /* flips.json is a small index (v2); each house's list, history and consumable prices are in fl/<house>.json, loaded when needed. */
 const FLOAD={};
-function flRedraw(){if(state.tab==="flip")vFlip();if(state.tab==="today")vToday();if(state.tab==="raids")vRaids();if(state.tab==="prices")vPrices();if(state.tab==="passive")vPassive();if(state.tab==="cons")vCons();if(state.tab==="ench")vEnch();if(state.tab==="profit")vProfit();if(state.tab==="atlas")vAtlas();if(state.tab==="classes")vClasses()}
+function flRedraw(){if(state.tab==="flip")vFlip();if(state.tab==="today")vToday();if(state.tab==="raids")vRaids();if(state.tab==="prices")vPrices();if(state.tab==="passive")vPassive();if(state.tab==="cons")vCons();if(state.tab==="ench")vEnch();if(state.tab==="profit")vProfit();if(state.tab==="atlas")vAtlas();if(state.tab==="classes")vClasses();if(state.tab==="prof")vProf()}
 function loadFlips(){return Promise.all([fetch("flips.json",{cache:"no-store"}).then(r=>r.json()),FM?Promise.resolve(FM):fetch("flipmeta.json").then(r=>r.json())]).then(([f,m])=>{FM=m;
-  if(f.v===2){if(FL&&FL.made===f.made)return;const keep=FL&&FL.v===2?Object.keys(FL.h):[];FL=Object.assign(f,{h:{},hist:{},c:{},g:{},names:{}});for(const k in FLOAD)delete FLOAD[k];
+  if(f.v===2){if(FL&&FL.made===f.made)return;const keep=FL&&FL.v===2?Object.keys(FL.h):[];FL=Object.assign(f,{h:{},hist:{},c:{},r:{},g:{},names:{}});for(const k in FLOAD)delete FLOAD[k];
    [...new Set([fkey(),hk(),...keep])].forEach(k=>flHouse(k,true))}else FL=f;flRedraw()}).catch(e=>{if(!FL){FLERR="The flip data could not load. Try again in a minute.";if(state.tab==="flip")vFlip()}})}
 function flHouse(k,quiet){if(!FL||FL.v!==2||FL.h[k]||FLOAD[k])return!!(FL&&FL.h[k]);if(FL.houses&&FL.houses[k]==null){FL.h[k]=[];return true}
- FLOAD[k]=fetch("fl/"+k+".json?m="+FL.made).then(r=>r.json()).then(d=>{if(!FL||d.made!==FL.made){delete FLOAD[k];return}FL.h[k]=d.rows||[];FL.hist[k]=d.hist||{};FL.c[k]=d.c||{};FL.g[k]=d.g||{};Object.assign(FL.names,d.names||{});flRedraw()}).catch(()=>{delete FLOAD[k];FL.h[k]=[];flRedraw()});return false}
+ FLOAD[k]=fetch("fl/"+k+".json?m="+FL.made).then(r=>r.json()).then(d=>{if(!FL||d.made!==FL.made){delete FLOAD[k];return}FL.h[k]=d.rows||[];FL.hist[k]=d.hist||{};FL.c[k]=d.c||{};FL.r[k]=d.r||{};FL.g[k]=d.g||{};Object.assign(FL.names,d.names||{});flRedraw()}).catch(()=>{delete FLOAD[k];FL.h[k]=[];flRedraw()});return false}
 function fkey(){const k=hk();return state.fside==="bw"?k.replace(/-(alliance|horde)-/,"-blackwater-"):k}
 function fmeta(id){const m=FM&&FM.items[id];if(!m)return{n:(FL&&FL.names&&FL.names[id])||"Item "+id,q:1,ix:-1,stk:1,v:0,cat:"Material",bind:"",prof:"",used:0,vend:0,fnew:0,slot:""};
  return{n:m[0],q:m[1],ix:m[2],stk:m[3],v:m[4]/1e4,cat:m[5],bind:m[6],prof:m[7],used:m[8],vend:m[9],fnew:m[10],slot:m[12]}}
@@ -166,3 +166,12 @@ function openFlip(id){const key=fkey(),r=(FL.h[key]||[]).find(x=>x[0]==id);if(!r
  lb.hidden=false;lb.querySelector(".mbx-close").focus()}
 /* Consumable prices for every auction house come from the same feed. */
 function fcons(id){if(!FL||!FL.c)return null;flHouse(hk());const c=FL.c[hk()];const r=c&&c[String(id)];return r?{p:r[0]/1e4,low:r[1]/1e4,sold:r[2],n:r[3]}:null}
+/* One price rule for every tab (Consumables, Enchants, Profession Leveling, Prices, Spending guide): this house's market price
+   from the hourly Blizzard feed; when a vendor sells the item for less, the vendor price; when nothing is listed on this house
+   this hour, the vendor price, else the middle price on the region's other houses (fl/<house>.json "r"), labelled as such. */
+function livePrice(id,vend){if(!FL||!FL.c)return null;const k=hk();flHouse(k);const c=FL.c[k],r=c&&c[String(id)],v=vend>0?vend/1e4:null;
+ if(r&&r[0]){const p=r[0]/1e4;if(v!=null&&v<p)return{p:v,kind:"vendor",src:"Vendor price, cheaper than the "+coin(p)+" auction house price"};return{p,low:r[1]/1e4,sold:r[2],n:r[3],kind:"live",src:"Market price on "+hname(k)+", read "+flAgo()}}
+ if(v!=null)return{p:v,kind:"vendor",src:"Vendor price (none on the auction house this hour)"};
+ const g=FL.r&&FL.r[k]&&FL.r[k][String(id)];if(g)return{p:g/1e4,kind:"region",src:"None listed on "+hname(k)+" this hour: middle price on the other "+k.split("-").pop().toUpperCase()+" auction houses"};
+ return null}
+const ptag=r=>r&&r.kind==="region"?'<small class="ptag" title="None listed on your auction house this hour">region</small>':r&&r.kind==="vendor"?'<small class="ptag v">vendor</small>':"";

@@ -43,8 +43,9 @@ APP = os.path.join(HERE, '..', 'app')
 
 def app_ids():
     """Every item the app shows a price for, read from the app's own source so new items get prices without editing ids.json:
-    consumables (cons.js CID), tracked items (track.js), enchanting mats (ench.js EMAT), farm loot (proj.js) and every
-    Profit Assistant reagent and craft (pa-data.json). ids.json stays as a floor."""
+    consumables (cons.js CID), tracked items (track.js), enchanting mats (ench.js EMAT), farm loot (proj.js), every
+    Profit Assistant reagent and craft (pa-data.json) and every Profession Leveling / Enchants material (liveids.js).
+    ids.json stays as a floor."""
     import re
     def src(f):
         try: return open(os.path.join(APP, f), encoding='utf-8').read()
@@ -58,8 +59,11 @@ def app_ids():
     farm = {int(x) for x in re.findall(r'"(\d+)":"', block(proj, 'const PJN='))} | {int(x) for x in re.findall(r'\[(\d+),[\d.]+,\d+\]', proj)}
     try: pa = {int(x) for x in json.load(open(os.path.join(APP, 'pa-data.json')))['items']}
     except Exception: pa = set()
+    # liveids.js (built by app/mklive.js): every Profession Leveling material and every enchant reagent, armor kit and scope
+    lv = src('liveids.js'); lv = lv.split('const LIVEIDS=[', 1)[1].split(']')[0] if 'const LIVEIDS=[' in lv else ''
+    live = {int(x) for x in re.findall(r'\d+', lv)}
     return {'cid': set(IDS['cid']) | cid | emat, 'track': set(IDS['track']) | track, 'fp': set(IDS['fp']) | farm,
-            'pa': pa, 'gid': set(IDS['gid'])}
+            'pa': pa | live, 'gid': set(IDS['gid'])}
 
 def log(*a): print(*a, flush=True)
 
@@ -302,12 +306,19 @@ def build(tok, H, hours):
             out_rows.append([i, M, L, S, U, round(med), a[0] if a else None, a[2] if a else None])
         c = {str(i): [d[i][0], d[i][1], d[i][2], d[i][3]] for i in sorted(PRICED) if i in d}
         gg = {str(i): [d[i][0], d[i][1], d[i][2], d[i][3]] for i in GID if i in d}
-        houses[key] = (out_rows, c, gg)
+        # r: for priced items with no listing on this house this hour, the middle market price across the region's other houses
+        # (the app shows it labelled "region" instead of an old price)
+        r = {}
+        for i in sorted(PRICED):
+            if i in d: continue
+            v = [R[x][i][0] for x in R if x != hk and i in R[x]]
+            if v: r[str(i)] = round(st.median(v))
+        houses[key] = (out_rows, c, gg, r)
 
     nm = names_for(tok, sorted(seen))
     os.makedirs(os.path.join(OUT, 'fl'), exist_ok=True)
     idx = {'v': 2, 'made': made, 'at': {'us': at, 'eu': at}, 'day': day, 'houses': {}, 'src': 'blizzard', 'hours': hours}
-    for key, (rows, c, gg) in houses.items():
+    for key, (rows, c, gg, r) in houses.items():
         old = jload(os.path.join(OUT, 'fl', key + '.json'), {}).get('hist', {})
         Hh = {}; done = set()
         for iid, mv in [(str(r[0]), r[1]) for r in rows] + [(i, v[0]) for i, v in c.items() if int(i) in CID]:
@@ -320,7 +331,7 @@ def build(tok, H, hours):
             pts[day] = mv
             ks = [x for x in pts if x > day - 10]; d0 = min(ks)
             Hh[iid] = [d0, [pts.get(x, 0) for x in range(d0, day + 1)]]
-        f = {'key': key, 'made': made, 'day': day, 'rows': rows, 'c': c, 'g': gg, 'hist': Hh,
+        f = {'key': key, 'made': made, 'day': day, 'rows': rows, 'c': c, 'r': r, 'g': gg, 'hist': Hh,
              'names': {str(r[0]): nm[str(r[0])] for r in rows if nm.get(str(r[0]))}}
         jsave(os.path.join(OUT, 'fl', key + '.json'), f)
         idx['houses'][key] = len(rows)
