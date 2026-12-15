@@ -75,6 +75,7 @@ jobs:
             mkdir -p ../live/fl && cp out/fl/*.json ../live/fl/
             mkdir -p ../live/pa && cp out/pa/*.json ../live/pa/
             node scripts/itemprices.js ../live   # ip.json: live prices for the /item/ pages
+            node scripts/pricearchive.js ../live   # ph/<id>.json: one price a day per house, kept for good (item page charts)
             cd ../live
             git add -A
             if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi

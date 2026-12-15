@@ -381,7 +381,6 @@ function doShare(btn){const url=rUrl(btn.dataset.share),t=btn.dataset.stitle;
  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:t+" · Forever Stacks",url}).catch(()=>{})}else copyText(t+" · Forever Stacks\n"+url,btn)}
 function growInit(){try{const u=window.claude&&window.claude.use;if(u)window.claude.use("downloads").then(x=>{G.dl=x}).catch(()=>{})}catch(_){}G.sess=store.get("gsess",1);G.opt=store.get("gopt",G.opt);G.rlvl=store.get("rlvl",1);G.tbr=store.get("tbr","60");{const c=curChar();if(c){state.fac=c.fac;state.rule=c.rule;state.reg=c.reg;["fac","rule","reg"].forEach(k=>store.set(k,state[k]))}}renderChip();
  document.addEventListener("click",e=>{const t=e.target.closest("button,a[data-nav],[data-flip]");if(!t)return;const d=t.dataset;
-  if(d.tab&&!t.closest("#tabs")){setTimeout(()=>{const n=$("#tabs");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:"start"})},0)}
   if(d.share){doShare(t);return}
   if(d.dcopy){copyText(G.dc[d.dcopy]||"",t);return}
   if("gchar" in d){openChar(false);return}
