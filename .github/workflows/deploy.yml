@@ -32,6 +32,8 @@ jobs:
           if [ -f live-prices/meta.json ] && python3 -c "import json,sys;r=lambda p:json.load(open(p)).get('refreshed','');sys.exit(0 if r('live-prices/meta.json')>r('data/meta.json') else 1)"; then
             cp -r live-prices/. data/; echo "using the live site's newer prices"
           else echo "using the prices in data/"; fi
+          # long-term price history (ph/, written only by the hourly job): always carried over, never rebuilt
+          rm -rf data/ph; git archive FETCH_HEAD ph 2>/dev/null | tar -x -C data/ || true
       - name: Build app and search pages
         env:
           PREV_ASSETS: ${{ github.workspace }}/prev-assets/assets

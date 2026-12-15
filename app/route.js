@@ -62,9 +62,25 @@ function tabH(t){const was=state.tab;state.tab=t;let h=t;try{h=curHash()}catch(_
 /* Called after anything that may change the page (it replaces the old syncHash). A new address adds a history entry; a change of ?skill= or #spot only replaces it. */
 let rLast=null,rY=0; /* rY: scroll position when the click that leaves a page happened (handlers may scroll before navSync runs) */
 const rPage=h=>{const [t,a]=String(h||"").split("/");return t==="profit"?t+"/"+(a||""):t==="atlas"?t:String(h||"")};
+/* Scroll rule (Dec 15, Jared): a click that opens another tab starts at the top of that tab; Back and Forward return
+   to where you were on that page (rRestore). Clicks inside one tab (a class, a spec, a raid) keep the scroll, and links
+   that jump to a spot on another tab (a farm card, the Farm finder) scroll there themselves. */
+const rTab=h=>String(h||"").split("/")[0];
+function rTop(){rStop();try{scrollTo({top:0,left:0,behavior:"instant"})}catch(_){scrollTo(0,0)}}
 function navSync(){let h;try{h=curHash()}catch(_){return}if(h===rLast)return;const to=rAddr(h);
+ const newTab=rLast!==null&&rTab(h)!==rTab(rLast);
  try{if(rLast!==null&&rPage(h)!==rPage(rLast)){history.replaceState({y:rY},"");history.pushState({y:0},"",to)}else history.replaceState({y:(history.state&&history.state.y)||0},"",to)}catch(_){}
+ if(newTab&&Math.abs(scrollY-rY)<2)rTop();
  rLast=h;rHead(h)}
+/* Back/Forward: the page may still be filling in (images, data that loads late), so keep trying for a moment until the
+   page is tall enough to reach the old spot. Stops as soon as the reader scrolls or touches the page. */
+let rRT=0;
+function rStop(){if(rRT){cancelAnimationFrame(rRT);rRT=0}}
+function rRestore(y){rStop();const t0=performance.now();
+ const go=()=>{try{scrollTo({top:y,left:0,behavior:"instant"})}catch(_){scrollTo(0,y)}
+  if(Math.abs(scrollY-y)<2&&performance.now()-t0>250||performance.now()-t0>2500){rRT=0;return}rRT=requestAnimationFrame(go)};
+ rRT=requestAnimationFrame(go)}
+if(typeof window!=="undefined")["wheel","touchstart","keydown","mousedown"].forEach(ev=>window.addEventListener(ev,rStop,{passive:true,capture:true}));
 function routeStart(){let h=rHere();
  if(PATHS&&h==="today"&&location.hash.length>1){const legacy=decodeURIComponent(location.hash.slice(1));if(VIEWS[legacy.split("/")[0]])h=legacy} /* old #links shared before Dec 7 */
  if(h==null)h="today";
@@ -82,7 +98,7 @@ function rLinks(){document.querySelectorAll('a[data-nav]:not([data-google-vignet
  document.querySelectorAll('a[data-nav]:not([draggable]),a[data-nav] img:not([draggable])').forEach(x=>x.setAttribute("draggable","false"))}
 function routeInit(){rLast=null;navSync();
  rLinks();try{new MutationObserver(rLinks).observe(document.body,{childList:true,subtree:true})}catch(_){}
- window.addEventListener("popstate",e=>{if(/^#google_/.test(location.hash))return;const h=rHere();if(h==null||h===rLast)return;routeGo(h);rLast=h;render();rHead(h);const y=(e.state&&e.state.y)||0;requestAnimationFrame(()=>scrollTo(0,y))});
+ window.addEventListener("popstate",e=>{if(/^#google_/.test(location.hash))return;const h=rHere();if(h==null||h===rLast)return;routeGo(h);rLast=h;render();rHead(h);rRestore((e.state&&e.state.y)||0)});
  if(!PATHS)window.addEventListener("hashchange",()=>{if(/^#google_/.test(location.hash))return;const h=rHere();if(h===rLast)return;routeGo(h);rLast=h;render();rHead(h)});
  /* Links that switch pages inside the app: keep the click in the app (Ctrl/Cmd-click still opens a new tab) */
  document.addEventListener("click",e=>{rY=scrollY;const a=e.target.closest&&e.target.closest("a[data-nav]");if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault()},true)}

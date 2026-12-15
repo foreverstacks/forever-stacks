@@ -462,7 +462,7 @@ document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");i
  if(t.dataset.fmore){const y=window.scrollY;state.fshow=t.dataset.fmore==="all"?1e5:(state.fshow||100)+100;vFlip();window.scrollTo(0,y);return}
  if(t.dataset.zoom){openMap(t.dataset.zoom);return}
  if(t.dataset.goto){const f=FARMS.find(x=>x.id===t.dataset.goto);state.tab="atlas";state.atype="all";state.agold="all";render();const x=document.getElementById("farm-"+t.dataset.goto);if(x){x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")}return}
- if(t.dataset.tab){state.tab=t.dataset.tab;render();return}
+ if(t.dataset.tab){state.tab=t.dataset.tab;render();rTop();return}
  if(t.dataset.f){state.fac=t.dataset.f;store.set("fac",state.fac);charHouse();render();return}
  if(t.dataset.cls){if(t.dataset.cls!==state.cls)state.cspec="all";state.cls=t.dataset.cls;state.type="all";store.set("cls",state.cls);render();return}
  if(t.dataset.cspec){state.cspec=t.dataset.cspec;state.type="all";render();return}
