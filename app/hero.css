@@ -27,7 +27,7 @@
 }
 
 /* ---------- Header slogan: the wordmark's metallic gold, same size ---------- */
-.brand p.tag span b{background:linear-gradient(180deg,#fff7d6 0%,#ffe08a 30%,#f2b93a 55%,#c47f18 78%,#f0c24e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f5c542;
+.brand p.tag span b{background:linear-gradient(180deg,#fff7d6 0%,#ffe08a 30%,#f2b93a 55%,#c47f18 78%,#f0c24e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f5c542;background-size:100% 1.35em;background-repeat:repeat-y;
  filter:drop-shadow(0 1px 0 #2a1600) drop-shadow(0 -1px 0 #2a1600) drop-shadow(1px 0 0 #2a1600) drop-shadow(-1px 0 0 #2a1600) drop-shadow(0 2px 5px rgba(0,0,0,.9));text-shadow:none}
 .brand p.tag span{text-shadow:none}
 .chero .nw{white-space:nowrap}
