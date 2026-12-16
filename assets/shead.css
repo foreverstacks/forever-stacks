@@ -61,6 +61,8 @@ header.top .brand p.tag::before,header.top .brand p.tag::after{flex: 1 1 0px; mi
 header.top .brand p.tag::after{background: linear-gradient(270deg, transparent, rgba(240, 198, 90, 0.45) 35%, rgb(240, 198, 90));}
 header.top .brand p.tag span{flex: 0 1 auto; display: flex; flex-direction: column; align-items: center; font-size: clamp(14px, 1.55vw, 19px); line-height: 1.35; color: rgb(251, 245, 230); padding: 4px 12px; border-radius: 14px; background: radial-gradient(closest-side, rgba(6, 8, 14, 0.72), rgba(6, 8, 14, 0.45) 70%, rgba(6, 8, 14, 0)); text-shadow: rgb(0, 0, 0) 0px 0px 1px, rgb(0, 0, 0) 0px 1px 0px, rgb(0, 0, 0) 0px -1px 0px, rgb(0, 0, 0) 1px 0px 0px, rgb(0, 0, 0) -1px 0px 0px, rgba(0, 0, 0, 0.95) 0px 2px 8px;}
 header.top .brand p.tag span b{font-weight: inherit; display: block; text-wrap: balance;}
+header.top .brand p.tag br.pbr{display: none;}
+@media (max-width: 600px){header.top .brand p.tag br.pbr{display: inline;}}
 @media (max-width: 600px){header.top .brand p.tag{width: calc(100% + (2 * max(4vw, 16px)));}}
 @media (max-width: 600px){header.top .brand p.tag::before,header.top .brand p.tag::after{display: block; min-width: 10px;}}
 @media (max-width: 600px){header.top .brand p.tag span{font-size: clamp(11.5px, 3.3vw, 14px); padding: 3px 6px; max-width: calc(100% - 24px);}}
@@ -101,7 +103,7 @@ header.top nav.tabs{padding-bottom: 16px;}
 @media (min-width: 1081px) and (max-width: 1240px){header.top nav.tabs a:where([data-nav]){font-size: 13.5px; padding: 8px 6px 7px;}}
 @media (min-width: 1081px) and (max-width: 1240px){header.top nav.tabs a:where([data-nav]) img.ticon{width: 26px; height: 26px;}}
 header.top a[data-nav],header.top a[data-nav] img{-webkit-user-drag: none;}
-header.top .brand p.tag span b{background: linear-gradient(rgb(255, 247, 214) 0%, rgb(255, 224, 138) 30%, rgb(242, 185, 58) 55%, rgb(196, 127, 24) 78%, rgb(240, 194, 78) 100%) padding-box text; -webkit-text-fill-color: transparent; color: rgb(245, 197, 66); filter: drop-shadow(rgb(42, 22, 0) 0px 1px 0px) drop-shadow(rgb(42, 22, 0) 0px -1px 0px) drop-shadow(rgb(42, 22, 0) 1px 0px 0px) drop-shadow(rgb(42, 22, 0) -1px 0px 0px) drop-shadow(rgba(0, 0, 0, 0.9) 0px 2px 5px); text-shadow: none;}
+header.top .brand p.tag span b{background: linear-gradient(rgb(255, 247, 214) 0%, rgb(255, 224, 138) 30%, rgb(242, 185, 58) 55%, rgb(196, 127, 24) 78%, rgb(240, 194, 78) 100%) 0% 0% / 100% 1.35em repeat-y padding-box text; -webkit-text-fill-color: transparent; color: rgb(245, 197, 66); filter: drop-shadow(rgb(42, 22, 0) 0px 1px 0px) drop-shadow(rgb(42, 22, 0) 0px -1px 0px) drop-shadow(rgb(42, 22, 0) 1px 0px 0px) drop-shadow(rgb(42, 22, 0) -1px 0px 0px) drop-shadow(rgba(0, 0, 0, 0.9) 0px 2px 5px); text-shadow: none;}
 header.top .brand p.tag span{text-shadow: none;}
 header.top .tabind{display: none;}
 @media (min-width: 1081px){header.top nav.tabs{margin-top: 14px; padding-bottom: 12px; display: grid !important; grid-template-columns: repeat(12, minmax(0px, 1fr)) !important; gap: 6px !important;}}
