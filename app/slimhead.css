@@ -80,3 +80,4 @@ main .controls .cstat #refreshMsg{color:#8fd16a}
 @media(max-width:600px){main .controls #scanLine{display:none!important}main .controls .cstat>*+*:not(:empty)::before{display:none}main .controls .cstat #refreshMsg{margin-left:6px}main .controls .cstat .refresh{font-size:11.5px}}
 /* phones: the search button needs the room the small coin logo used in the slim bar */
 @media(max-width:440px){body.slim header.top .title .logo{display:none!important}body.slim header.top .toprow{gap:8px!important}}
+@media(max-width:350px){body:not(.slim) header.top p.tag span{font-size:10.8px!important;letter-spacing:0;padding:3px 4px}}

@@ -1,6 +1,6 @@
 # Forever Stacks
 
-Source of [foreverstacks.com](https://foreverstacks.com): live auction house prices, flips and gold guides for WoW Forever.
+Source of [foreverstacks.com](https://foreverstacks.com): gold making guides, class guides and live auction house prices for WoW Forever.
 
 ## How it deploys
 
