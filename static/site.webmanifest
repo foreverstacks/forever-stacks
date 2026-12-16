@@ -1,7 +1,7 @@
 {
   "name": "Forever Stacks",
   "short_name": "Forever Stacks",
-  "description": "Live WoW Forever auction house prices, flips and gold guides.",
+  "description": "Make your own gold in WoW Forever with farm spots, class guides and live AH prices.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
