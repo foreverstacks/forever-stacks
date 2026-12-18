@@ -71,9 +71,12 @@ canonical: https://...        # optional, rarely needed
 Normal Markdown (`##`, `###`, lists, tables, links, **bold**), plus:
 
 - `[[class:hunter]]` class chip, `[[class:mage|Frost Mage]]` with a label, `[[role:tank]]` role chip
-- `[[item:Black Lotus]]` links to the item's price page when it has one
+- `[[item:Black Lotus]]` item chip with its in-game icon (when the icon is known), linking to the item's price page when it has one
 - `[[price:Black Lotus]]` today's median price across the 16 faction auction houses, refreshed hourly in the browser
 - `> [!TIP] Title` callouts: NOTE, TIP, WARNING, IMPORTANT, UNVERIFIED (use UNVERIFIED for anything Forever hasn't confirmed)
+- `> [!ANSWER] Title` the gold quick-answer box at the top of an article (answer first, 3-5 short bullets)
+- `> [!PROS] Title` and `> [!CONS] Title` placed back to back render side by side as a pros and cons pair
+- `[[price:Name]]` only works for the top 500 items the collector prices; anything else shows "price unavailable" and warns at build time, so link to [Prices](/prices/) instead
 - `{{tier S | [[class:mage|Frost Mage]] | Why}}` tier list rows
 - `{{tool /farm-spots/ | Farm Spots | What it does}}` link cards to site tools
 - `Table: caption` on the line above a table names it
@@ -124,3 +127,9 @@ Then run `python3 scripts/blogimg.py <picture> <slug> [focus_y] [focus_x]`, whic
 `app/site/assets/blog-img/<slug>-1200.webp` and `-640.webp`, and set `image`, `image_alt`, `image_focus` and
 `image_credit` in the front matter. The build fails if the files are missing. Use only real game screenshots and
 models; never a made-up scene that misrepresents the game.
+
+How the 30 December 18 pictures were made (container scripts, may be gone): a local page loads Wowhead's classicplus
+model viewer from wow.zamimg.com through Playwright, renders each character (race model + Tier 0 set + a real weapon)
+on a transparent background, and a compositor places them over a blurred warcraft.wiki.gg screenshot at one shared
+scale, with gold-framed item icons. The finished 1920x1080 JPGs are kept in the project files under blog/pictures/.
+Check every picture for clipped characters before publishing.

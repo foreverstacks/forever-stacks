@@ -10,7 +10,7 @@ type: comparison
 tags: [ranged dps, hunter, mage, warlock, shadow priest, elemental, balance, comparison]
 classes: [hunter, mage, warlock, priest, shaman, druid]
 roles: [ranged]
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 0
 evergreen: false
-related: [best-class-wow-forever, wow-forever-hotfixes, wow-forever-raid-consumables-cost]
+related: [mage-vs-warlock-wow-forever, hunter-vs-mage-wow-forever, best-melee-dps-wow-forever, best-class-wow-forever]
 tools:
   - /bis/mage/fire/ | BiS Gear | Best in slot gear for every ranged spec
   - /consumables/mage/ | Consumables | Raid consumables for casters and Hunters, priced live
@@ -108,6 +108,8 @@ Balance talents were reworked on November 25: Moonfury became Dreamstate, Moonki
 3. **Want to help other casters?** Shadow Priest.
 4. **Want a hybrid that can switch roles?** Balance Druid, Elemental Shaman or Shadow Priest, using dual spec at 40.
 5. **Love a class that isn't on top?** Play it. Blizzard retuned weak specs several times in December, and says more tuning is coming.
+
+Stuck between two? Read [Hunter vs Mage](/blog/hunter-vs-mage-wow-forever/) or [Mage vs Warlock](/blog/mage-vs-warlock-wow-forever/), or compare with the [melee specs](/blog/best-melee-dps-wow-forever/).
 
 ## Frequently Asked Questions
 

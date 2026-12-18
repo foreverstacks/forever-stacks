@@ -10,7 +10,7 @@ type: guide
 tags: [raids, consumables, flasks, gold, budget]
 classes: []
 roles: [tank, healer, melee, ranged]
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -20,7 +20,7 @@ image_focus: 74
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 2
-related: [wow-forever-hotfixes, best-professions-for-gold-wow-forever, wow-forever-auction-house-guide]
+related: [wow-forever-world-buffs, onyxia-attunement-wow-forever, wow-forever-alchemy-guide, black-lotus-price-wow-forever]
 tools:
   - /consumables/paladin/ | Consumables | The full consumable list for your spec, priced live, with cheaper picks
   - /raids/barrow-deeps/ | Raids | What each raid needs and costs to run
@@ -42,7 +42,7 @@ A full raid night in WoW Forever costs most players **45 to 60 gold** in consuma
 Prices here are live. A flask such as Flask of Supreme Power sells for [[price:Flask of Supreme Power]] on a typical auction house right now, while a stat elixir like Greater Arcane Elixir costs [[price:Greater Arcane Elixir]].
 
 > [!NOTE] Prices dropped on December 11
-> Early raid reports on Blizzard's forums described 150 to 300 gold nights. Two days later, Blizzard cut the herbs needed for flasks from 30 to 20 and made stat elixirs last an hour instead of 30 minutes. The numbers below use prices after that change.
+> Early raid reports on Blizzard's forums described 150 to 300 gold nights. Two days later, Blizzard cut the herbs needed for flasks from 30 to 20 and made stat elixirs last an hour instead of 30 minutes. On December 17, Blizzard also roughly doubled herbs per node and gave raid herb nodes a chance at a bonus Black Lotus, so flask and herb prices are still falling. The numbers below are live prices, so they include both changes. Note that [world buffs](/blog/wow-forever-world-buffs/) have no effect inside raids on Forever, so consumables do all the work.
 
 ## The Cost of One Raid Night by Role
 

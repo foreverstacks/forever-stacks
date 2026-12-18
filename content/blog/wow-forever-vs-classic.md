@@ -10,7 +10,7 @@ type: explainer
 tags: [classic, differences, new players, returning players]
 classes: []
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 3
 evergreen: true
-related: [wow-forever-beginner-guide, wow-forever-hotfixes, wow-forever-auction-house-guide]
+related: [wow-forever-beginner-guide, wow-forever-rulesets-explained, wow-forever-dual-spec, wow-forever-world-buffs]
 tools:
   - /spending-guide/ | Spending Guide | What riding, dual spec and raids cost on Forever
   - /classes/ | Class Gold Guides | How every class and spec makes gold on Forever
@@ -94,13 +94,13 @@ All nine classes kept their three specs, but each got new abilities and reworked
 
 Blizzard keeps tuning these. Hunters were cut on December 4 and 7, Rogues, Shadow Priests and Shamans were buffed, and the December 15 hotfix doubled the base healing of Holy Shock and Penance. Our [hotfix tracker](/blog/wow-forever-hotfixes/) lists every change.
 
-**Dual spec** unlocks at level 40. Players report it costs 50g, and respec fees fall over time. That makes a farming spec plus a raid spec normal rather than a luxury.
+**Dual spec** unlocks at level 40. Players report it costs 50g, and respec fees fall over time. That makes a farming spec plus a raid spec normal rather than a luxury. Our [dual spec guide](/blog/wow-forever-dual-spec/) suggests a pair for every class.
 
 ## Stamina, Food and World Buffs
 
 Since December 1, each point of Stamina above 20 gives 15 health instead of 10. Bandages, food and healing potions restore about 25% more, and outdoor enemies hit 20% harder. Characters are tankier than in Classic, and a fight that looks fine on paper still hurts.
 
-World buffs work differently too. Since December 9, Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer reach players in all capital cities, so you no longer need to stand in one city to catch them.
+World buffs work differently too. Since December 9, Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer reach players in all capital cities, so you no longer need to stand in one city to catch them. Unlike Classic, they have no effect inside raids; see [world buffs](/blog/wow-forever-world-buffs/).
 
 ## Leveling, Zones and Dungeons
 

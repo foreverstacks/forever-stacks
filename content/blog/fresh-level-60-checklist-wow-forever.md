@@ -10,7 +10,7 @@ type: checklist
 tags: [level 60, endgame, attunement, onyxia, pre-raid, weekly, checklist]
 classes: []
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 0
 evergreen: true
-related: [wow-forever-raid-consumables-cost, wow-forever-mount-cost, best-professions-for-gold-wow-forever]
+related: [onyxia-attunement-wow-forever, pre-raid-bis-on-a-budget-wow-forever, wow-forever-raid-consumables-cost, wow-forever-gold-farming-by-level]
 tools:
   - /bis/warrior/fury/ | BiS Gear | Best in slot and pre-raid gear for all 27 specs
   - /raids/barrow-deeps/ | Raids | Bosses, loot and consumables for Barrow Deeps, Hyjal Summit and Onyxia
@@ -62,7 +62,7 @@ Hitting 60 on Forever opens three new raids, epic riding, weekly dungeon rewards
 - **Horde** starts with "Blood and Thunder" in the Badlands, according to Blizzard. The community wiki names a different first quest, so follow Blizzard's.
 - Both chains end with **General Drakkisath** in Upper Blackrock Spire. Someone in your group needs the **Seal of Ascension** to enter UBRS (wiki).
 
-Blizzard advises fire resistance for the fight.
+Blizzard advises fire resistance for the fight, and on December 16 cut Onyxia's health by 33%. Our [Onyxia attunement guide](/blog/onyxia-attunement-wow-forever/) lists both chains step by step.
 
 ## Pre-Raid Gear
 

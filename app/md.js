@@ -5,7 +5,8 @@
 //   paragraphs, **bold**, *italic*, `code`, [text](/path/ or https://...), line break with two trailing spaces
 //   - bullet lists, 1. numbered lists (one level), > quotes, --- rule
 //   | pipe | tables |              (scroll sideways on phones; a line "Table: caption" right above names the table)
-//   > [!TIP] Title                   callouts: NOTE, TIP, WARNING, IMPORTANT, UNVERIFIED (text on the following "> " lines)
+//   > [!TIP] Title                   callouts: NOTE, TIP, WARNING, IMPORTANT, UNVERIFIED, ANSWER (quick answer box), PROS and CONS
+//                                    (a PROS box directly followed by a CONS box is shown side by side)
 //   [[class:hunter]]                 class chip with its icon and color;  [[class:hunter|Marksmanship Hunter]] with own label
 //   [[role:tank]]                    role chip (tank, healer, melee, ranged)
 //   [[item:Black Lotus]]             links to the item's price page when the site has one
@@ -15,7 +16,7 @@
 // Usage: const md=require("./md.js"); const {html,toc,text}=md.render(src,{itemUrl:name=>url|null, classes:{id:{name,color}}})
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const slug=s=>String(s).toLowerCase().replace(/<[^>]*>/g,"").replace(/&[a-z#0-9]+;/g,"").replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const CALLOUT={NOTE:"Note",TIP:"Tip",WARNING:"Watch out",IMPORTANT:"Important",UNVERIFIED:"Not confirmed yet"};
+const CALLOUT={NOTE:"Note",TIP:"Tip",WARNING:"Watch out",IMPORTANT:"Important",UNVERIFIED:"Not confirmed yet",ANSWER:"Quick answer",PROS:"Pros",CONS:"Cons"};
 const ROLES={tank:"Tank",healer:"Healer",melee:"Melee DPS",ranged:"Ranged DPS"};
 
 // split on | but not inside [[...]] (class chips take a label: [[class:mage|Frost Mage]])
@@ -32,7 +33,8 @@ function inline(s,o,links){
   if(k==="class"){const C=(o.classes||{})[v.toLowerCase()];if(!C)throw new Error("unknown class "+v);return`<span class="bc-cls" style="--cc:${C.color}"><img src="/assets/bi/cls-${v.toLowerCase()}.webp" alt="" width="18" height="18" loading="lazy">${label||esc(C.name)}</span>`}
   if(k==="role"){const r=ROLES[v.toLowerCase()];if(!r)throw new Error("unknown role "+v);return`<span class="bc-role r-${v.toLowerCase()}">${label||r}</span>`}
   const name=v.replace(/&#39;/g,"'").replace(/&amp;/g,"&");const u=o.itemUrl&&o.itemUrl(name);
-  return u?`<a class="bc-item" href="${u}">${label||v}</a>`:`<b class="bc-item">${label||v}</b>`});
+  const ic=(o.itemIcon&&o.itemIcon(name))||"",qc=o.itemColor&&o.itemColor(name),st=qc?` style="--qc:${esc(qc)}"`:"",lb=`${ic}<span>${label||v}</span>`;
+  return u?`<a class="bc-item${ic?" bc-ii":""}" href="${u}"${st}>${lb}</a>`:`<b class="bc-item${ic?" bc-ii":""}"${st}>${lb}</b>`});
  out=out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(m,t,u)=>{const raw=u.replace(/&amp;/g,"&");const ok=safeUrl(raw);if(!ok)throw new Error("link not allowed: "+raw);
   links.push(ok);const ext=/^https:/.test(ok);return`<a href="${esc(ok)}"${ext?' rel="noopener" target="_blank"':""}>${t}</a>`});
  out=out.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g,"$1<em>$2</em>");
@@ -62,7 +64,9 @@ function render(src,o={}){
   if(/^> ?\[!([A-Z]+)\]/.test(L)){flush();m=/^> ?\[!([A-Z]+)\] *(.*)$/.exec(L);const k=m[1];if(!CALLOUT[k])throw new Error("unknown callout "+k);const title=m[2]||CALLOUT[k];i++;const body=[];
    while(i<lines.length&&/^>/.test(lines[i])){body.push(lines[i].replace(/^> ?/,""));i++}
    const inner=render(body.join("\n"),o);links.push(...inner.links);words+=inner.words;
-   out.push(`<aside class="bc-call c-${k.toLowerCase()}" role="note"><b class="bc-ct">${inline(title,o,links)}</b>${inner.html}</aside>`);continue}
+   const box=`<aside class="bc-call c-${k.toLowerCase()}" role="note"><b class="bc-ct">${inline(title,o,links)}</b>${inner.html}</aside>`;
+   // a PROS box followed by a CONS box sits side by side (stacked on phones)
+   if(k==="CONS"&&/^<aside class="bc-call c-pros"/.test(out[out.length-1]||""))out[out.length-1]=`<div class="bc-pc">${out[out.length-1]}${box}</div>`;else out.push(box);continue}
   if(/^>/.test(L)){flush();const body=[];while(i<lines.length&&/^>/.test(lines[i])){body.push(lines[i].replace(/^> ?/,""));i++}const inner=render(body.join("\n"),o);links.push(...inner.links);words+=inner.words;out.push(`<blockquote>${inner.html}</blockquote>`);continue}
   if(/^\s*([-*]|\d+\.) +/.test(L)){flush();const ordered=/^\s*\d+\./.test(L);const items=[];
    while(i<lines.length&&(/^\s*([-*]|\d+\.) +/.test(lines[i])||(/^ {2,}\S/.test(lines[i])&&items.length))){

@@ -10,7 +10,7 @@ type: ranking
 tags: [best class, tier list, classes, tank, healer, dps, december tuning]
 classes: [warrior, paladin, hunter, rogue, priest, shaman, mage, warlock, druid]
 roles: [tank, healer, melee, ranged]
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 0
 evergreen: false
-related: [best-ranged-dps-classes-wow-forever, wow-forever-hotfixes, wow-forever-beginner-guide]
+related: [best-melee-dps-wow-forever, best-ranged-dps-classes-wow-forever, wow-forever-best-class-for-casual-players, which-faction-wow-forever, wow-forever-hotfixes]
 tools:
   - /classes/ | Class Gold Guides | How every class and spec makes gold on Forever
   - /bis/warrior/fury/ | BiS Gear | Best in slot gear for all 27 specs
@@ -89,6 +89,8 @@ Before December 15, Holy Paladin, Discipline Priest and Restoration Shaman were 
 - **[[class:paladin|Paladin]] (Retribution):** seal twisting returns as a 31-point talent; Seal of Fury damage was cut on December 7.
 - **[[class:shaman|Shaman]] (Enhancement):** nerfed in November, then buffed through Maelstrom Weapon in December.
 - **[[class:druid|Druid]] (Feral cat)** and **Survival [[class:hunter|Hunter]]** (which can fight in melee or at range) round out the melee options.
+
+Our [melee DPS comparison](/blog/best-melee-dps-wow-forever/) covers each melee spec in detail, and [Rogue vs Warrior](/blog/rogue-vs-warrior-wow-forever/) settles the most common choice. If you only have short sessions, see the [best class for casual players](/blog/wow-forever-best-class-for-casual-players/).
 
 ## Ranged Damage
 

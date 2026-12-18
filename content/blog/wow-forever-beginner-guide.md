@@ -10,7 +10,7 @@ type: guide
 tags: [beginner, new players, leveling, ruleset, races, classes, professions]
 classes: []
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 0
 evergreen: true
-related: [wow-forever-vs-classic, best-class-wow-forever, wow-forever-mount-cost]
+related: [wow-forever-rulesets-explained, which-faction-wow-forever, quest-vs-dungeon-leveling-wow-forever, wow-forever-best-class-for-casual-players]
 tools:
   - /classes/ | Class Gold Guides | How each class and spec makes gold while leveling and at 60
   - /farms/ | Gold Farms | Farms for your level, with gold an hour at today's prices
@@ -56,7 +56,7 @@ Table: The choices you make on day one
 
 ## Pick a Ruleset
 
-Forever has no realm list. Each **ruleset** (Normal, PvP, RP or RP-PvP) is one large realm per region, so you play with everyone on that ruleset. Your choice decides your community and your auction house, because markets are split by ruleset and faction.
+Forever has no realm list. Each **ruleset** (Normal, PvP, RP or RP-PvP) is one large realm per region, so you play with everyone on that ruleset. Your choice decides your community and your auction house, because markets are split by ruleset and faction. Our [rulesets explained](/blog/wow-forever-rulesets-explained/) guide compares the size of each auction house, and [Alliance or Horde](/blog/which-faction-wow-forever/) helps with the faction choice.
 
 **Hardcore** arrives on February 4, 2027: one life, no resurrection, and an optional **Self-Found** mode with no auction house, mail or trading. If you plan to play Hardcore, leveling a character on another ruleset first is good practice for the dungeons and zones you'll see again.
 
@@ -67,7 +67,7 @@ All nine original classes are here, every one with reworked talents and new abil
 - **Skyborne**, a new race for both factions, starting on **Zephras Isle**. Horde Skyborne can be Shamans; Alliance Skyborne can be Mages. Blizzard sold the Skyborne race in pre-purchase packs, and it isn't clear whether every player can use it, so check your character screen.
 - **Six new race and class combinations:** Orc Mage, Troll Warlock, Undead Paladin, Human Hunter, Gnome Priest and Dwarf Shaman. Paladins and Shamans are on both factions.
 - **Enhancement Shamans can tank**, alongside Warriors, Paladins and Druids.
-- **Dual spec at level 40**, so you can keep a leveling or farming spec and a dungeon spec.
+- **Dual spec at level 40**, so you can keep a leveling or farming spec and a dungeon spec. See [dual spec](/blog/wow-forever-dual-spec/) for the best pairs.
 
 Pick the class whose play style you like. Every class can reach 60 and raid on Forever, and the balance has changed several times since launch. Our [best class guide](/blog/best-class-wow-forever/) compares them role by role.
 

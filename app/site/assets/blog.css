@@ -177,3 +177,16 @@
 .bp-hero figcaption{position:absolute;right:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px}
 @media (max-width:640px){.bp-hero{aspect-ratio:16/9;border-radius:10px;margin-bottom:16px}}
 .bl-thumb.has-img .bl-ci{display:none}
+
+/* item chips with icons ([[item:X]]): same sprite as the item pages */
+.bc-item.bc-ii{display:inline-flex;align-items:center;gap:5px;vertical-align:-4px;color:var(--qc,#a5d8ff)}a.bc-item.bc-ii{border-bottom:0}a.bc-item.bc-ii span{border-bottom:1px dotted currentColor}
+.bc-item .ii{display:inline-block;flex:none;width:20px;height:20px;border-radius:4px;border:1px solid #3a3322;--w:864px;background:url(/fsprite.webp) calc(var(--x)*-20px) calc(var(--y)*-20px)/calc(var(--w)*20/36) auto;box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.bc-item .ii.pa{--w:1152px;background-image:url(/pa-icons.webp)}
+td .bc-item.bc-ii{vertical-align:middle}
+/* quick answer, pros and cons */
+.bc-call.c-answer{border-left-color:var(--gold);background:linear-gradient(90deg,rgba(245,197,66,.10),rgba(245,197,66,.03));border-color:rgba(245,197,66,.35)}
+.bc-call.c-pros{border-left-color:#4ade80;background:rgba(74,222,128,.05)}.bc-call.c-pros .bc-ct{color:#7be3a0}
+.bc-call.c-cons{border-left-color:#f87171;background:rgba(248,113,113,.05)}.bc-call.c-cons .bc-ct{color:#fca5a5}
+.bc-pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}.bc-pc .bc-call{margin:0}
+.bc-call ul{margin:0 0 10px;padding-left:20px}
+@media(max-width:640px){.bc-pc{grid-template-columns:1fr}}
