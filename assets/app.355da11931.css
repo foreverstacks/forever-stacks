@@ -502,7 +502,7 @@ nav.tabs button,nav.tabs a:where([data-nav]){line-height:1.2}
 .brand p.tag::before,.brand p.tag::after{flex:1 1 0;min-width:14px;height:2px;margin:0;background:linear-gradient(90deg,transparent,rgba(240,198,90,.45) 35%,#f0c65a)}
 .brand p.tag::after{background:linear-gradient(270deg,transparent,rgba(240,198,90,.45) 35%,#f0c65a)}
 .brand p.tag span{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;font-size:clamp(14px,1.55vw,19px);line-height:1.35;color:#fbf5e6;padding:4px 12px;border-radius:14px;background:radial-gradient(closest-side,rgba(6,8,14,.72),rgba(6,8,14,.45) 70%,rgba(6,8,14,0));text-shadow:0 0 1px #000,0 1px 0 #000,0 -1px 0 #000,1px 0 0 #000,-1px 0 0 #000,0 2px 8px rgba(0,0,0,.95)}
-.brand p.tag span b{font-weight:inherit;display:block;text-wrap:balance}
+.brand p.tag span b{font-weight:inherit;display:block;text-wrap:balance}.brand p.tag br.pbr{display:none}@media(max-width:600px){.brand p.tag br.pbr{display:inline}}
 @media(max-width:600px){.brand p.tag{width:calc(100% + 2*max(4vw,16px))}.brand p.tag::before,.brand p.tag::after{display:block;min-width:10px}.brand p.tag span{font-size:clamp(11.5px,3.3vw,14px);padding:3px 6px;max-width:calc(100% - 24px)}}
 /* Market bar: labels on one line, controls the same height */
 .controls .market{align-items:flex-start}
@@ -658,6 +658,16 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ptrain{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:7px;background:linear-gradient(90deg,rgba(245,197,66,.14),rgba(245,197,66,.03));border:1px solid rgba(245,197,66,.35);font-size:13.5px;line-height:1.5;color:#f3e3b5}
 .ptrain .slot.wi.sm{width:24px;height:24px;display:inline-block;margin:0;flex:none}.ptrain b{color:var(--gold)}
 .ptrain .ptb{flex:1;min-width:0}.ptr{margin-top:9px;padding-top:9px;border-top:1px solid rgba(245,197,66,.22)}.ptl{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#d9c28a;margin-bottom:6px}.ptr ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}.ptr li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}.ptn{display:flex;flex-direction:column;min-width:0}.ptn b{color:#fff2cc;font-weight:700}.ptn span{font-size:12.5px;color:#c9b88f}.ptr .way{font-size:12px}
+.precp{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:7px;background:linear-gradient(90deg,rgba(96,170,255,.13),rgba(96,170,255,.03));border:1px solid rgba(110,170,240,.38);font-size:13.5px;line-height:1.5;color:#dbe7f7}
+.precp .slot.wi.sm{width:24px;height:24px;display:inline-block;margin:0;flex:none}.precp b{color:#9fcbff}
+.precp.vendor,.precp.quest{background:linear-gradient(90deg,rgba(80,200,120,.15),rgba(80,200,120,.03));border-color:rgba(95,205,130,.5);color:#dcf3e2}.precp.vendor b,.precp.quest b{color:#7fe3a0}
+.precp.known{opacity:.9}.precp .ptr{border-top-color:rgba(140,190,240,.25)}.precp.vendor .ptr,.precp.quest .ptr{border-top-color:rgba(95,205,130,.3)}
+.precp .ptl{color:#b9cce6}.precp.vendor .ptl,.precp.quest .ptl{color:#a9dcb8}.precp .ptn b{color:#f1f6ff}.precp .ptn span{color:#aebdd3}
+.pcost{display:inline-block;font-size:12px;font-weight:600;color:#ffe9b0;background:#1d1609;border:1px solid #6b5420;border-radius:10px;padding:0 8px;margin-left:4px;white-space:nowrap}
+.psd{margin-top:6px}.psd summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#9fcbff;list-style:revert}.psd[open] summary{margin-bottom:2px}
+.nway{font-size:12px;color:#8fa0b8;font-style:italic}
+.pvend{margin:0;font-size:13px;line-height:1.5;color:#cdbf9c}.pvend b{color:#e8d9b0}
+.precp .ptb{flex:1;min-width:0}
 
 @media(max-width:600px){.pst{grid-template-columns:52px minmax(0,1fr);gap:8px}.psteps::before{left:25px}.psk b{font-size:14px}.rkf{grid-template-columns:1fr 1fr 1fr}}
 .prt{padding:6px 10px;overflow-x:auto}.prt table{width:100%;border-collapse:collapse;font-size:13.5px}.prt th{text-align:left;font-family:Cinzel,serif;color:var(--gold2);font-size:12px;letter-spacing:.06em;padding:8px}.prt td{padding:8px;border-top:1px solid rgba(44,50,71,.7);vertical-align:top;line-height:1.5}
@@ -1097,7 +1107,7 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .bhm{flex-wrap:wrap}
 
 /* tabs: 12 now. One row on wide screens, 6x2 on tablets, 4x3 on phones */
-@media(min-width:1081px){nav.tabs{display:grid;grid-template-columns:repeat(12,minmax(0,auto));justify-content:center;gap:3px}nav.tabs button,nav.tabs a:where([data-nav]){font-size:10.5px;padding:8px 4px 8px 4px;gap:4px;justify-content:center}nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:17px;height:17px}}
+@media(min-width:1081px){nav.tabs{display:grid;grid-template-columns:repeat(13,minmax(0,auto));justify-content:center;gap:3px}nav.tabs button,nav.tabs a:where([data-nav]){font-size:10.5px;padding:8px 4px 8px 4px;gap:4px;justify-content:center}nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:17px;height:17px}}
 @media(min-width:1301px){nav.tabs{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px}nav.tabs button,nav.tabs a:where([data-nav]){flex:0 1 auto;min-width:0}}
 @media(min-width:1081px) and (max-width:1300px){nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}nav.tabs button,nav.tabs a:where([data-nav]){font-size:12px;padding:8px 8px}nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:20px;height:20px}}
 @media(max-width:1080px){nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
@@ -1780,6 +1790,18 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 @media(max-width:520px){.g-row2{grid-template-columns:1fr;gap:10px}}
 /* Profit Assistant profession tiles: long names wrap instead of cutting off */
 @media(max-width:620px){.pa-t span{white-space:normal;overflow-wrap:anywhere;line-height:1.15;text-overflow:clip}}
+/* Tabs and pickers are links: clicking one with a tiny mouse wiggle must not start dragging the link or its icon (Dec 12) */
+a[data-nav],a[data-nav] img{-webkit-user-drag:none;user-drag:none}
+/* Live prices on Consumables, Enchants and Profession Leveling (livePrice in fl.js) */
+.ptag{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.35;color:#a9bbff;border:1px solid rgba(120,145,255,.45);border-radius:4px;padding:0 4px;margin-left:5px;vertical-align:1px;cursor:help}
+.ptag.v{color:#d8c48f;border-color:rgba(216,196,143,.45)}
+.ea{font-size:10.5px;font-weight:500;color:var(--muted);margin-left:3px}
+.emc i{font-style:normal;font-weight:700;color:var(--gold)}
+.emc.buy{border-style:dashed}
+.etot{margin-left:7px;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--gold);background:rgba(245,197,66,.1);border:1px solid rgba(245,197,66,.35);border-radius:5px;padding:1px 7px}
+.mat .mpr{font-style:normal;font-size:12px;font-weight:600;color:#f1e3b0;margin-left:2px;padding-left:7px;border-left:1px solid rgba(255,255,255,.12);white-space:nowrap}
+.ptot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 2px;padding-top:10px;border-top:1px solid rgba(44,50,71,.9);font-size:13.5px}
+.ptot b{font-size:17px;color:var(--gold)}
 /* Farm gold realism (Dec 7): gold-an-hour picker, typical hour chip, rare-drop luck and claim warnings */
 .atl-pick .chips{margin:8px 0 12px}
 .atl-pick .chips button small,.atl-pick .chips a:where([data-nav]) small{color:var(--muted)}
@@ -2047,7 +2069,7 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 }
 
 /* ---------- Header slogan: the wordmark's metallic gold, same size ---------- */
-.brand p.tag span b{background:linear-gradient(180deg,#fff7d6 0%,#ffe08a 30%,#f2b93a 55%,#c47f18 78%,#f0c24e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f5c542;
+.brand p.tag span b{background:linear-gradient(180deg,#fff7d6 0%,#ffe08a 30%,#f2b93a 55%,#c47f18 78%,#f0c24e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#f5c542;background-size:100% 1.35em;background-repeat:repeat-y;
  filter:drop-shadow(0 1px 0 #2a1600) drop-shadow(0 -1px 0 #2a1600) drop-shadow(1px 0 0 #2a1600) drop-shadow(-1px 0 0 #2a1600) drop-shadow(0 2px 5px rgba(0,0,0,.9));text-shadow:none}
 .brand p.tag span{text-shadow:none}
 .chero .nw{white-space:nowrap}
@@ -2056,9 +2078,9 @@ nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:26px;heig
 
 header.top .tabind{display:none}
 /* Slim header (Dec 9, desktop A + phone A). hdr.js puts body.slim on every tab but Today. */
-/* All 12 tabs in one row on desktop, on every tab */
+/* All 13 tabs in one row on desktop, on every tab */
 @media(min-width:1081px){
-header.top nav.tabs{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:6px!important;margin-top:14px;padding-bottom:12px}
+header.top nav.tabs{display:grid!important;grid-template-columns:repeat(13,minmax(0,1fr))!important;gap:6px!important;margin-top:14px;padding-bottom:12px}
 header.top nav.tabs button,header.top nav.tabs a:where([data-nav]){min-height:58px!important;padding:7px 3px 6px!important;gap:4px!important;font-size:11.5px!important;line-height:1.12!important;border-radius:9px!important}
 header.top nav.tabs button img.ticon,header.top nav.tabs a:where([data-nav]) img.ticon{width:24px!important;height:24px!important}
 }
@@ -2137,3 +2159,27 @@ main .controls .cstat #refreshMsg{color:#8fd16a}
 /* phones: the search button needs the room the small coin logo used in the slim bar */
 @media(max-width:440px),/* phones: the search a:where([data-nav]) needs the room the small coin logo used in the slim bar */
 @media(max-width:440px){body.slim header.top .title .logo{display:none!important}body.slim header.top .toprow{gap:8px!important}}
+@media(max-width:350px){body:not(.slim) header.top p.tag span{font-size:10.8px!important;letter-spacing:0;padding:3px 4px}}
+@media(min-width:1081px){
+/* Desktop tabs (Dec 18): every icon on one line and every label on one line below it, and each box is as wide as its words need
+   (long names like Consumables get more room, Blog and Raids less), so no label spills out of its box */
+header.top nav.tabs{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.15fr) minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr)!important}
+header.top nav.tabs button,header.top nav.tabs a[role=tab],header.top nav.tabs a:where([data-nav]){display:grid!important;grid-template-rows:24px 2.24em!important;align-content:center!important;justify-items:center!important;align-items:center!important;row-gap:5px!important;padding:6px 3px!important;font-size:clamp(10px,.8vw,11.5px)!important;text-wrap:balance}
+}
+@media(max-width:1080px){
+/* Same line-up on the phone and tablet strip */
+header.top nav.tabs button,header.top nav.tabs a[role=tab]{display:grid!important;grid-template-rows:22px 2.24em!important;align-content:center!important;justify-items:center!important;align-items:center!important;row-gap:4px!important}
+}
+@media(max-width:600px){
+body.slim header.top nav.tabs button,body.slim header.top nav.tabs a[role=tab]{grid-template-rows:20px 2.24em!important}
+}
+/* "From the Blog" boxes under app views (blognav.js) */
+.fs-blogrec{margin:28px 0 8px;border:1px solid var(--line,#2c3247);border-radius:14px;background:linear-gradient(180deg,#1a2133,#121827);padding:16px 18px}
+.fs-brh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fs-brh h2{margin:0;font:700 20px/1.3 Cinzel,Georgia,serif;color:#ffe7a6}.fs-brh a{font-weight:700;font-size:14px;color:#ffd27a;white-space:nowrap}
+.fs-brg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fs-brc{display:flex;gap:12px;align-items:flex-start;background:#0f1320;border:1px solid #2c3247;border-radius:12px;padding:12px;color:#ece6d6;text-decoration:none}
+.fs-brc:hover{border-color:#c9a24a;text-decoration:none}.fs-brc img{border-radius:8px;border:1px solid #6b5420;flex:none}
+.fs-brc span{min-width:0;display:flex;flex-direction:column;gap:3px}.fs-brc small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#f5c542}
+.fs-brc b{font-size:15px;line-height:1.35;color:#ffe7a6}.fs-brc em{font-style:normal;font-size:13px;line-height:1.45;color:#bdb5a1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:900px){.fs-brg{grid-template-columns:minmax(0,1fr)}}
