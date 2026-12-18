@@ -67,6 +67,10 @@ for(const f of files){let A;
  if(A.description&&(A.description.length<70||A.description.length>170))bad(`description is ${A.description.length} characters (keep it 70-170)`);
  if(A.seo_title&&A.seo_title.length>70)bad(`seo_title is ${A.seo_title.length} characters (keep it under 70)`);
  if(!A.sources.length)bad("an article needs at least one source");
+ if(A.image){if(!/^[a-z0-9-]+$/.test(A.image))bad("image is a name like onyxias-lair (files in assets/blog-img/)");
+  else for(const w of [640,1200])if(!fs.existsSync(path.join(OUT,"assets","blog-img",`${A.image}-${w}.webp`)))bad(`image file assets/blog-img/${A.image}-${w}.webp is missing`);
+  if(!A.image_alt)bad("image_alt is required with image");
+  if(A.image_focus!=null&&!(A.image_focus>=0&&A.image_focus<=100))bad("image_focus is a number 0-100 (where the subject sits, left to right)");}
  for(const s of A.sources){const p=String(s).split("|").map(x=>x.trim());if(p.length<2||!md.safeUrl(p[1]))bad("source must be 'Title | https://... | YYYY-MM-DD (checked)': "+s)}
  try{const r=md.render(A.body,Object.assign({},opts));A.html=r.html;A.toc=r.toc;A.links=r.links;A.words=r.words;A.usedPrice=r.usedPrice;for(const n of r.missing)console.log(`blog WARNING: ${A.slug}: no live price for "${n}" (shown as "price unavailable")`)}catch(e){bad(e.message)}}
 const live=all.filter(A=>A.status==="published"&&A.published<=TODAY&&A.html!=null);
@@ -84,10 +88,13 @@ const ld=o=>Object.assign({"@context":"https://schema.org"},o);
 const ORG={"@type":"Organization",name:"Forever Stacks",url:SITE+"/",logo:{"@type":"ImageObject",url:SITE+"/brand/fs-icon-512.png",width:512,height:512}};
 const head='<link rel="stylesheet" href="/assets/blog.css"><script src="/assets/blog.js" defer></script>';
 const clsIcons=A=>A.classes.slice(0,5).map(c=>`<img src="/assets/bi/cls-${c}.webp" alt="${esc(CLS[c].name)}" title="${esc(CLS[c].name)}" width="22" height="22" loading="lazy">`).join("");
-const thumb=A=>`<div class="bl-thumb c-${esc(A.category)}" aria-hidden="true"><img class="bl-ci" src="/assets/bi/${esc(A.category)}.webp" alt="" width="56" height="56" loading="lazy">${A.classes.length?`<span class="bl-cls">${A.classes.slice(0,5).map(c=>`<img src="/assets/bi/cls-${c}.webp" alt="" width="22" height="22" loading="lazy">`).join("")}</span>`:""}</div>`;
+// In-game art: front matter "image: <name>" -> assets/blog-img/<name>-640.webp and -1200.webp (scripts/blogimg.py makes both)
+const IMG=n=>`/assets/blog-img/${n}`;
+const bgImg=(A,sizes,eager)=>A.image?`<img class="bl-bg" src="${IMG(A.image)}-640.webp" srcset="${IMG(A.image)}-640.webp 640w,${IMG(A.image)}-1200.webp 1200w" sizes="${sizes}" alt="" width="640" height="360"${A.image_focus!=null?` style="object-position:${+A.image_focus}% 50%"`:""}${eager?' fetchpriority="high"':' loading="lazy"'} decoding="async">`:"";
+const thumb=(A,big)=>`<div class="bl-thumb c-${esc(A.category)}${A.image?" has-img":""}" aria-hidden="true">${bgImg(A,big?"(max-width:900px) 100vw, 680px":"(max-width:640px) 100vw, 400px",big)}<img class="bl-ci" src="/assets/bi/${esc(A.category)}.webp" alt="" width="56" height="56" loading="lazy">${A.classes.length?`<span class="bl-cls">${A.classes.slice(0,5).map(c=>`<img src="/assets/bi/cls-${c}.webp" alt="" width="22" height="22" loading="lazy">`).join("")}</span>`:""}</div>`;
 const dates=A=>`<time datetime="${A.published}">${fmt(A.published)}</time>${A.updated>A.published?` · <span class="bl-upd">Updated <time datetime="${A.updated}">${fmt(A.updated)}</time></span>`:""}`;
 const card=(A,big)=>`<article class="bl-card${big?" big":""}" data-cat="${esc(A.category)}" data-cls="${esc(A.classes.join(" "))}" data-role="${esc(A.roles.join(" "))}" data-type="${esc(A.type)}" data-pub="${A.published}" data-upd="${A.updated}">
- <a class="bl-link" href="${A.url}">${thumb(A)}<div class="bl-txt"><span class="bl-cat">${esc(A.cat.name)}</span><h3>${esc(A.title)}</h3><p>${esc(A.excerpt)}</p>
+ <a class="bl-link" href="${A.url}">${thumb(A,big)}<div class="bl-txt"><span class="bl-cat">${esc(A.cat.name)}</span><h3>${esc(A.title)}</h3><p>${esc(A.excerpt)}</p>
  <div class="bl-meta">${dates(A)} · ${A.mins} min read</div></div></a></article>`;
 const crumbsFor=(...x)=>[["Blog","/blog/"],...x];
 const catCounts={};for(const A of live)catCounts[A.category]=(catCounts[A.category]||0)+1;
@@ -110,6 +117,7 @@ function article(A,draft){
  const body=A.html.replace(/src="\/assets\/bi\/blog\.webp"( alt="" width="40" height="40" loading="lazy") data-tool="([^"]+)"/g,(m,rest,u)=>`src="${toolIcon(u)}"${rest}`);
  const chips=[...A.classes.map(c=>`<span class="bc-cls" style="--cc:${CLS[c].color}"><img src="/assets/bi/cls-${c}.webp" alt="" width="18" height="18">${esc(CLS[c].name)}</span>`),...A.roles.map(r=>`<span class="bc-role r-${r}">${ROLES[r]}</span>`)].join("");
  const html=`${draft?`<div class="bp-draft" role="status">Draft (${esc(A.status)}): not published, not in the sitemap, not indexed.</div>`:""}
+${A.image?`<figure class="bp-hero">${bgImg(A,"(max-width:1000px) 100vw, 1000px",true).replace('alt=""',`alt="${esc(A.image_alt)}"`)}${A.image_credit?`<figcaption>${esc(A.image_credit)}</figcaption>`:""}</figure>`:""}
 <div class="bp-meta"><span class="bp-by"><img src="/brand/fs-32.png" alt="" width="20" height="20">By <a href="/about/">Forever Stacks Editorial</a></span><span>Published ${dates(A)}</span><span>${A.mins} min read</span><span class="bp-ver" title="Game version this article was checked against">WoW Forever ${esc(A.game_version)}</span></div>
 <p class="bp-dek">${esc(A.excerpt)}</p>
 ${A.usedPrice?`<p class="bp-pnote">Gold prices in this article are live: each one is the median market price on the 16 Alliance and Horde auction houses, read from Blizzard every hour. Click a price to see your own auction house.</p>`:""}
@@ -187,7 +195,7 @@ ${feat.length?`<div class="bl-feat two">${feat.map(A=>card(A,true)).join("")}</d
 /* ---------- data for search, the app and the share cards ---------- */
 const plain=s=>s.replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/\s+/g," ").trim();
 fs.writeFileSync(path.join(OUT,"blog","posts.json"),JSON.stringify({v:1,posts:live.map(A=>({s:A.slug,t:A.title,e:A.excerpt,c:A.category,cn:A.cat.name,cl:A.classes,r:A.roles,ty:A.type,p:A.published,u:A.updated,m:A.mins,tg:A.tags,f:A.featured??null,x:plain(A.html).slice(0,6000)}))}));
-fs.writeFileSync(path.join(OUT,"blog","og.json"),JSON.stringify(live.map(A=>({s:A.slug,t:A.title,c:A.category,cn:A.cat.name,cl:A.classes,u:A.updated}))));
+fs.writeFileSync(path.join(OUT,"blog","og.json"),JSON.stringify(live.map(A=>({s:A.slug,t:A.title,c:A.category,cn:A.cat.name,cl:A.classes,u:A.updated,i:A.image||""}))));
 /* ---------- sitemap-blog.xml: real dates, published pages only ---------- */
 fs.writeFileSync(path.join(OUT,"sitemap-blog.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map(([u,d])=>`<url><loc>${u}</loc><lastmod>${d}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 /* ---------- 301s: old slugs of a renamed article, and archived articles that point somewhere else ---------- */

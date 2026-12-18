@@ -14,6 +14,10 @@ game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
+image: wow-forever-mount-cost
+image_alt: A paladin between a pinto horse and an armored epic warhorse in Stormwind's Valley of Heroes
+image_focus: 50
+image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 0
 evergreen: true

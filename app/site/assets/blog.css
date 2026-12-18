@@ -163,3 +163,17 @@
  .chero .chsub,.chero p.chsub{font-size:14.5px;line-height:1.55;margin-top:10px}
 }
 .bl .chero{margin-top:18px}
+/* In-game art on cards and article headers */
+.bl-thumb.has-img{background:#0b0d14;overflow:hidden}
+.bl-thumb .bl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.bl-thumb.has-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,14,0) 45%,rgba(8,9,14,.55));pointer-events:none}
+.bl-card:hover .bl-thumb .bl-bg{transform:scale(1.04)}
+.bl-thumb.has-img .bl-ci{position:absolute;left:12px;bottom:12px;width:40px;height:40px;border-radius:8px;z-index:1}
+.bl-card.big .bl-thumb.has-img .bl-ci{width:52px;height:52px;border-radius:10px;left:16px;bottom:16px}
+.bl-thumb.has-img .bl-cls{z-index:1}
+.bl-feat .bl-card:not(.big) .bl-thumb.has-img .bl-ci{display:none}
+.bp-hero{margin:4px 0 22px;position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.45);aspect-ratio:16/6;background:#0b0d14}
+.bp-hero img{width:100%;height:100%;object-fit:cover;display:block}
+.bp-hero figcaption{position:absolute;right:10px;bottom:8px;font-size:11px;color:rgba(255,255,255,.7);text-shadow:0 1px 3px #000;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:6px}
+@media (max-width:640px){.bp-hero{aspect-ratio:16/9;border-radius:10px;margin-bottom:16px}}
+.bl-thumb.has-img .bl-ci{display:none}

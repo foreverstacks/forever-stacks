@@ -14,6 +14,10 @@ game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
+image: wow-forever-vs-classic
+image_alt: A troll hunter and an undead warlock at the Crossroads in the Barrens
+image_focus: 35
+image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 3
 evergreen: true

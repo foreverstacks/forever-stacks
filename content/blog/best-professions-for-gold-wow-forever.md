@@ -14,6 +14,10 @@ game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
+image: best-professions-for-gold-wow-forever
+image_alt: A dwarf in Battlegear of Valor hammering at the Great Forge in Ironforge, with Flask of the Titans, Mooncloth and Refined Deeprock Salt icons
+image_focus: 66
+image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 1
 evergreen: true

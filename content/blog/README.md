@@ -47,6 +47,10 @@ game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
 published: 2026-12-18
 updated: 2026-12-18           # change only for a meaningful update; it is the sitemap date
 reviewed: 2026-12-18          # the day the facts were last checked against Forever
+image: best-ranged-dps-classes-wow-forever   # in-game picture: card thumbnail, article header and share card
+image_alt: A troll hunter, a human mage and an undead warlock at the gates of Stratholme
+image_focus: 50                # optional: where the subject sits, 0 (left) to 100 (right), for tight crops
+image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 2                   # optional: order on the blog's Featured row
 evergreen: true               # optional: listed under "Start here"
@@ -111,3 +115,12 @@ Review cadence by type: class rankings and comparisons after every class hotfix;
 weeks (prices are live, but the advice around them ages); gear and raid articles after loot or raid changes; beginner and
 mechanics articles monthly or after system changes. `content/editorial/` holds the research, the article database and the
 review list.
+
+## Article pictures
+
+Every article should have an in-game picture. Make one 16:9 picture (at least 1200 px wide) that shows what the
+article is about: a scene from the right zone or city, with characters in real gear from the 3D model viewer.
+Then run `python3 scripts/blogimg.py <picture> <slug> [focus_y] [focus_x]`, which writes
+`app/site/assets/blog-img/<slug>-1200.webp` and `-640.webp`, and set `image`, `image_alt`, `image_focus` and
+`image_credit` in the front matter. The build fails if the files are missing. Use only real game screenshots and
+models; never a made-up scene that misrepresents the game.

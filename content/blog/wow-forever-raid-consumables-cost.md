@@ -14,6 +14,10 @@ game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
+image: wow-forever-raid-consumables-cost
+image_alt: An undead warlock and a mage drinking a potion on the Molten Span in Blackrock Mountain, with Flask of the Titans, Elixir of the Mongoose and Major Mana Potion icons
+image_focus: 74
+image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 2
 related: [wow-forever-hotfixes, best-professions-for-gold-wow-forever, wow-forever-auction-house-guide]
