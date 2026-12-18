@@ -14,6 +14,8 @@ RewriteRule ^ https://foreverstacks.com%{REQUEST_URI} [L,R=301]
 # Section roots without their own page go to their hub
 RewriteRule ^farm/?$ /farms/ [L,R=301]
 RewriteRule ^zone/?$ /farms/ [L,R=301]
+RewriteRule ^blog/(category|page)/?$ /blog/ [L,R=301]
+RewriteRule ^blog/page/1/?$ /blog/ [L,R=301]
 
 # Old addresses and tab roots go to their app page (lines filled in by app/mkroutes.js)
 # @@ROUTES@@
