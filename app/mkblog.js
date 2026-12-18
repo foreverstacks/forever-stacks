@@ -40,7 +40,10 @@ const money=c=>{c=Math.round(c);const g=Math.floor(c/1e4),s=Math.floor(c%1e4/100
 function priceOf(name){const id=IDBYNAME[name.toLowerCase()];if(!id||!IP||!IP.p[id])return null;
  const v=IP.houses.map((h,i)=>/blackwater/.test(h)?0:(IP.p[id][i]&&IP.p[id][i][0])||0).filter(x=>x>0).sort((a,b)=>a-b);if(!v.length)return null;
  const med=v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2;return{id,url:ITEMURL[name.toLowerCase()],text:money(med)}}
-const opts={classes:CLS,itemUrl:n=>ITEMURL[n.toLowerCase()]||null,price:priceOf};
+// item chips ([[item:X]]) show the item's icon (the same sprite as the item pages) and quality color when the site knows the item
+const iconOf=n=>{const id=IDBYNAME[n.toLowerCase()];if(!id||!IT||!IT.icon)return"";const h=IT.icon(id);return/ none"/.test(h)?"":h};
+const colorOf=n=>{const id=IDBYNAME[n.toLowerCase()];return id&&IT&&IT.qc?IT.qc(id):null};
+const opts={classes:CLS,itemUrl:n=>ITEMURL[n.toLowerCase()]||null,price:priceOf,itemIcon:iconOf,itemColor:colorOf};
 const fmt=d=>new Date(d+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
 const isDate=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d);
 

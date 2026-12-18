@@ -10,7 +10,7 @@ type: ranking
 tags: [professions, gold, alchemy, herbalism, mining, tailoring, leatherworking, enchanting, skinning]
 classes: []
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 1
 evergreen: true
-related: [wow-forever-raid-consumables-cost, wow-forever-auction-house-guide, fresh-level-60-checklist-wow-forever]
+related: [best-professions-for-every-class-wow-forever, wow-forever-profession-leveling-cost, herbalism-vs-mining-vs-skinning-wow-forever, wow-forever-raid-consumables-cost]
 tools:
   - /crafting-profits/alchemy/ | Crafting Profits | Today's margin on every recipe, for your auction house
   - /professions/herbalism/ | Profession Leveling | Level any profession from 1 to 300, with live material costs
@@ -101,11 +101,11 @@ The Salt Shaker turns Deeprock Salt into Refined Deeprock Salt, which sells for 
 
 ## Herbalism: Volume Over Price
 
-Raid herbs are cheap per stack but sell constantly. Dreamfoil ([[price:Dreamfoil]]) and Gromsblood ([[price:Gromsblood]]) each sell over ten thousand units a day on a typical auction house, because every raider burns flasks and elixirs. The December 11 recipe changes cut how many herbs a flask needs, so expect herb prices to stay low, but the volume is still there. A Black Lotus ([[price:Black Lotus]]) is a bonus when you find one.
+Raid herbs are cheap per stack but sell constantly. Dreamfoil ([[price:Dreamfoil]]) and Gromsblood ([[price:Gromsblood]]) each sell over ten thousand units a day on a typical auction house, because every raider burns flasks and elixirs. The December 11 recipe changes cut how many herbs a flask needs, and on December 17 Blizzard roughly doubled the herbs each node gives, so expect lower prices per herb but more herbs per hour. Raid herb nodes can now also hold a bonus Black Lotus ([[price:Black Lotus]]). Our [gathering comparison](/blog/herbalism-vs-mining-vs-skinning-wow-forever/) tracks what that did to prices.
 
 Forever has new herbs too, such as Marefoil ([[price:Marefoil]]) and Demonsage ([[price:Demonsage]]).
 
-**Pair it with:** Alchemy to turn herbs into flasks, or Mining for a second gathering income.
+**Pair it with:** Alchemy to turn herbs into flasks, or Mining for a second gathering income. The [Alchemy guide](/blog/wow-forever-alchemy-guide/) covers which flasks still make a margin.
 
 ## Mining: The Crystals Carry It
 

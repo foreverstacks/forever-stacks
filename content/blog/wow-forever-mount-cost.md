@@ -10,7 +10,7 @@ type: explainer
 tags: [mount, riding, level 40, level 60, epic mount, gold]
 classes: [paladin, warlock]
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 0
 evergreen: true
-related: [wow-forever-beginner-guide, best-professions-for-gold-wow-forever, wow-forever-vs-classic]
+related: [wow-forever-epic-mount-gold-plan, wow-forever-first-100-gold, wow-forever-gold-farming-by-level, wow-forever-beginner-guide]
 tools:
   - /spending-guide/ | Spending Guide | Every big cost on Forever, from riding to bank slots
   - /farms/ | Gold Farms | Farms for every level range, with gold an hour at today's prices
@@ -62,7 +62,7 @@ Reach **Honored** with your own race's faction before you train, if you can: it 
 
 ## Level 60: The Epic Mount
 
-Journeyman Riding costs 1,000g (900g at Honored) and an epic mount 200g (180g). This is the biggest single expense for most players on Forever, and there is no WoW Token, so the gold has to come from the game.
+Journeyman Riding costs 1,000g (900g at Honored) and an epic mount 200g (180g). This is the biggest single expense for most players on Forever, and there is no WoW Token, so the gold has to come from the game. Our [epic mount gold plan](/blog/wow-forever-epic-mount-gold-plan/) shows where to earn it and how long it takes.
 
 > [!UNVERIFIED] A free first epic?
 > Some players report that a follow-up quest gives your first epic mount after training Journeyman Riding. No published Forever source confirms this yet, so check with your riding instructor before you buy one.

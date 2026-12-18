@@ -10,7 +10,7 @@ type: guide
 tags: [auction house, selling, deposit, fees, black market, economy]
 classes: []
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -21,7 +21,7 @@ image_credit: World of Warcraft screenshot and character models © Blizzard Ente
 status: published
 featured: 5
 evergreen: true
-related: [best-professions-for-gold-wow-forever, wow-forever-raid-consumables-cost, wow-forever-vs-classic]
+related: [what-sells-on-the-ah-wow-forever, wow-forever-gold-making-mistakes, wow-forever-rulesets-explained, best-professions-for-gold-wow-forever]
 tools:
   - /prices/ | Prices | Live prices and daily sales for every item on your auction house
   - /flips/ | Flips | Items selling below their usual price right now
@@ -55,7 +55,7 @@ Table: WoW Forever auction house rules
 
 ## How Big Your Market Is
 
-Forever has no realm list. Blizzard's launch post says each ruleset replaces realm selection, and the community wiki describes one large realm per ruleset per region. A faction's three capitals share one market. That means a lot of buyers: on a typical Forever auction house, raid herbs like Dreamfoil sell over ten thousand units a day, and a flask sells hundreds a day.
+Forever has no realm list. Blizzard's launch post says each ruleset replaces realm selection, and the community wiki describes one large realm per ruleset per region. A faction's three capitals share one market, and Normal and PvP have far bigger markets than the RP rulesets (see [rulesets explained](/blog/wow-forever-rulesets-explained/)). That means a lot of buyers: on a typical Forever auction house, raid herbs like Dreamfoil sell over ten thousand units a day, and a flask sells hundreds a day.
 
 Big markets change how you sell:
 

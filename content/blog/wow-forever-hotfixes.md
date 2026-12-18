@@ -10,7 +10,7 @@ type: news
 tags: [hotfixes, patch notes, balance, nerfs, buffs]
 classes: [warrior, paladin, hunter, rogue, priest, shaman, mage, warlock, druid]
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
@@ -20,7 +20,7 @@ image_focus: 69
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 4
-related: [wow-forever-vs-classic, best-class-wow-forever, wow-forever-raid-consumables-cost]
+related: [wow-forever-world-buffs, black-lotus-price-wow-forever, wow-forever-healer-tier-list, wow-forever-raid-consumables-cost]
 tools:
   - /prices/ | Prices | See how a hotfix moved the price of the items you farm
   - /market-report/ | Weekly Market Report | What rose and fell on the auction house each week
@@ -28,6 +28,9 @@ sources:
   - Blizzard forums: WoW Forever Hotfixes (US thread) | https://us.forums.blizzard.com/en/wow/t/2403040/23 | checked Dec 18, 2026
   - Blizzard forums: WoW Forever Hotfixes, November entries | https://us.forums.blizzard.com/en/wow/t/2403040/17 | checked Dec 18, 2026
   - Blizzard forums: WoW Forever Hotfixes (EU thread) | https://eu.forums.blizzard.com/en/wow/t/639885 | checked Dec 18, 2026
+  - Blizzard: WoW Forever hotfixes, December 16 | https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026 | checked Dec 18, 2026
+  - Blizzard forums: WoW Forever hotfixes, December 17 | https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28 | checked Dec 18, 2026
+  - MeinMMO: Hotfixes from December 18 (player reaction) | https://mein-mmo.de/en/wow-forever-hotfixes-from-december-18-2026-are-currently-the-biggest-point-of-criticism-for-many-players,1600862/ | checked Dec 18, 2026
   - Warcraft Tavern: Hotfixes for December 15 | https://www.warcrafttavern.com/forever/news/class-adjustments-raid-nerfs-wow-forever-hotfixes-for-december-15/ | checked Dec 18, 2026
   - Warcraft Tavern: Hotfixes for December 11 | https://www.warcrafttavern.com/forever/news/alchemy-supply-crate-changes-wow-forever-hotfixes-for-december-11/ | checked Dec 18, 2026
   - Warcraft Tavern: Hotfixes for December 9 | https://www.warcrafttavern.com/forever/news/world-buffs-in-all-cities-wow-forever-hotfixes-for-december-9/ | checked Dec 18, 2026
@@ -47,18 +50,41 @@ methodology: >
 Blizzard posts every Forever change in a "WoW: Forever Hotfixes" thread on its forums. The notes are accurate but dense, and they rarely say what a change does to your class or your gold. This page lists every hotfix that matters, newest first, with a plain reading of what it means. It is updated in place, so bookmark this address rather than looking for a new article each week.
 
 > [!NOTE] Latest changes covered
-> This page covers hotfixes up to **December 15, 2026**. Players have referred to later hotfix posts (December 16 to 18), but we haven't been able to confirm their contents yet, so they aren't listed.
+> This page covers hotfixes up to **December 17, 2026**, read from Blizzard's own hotfix article and forum thread.
 
 ## The Biggest Changes So Far
 
 If you only read one section, read this one:
 
-1. **Healers buffed hard on December 15.** Holy Shock and Penance base healing doubled, Riptide comes back faster, and several mana costs fell.
-2. **Raids made easier twice** (December 10 and 15), and raid loot improved.
-3. **Hunters nerfed, Rogues buffed** on December 4 and 7, right before raids opened.
-4. **Flask and elixir recipes got cheaper** on December 11, and elixirs that lasted 30 minutes now last an hour. That cuts the cost of a raid night.
-5. **Stamina gives 15 health per point above 20** since December 1, and food, bandages and potions heal more.
-6. **Most quests from level 48 up pay gold** since November 10.
+1. **Herbs doubled on December 17.** Herb nodes give about twice as many herbs, and raid herbs can hold a bonus Black Lotus. Herb and flask prices started falling the same day.
+2. **Healers buffed hard on December 15.** Holy Shock and Penance base healing doubled, Riptide comes back faster, and several mana costs fell.
+3. **Raids made easier three times** (December 10, 15 and 16), Onyxia's health cut by a third, and raid loot improved.
+4. **Hunters nerfed, Rogues buffed** on December 4 and 7, right before raids opened.
+5. **Flask and elixir recipes got cheaper** on December 11, and elixirs that lasted 30 minutes now last an hour. That cuts the cost of a raid night.
+6. **Stamina gives 15 health per point above 20** since December 1, and food, bandages and potions heal more.
+7. **Most quests from level 48 up pay gold** since November 10.
+
+## December 17: Twice the Herbs, Bonus Black Lotus
+
+- **Herbs per node +100% on average.** Scarce, zone-specific and quest herbs are excluded.
+- **Bonus Black Lotus:** Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom, Icecap, Black Lotus, Demonsage and Marefoil nodes have a 1-3% chance to hold an extra [[item:Black Lotus]].
+- Mobs that drop food or potions now drop mana potions twice as often.
+- Eight cooking foods (Soaring Pamplona, Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor and Clam Linguine) sell for 5 silver to vendors and are no longer Bind on Pickup.
+- Formula: Enchant Bracer - Agility is no longer Bind on Pickup. Venomhide Ravasaur no longer needs Raptor Riding.
+- The Wild King's health cut was corrected to 40% (the December 16 notes said 60% in error). A ghost teleport was added at the Barrow Deeps' Winterspring entrance.
+- Leader of the Pack and Moonkin Aura no longer stack with the Camp Chair buff. [[class:warlock]] Rain of Fire's channel no longer benefits from Haste.
+
+**What it means:** raid consumables get cheaper as herb supply rises, and herb farming pays less per herb but more per node. MeinMMO links the changes to player complaints about raid consumable costs. See what it did to prices in [Black Lotus price](/blog/black-lotus-price-wow-forever/) and [Herbalism vs Mining vs Skinning](/blog/herbalism-vs-mining-vs-skinning-wow-forever/).
+
+## December 16: Third Raid Tuning Pass
+
+- **Barrow Deeps and Hyjal Summit:** non-boss enemies have 15% less health and deal 10% less melee damage.
+- **Onyxia's health cut by 33%.**
+- Many boss cuts, including Amethrax (20% less health and melee damage) and Ravus and Darlissa (40% less).
+- [[class:warrior]] A bug with Fury's Enrage and critical strikes was fixed.
+- Hyjal Berries now drop from Hyjal Bears and Deadwood Furbolgs.
+
+**What it means:** the third easing of the raids in a week. Onyxia is now a realistic first 40-player kill for guilds that have the [attunement](/blog/onyxia-attunement-wow-forever/).
 
 ## December 15: Healer Buffs, Warrior Changes, Raid Nerfs
 
@@ -94,10 +120,13 @@ If you only read one section, read this one:
 - Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer now reach players in all capital cities. Warchief's Blessing and Might of Stormwind no longer reach Durotar, the Barrens, Elwynn Forest, Westfall or Redridge.
 - Darkmoon Faire Decks work, and Lesser Deflection and Deflection enchants give +5 Defense.
 
+**What it means:** you no longer have to stand in one city to catch a world buff. They still do nothing inside raids; see [world buffs](/blog/wow-forever-world-buffs/).
+
 ## December 8: Pets and Reputation Recipes
 
 - Hunter and Warlock pets have more health but hit less hard. Blizzard said a bug had made pets deal too much damage.
 - Reputation recipes cost "significantly" less to craft, give more reputation, and their required level now matches their profession tier.
+- Craftsman's Writs became one-time quests (they were daily), with more reputation per writ. See the [Merchant's Favor guide](/blog/merchants-favor-guide-wow-forever/).
 
 ## December 7: Boss Loot Rule and Class Tuning, Part 2
 

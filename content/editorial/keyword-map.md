@@ -8,23 +8,23 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
-| Best Class for Gold Farming in WoW Forever (`best-class-gold-farming-wow-forever`) | best class for gold farming wow forever | best gold farming class wow forever; mage vs hunter farming wow forever | commercial-investigation | High | 93.0 | next-20 |
-| Best Solo Class in WoW Forever (`best-solo-class-wow-forever`) | best solo class wow forever | best class for solo players wow forever; easiest class wow forever | commercial-investigation | High | 86.0 | next-20 |
+| Best Class for Gold Farming in WoW Forever (`best-class-gold-farming-wow-forever`) | best class for gold farming wow forever | best gold farming class wow forever; mage vs hunter farming wow forever | commercial-investigation | High | 93.0 | cornerstone (published) |
+| Best Solo Class in WoW Forever (`best-solo-class-wow-forever`) | best solo class wow forever | best class for solo players wow forever; easiest class wow forever | commercial-investigation | High | 86.0 | cornerstone (published) |
 | Best Class in WoW Forever: Every Class Compared After the December Tuning (`best-class-wow-forever`) | wow forever best class | wow forever tier list; wow forever class tier list; which class should i play wow forever | commercial-investigation | High | 79.0 | cornerstone (published) |
 | Best Ranged DPS Classes in WoW Forever Compared (`best-ranged-dps-classes-wow-forever`) | best ranged dps wow forever | hunter vs mage vs warlock wow forever; best caster wow forever | commercial-investigation | Medium | 78.0 | cornerstone (published) |
 | Best Leveling Class in WoW Forever (`best-leveling-class-wow-forever`) | best leveling class wow forever | fastest leveling class wow forever; easiest class to level wow forever | commercial-investigation | High | 71.0 | next-50 |
-| Best Tank in WoW Forever (`wow-forever-tank-tier-list`) | wow forever best tank | wow forever tank tier list; can shaman tank wow forever | commercial-investigation | Medium-High | 70.0 | next-50 |
-| Best Healer in WoW Forever (`wow-forever-healer-tier-list`) | wow forever best healer | wow forever healer tier list; best healing class wow forever | commercial-investigation | Medium-High | 67.0 | long-term |
-| Is Warrior Good in WoW Forever Right Now? (`is-warrior-good-wow-forever`) | is warrior good wow forever | warrior nerf wow forever; warrior weak wow forever; warrior after hotfix wow forever | informational | High (volatile) | 67.0 | long-term |
-| Is Paladin Good in WoW Forever Right Now? (`is-paladin-good-wow-forever`) | is paladin good wow forever | paladin nerf wow forever; paladin weak wow forever; paladin after hotfix wow forever | informational | Medium | 67.0 | long-term |
-| Is Hunter Good in WoW Forever Right Now? (`is-hunter-good-wow-forever`) | is hunter good wow forever | hunter nerf wow forever; hunter weak wow forever; hunter after hotfix wow forever | informational | High (volatile) | 67.0 | long-term |
-| Is Rogue Good in WoW Forever Right Now? (`is-rogue-good-wow-forever`) | is rogue good wow forever | rogue nerf wow forever; rogue weak wow forever; rogue after hotfix wow forever | informational | Medium | 67.0 | long-term |
-| Is Priest Good in WoW Forever Right Now? (`is-priest-good-wow-forever`) | is priest good wow forever | priest nerf wow forever; priest weak wow forever; priest after hotfix wow forever | informational | Medium | 67.0 | long-term |
-| Is Shaman Good in WoW Forever Right Now? (`is-shaman-good-wow-forever`) | is shaman good wow forever | shaman nerf wow forever; shaman weak wow forever; shaman after hotfix wow forever | informational | Medium | 67.0 | long-term |
-| Is Mage Good in WoW Forever Right Now? (`is-mage-good-wow-forever`) | is mage good wow forever | mage nerf wow forever; mage weak wow forever; mage after hotfix wow forever | informational | High (volatile) | 67.0 | long-term |
-| Is Warlock Good in WoW Forever Right Now? (`is-warlock-good-wow-forever`) | is warlock good wow forever | warlock nerf wow forever; warlock weak wow forever; warlock after hotfix wow forever | informational | Medium | 67.0 | long-term |
-| Is Druid Good in WoW Forever Right Now? (`is-druid-good-wow-forever`) | is druid good wow forever | druid nerf wow forever; druid weak wow forever; druid after hotfix wow forever | informational | Medium | 67.0 | long-term |
-| Best Melee DPS in WoW Forever (`best-melee-dps-wow-forever`) | best melee dps wow forever | rogue vs warrior wow forever; best melee class wow forever | commercial-investigation | Medium | 60.0 | long-term |
+| Best Tank in WoW Forever (`wow-forever-tank-tier-list`) | wow forever best tank | wow forever tank tier list; can shaman tank wow forever | commercial-investigation | Medium-High | 70.0 | cornerstone (published) |
+| Best Healer in WoW Forever (`wow-forever-healer-tier-list`) | wow forever best healer | wow forever healer tier list; best healing class wow forever | commercial-investigation | Medium-High | 67.0 | cornerstone (published) |
+| Is Warrior Good in WoW Forever Right Now? (`is-warrior-good-wow-forever`) | is warrior good wow forever | warrior nerf wow forever; warrior weak wow forever; warrior after hotfix wow forever | informational | High (volatile) | 67.0 | next-50 |
+| Is Paladin Good in WoW Forever Right Now? (`is-paladin-good-wow-forever`) | is paladin good wow forever | paladin nerf wow forever; paladin weak wow forever; paladin after hotfix wow forever | informational | Medium | 67.0 | next-50 |
+| Is Hunter Good in WoW Forever Right Now? (`is-hunter-good-wow-forever`) | is hunter good wow forever | hunter nerf wow forever; hunter weak wow forever; hunter after hotfix wow forever | informational | High (volatile) | 67.0 | next-50 |
+| Is Rogue Good in WoW Forever Right Now? (`is-rogue-good-wow-forever`) | is rogue good wow forever | rogue nerf wow forever; rogue weak wow forever; rogue after hotfix wow forever | informational | Medium | 67.0 | next-50 |
+| Is Priest Good in WoW Forever Right Now? (`is-priest-good-wow-forever`) | is priest good wow forever | priest nerf wow forever; priest weak wow forever; priest after hotfix wow forever | informational | Medium | 67.0 | next-50 |
+| Is Shaman Good in WoW Forever Right Now? (`is-shaman-good-wow-forever`) | is shaman good wow forever | shaman nerf wow forever; shaman weak wow forever; shaman after hotfix wow forever | informational | Medium | 67.0 | next-50 |
+| Is Mage Good in WoW Forever Right Now? (`is-mage-good-wow-forever`) | is mage good wow forever | mage nerf wow forever; mage weak wow forever; mage after hotfix wow forever | informational | High (volatile) | 67.0 | next-50 |
+| Is Warlock Good in WoW Forever Right Now? (`is-warlock-good-wow-forever`) | is warlock good wow forever | warlock nerf wow forever; warlock weak wow forever; warlock after hotfix wow forever | informational | Medium | 67.0 | next-50 |
+| Is Druid Good in WoW Forever Right Now? (`is-druid-good-wow-forever`) | is druid good wow forever | druid nerf wow forever; druid weak wow forever; druid after hotfix wow forever | informational | Medium | 67.0 | next-50 |
+| Best Melee DPS in WoW Forever (`best-melee-dps-wow-forever`) | best melee dps wow forever | rogue vs warrior wow forever; best melee class wow forever | commercial-investigation | Medium | 60.0 | cornerstone (published) |
 | WoW Forever DPS Tier List (`wow-forever-dps-tier-list`) | wow forever dps tier list | best dps wow forever; wow forever dps rankings | commercial-investigation | High | 56.0 | needs-data |
 | Best PvP Class in WoW Forever (`best-pvp-class-wow-forever`) | best pvp class wow forever | wow forever pvp tier list; best class for battlegrounds wow forever | commercial-investigation | Medium-High | 47.0 | needs-data |
 
@@ -34,10 +34,12 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 | --- | --- | --- | --- | --- | ---: | --- |
 | Every WoW Forever Class Explained in One Page (`wow-forever-class-play-styles`) | wow forever classes explained | wow forever class guide; what does each class do wow forever | informational | Medium | 69.0 | next-50 |
 | Every New Ability in WoW Forever (`wow-forever-new-abilities`) | wow forever new abilities | wow forever new spells; wow forever talents changes | informational | Medium | 69.0 | next-50 |
-| The New Race and Class Combos in WoW Forever (`most-unique-class-combos-wow-forever`) | wow forever new race class combinations | undead paladin wow forever; dwarf shaman wow forever; orc mage wow forever | informational | Medium | 66.0 | long-term |
-| Best Hybrid Classes for Dual Spec in WoW Forever (`wow-forever-hybrid-classes-dual-spec`) | best dual spec wow forever | dual spec cost wow forever; hybrid classes wow forever | commercial-investigation | Medium | 66.0 | long-term |
+| Easiest Class to Play in WoW Forever (`easiest-class-wow-forever`) | easiest class wow forever | simple rotation class wow forever | commercial-investigation | Medium | 68.0 | consolidate |
+| The New Race and Class Combos in WoW Forever (`most-unique-class-combos-wow-forever`) | wow forever new race class combinations | undead paladin wow forever; dwarf shaman wow forever; orc mage wow forever | informational | Medium | 66.0 | next-50 |
+| Best Hybrid Classes for Dual Spec in WoW Forever (`wow-forever-hybrid-classes-dual-spec`) | best dual spec wow forever | dual spec cost wow forever; hybrid classes wow forever | commercial-investigation | Medium | 66.0 | next-50 |
+| Best Classes for Playing Two Roles (`best-class-two-roles-wow-forever`) | best hybrid class wow forever | tank and dps wow forever | commercial-investigation | Medium | 66.0 | consolidate |
+| Best Class for Casual Players in WoW Forever (`wow-forever-best-class-for-casual-players`) | best class for casual players wow forever | best class with little time wow forever | commercial-investigation | Medium | 65.0 | cornerstone (published) |
 | Most Fun Class in WoW Forever (`most-fun-class-wow-forever`) | most fun class wow forever | funnest class wow forever; most enjoyable class wow forever | commercial-investigation | Medium | 65.0 | long-term |
-| Best Class for Casual Players in WoW Forever (`wow-forever-best-class-for-casual-players`) | best class for casual players wow forever | best class with little time wow forever | commercial-investigation | Medium | 65.0 | long-term |
 | Best Class for Skyborne in WoW Forever (`skyborne-best-class-wow-forever`) | skyborne best class | skyborne classes wow forever; skyborne race guide | commercial-investigation | Medium | 58.0 | long-term |
 | Most Fun Class to Level in WoW Forever (`most-fun-class-to-level-wow-forever`) | most fun class to level wow forever | fun leveling class wow forever | commercial-investigation | Medium | 56.0 | long-term |
 
@@ -46,11 +48,11 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
 | WoW Forever vs Classic: Every Major Difference Explained (`wow-forever-vs-classic`) | wow forever vs classic | wow forever differences; is wow forever classic plus; wow forever vs classic era | informational | High | 86.0 | cornerstone (published) |
-| Hunter vs Mage in WoW Forever (`hunter-vs-mage-wow-forever`) | hunter vs mage wow forever | hunter or mage wow forever; should i play hunter or mage | commercial-investigation | Medium | 70.0 | next-50 |
-| Mage vs Warlock in WoW Forever (`mage-vs-warlock-wow-forever`) | mage vs warlock wow forever | mage or warlock wow forever; should i play mage or warlock | commercial-investigation | Medium | 70.0 | next-50 |
+| Hunter vs Mage in WoW Forever (`hunter-vs-mage-wow-forever`) | hunter vs mage wow forever | hunter or mage wow forever; should i play hunter or mage | commercial-investigation | Medium | 70.0 | cornerstone (published) |
+| Mage vs Warlock in WoW Forever (`mage-vs-warlock-wow-forever`) | mage vs warlock wow forever | mage or warlock wow forever; should i play mage or warlock | commercial-investigation | Medium | 70.0 | cornerstone (published) |
+| Rogue vs Warrior DPS in WoW Forever (`rogue-vs-warrior-wow-forever`) | rogue vs warrior wow forever | rogue or warrior wow forever; should i play rogue or warrior | commercial-investigation | Medium | 70.0 | cornerstone (published) |
 | Warrior vs Paladin Tank in WoW Forever (`warrior-vs-paladin-wow-forever`) | warrior vs paladin wow forever | warrior or paladin wow forever; should i play warrior or paladin | commercial-investigation | Medium | 70.0 | next-50 |
 | Druid vs Paladin Healer in WoW Forever (`druid-vs-paladin-wow-forever`) | druid vs paladin wow forever | druid or paladin wow forever; should i play druid or paladin | commercial-investigation | Medium | 70.0 | next-50 |
-| Rogue vs Warrior DPS in WoW Forever (`rogue-vs-warrior-wow-forever`) | rogue vs warrior wow forever | rogue or warrior wow forever; should i play rogue or warrior | commercial-investigation | Medium | 70.0 | next-50 |
 | Shadow Priest vs Warlock in WoW Forever (`priest-vs-warlock-wow-forever`) | priest vs warlock wow forever | priest or warlock wow forever; should i play priest or warlock | commercial-investigation | Low-Medium | 70.0 | next-50 |
 | Holy Paladin vs Restoration Shaman in WoW Forever (`paladin-vs-shaman-wow-forever`) | paladin vs shaman wow forever | paladin or shaman wow forever; should i play paladin or shaman | commercial-investigation | Medium | 70.0 | next-50 |
 | Enhancement Shaman Tank vs Protection Warrior in WoW Forever (`shaman-vs-warrior-wow-forever`) | shaman vs warrior wow forever | shaman or warrior wow forever; should i play shaman or warrior | commercial-investigation | Medium | 70.0 | next-50 |
@@ -60,28 +62,31 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 | Mage vs Shadow Priest in WoW Forever (`mage-vs-priest-wow-forever`) | mage vs priest wow forever | mage or priest wow forever; should i play mage or priest | commercial-investigation | Low | 70.0 | next-50 |
 | Every WoW Forever Tank Compared (`wow-forever-tank-comparison`) | wow forever tank comparison | which tank wow forever; best tank spec wow forever | commercial-investigation | Medium | 69.0 | next-50 |
 | Every WoW Forever Healer Compared (`wow-forever-healer-comparison`) | wow forever healer comparison | which healer wow forever | commercial-investigation | Medium | 69.0 | next-50 |
-| Is WoW Forever Worth Playing? (`is-wow-forever-worth-it`) | is wow forever worth it | is wow forever dying; wow forever review; should i play wow forever | commercial-investigation | Medium-High | 67.0 | long-term |
+| Is WoW Forever Worth Playing? (`is-wow-forever-worth-it`) | is wow forever worth it | is wow forever dying; wow forever review; should i play wow forever | commercial-investigation | Medium-High | 67.0 | next-50 |
 | WoW Forever vs Retail (`wow-forever-vs-retail`) | wow forever vs retail | is wow forever like retail; wow forever or retail | informational | Medium | 65.0 | long-term |
+| Protection Paladin vs Protection Warrior (`protection-paladin-vs-warrior-forever`) | prot paladin vs prot warrior wow forever | best tank paladin or warrior | comparison | Medium | 63.0 | consolidate |
 | WoW Forever vs Season of Discovery (`wow-forever-vs-season-of-discovery`) | wow forever vs sod | wow forever vs season of discovery | informational | Low-Medium | 51.0 | long-term |
 
 ## D. Professions
 
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
-| Herbalism vs Mining vs Skinning in WoW Forever (`herbalism-vs-mining-vs-skinning-wow-forever`) | herbalism vs mining wow forever | best gathering profession wow forever; skinning worth it wow forever | commercial-investigation | High (gap) | 96.0 | next-20 |
+| Herbalism vs Mining vs Skinning in WoW Forever (`herbalism-vs-mining-vs-skinning-wow-forever`) | herbalism vs mining wow forever | best gathering profession wow forever; skinning worth it wow forever | commercial-investigation | High (gap) | 96.0 | cornerstone (published) |
 | Best Professions for Making Gold in WoW Forever (`best-professions-for-gold-wow-forever`) | best professions for gold wow forever | most profitable profession wow forever; wow forever profession tier list; best profession combo wow forever | commercial-investigation | High | 93.0 | cornerstone (published) |
-| How Much Does It Cost to Level a Profession in WoW Forever? (`wow-forever-profession-leveling-cost`) | wow forever profession leveling cost | cost to level alchemy wow forever; profession 1-300 cost | informational | Medium-High | 87.0 | next-20 |
-| WoW Forever Alchemy Gold Guide: Flasks and Transmutes (`wow-forever-alchemy-guide`) | wow forever alchemy guide | wow forever flask recipe; wow forever alchemy profit | informational | Medium-High | 84.0 | next-20 |
-| Best Professions for Every Class in WoW Forever (`best-professions-for-every-class-wow-forever`) | best professions for every class wow forever | wow forever professions by class | commercial-investigation | High | 83.0 | next-20 |
+| How Much Does It Cost to Level a Profession in WoW Forever? (`wow-forever-profession-leveling-cost`) | wow forever profession leveling cost | cost to level alchemy wow forever; profession 1-300 cost | informational | Medium-High | 87.0 | cornerstone (published) |
+| WoW Forever Alchemy Gold Guide: Flasks and Transmutes (`wow-forever-alchemy-guide`) | wow forever alchemy guide | wow forever flask recipe; wow forever alchemy profit | informational | Medium-High | 84.0 | cornerstone (published) |
+| Best Professions for Every Class in WoW Forever (`best-professions-for-every-class-wow-forever`) | best professions for every class wow forever | wow forever professions by class | commercial-investigation | High | 83.0 | cornerstone (published) |
 | Every Profession Cooldown in WoW Forever (`wow-forever-profession-cooldowns`) | wow forever profession cooldowns | arcanite transmute cooldown wow forever; mooncloth cooldown wow forever; salt shaker wow forever | informational | Medium (gap) | 82.0 | next-20 |
-| Merchant's Favor in WoW Forever: How to Earn It and What to Buy (`merchants-favor-guide-wow-forever`) | merchants favor wow forever | waylaid crates wow forever; azeroth commerce authority; durotar supply and logistics | informational | Medium-High | 77.0 | next-50 |
-| WoW Forever Transmutes: Arcanite, Legionite and Elemental (`wow-forever-transmute-guide`) | wow forever transmute | legionite bar wow forever; arcanite transmute profit | informational | Medium | 76.0 | next-50 |
-| WoW Forever Tailoring Gold Guide (`wow-forever-tailoring-guide`) | wow forever tailoring guide | mooncloth wow forever; wow forever bags tailoring | informational | Medium | 75.0 | next-50 |
-| WoW Forever Enchanting Gold Guide (`wow-forever-enchanting-guide`) | wow forever enchanting guide | disenchant value wow forever; nexus crystal price | informational | Medium | 75.0 | next-50 |
-| WoW Forever Leatherworking Gold Guide (`wow-forever-leatherworking-guide`) | wow forever leatherworking guide | refined deeprock salt wow forever; cured rugged hide | informational | Medium | 75.0 | next-50 |
-| Best Professions for Warrior in WoW Forever (`best-professions-for-warrior-wow-forever`) | best professions for warrior wow forever | warrior professions wow forever; warrior profession combo | commercial-investigation | High | 74.0 | next-50 |
-| Best Professions for Paladin in WoW Forever (`best-professions-for-paladin-wow-forever`) | best professions for paladin wow forever | paladin professions wow forever; paladin profession combo | commercial-investigation | High | 74.0 | next-50 |
-| Best Professions for Hunter in WoW Forever (`best-professions-for-hunter-wow-forever`) | best professions for hunter wow forever | hunter professions wow forever; hunter profession combo | commercial-investigation | High | 74.0 | next-50 |
+| Merchant's Favor in WoW Forever: How to Earn It and What to Buy (`merchants-favor-guide-wow-forever`) | merchants favor wow forever | waylaid crates wow forever; azeroth commerce authority; durotar supply and logistics | informational | Medium-High | 77.0 | cornerstone (published) |
+| WoW Forever Transmutes: Arcanite, Legionite and Elemental (`wow-forever-transmute-guide`) | wow forever transmute | legionite bar wow forever; arcanite transmute profit | informational | Medium | 76.0 | next-20 |
+| WoW Forever Tailoring Gold Guide (`wow-forever-tailoring-guide`) | wow forever tailoring guide | mooncloth wow forever; wow forever bags tailoring | informational | Medium | 75.0 | next-20 |
+| WoW Forever Enchanting Gold Guide (`wow-forever-enchanting-guide`) | wow forever enchanting guide | disenchant value wow forever; nexus crystal price | informational | Medium | 75.0 | next-20 |
+| WoW Forever Leatherworking Gold Guide (`wow-forever-leatherworking-guide`) | wow forever leatherworking guide | refined deeprock salt wow forever; cured rugged hide | informational | Medium | 75.0 | next-20 |
+| Gathering vs Crafting: Which Makes More Gold? (`gathering-vs-crafting-wow-forever`) | gathering vs crafting wow forever | is crafting profitable wow forever | commercial-investigation | Medium | 75.0 | consolidate |
+| Cheapest Profession to Level in WoW Forever (`cheapest-profession-to-level-wow-forever`) | cheapest profession to level wow forever | most expensive profession wow forever | informational | Medium | 75.0 | consolidate |
+| Best Professions for Warrior in WoW Forever (`best-professions-for-warrior-wow-forever`) | best professions for warrior wow forever | warrior professions wow forever; warrior profession combo | commercial-investigation | High | 74.0 | next-20 |
+| Best Professions for Paladin in WoW Forever (`best-professions-for-paladin-wow-forever`) | best professions for paladin wow forever | paladin professions wow forever; paladin profession combo | commercial-investigation | High | 74.0 | next-20 |
+| Best Professions for Hunter in WoW Forever (`best-professions-for-hunter-wow-forever`) | best professions for hunter wow forever | hunter professions wow forever; hunter profession combo | commercial-investigation | High | 74.0 | next-20 |
 | Best Professions for Rogue in WoW Forever (`best-professions-for-rogue-wow-forever`) | best professions for rogue wow forever | rogue professions wow forever; rogue profession combo | commercial-investigation | High | 74.0 | next-50 |
 | Best Professions for Priest in WoW Forever (`best-professions-for-priest-wow-forever`) | best professions for priest wow forever | priest professions wow forever; priest profession combo | commercial-investigation | High | 74.0 | next-50 |
 | Best Professions for Shaman in WoW Forever (`best-professions-for-shaman-wow-forever`) | best professions for shaman wow forever | shaman professions wow forever; shaman profession combo | commercial-investigation | High | 74.0 | next-50 |
@@ -89,26 +94,29 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 | Best Professions for Warlock in WoW Forever (`best-professions-for-warlock-wow-forever`) | best professions for warlock wow forever | warlock professions wow forever; warlock profession combo | commercial-investigation | High | 74.0 | next-50 |
 | Best Professions for Druid in WoW Forever (`best-professions-for-druid-wow-forever`) | best professions for druid wow forever | druid professions wow forever; druid profession combo | commercial-investigation | High | 74.0 | next-50 |
 | Best Profession Combos in WoW Forever (`best-profession-combo-wow-forever`) | best profession combo wow forever | best two professions wow forever | commercial-investigation | Medium-High | 74.0 | next-50 |
+| Professions Across Several Characters (`professions-across-alts-wow-forever`) | professions for alts wow forever | alt professions wow forever | informational | Low-Medium | 70.0 | next-50 |
+| Best Professions for Raiders in WoW Forever (`best-professions-for-raiders-wow-forever`) | best professions for raiding wow forever | raid professions wow forever | commercial-investigation | Medium | 66.0 | consolidate |
 | WoW Forever Blacksmithing Guide (`wow-forever-blacksmithing-guide`) | wow forever blacksmithing guide | blacksmithing gold wow forever | informational | Medium | 64.0 | needs-data |
 | WoW Forever Engineering Guide (`wow-forever-engineering-guide`) | wow forever engineering guide | engineering worth it wow forever | informational | Medium | 64.0 | needs-data |
 | First Aid, Cooking and Fishing in WoW Forever (`wow-forever-first-aid-cooking-fishing`) | wow forever cooking | wow forever fishing guide; wow forever first aid | informational | Low-Medium | 60.0 | long-term |
 | WoW Forever Camping Guide: What Each Profession Adds (`wow-forever-camping-guide`) | wow forever camping | campfire buffs wow forever; profession camp wow forever | informational | Medium | 57.0 | long-term |
 | WoW Forever Reagent Bag Explained (`wow-forever-reagent-bag`) | wow forever reagent bag | recruit's reagent bag | informational | Low-Medium | 54.0 | consolidate |
+| Best Professions for PvP in WoW Forever (`best-professions-for-pvp-wow-forever`) | best professions for pvp wow forever | engineering pvp wow forever | commercial-investigation | Low-Medium | 50.0 | needs-data |
 
 ## E. Gold making and economy
 
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
-| What Sells Best on the WoW Forever Auction House (`what-sells-on-the-ah-wow-forever`) | what sells on ah wow forever | best items to sell wow forever; wow forever ah prices | informational | High (gap) | 94.0 | next-20 |
-| How to Make Gold in WoW Forever: The Complete Guide (`wow-forever-gold-guide`) | how to make gold wow forever | wow forever gold farming; wow forever gold guide; gold making wow forever | informational | High | 93.0 | next-20 |
+| What Sells Best on the WoW Forever Auction House (`what-sells-on-the-ah-wow-forever`) | what sells on ah wow forever | best items to sell wow forever; wow forever ah prices | informational | High (gap) | 94.0 | cornerstone (published) |
+| How to Make Gold in WoW Forever: The Complete Guide (`wow-forever-gold-guide`) | how to make gold wow forever | wow forever gold farming; wow forever gold guide; gold making wow forever | informational | High | 93.0 | cornerstone (published) |
 | How Much Does a Mount Cost in WoW Forever? (`wow-forever-mount-cost`) | wow forever mount cost | riding cost wow forever; epic mount cost wow forever; level 40 mount wow forever | informational | High | 91.0 | cornerstone (published) |
 | What Raid Consumables Cost in WoW Forever (`wow-forever-raid-consumables-cost`) | wow forever raid consumables | consumables cost wow forever; flask price wow forever; raid cost per week | informational | High (rising) | 91.0 | cornerstone (published) |
 | Which Gold Farms Still Work in WoW Forever (`wow-forever-gold-farms-after-hotfixes`) | wow forever best gold farm | gold farm hotfixed wow forever; best gold farm level 60 wow forever | informational | High | 91.0 | next-20 |
-| WoW Forever Gold Farming by Level (1-60) (`wow-forever-gold-farming-by-level`) | wow forever gold farming by level | gold farming level 30 wow forever; gold at level 50 wow forever | informational | High | 89.0 | next-20 |
+| WoW Forever Gold Farming by Level (1-60) (`wow-forever-gold-farming-by-level`) | wow forever gold farming by level | gold farming level 30 wow forever; gold at level 50 wow forever | informational | High | 89.0 | cornerstone (published) |
+| How to Make Your First 100 Gold in WoW Forever (`wow-forever-first-100-gold`) | first 100 gold wow forever | make gold early wow forever; gold for mount level 40 | informational | High | 84.0 | cornerstone (published) |
 | WoW Forever Auction House Guide (`wow-forever-auction-house-guide`) | wow forever auction house | ah deposit wow forever; auction house cut wow forever | informational | Medium | 84.0 | cornerstone (published) |
-| How to Make Your First 100 Gold in WoW Forever (`wow-forever-first-100-gold`) | first 100 gold wow forever | make gold early wow forever; gold for mount level 40 | informational | High | 84.0 | next-20 |
 | Raiding on a Budget in WoW Forever (`wow-forever-budget-raiding`) | raiding on a budget wow forever | cheap consumables wow forever | informational | Medium-High | 84.0 | next-20 |
-| How to Get 1,000 Gold for Your Epic Mount in WoW Forever (`wow-forever-epic-mount-gold-plan`) | epic mount gold wow forever | how to afford epic mount wow forever; 1000 gold wow forever | informational | High | 83.0 | next-20 |
+| How to Get 1,000 Gold for Your Epic Mount in WoW Forever (`wow-forever-epic-mount-gold-plan`) | epic mount gold wow forever | how to afford epic mount wow forever; 1000 gold wow forever | informational | High | 83.0 | cornerstone (published) |
 | Warrior Gold Farming Guide for WoW Forever (`warrior-gold-farming-wow-forever`) | warrior gold farming wow forever | best warrior farm wow forever; warrior solo farm | informational | Medium | 83.0 | consolidate |
 | Paladin Gold Farming Guide for WoW Forever (`paladin-gold-farming-wow-forever`) | paladin gold farming wow forever | best paladin farm wow forever; paladin solo farm | informational | Medium | 83.0 | consolidate |
 | Hunter Gold Farming Guide for WoW Forever (`hunter-gold-farming-wow-forever`) | hunter gold farming wow forever | best hunter farm wow forever; hunter solo farm | informational | Medium | 83.0 | consolidate |
@@ -119,17 +127,21 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 | Warlock Gold Farming Guide for WoW Forever (`warlock-gold-farming-wow-forever`) | warlock gold farming wow forever | best warlock farm wow forever; warlock solo farm | informational | Medium | 83.0 | consolidate |
 | Druid Gold Farming Guide for WoW Forever (`druid-gold-farming-wow-forever`) | druid gold farming wow forever | best druid farm wow forever; druid solo farm | informational | Medium | 83.0 | consolidate |
 | How to Flip Items on the WoW Forever Auction House (`wow-forever-flipping-guide`) | wow forever flipping | ah flipping wow forever; buy low sell high wow forever | informational | Medium | 81.0 | next-20 |
-| Black Lotus in WoW Forever: Price, Spawns and Value (`black-lotus-price-wow-forever`) | black lotus price wow forever | black lotus wow forever; black lotus farming | informational | Medium-High | 80.0 | next-20 |
+| Black Lotus in WoW Forever: Price, Spawns and Value (`black-lotus-price-wow-forever`) | black lotus price wow forever | black lotus wow forever; black lotus farming | informational | Medium-High | 80.0 | cornerstone (published) |
 | Economy Holds, GDKP and Gold Rules in WoW Forever (`wow-forever-economy-holds-gdkp-rules`) | wow forever temporary economy hold | is gdkp allowed wow forever; can you get banned for buying gold wow forever | informational | High | 80.0 | next-20 |
 | Arcanite Bar Price and Profit in WoW Forever (`arcanite-bar-price-wow-forever`) | arcanite bar price wow forever | arcanite wow forever | informational | Medium | 79.0 | consolidate |
 | WoW Forever Market Report (`wow-forever-economy-weekly`) | wow forever market report | wow forever prices this week | informational | Medium | 78.0 | consolidate |
-| Gold Making Mistakes in WoW Forever (`wow-forever-gold-making-mistakes`) | wow forever gold mistakes | why am i broke wow forever | informational | Medium | 75.0 | next-50 |
-| Dungeon Gold Farming in WoW Forever (`wow-forever-dungeon-gold-farming`) | wow forever dungeon farming | best dungeon to farm gold wow forever; zf gold farm | informational | Medium | 72.0 | next-50 |
+| Best Gold Farms When You Only Have 30 Minutes (`best-gold-farms-30-minutes-wow-forever`) | quick gold farm wow forever | short gold farm wow forever; gold with little time wow forever | commercial-investigation | Medium | 76.0 | next-20 |
+| Raw Gold Farms That Don't Need the Auction House (`raw-gold-farms-no-ah-wow-forever`) | raw gold farm wow forever | vendor gold farm wow forever; gold without ah wow forever | commercial-investigation | Medium | 76.0 | next-20 |
+| Gold Making Mistakes in WoW Forever (`wow-forever-gold-making-mistakes`) | wow forever gold mistakes | why am i broke wow forever | informational | Medium | 75.0 | cornerstone (published) |
+| When to Vendor Instead of Selling on the AH (`vendor-or-auction-wow-forever`) | vendor or auction wow forever | should i vendor wow forever | informational | Medium | 75.0 | consolidate |
+| Dungeon Gold Farming in WoW Forever (`wow-forever-dungeon-gold-farming`) | wow forever dungeon farming | best dungeon to farm gold wow forever; zf gold farm | informational | Medium | 72.0 | cornerstone (published) |
 | How We Measure Gold per Hour in WoW Forever (`wow-forever-gold-per-hour-explained`) | wow forever gold per hour | gold per hour farm wow forever | informational | Low-Medium | 69.0 | consolidate |
-| The Black Market Auction House in WoW Forever (`black-market-auction-house-wow-forever`) | wow forever black market auction house | bmah wow forever; powderfuse port black market | informational | Medium | 66.0 | long-term |
+| The Black Market Auction House in WoW Forever (`black-market-auction-house-wow-forever`) | wow forever black market auction house | bmah wow forever; powderfuse port black market | informational | Medium | 66.0 | next-50 |
 | Is There a WoW Token in WoW Forever? (`is-there-a-wow-token-in-wow-forever`) | wow forever wow token | pay subscription with gold wow forever | informational | Low-Medium | 65.0 | consolidate |
 | Where Your Gold Goes in WoW Forever (`wow-forever-gold-sinks`) | wow forever gold sinks | wow forever expensive things | informational | Low-Medium | 64.0 | consolidate |
 | Undermine Satchel and In Demand Weeklies in WoW Forever (`wow-forever-undermine-satchel`) | undermine satchel wow forever | pix xizzix; in demand weekly wow forever | informational | Medium | 63.0 | needs-data |
+| Damaged Undermine Supply Crate in WoW Forever (`undermine-supply-crate-wow-forever`) | undermine supply crate | undermine crate contents | informational | Low-Medium | 61.0 | needs-data |
 | Stranglethorn Fishing Extravaganza in WoW Forever (`wow-forever-fishing-extravaganza`) | fishing extravaganza wow forever | tastyfish wow forever; riggle bassbait | informational | Low-Medium | 58.0 | long-term |
 
 ## F. Leveling and new players
@@ -138,19 +150,26 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 | --- | --- | --- | --- | --- | ---: | --- |
 | Just Hit 60 in WoW Forever? Your Level 60 Checklist (`fresh-level-60-checklist-wow-forever`) | what to do at 60 wow forever | wow forever endgame guide; level 60 checklist | informational | Medium | 82.0 | cornerstone (published) |
 | WoW Forever Beginner Guide (`wow-forever-beginner-guide`) | wow forever beginner guide | wow forever new player guide; how to start wow forever | informational | Medium-High | 80.0 | cornerstone (published) |
-| Questing vs Dungeons for Leveling in WoW Forever (`quest-vs-dungeon-leveling-wow-forever`) | dungeon leveling wow forever | is dungeon leveling dead wow forever; dungeon xp wow forever | informational | High | 79.0 | next-50 |
-| WoW Forever Hardcore Guide: Rules and Tips (`wow-forever-hardcore-guide`) | wow forever hardcore | wow forever hardcore rules; self-found wow forever | informational | Medium (rising) | 79.0 | next-50 |
-| WoW Forever Myths Classic Players Still Believe (`wow-forever-common-misconceptions`) | wow forever misconceptions | wow forever classic guides wrong | informational | Medium | 78.0 | next-50 |
+| Questing vs Dungeons for Leveling in WoW Forever (`quest-vs-dungeon-leveling-wow-forever`) | dungeon leveling wow forever | is dungeon leveling dead wow forever; dungeon xp wow forever | informational | High | 79.0 | cornerstone (published) |
+| WoW Forever Hardcore Guide: Rules and Tips (`wow-forever-hardcore-guide`) | wow forever hardcore | wow forever hardcore rules; self-found wow forever | informational | Medium (rising) | 79.0 | cornerstone (published) |
+| WoW Forever Myths Classic Players Still Believe (`wow-forever-common-misconceptions`) | wow forever misconceptions | wow forever classic guides wrong | informational | Medium | 78.0 | next-20 |
+| WoW Forever Rulesets Explained: Normal, PvP, RP and Hardcore (`wow-forever-rulesets-explained`) | wow forever ruleset | which ruleset wow forever; wow forever realm choice | informational | Medium | 74.0 | cornerstone (published) |
 | Every New Dungeon in WoW Forever (`wow-forever-new-dungeons`) | wow forever new dungeons | wow forever dungeon list; krol'dok stronghold; blackmaw hold | informational | Medium-High | 74.0 | next-50 |
-| WoW Forever Rulesets Explained: Normal, PvP, RP and Hardcore (`wow-forever-rulesets-explained`) | wow forever ruleset | which ruleset wow forever; wow forever realm choice | informational | Medium | 74.0 | next-50 |
+| How Much Gold Should You Have at Level 60? (`gold-before-60-wow-forever`) | how much gold at 60 wow forever | gold needed for 60 wow forever | informational | Medium | 73.0 | consolidate |
+| Returning to WoW Forever: What Changed (`returning-player-guide-wow-forever`) | returning player wow forever | what changed wow forever | informational | Medium | 72.0 | next-50 |
 | WoW Forever Leveling Guide 1-60 (`wow-forever-leveling-guide`) | wow forever leveling guide | wow forever leveling route; best zones wow forever | informational | High (crowded) | 71.0 | next-50 |
 | Self-Found in WoW Forever: How to Play Without the AH (`wow-forever-self-found-guide`) | wow forever self found | self-found professions wow forever | informational | Low-Medium (rising) | 69.0 | next-50 |
-| Dual Spec in WoW Forever: Cost and How to Use It (`wow-forever-dual-spec`) | wow forever dual spec | dual spec cost wow forever; respec cost wow forever | informational | Medium | 68.0 | long-term |
+| Leveling Mistakes in WoW Forever (`leveling-mistakes-wow-forever`) | leveling mistakes wow forever | leveling tips wow forever | informational | Medium | 69.0 | next-50 |
+| Things to Do When You're Bored in WoW Forever (`things-to-do-at-60-wow-forever`) | bored in wow forever | things to do wow forever | informational | Medium | 69.0 | next-50 |
+| Dual Spec in WoW Forever: Cost and How to Use It (`wow-forever-dual-spec`) | wow forever dual spec | dual spec cost wow forever; respec cost wow forever | informational | Medium | 68.0 | cornerstone (published) |
 | Best Class for WoW Forever Hardcore (`best-hardcore-class-wow-forever`) | best hardcore class wow forever | safest class hardcore wow forever | commercial-investigation | Medium (rising) | 68.0 | needs-data |
-| WoW Forever Tips Most Players Miss (`wow-forever-tips-tricks`) | wow forever tips | wow forever tips and tricks | informational | Medium | 67.0 | long-term |
-| How to Level a Healer in WoW Forever (`wow-forever-healer-leveling`) | level healer wow forever | priest leveling wow forever; healer leveling tips | informational | Medium | 66.0 | long-term |
+| WoW Forever Tips Most Players Miss (`wow-forever-tips-tricks`) | wow forever tips | wow forever tips and tricks | informational | Medium | 67.0 | next-50 |
+| How to Level a Healer in WoW Forever (`wow-forever-healer-leveling`) | level healer wow forever | priest leveling wow forever; healer leveling tips | informational | Medium | 66.0 | next-50 |
+| How to Cut Mana Downtime in WoW Forever (`mana-downtime-wow-forever`) | mana regen wow forever | drink less wow forever | informational | Medium | 66.0 | next-50 |
+| Best Duo Leveling Combos in WoW Forever (`best-duo-leveling-wow-forever`) | duo leveling wow forever | best leveling duo wow forever | commercial-investigation | Medium | 65.0 | long-term |
 | How Long Does It Take to Hit 60 in WoW Forever? (`how-long-to-level-wow-forever`) | how long to level to 60 wow forever | wow forever leveling time | informational | Medium-High | 63.0 | long-term |
 | Stamina in WoW Forever: 15 Health per Point (`wow-forever-stamina-change`) | wow forever stamina | stamina change wow forever | informational | Low-Medium | 63.0 | consolidate |
+| Best Alt to Complement Your Main (`best-alt-wow-forever`) | best alt wow forever | second character wow forever | commercial-investigation | Low-Medium | 61.0 | long-term |
 | How to Get to the Riverglades in WoW Forever (`how-to-get-to-riverglades`) | how to get to riverglades | riverglades wow forever; powderfuse port | informational | Medium | 60.0 | long-term |
 | How to Get to Mount Hyjal in WoW Forever (`how-to-get-to-mount-hyjal-wow-forever`) | how to get to mount hyjal wow forever | mount hyjal wow forever | informational | Medium | 60.0 | long-term |
 | WoW Forever Legacy System Explained (`wow-forever-legacy-system`) | wow forever legacy points | legacy system wow forever; legacy talents | informational | Medium-High | 60.0 | long-term |
@@ -161,13 +180,16 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
-| Pre-Raid BiS on a Budget in WoW Forever (`pre-raid-bis-on-a-budget-wow-forever`) | budget pre raid bis wow forever | cheap pre bis wow forever; boe pre bis wow forever | informational | Medium-High | 88.0 | next-20 |
-| Which BoEs Are Worth Buying in WoW Forever (`wow-forever-boe-worth-buying`) | wow forever boe | best boe wow forever; boe prices wow forever | informational | Medium (gap) | 77.0 | next-50 |
+| Pre-Raid BiS on a Budget in WoW Forever (`pre-raid-bis-on-a-budget-wow-forever`) | budget pre raid bis wow forever | cheap pre bis wow forever; boe pre bis wow forever | informational | Medium-High | 88.0 | cornerstone (published) |
+| Which BoEs Are Worth Buying in WoW Forever (`wow-forever-boe-worth-buying`) | wow forever boe | best boe wow forever; boe prices wow forever | informational | Medium (gap) | 77.0 | next-20 |
 | WoW Forever Pre-Raid BiS for Every Spec (`wow-forever-pre-raid-bis`) | wow forever pre raid bis | wow forever bis list; pre bis wow forever | informational | High | 77.0 | consolidate |
 | Best Farming Spec for Every Class in WoW Forever (`wow-forever-best-farming-spec`) | best farming spec wow forever | aoe farming spec wow forever | informational | Medium | 74.0 | next-50 |
 | Best Enchants in WoW Forever (`wow-forever-enchants-guide`) | best enchants wow forever | wow forever enchants by class | informational | Medium | 71.0 | consolidate |
+| How to Gear Without Raiding in WoW Forever (`gear-without-raiding-wow-forever`) | gear without raiding wow forever | non raid gear wow forever | informational | Medium | 70.0 | next-50 |
 | Tier 0 and 0.5 in WoW Forever (`wow-forever-tier-0-guide`) | wow forever tier 0 | dungeon set wow forever; tier 0.5 wow forever | informational | Medium | 64.0 | needs-data |
 | WoW Forever Raid Loot Guide (`wow-forever-raid-loot-guide`) | wow forever raid loot | barrow deeps loot; hyjal summit loot | informational | Medium-High | 63.0 | consolidate |
+| How to Tell if an Item Is an Upgrade (`item-upgrade-check-wow-forever`) | is it an upgrade wow forever | stat weights wow forever | informational | Medium | 58.0 | needs-data |
+| Why Is My DPS Low in WoW Forever? (`why-is-my-dps-low-wow-forever`) | low dps wow forever | improve dps wow forever | informational | Medium | 56.0 | needs-data |
 | Warrior Talent Builds in WoW Forever (`warrior-talent-builds-wow-forever`) | warrior build wow forever | warrior talents wow forever; warrior spec wow forever | informational | Medium | 49.0 | needs-data |
 | Paladin Talent Builds in WoW Forever (`paladin-talent-builds-wow-forever`) | paladin build wow forever | paladin talents wow forever; paladin spec wow forever | informational | Medium | 49.0 | needs-data |
 | Hunter Talent Builds in WoW Forever (`hunter-talent-builds-wow-forever`) | hunter build wow forever | hunter talents wow forever; hunter spec wow forever | informational | Medium | 49.0 | needs-data |
@@ -182,13 +204,14 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
-| The WoW Forever Instance Cap Explained (`wow-forever-instance-cap`) | wow forever instance limit | 5 instances per hour wow forever; dungeon lockout | informational | Medium | 78.0 | next-50 |
-| Every Raid Nerf in WoW Forever Since Launch (`wow-forever-raid-nerfs`) | wow forever raid nerf | barrow deeps nerf; hyjal summit nerf | informational | Medium-High | 77.0 | next-50 |
-| Onyxia Attunement in WoW Forever (`onyxia-attunement-wow-forever`) | onyxia attunement wow forever | drakefire amulet wow forever; onyxia key quest | informational | Medium | 71.0 | next-50 |
+| The WoW Forever Instance Cap Explained (`wow-forever-instance-cap`) | wow forever instance limit | 5 instances per hour wow forever; dungeon lockout | informational | Medium | 78.0 | next-20 |
+| Every Raid Nerf in WoW Forever Since Launch (`wow-forever-raid-nerfs`) | wow forever raid nerf | barrow deeps nerf; hyjal summit nerf | informational | Medium-High | 77.0 | next-20 |
+| Onyxia Attunement in WoW Forever (`onyxia-attunement-wow-forever`) | onyxia attunement wow forever | drakefire amulet wow forever; onyxia key quest | informational | Medium | 71.0 | cornerstone (published) |
 | Krol'dok Stronghold Guide for WoW Forever (`krol-dok-stronghold-guide`) | krol'dok stronghold | krol'dok battlegear | informational | Medium | 70.0 | needs-data |
 | Barrow Deeps Guide for WoW Forever (`barrow-deeps-guide-wow-forever`) | barrow deeps guide | barrow deeps bosses; barrow deeps wow forever | informational | Medium-High | 69.0 | next-50 |
 | Hyjal Summit Guide for WoW Forever (`hyjal-summit-guide-wow-forever`) | hyjal summit guide wow forever | hyjal summit bosses wow forever | informational | Medium-High | 69.0 | next-50 |
-| World Buffs in WoW Forever (`wow-forever-world-buffs`) | wow forever world buffs | dragonslayer buff wow forever; world buffs all cities | informational | Medium | 68.0 | long-term |
+| How to Prepare for Your First Raid in WoW Forever (`prepare-first-raid-wow-forever`) | first raid wow forever | raid prep wow forever | informational | Medium | 69.0 | consolidate |
+| World Buffs in WoW Forever (`wow-forever-world-buffs`) | wow forever world buffs | dragonslayer buff wow forever; world buffs all cities | informational | Medium | 68.0 | cornerstone (published) |
 | WoW Forever Raid Reset Times (`wow-forever-raid-reset-times`) | wow forever raid reset | raid lockout wow forever | informational | Medium | 68.0 | consolidate |
 | Blackmaw Hold Guide for WoW Forever (`blackmaw-hold-guide`) | blackmaw hold | blackmaw hold loot; blackmaw hold farm | informational | Medium | 66.0 | needs-data |
 | Shaper's Terrace Guide for WoW Forever (`shapers-terrace-guide`) | shaper's terrace | shapers terrace loot | informational | Medium | 66.0 | needs-data |
@@ -206,8 +229,8 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
-| Alliance or Horde in WoW Forever? (`which-faction-wow-forever`) | which faction wow forever | horde or alliance wow forever; horde queue times wow forever | commercial-investigation | Medium-High | 69.0 | long-term |
-| WoW Forever PvP Ranks and Honor Guide (`wow-forever-pvp-ranks-guide`) | wow forever pvp ranks | honor wow forever; rank 14 wow forever; emboldened seal | informational | Medium-High | 67.0 | long-term |
+| Alliance or Horde in WoW Forever? (`which-faction-wow-forever`) | which faction wow forever | horde or alliance wow forever; horde queue times wow forever | commercial-investigation | Medium-High | 69.0 | cornerstone (published) |
+| WoW Forever PvP Ranks and Honor Guide (`wow-forever-pvp-ranks-guide`) | wow forever pvp ranks | honor wow forever; rank 14 wow forever; emboldened seal | informational | Medium-High | 67.0 | next-50 |
 | WoW Forever PvP Seasons Explained (`wow-forever-pvp-season-guide`) | wow forever pvp season | pvp season journey wow forever | informational | Medium | 57.0 | long-term |
 | Battle for the Darkspear Islands Guide (`darkspear-islands-battleground`) | darkspear islands battleground | wow forever new battleground | informational | Medium | 56.0 | needs-data |
 | Fastest Honor in WoW Forever (`wow-forever-honor-farming`) | honor farming wow forever | best bg for honor wow forever | informational | Medium | 54.0 | long-term |
@@ -228,6 +251,7 @@ Demand labels are qualitative (see research/player-demand.md). There are no sear
 | Article | Primary query | Secondary queries | Intent | Demand | Score | Status |
 | --- | --- | --- | --- | --- | ---: | --- |
 | What This Week's Hotfixes Mean for Your Gold (`wow-forever-hotfix-gold-impact`) | wow forever hotfix economy | herb prices hotfix wow forever | informational | High (gap) | 87.0 | next-20 |
+| What the December 17 Herb Change Did to Prices (`wow-forever-herb-change-prices`) | herb change wow forever | herbalism buff wow forever; black lotus bonus wow forever | informational | High (new) | 87.0 | consolidate |
 | Every WoW Forever Hotfix, Explained (`wow-forever-hotfixes`) | wow forever hotfixes | wow forever patch notes; wow forever nerfs | informational | High | 82.0 | cornerstone (published) |
 | Every Profession Change in WoW Forever (`wow-forever-profession-changes`) | wow forever profession changes | flask recipe change wow forever | informational | Medium | 82.0 | next-20 |
 | How to Prepare Your Gold for the Next WoW Forever Patch (`prepare-for-next-patch-gold`) | prepare for patch wow forever gold | what to stock up before patch wow forever | informational | Medium | 74.0 | next-50 |

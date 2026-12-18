@@ -24,14 +24,138 @@
  },
  "note": "Scores are editorial judgments (1-5) from qualitative research; no search volumes or analytics were available or invented. Validate with Search Console data once articles are live.",
  "counts": {
-  "published": 10,
-  "idea": 108,
-  "needs-data": 25,
-  "consolidate": 21,
+  "published": 40,
+  "idea": 88,
+  "needs-data": 29,
+  "consolidate": 31,
   "do-not-pursue": 7
  },
- "total": 171,
+ "total": 195,
  "ideas": [
+  {
+   "slug": "herbalism-vs-mining-vs-skinning-wow-forever",
+   "title": "Herbalism vs Mining vs Skinning in WoW Forever",
+   "primary_query": "herbalism vs mining wow forever",
+   "secondary_queries": [
+    "best gathering profession wow forever",
+    "skinning worth it wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "new players, gold makers",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "High (gap)",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #16",
+    "competitors.md, content gap #4"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 5,
+    "value": 5,
+    "verify": 5,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly with live prices",
+   "integrations": [
+    "/prices/",
+    "/farm-spots/",
+    "/professions/"
+   ],
+   "uvp": "Live sales volume and prices per gathering profession; only Classic answers rank today",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 96.0,
+   "tier": "cornerstone (published)",
+   "id": 1
+  },
+  {
+   "slug": "what-sells-on-the-ah-wow-forever",
+   "title": "What Sells Best on the WoW Forever Auction House",
+   "primary_query": "what sells on ah wow forever",
+   "secondary_queries": [
+    "best items to sell wow forever",
+    "wow forever ah prices"
+   ],
+   "intent": "informational",
+   "audience": "gold makers",
+   "category": "gold-making",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "High (gap)",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #13",
+    "competitors.md, content gap #1"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 5,
+    "value": 5,
+    "verify": 5,
+    "longevity": 2,
+    "integration": 5
+   },
+   "freshness": "weekly (data-driven)",
+   "integrations": [
+    "/prices/",
+    "/flips/",
+    "/items/"
+   ],
+   "uvp": "Weekly list from Blizzard's own sales data",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 94.0,
+   "tier": "cornerstone (published)",
+   "id": 2
+  },
+  {
+   "slug": "best-class-gold-farming-wow-forever",
+   "title": "Best Class for Gold Farming in WoW Forever",
+   "primary_query": "best class for gold farming wow forever",
+   "secondary_queries": [
+    "best gold farming class wow forever",
+    "mage vs hunter farming wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "gold farmers",
+   "category": "gold-making",
+   "cluster": "A",
+   "cluster_name": "Class rankings and tier lists",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #2",
+    "competitors.md, content gap #2"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 5,
+    "value": 5,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly with live prices",
+   "integrations": [
+    "/classes/",
+    "/farm-spots/",
+    "/farms/",
+    "/prices/"
+   ],
+   "uvp": "Built on the site's farm spots and live prices; no other site ranks classes by Forever gold",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 93.0,
+   "tier": "cornerstone (published)",
+   "id": 3
+  },
   {
    "slug": "best-professions-for-gold-wow-forever",
    "title": "Best Professions for Making Gold in WoW Forever",
@@ -72,7 +196,51 @@
    "note": "",
    "score": 93.0,
    "tier": "cornerstone (published)",
-   "id": 1
+   "id": 4
+  },
+  {
+   "slug": "wow-forever-gold-guide",
+   "title": "How to Make Gold in WoW Forever: The Complete Guide",
+   "primary_query": "how to make gold wow forever",
+   "secondary_queries": [
+    "wow forever gold farming",
+    "wow forever gold guide",
+    "gold making wow forever"
+   ],
+   "intent": "informational",
+   "audience": "everyone",
+   "category": "gold-making",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #2",
+    "competitors.md, content gap #1"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 5,
+    "value": 5,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/farms/",
+    "/farm-spots/",
+    "/prices/",
+    "/flips/",
+    "/crafting-profits/"
+   ],
+   "uvp": "The only free gold hub tied to live Forever prices and real farm data, from a site that sells nothing",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 93.0,
+   "tier": "cornerstone (published)",
+   "id": 5
   },
   {
    "slug": "wow-forever-mount-cost",
@@ -113,7 +281,7 @@
    "note": "",
    "score": 91.0,
    "tier": "cornerstone (published)",
-   "id": 2
+   "id": 6
   },
   {
    "slug": "wow-forever-raid-consumables-cost",
@@ -155,7 +323,168 @@
    "note": "",
    "score": 91.0,
    "tier": "cornerstone (published)",
-   "id": 3
+   "id": 7
+  },
+  {
+   "slug": "wow-forever-gold-farming-by-level",
+   "title": "WoW Forever Gold Farming by Level (1-60)",
+   "primary_query": "wow forever gold farming by level",
+   "secondary_queries": [
+    "gold farming level 30 wow forever",
+    "gold at level 50 wow forever"
+   ],
+   "intent": "informational",
+   "audience": "leveling players",
+   "category": "farming",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #2",
+    "player-demand.md, Cluster 5"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 4,
+    "value": 5,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/farms/",
+    "/farm-spots/"
+   ],
+   "uvp": "Level-bracket farms from the site's farm database, priced live",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 89.0,
+   "tier": "cornerstone (published)",
+   "id": 8
+  },
+  {
+   "slug": "pre-raid-bis-on-a-budget-wow-forever",
+   "title": "Pre-Raid BiS on a Budget in WoW Forever",
+   "primary_query": "budget pre raid bis wow forever",
+   "secondary_queries": [
+    "cheap pre bis wow forever",
+    "boe pre bis wow forever"
+   ],
+   "intent": "informational",
+   "audience": "fresh 60s",
+   "category": "gear",
+   "cluster": "G",
+   "cluster_name": "Gear and builds",
+   "demand_level": "Medium-High",
+   "demand_evidence": [
+    "competitors.md, content gap #7",
+    "player-demand.md, Cluster 7"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 5,
+    "value": 5,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/bis/",
+    "/prices/"
+   ],
+   "uvp": "Cheapest path to raid-ready gear with live BoE prices",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 88.0,
+   "tier": "cornerstone (published)",
+   "id": 9
+  },
+  {
+   "slug": "wow-forever-profession-leveling-cost",
+   "title": "How Much Does It Cost to Level a Profession in WoW Forever?",
+   "primary_query": "wow forever profession leveling cost",
+   "secondary_queries": [
+    "cost to level alchemy wow forever",
+    "profession 1-300 cost"
+   ],
+   "intent": "informational",
+   "audience": "crafters",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "Medium-High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #24",
+    "player-demand.md, Cluster 4"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 4,
+    "value": 5,
+    "verify": 5,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly with live prices",
+   "integrations": [
+    "/professions/",
+    "/prices/"
+   ],
+   "uvp": "Live cost of 1-300 for each profession, from the Profession Leveling tab",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 87.0,
+   "tier": "cornerstone (published)",
+   "id": 10
+  },
+  {
+   "slug": "best-solo-class-wow-forever",
+   "title": "Best Solo Class in WoW Forever",
+   "primary_query": "best solo class wow forever",
+   "secondary_queries": [
+    "best class for solo players wow forever",
+    "easiest class wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "solo and casual players",
+   "category": "tier-lists",
+   "cluster": "A",
+   "cluster_name": "Class rankings and tier lists",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #6",
+    "Blizzard/EU forum thread titles listed in player-demand.md, Cluster 1"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 4,
+    "value": 5,
+    "verify": 3,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "quarterly",
+   "integrations": [
+    "/classes/",
+    "/farm-spots/",
+    "/farms/"
+   ],
+   "uvp": "Ties solo strength to real farm spots and gold an hour on the site",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 86.0,
+   "tier": "cornerstone (published)",
+   "id": 11
   },
   {
    "slug": "wow-forever-vs-classic",
@@ -196,7 +525,89 @@
    "note": "",
    "score": 86.0,
    "tier": "cornerstone (published)",
-   "id": 4
+   "id": 12
+  },
+  {
+   "slug": "wow-forever-alchemy-guide",
+   "title": "WoW Forever Alchemy Gold Guide: Flasks and Transmutes",
+   "primary_query": "wow forever alchemy guide",
+   "secondary_queries": [
+    "wow forever flask recipe",
+    "wow forever alchemy profit"
+   ],
+   "intent": "informational",
+   "audience": "alchemists",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "Medium-High",
+   "demand_evidence": [
+    "player-demand.md, Cluster 4",
+    "player-demand.md, Cluster 5"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 4,
+    "value": 5,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/crafting-profits/",
+    "/professions/",
+    "/prices/"
+   ],
+   "uvp": "Live flask margins after the December 11 recipe change",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 84.0,
+   "tier": "cornerstone (published)",
+   "id": 13
+  },
+  {
+   "slug": "wow-forever-first-100-gold",
+   "title": "How to Make Your First 100 Gold in WoW Forever",
+   "primary_query": "first 100 gold wow forever",
+   "secondary_queries": [
+    "make gold early wow forever",
+    "gold for mount level 40"
+   ],
+   "intent": "informational",
+   "audience": "new players",
+   "category": "gold-making",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #4",
+    "player-demand.md, Cluster 5"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 4,
+    "value": 5,
+    "verify": 4,
+    "longevity": 4,
+    "integration": 4
+   },
+   "freshness": "quarterly",
+   "integrations": [
+    "/farms/",
+    "/farm-spots/",
+    "/spending-guide/"
+   ],
+   "uvp": "Realistic plan for the level 40 mount using quests, gathering and selling",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 84.0,
+   "tier": "cornerstone (published)",
+   "id": 14
   },
   {
    "slug": "wow-forever-auction-house-guide",
@@ -236,7 +647,88 @@
    "note": "",
    "score": 84.0,
    "tier": "cornerstone (published)",
-   "id": 5
+   "id": 15
+  },
+  {
+   "slug": "best-professions-for-every-class-wow-forever",
+   "title": "Best Professions for Every Class in WoW Forever",
+   "primary_query": "best professions for every class wow forever",
+   "secondary_queries": [
+    "wow forever professions by class"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "all players",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #3",
+    "player-demand.md, Cluster 4"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 3,
+    "value": 5,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 4
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/crafting-profits/",
+    "/professions/",
+    "/bis/"
+   ],
+   "uvp": "One table for all nine classes with reasons; hub for the class pages",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 83.0,
+   "tier": "cornerstone (published)",
+   "id": 16
+  },
+  {
+   "slug": "wow-forever-epic-mount-gold-plan",
+   "title": "How to Get 1,000 Gold for Your Epic Mount in WoW Forever",
+   "primary_query": "epic mount gold wow forever",
+   "secondary_queries": [
+    "how to afford epic mount wow forever",
+    "1000 gold wow forever"
+   ],
+   "intent": "informational",
+   "audience": "fresh 60s",
+   "category": "gold-making",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #4",
+    "competitors.md, content gap #8"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 4,
+    "value": 5,
+    "verify": 3,
+    "longevity": 4,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/farms/",
+    "/farm-spots/",
+    "/prices/"
+   ],
+   "uvp": "A week-by-week saving plan built on live farm values",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 83.0,
+   "tier": "cornerstone (published)",
+   "id": 17
   },
   {
    "slug": "fresh-level-60-checklist-wow-forever",
@@ -278,7 +770,7 @@
    "note": "",
    "score": 82.0,
    "tier": "cornerstone (published)",
-   "id": 6
+   "id": 18
   },
   {
    "slug": "wow-forever-hotfixes",
@@ -318,7 +810,47 @@
    "note": "",
    "score": 82.0,
    "tier": "cornerstone (published)",
-   "id": 7
+   "id": 19
+  },
+  {
+   "slug": "black-lotus-price-wow-forever",
+   "title": "Black Lotus in WoW Forever: Price, Spawns and Value",
+   "primary_query": "black lotus price wow forever",
+   "secondary_queries": [
+    "black lotus wow forever",
+    "black lotus farming"
+   ],
+   "intent": "informational",
+   "audience": "herbalists",
+   "category": "farming",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "Medium-High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #13",
+    "player-demand.md, Cluster 5"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/prices/",
+    "/farm-spots/"
+   ],
+   "uvp": "Live price plus the Black Market vendor cap players don't expect",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 80.0,
+   "tier": "cornerstone (published)",
+   "id": 20
   },
   {
    "slug": "wow-forever-beginner-guide",
@@ -358,7 +890,7 @@
    "note": "",
    "score": 80.0,
    "tier": "cornerstone (published)",
-   "id": 8
+   "id": 21
   },
   {
    "slug": "best-class-wow-forever",
@@ -399,7 +931,82 @@
    "note": "",
    "score": 79.0,
    "tier": "cornerstone (published)",
-   "id": 9
+   "id": 22
+  },
+  {
+   "slug": "quest-vs-dungeon-leveling-wow-forever",
+   "title": "Questing vs Dungeons for Leveling in WoW Forever",
+   "primary_query": "dungeon leveling wow forever",
+   "secondary_queries": [
+    "is dungeon leveling dead wow forever",
+    "dungeon xp wow forever"
+   ],
+   "intent": "informational",
+   "audience": "levelers",
+   "category": "leveling",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #5",
+    "player-demand.md, Cluster 6"
+   ],
+   "scores": {
+    "demand": 5,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 2
+   },
+   "freshness": "after XP changes",
+   "integrations": [],
+   "uvp": "Timeline of every XP change with what it means; no invented XP-per-hour",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 79.0,
+   "tier": "cornerstone (published)",
+   "id": 23
+  },
+  {
+   "slug": "wow-forever-hardcore-guide",
+   "title": "WoW Forever Hardcore Guide: Rules and Tips",
+   "primary_query": "wow forever hardcore",
+   "secondary_queries": [
+    "wow forever hardcore rules",
+    "self-found wow forever"
+   ],
+   "intent": "informational",
+   "audience": "Hardcore players",
+   "category": "beginner",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "Medium (rising)",
+   "demand_evidence": [
+    "player-demand.md, Cluster 13"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 4,
+    "value": 4,
+    "verify": 5,
+    "longevity": 4,
+    "integration": 2
+   },
+   "freshness": "January 2027, then after launch",
+   "integrations": [
+    "/classes/"
+   ],
+   "uvp": "Every Forever Hardcore rule in one place before February 4",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 79.0,
+   "tier": "cornerstone (published)",
+   "id": 24
   },
   {
    "slug": "best-ranged-dps-classes-wow-forever",
@@ -442,175 +1049,608 @@
    "note": "",
    "score": 78.0,
    "tier": "cornerstone (published)",
-   "id": 10
+   "id": 25
   },
   {
-   "slug": "herbalism-vs-mining-vs-skinning-wow-forever",
-   "title": "Herbalism vs Mining vs Skinning in WoW Forever",
-   "primary_query": "herbalism vs mining wow forever",
+   "slug": "merchants-favor-guide-wow-forever",
+   "title": "Merchant's Favor in WoW Forever: How to Earn It and What to Buy",
+   "primary_query": "merchants favor wow forever",
    "secondary_queries": [
-    "best gathering profession wow forever",
-    "skinning worth it wow forever"
+    "waylaid crates wow forever",
+    "azeroth commerce authority",
+    "durotar supply and logistics"
    ],
-   "intent": "commercial-investigation",
-   "audience": "new players, gold makers",
+   "intent": "informational",
+   "audience": "crafters",
    "category": "professions",
    "cluster": "D",
    "cluster_name": "Professions",
-   "demand_level": "High (gap)",
+   "demand_level": "Medium-High",
    "demand_evidence": [
-    "player-demand.md, Top 25 question #16",
-    "competitors.md, content gap #4"
+    "player-demand.md, Top 25 question #24",
+    "competitors.md, content gap #6"
    ],
    "scores": {
-    "demand": 5,
-    "serp": 5,
+    "demand": 4,
+    "serp": 4,
     "value": 5,
-    "verify": 5,
+    "verify": 3,
     "longevity": 3,
-    "integration": 5
+    "integration": 3
    },
-   "freshness": "monthly with live prices",
+   "freshness": "after recipe patches",
    "integrations": [
-    "/prices/",
-    "/farm-spots/",
-    "/professions/"
+    "/professions/",
+    "/crafting-profits/"
    ],
-   "uvp": "Live sales volume and prices per gathering profession; only Classic answers rank today",
-   "status": "idea",
+   "uvp": "Cost to fill crates versus the value of what Favor buys, on live prices",
+   "status": "published",
    "classes": [],
    "roles": [],
    "note": "",
-   "score": 96.0,
-   "tier": "next-20",
-   "id": 11
+   "score": 77.0,
+   "tier": "cornerstone (published)",
+   "id": 26
   },
   {
-   "slug": "what-sells-on-the-ah-wow-forever",
-   "title": "What Sells Best on the WoW Forever Auction House",
-   "primary_query": "what sells on ah wow forever",
+   "slug": "wow-forever-gold-making-mistakes",
+   "title": "Gold Making Mistakes in WoW Forever",
+   "primary_query": "wow forever gold mistakes",
    "secondary_queries": [
-    "best items to sell wow forever",
-    "wow forever ah prices"
+    "why am i broke wow forever"
    ],
    "intent": "informational",
-   "audience": "gold makers",
-   "category": "gold-making",
+   "audience": "new players",
+   "category": "tips",
    "cluster": "E",
    "cluster_name": "Gold making and economy",
-   "demand_level": "High (gap)",
+   "demand_level": "Medium",
    "demand_evidence": [
-    "player-demand.md, Top 25 question #13",
-    "competitors.md, content gap #1"
+    "player-demand.md, Cluster 5"
    ],
    "scores": {
-    "demand": 5,
-    "serp": 5,
-    "value": 5,
-    "verify": 5,
-    "longevity": 2,
-    "integration": 5
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 4,
+    "integration": 4
    },
-   "freshness": "weekly (data-driven)",
+   "freshness": "quarterly",
    "integrations": [
     "/prices/",
-    "/flips/",
-    "/items/"
+    "/flips/"
    ],
-   "uvp": "Weekly list from Blizzard's own sales data",
-   "status": "idea",
+   "uvp": "Corrects Classic carry-over advice",
+   "status": "published",
    "classes": [],
    "roles": [],
    "note": "",
-   "score": 94.0,
-   "tier": "next-20",
-   "id": 12
+   "score": 75.0,
+   "tier": "cornerstone (published)",
+   "id": 27
   },
   {
-   "slug": "best-class-gold-farming-wow-forever",
-   "title": "Best Class for Gold Farming in WoW Forever",
-   "primary_query": "best class for gold farming wow forever",
+   "slug": "wow-forever-rulesets-explained",
+   "title": "WoW Forever Rulesets Explained: Normal, PvP, RP and Hardcore",
+   "primary_query": "wow forever ruleset",
    "secondary_queries": [
-    "best gold farming class wow forever",
-    "mage vs hunter farming wow forever"
+    "which ruleset wow forever",
+    "wow forever realm choice"
    ],
-   "intent": "commercial-investigation",
-   "audience": "gold farmers",
-   "category": "gold-making",
-   "cluster": "A",
-   "cluster_name": "Class rankings and tier lists",
-   "demand_level": "High",
+   "intent": "informational",
+   "audience": "new players",
+   "category": "beginner",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "Medium",
    "demand_evidence": [
-    "player-demand.md, Top 25 question #2",
-    "competitors.md, content gap #2"
+    "player-demand.md, Cluster 13"
    ],
    "scores": {
-    "demand": 5,
-    "serp": 5,
-    "value": 5,
-    "verify": 4,
-    "longevity": 3,
-    "integration": 5
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 5,
+    "longevity": 4,
+    "integration": 2
    },
-   "freshness": "monthly with live prices",
+   "freshness": "when Hardcore launches",
    "integrations": [
-    "/classes/",
-    "/farm-spots/",
-    "/farms/",
     "/prices/"
    ],
-   "uvp": "Built on the site's farm spots and live prices; no other site ranks classes by Forever gold",
-   "status": "idea",
+   "uvp": "How rulesets split communities and auction houses",
+   "status": "published",
    "classes": [],
    "roles": [],
    "note": "",
-   "score": 93.0,
-   "tier": "next-20",
-   "id": 13
+   "score": 74.0,
+   "tier": "cornerstone (published)",
+   "id": 28
   },
   {
-   "slug": "wow-forever-gold-guide",
-   "title": "How to Make Gold in WoW Forever: The Complete Guide",
-   "primary_query": "how to make gold wow forever",
+   "slug": "wow-forever-dungeon-gold-farming",
+   "title": "Dungeon Gold Farming in WoW Forever",
+   "primary_query": "wow forever dungeon farming",
    "secondary_queries": [
-    "wow forever gold farming",
-    "wow forever gold guide",
-    "gold making wow forever"
+    "best dungeon to farm gold wow forever",
+    "zf gold farm"
    ],
    "intent": "informational",
-   "audience": "everyone",
-   "category": "gold-making",
+   "audience": "gold farmers",
+   "category": "farming",
    "cluster": "E",
    "cluster_name": "Gold making and economy",
-   "demand_level": "High",
+   "demand_level": "Medium",
    "demand_evidence": [
-    "player-demand.md, Top 25 question #2",
-    "competitors.md, content gap #1"
+    "player-demand.md, Cluster 5"
    ],
    "scores": {
-    "demand": 5,
-    "serp": 5,
-    "value": 5,
-    "verify": 4,
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 3,
     "longevity": 3,
     "integration": 5
    },
    "freshness": "monthly",
    "integrations": [
     "/farms/",
-    "/farm-spots/",
-    "/prices/",
-    "/flips/",
-    "/crafting-profits/"
+    "/farm-spots/"
    ],
-   "uvp": "The only free gold hub tied to live Forever prices and real farm data, from a site that sells nothing",
-   "status": "idea",
+   "uvp": "Uses the instance cap and realistic gold an hour",
+   "status": "published",
    "classes": [],
    "roles": [],
    "note": "",
-   "score": 93.0,
-   "tier": "next-20",
-   "id": 14
+   "score": 72.0,
+   "tier": "cornerstone (published)",
+   "id": 29
+  },
+  {
+   "slug": "onyxia-attunement-wow-forever",
+   "title": "Onyxia Attunement in WoW Forever",
+   "primary_query": "onyxia attunement wow forever",
+   "secondary_queries": [
+    "drakefire amulet wow forever",
+    "onyxia key quest"
+   ],
+   "intent": "informational",
+   "audience": "fresh 60s",
+   "category": "dungeons-raids",
+   "cluster": "H",
+   "cluster_name": "Dungeons and raids",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 8"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 4,
+    "longevity": 5,
+    "integration": 3
+   },
+   "freshness": "rarely",
+   "integrations": [
+    "/raids/"
+   ],
+   "uvp": "Both faction chains with the Horde start-quest conflict resolved",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 71.0,
+   "tier": "cornerstone (published)",
+   "id": 30
+  },
+  {
+   "slug": "wow-forever-tank-tier-list",
+   "title": "Best Tank in WoW Forever",
+   "primary_query": "wow forever best tank",
+   "secondary_queries": [
+    "wow forever tank tier list",
+    "can shaman tank wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "tanks",
+   "category": "tanking",
+   "cluster": "A",
+   "cluster_name": "Class rankings and tier lists",
+   "demand_level": "Medium-High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #21",
+    "player-demand.md, Cluster 1"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 3,
+    "value": 4,
+    "verify": 4,
+    "longevity": 2,
+    "integration": 3
+   },
+   "freshness": "review after tank tuning",
+   "integrations": [
+    "/bis/",
+    "/consumables/"
+   ],
+   "uvp": "Covers the Forever-only Enhancement Shaman tank alongside the classic three",
+   "status": "published",
+   "classes": [],
+   "roles": [
+    "tank"
+   ],
+   "note": "",
+   "score": 70.0,
+   "tier": "cornerstone (published)",
+   "id": 31
+  },
+  {
+   "slug": "hunter-vs-mage-wow-forever",
+   "title": "Hunter vs Mage in WoW Forever",
+   "primary_query": "hunter vs mage wow forever",
+   "secondary_queries": [
+    "hunter or mage wow forever",
+    "should i play hunter or mage"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "players choosing between hunter and mage",
+   "category": "class-comparisons",
+   "cluster": "C",
+   "cluster_name": "Class and role comparisons",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 1",
+    "Blizzard/EU forum thread titles listed in player-demand.md, Cluster 1"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 5,
+    "value": 4,
+    "verify": 3,
+    "longevity": 2,
+    "integration": 3
+   },
+   "freshness": "review after tuning",
+   "integrations": [
+    "/classes/",
+    "/bis/"
+   ],
+   "uvp": "Forever-specific head-to-head on farming, leveling and raiding; search results today return old Classic threads",
+   "status": "published",
+   "classes": [
+    "hunter",
+    "mage"
+   ],
+   "roles": [],
+   "note": "",
+   "score": 70.0,
+   "tier": "cornerstone (published)",
+   "id": 32
+  },
+  {
+   "slug": "mage-vs-warlock-wow-forever",
+   "title": "Mage vs Warlock in WoW Forever",
+   "primary_query": "mage vs warlock wow forever",
+   "secondary_queries": [
+    "mage or warlock wow forever",
+    "should i play mage or warlock"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "players choosing between mage and warlock",
+   "category": "class-comparisons",
+   "cluster": "C",
+   "cluster_name": "Class and role comparisons",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 1",
+    "player-demand.md, Cluster 3"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 5,
+    "value": 4,
+    "verify": 3,
+    "longevity": 2,
+    "integration": 3
+   },
+   "freshness": "review after tuning",
+   "integrations": [
+    "/classes/",
+    "/bis/"
+   ],
+   "uvp": "Forever-specific head-to-head on raid casters; search results today return old Classic threads",
+   "status": "published",
+   "classes": [
+    "mage",
+    "warlock"
+   ],
+   "roles": [],
+   "note": "",
+   "score": 70.0,
+   "tier": "cornerstone (published)",
+   "id": 33
+  },
+  {
+   "slug": "rogue-vs-warrior-wow-forever",
+   "title": "Rogue vs Warrior DPS in WoW Forever",
+   "primary_query": "rogue vs warrior wow forever",
+   "secondary_queries": [
+    "rogue or warrior wow forever",
+    "should i play rogue or warrior"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "players choosing between rogue and warrior",
+   "category": "class-comparisons",
+   "cluster": "C",
+   "cluster_name": "Class and role comparisons",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 3"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 5,
+    "value": 4,
+    "verify": 3,
+    "longevity": 2,
+    "integration": 3
+   },
+   "freshness": "review after tuning",
+   "integrations": [
+    "/classes/",
+    "/bis/"
+   ],
+   "uvp": "Forever-specific head-to-head on melee damage; search results today return old Classic threads",
+   "status": "published",
+   "classes": [
+    "rogue",
+    "warrior"
+   ],
+   "roles": [],
+   "note": "",
+   "score": 70.0,
+   "tier": "cornerstone (published)",
+   "id": 34
+  },
+  {
+   "slug": "which-faction-wow-forever",
+   "title": "Alliance or Horde in WoW Forever?",
+   "primary_query": "which faction wow forever",
+   "secondary_queries": [
+    "horde or alliance wow forever",
+    "horde queue times wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "new players",
+   "category": "pvp",
+   "cluster": "J",
+   "cluster_name": "PvP",
+   "demand_level": "Medium-High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #20",
+    "player-demand.md, Cluster 10"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 3,
+    "value": 4,
+    "verify": 3,
+    "longevity": 3,
+    "integration": 3
+   },
+   "freshness": "quarterly",
+   "integrations": [
+    "/prices/"
+   ],
+   "uvp": "Faction choice including PvP queues and auction house differences",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 69.0,
+   "tier": "cornerstone (published)",
+   "id": 35
+  },
+  {
+   "slug": "wow-forever-dual-spec",
+   "title": "Dual Spec in WoW Forever: Cost and How to Use It",
+   "primary_query": "wow forever dual spec",
+   "secondary_queries": [
+    "dual spec cost wow forever",
+    "respec cost wow forever"
+   ],
+   "intent": "informational",
+   "audience": "level 40+ players",
+   "category": "mechanics",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 6"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 3,
+    "longevity": 4,
+    "integration": 2
+   },
+   "freshness": "after changes",
+   "integrations": [
+    "/classes/"
+   ],
+   "uvp": "Cost (wiki-reported) and the best farming plus group spec pairs",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 68.0,
+   "tier": "cornerstone (published)",
+   "id": 36
+  },
+  {
+   "slug": "wow-forever-world-buffs",
+   "title": "World Buffs in WoW Forever",
+   "primary_query": "wow forever world buffs",
+   "secondary_queries": [
+    "dragonslayer buff wow forever",
+    "world buffs all cities"
+   ],
+   "intent": "informational",
+   "audience": "raiders",
+   "category": "dungeons-raids",
+   "cluster": "H",
+   "cluster_name": "Dungeons and raids",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 8"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 3,
+    "verify": 5,
+    "longevity": 3,
+    "integration": 2
+   },
+   "freshness": "after changes",
+   "integrations": [
+    "/raids/"
+   ],
+   "uvp": "How world buffs work on Forever after the December 9 change",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 68.0,
+   "tier": "cornerstone (published)",
+   "id": 37
+  },
+  {
+   "slug": "wow-forever-healer-tier-list",
+   "title": "Best Healer in WoW Forever",
+   "primary_query": "wow forever best healer",
+   "secondary_queries": [
+    "wow forever healer tier list",
+    "best healing class wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "healers",
+   "category": "healing",
+   "cluster": "A",
+   "cluster_name": "Class rankings and tier lists",
+   "demand_level": "Medium-High",
+   "demand_evidence": [
+    "player-demand.md, Top 25 question #21",
+    "player-demand.md, Cluster 1"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 3,
+    "value": 4,
+    "verify": 3,
+    "longevity": 2,
+    "integration": 3
+   },
+   "freshness": "review after healer tuning",
+   "integrations": [
+    "/bis/",
+    "/consumables/"
+   ],
+   "uvp": "Explains the December 15 healer buffs in plain language and picks by play style",
+   "status": "published",
+   "classes": [],
+   "roles": [
+    "healer"
+   ],
+   "note": "",
+   "score": 67.0,
+   "tier": "cornerstone (published)",
+   "id": 38
+  },
+  {
+   "slug": "wow-forever-best-class-for-casual-players",
+   "title": "Best Class for Casual Players in WoW Forever",
+   "primary_query": "best class for casual players wow forever",
+   "secondary_queries": [
+    "best class with little time wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "time-poor players",
+   "category": "beginner",
+   "cluster": "B",
+   "cluster_name": "Fun and play style",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "No direct demand evidence found; inferred from cluster  B (needs validation)"
+   ],
+   "scores": {
+    "demand": 2,
+    "serp": 4,
+    "value": 4,
+    "verify": 3,
+    "longevity": 4,
+    "integration": 3
+   },
+   "freshness": "twice a year",
+   "integrations": [
+    "/classes/",
+    "/spending-guide/"
+   ],
+   "uvp": "Picks by time per week, not by raid performance",
+   "status": "published",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 65.0,
+   "tier": "cornerstone (published)",
+   "id": 39
+  },
+  {
+   "slug": "best-melee-dps-wow-forever",
+   "title": "Best Melee DPS in WoW Forever",
+   "primary_query": "best melee dps wow forever",
+   "secondary_queries": [
+    "rogue vs warrior wow forever",
+    "best melee class wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "raiders",
+   "category": "dps",
+   "cluster": "A",
+   "cluster_name": "Class rankings and tier lists",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 1",
+    "player-demand.md, Cluster 3"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 3,
+    "longevity": 2,
+    "integration": 2
+   },
+   "freshness": "review after tuning",
+   "integrations": [
+    "/bis/",
+    "/consumables/"
+   ],
+   "uvp": "Sister piece to the ranged comparison, covering Rogue buffs and the Arms rework",
+   "status": "published",
+   "classes": [],
+   "roles": [
+    "melee"
+   ],
+   "note": "",
+   "score": 60.0,
+   "tier": "cornerstone (published)",
+   "id": 40
   },
   {
    "slug": "wow-forever-gold-farms-after-hotfixes",
@@ -650,127 +1690,7 @@
    "note": "",
    "score": 91.0,
    "tier": "next-20",
-   "id": 15
-  },
-  {
-   "slug": "wow-forever-gold-farming-by-level",
-   "title": "WoW Forever Gold Farming by Level (1-60)",
-   "primary_query": "wow forever gold farming by level",
-   "secondary_queries": [
-    "gold farming level 30 wow forever",
-    "gold at level 50 wow forever"
-   ],
-   "intent": "informational",
-   "audience": "leveling players",
-   "category": "farming",
-   "cluster": "E",
-   "cluster_name": "Gold making and economy",
-   "demand_level": "High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #2",
-    "player-demand.md, Cluster 5"
-   ],
-   "scores": {
-    "demand": 5,
-    "serp": 4,
-    "value": 5,
-    "verify": 4,
-    "longevity": 3,
-    "integration": 5
-   },
-   "freshness": "monthly",
-   "integrations": [
-    "/farms/",
-    "/farm-spots/"
-   ],
-   "uvp": "Level-bracket farms from the site's farm database, priced live",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 89.0,
-   "tier": "next-20",
-   "id": 16
-  },
-  {
-   "slug": "pre-raid-bis-on-a-budget-wow-forever",
-   "title": "Pre-Raid BiS on a Budget in WoW Forever",
-   "primary_query": "budget pre raid bis wow forever",
-   "secondary_queries": [
-    "cheap pre bis wow forever",
-    "boe pre bis wow forever"
-   ],
-   "intent": "informational",
-   "audience": "fresh 60s",
-   "category": "gear",
-   "cluster": "G",
-   "cluster_name": "Gear and builds",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "competitors.md, content gap #7",
-    "player-demand.md, Cluster 7"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 5,
-    "value": 5,
-    "verify": 4,
-    "longevity": 3,
-    "integration": 5
-   },
-   "freshness": "monthly",
-   "integrations": [
-    "/bis/",
-    "/prices/"
-   ],
-   "uvp": "Cheapest path to raid-ready gear with live BoE prices",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 88.0,
-   "tier": "next-20",
-   "id": 17
-  },
-  {
-   "slug": "wow-forever-profession-leveling-cost",
-   "title": "How Much Does It Cost to Level a Profession in WoW Forever?",
-   "primary_query": "wow forever profession leveling cost",
-   "secondary_queries": [
-    "cost to level alchemy wow forever",
-    "profession 1-300 cost"
-   ],
-   "intent": "informational",
-   "audience": "crafters",
-   "category": "professions",
-   "cluster": "D",
-   "cluster_name": "Professions",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #24",
-    "player-demand.md, Cluster 4"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 4,
-    "value": 5,
-    "verify": 5,
-    "longevity": 3,
-    "integration": 5
-   },
-   "freshness": "monthly with live prices",
-   "integrations": [
-    "/professions/",
-    "/prices/"
-   ],
-   "uvp": "Live cost of 1-300 for each profession, from the Profession Leveling tab",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 87.0,
-   "tier": "next-20",
-   "id": 18
+   "id": 41
   },
   {
    "slug": "wow-forever-hotfix-gold-impact",
@@ -809,130 +1729,7 @@
    "note": "Could be a recurring section inside the hotfixes article rather than weekly posts.",
    "score": 87.0,
    "tier": "next-20",
-   "id": 19
-  },
-  {
-   "slug": "best-solo-class-wow-forever",
-   "title": "Best Solo Class in WoW Forever",
-   "primary_query": "best solo class wow forever",
-   "secondary_queries": [
-    "best class for solo players wow forever",
-    "easiest class wow forever"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "solo and casual players",
-   "category": "tier-lists",
-   "cluster": "A",
-   "cluster_name": "Class rankings and tier lists",
-   "demand_level": "High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #6",
-    "Blizzard/EU forum thread titles listed in player-demand.md, Cluster 1"
-   ],
-   "scores": {
-    "demand": 5,
-    "serp": 4,
-    "value": 5,
-    "verify": 3,
-    "longevity": 3,
-    "integration": 5
-   },
-   "freshness": "quarterly",
-   "integrations": [
-    "/classes/",
-    "/farm-spots/",
-    "/farms/"
-   ],
-   "uvp": "Ties solo strength to real farm spots and gold an hour on the site",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 86.0,
-   "tier": "next-20",
-   "id": 20
-  },
-  {
-   "slug": "wow-forever-alchemy-guide",
-   "title": "WoW Forever Alchemy Gold Guide: Flasks and Transmutes",
-   "primary_query": "wow forever alchemy guide",
-   "secondary_queries": [
-    "wow forever flask recipe",
-    "wow forever alchemy profit"
-   ],
-   "intent": "informational",
-   "audience": "alchemists",
-   "category": "professions",
-   "cluster": "D",
-   "cluster_name": "Professions",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "player-demand.md, Cluster 4",
-    "player-demand.md, Cluster 5"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 4,
-    "value": 5,
-    "verify": 4,
-    "longevity": 3,
-    "integration": 5
-   },
-   "freshness": "monthly",
-   "integrations": [
-    "/crafting-profits/",
-    "/professions/",
-    "/prices/"
-   ],
-   "uvp": "Live flask margins after the December 11 recipe change",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 84.0,
-   "tier": "next-20",
-   "id": 21
-  },
-  {
-   "slug": "wow-forever-first-100-gold",
-   "title": "How to Make Your First 100 Gold in WoW Forever",
-   "primary_query": "first 100 gold wow forever",
-   "secondary_queries": [
-    "make gold early wow forever",
-    "gold for mount level 40"
-   ],
-   "intent": "informational",
-   "audience": "new players",
-   "category": "gold-making",
-   "cluster": "E",
-   "cluster_name": "Gold making and economy",
-   "demand_level": "High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #4",
-    "player-demand.md, Cluster 5"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 4,
-    "value": 5,
-    "verify": 4,
-    "longevity": 4,
-    "integration": 4
-   },
-   "freshness": "quarterly",
-   "integrations": [
-    "/farms/",
-    "/farm-spots/",
-    "/spending-guide/"
-   ],
-   "uvp": "Realistic plan for the level 40 mount using quests, gathering and selling",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 84.0,
-   "tier": "next-20",
-   "id": 22
+   "id": 42
   },
   {
    "slug": "wow-forever-budget-raiding",
@@ -970,88 +1767,7 @@
    "note": "Could be a section of the raid consumables article.",
    "score": 84.0,
    "tier": "next-20",
-   "id": 23
-  },
-  {
-   "slug": "best-professions-for-every-class-wow-forever",
-   "title": "Best Professions for Every Class in WoW Forever",
-   "primary_query": "best professions for every class wow forever",
-   "secondary_queries": [
-    "wow forever professions by class"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "all players",
-   "category": "professions",
-   "cluster": "D",
-   "cluster_name": "Professions",
-   "demand_level": "High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #3",
-    "player-demand.md, Cluster 4"
-   ],
-   "scores": {
-    "demand": 5,
-    "serp": 3,
-    "value": 5,
-    "verify": 4,
-    "longevity": 3,
-    "integration": 4
-   },
-   "freshness": "monthly",
-   "integrations": [
-    "/crafting-profits/",
-    "/professions/",
-    "/bis/"
-   ],
-   "uvp": "One table for all nine classes with reasons; hub for the class pages",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 83.0,
-   "tier": "next-20",
-   "id": 24
-  },
-  {
-   "slug": "wow-forever-epic-mount-gold-plan",
-   "title": "How to Get 1,000 Gold for Your Epic Mount in WoW Forever",
-   "primary_query": "epic mount gold wow forever",
-   "secondary_queries": [
-    "how to afford epic mount wow forever",
-    "1000 gold wow forever"
-   ],
-   "intent": "informational",
-   "audience": "fresh 60s",
-   "category": "gold-making",
-   "cluster": "E",
-   "cluster_name": "Gold making and economy",
-   "demand_level": "High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #4",
-    "competitors.md, content gap #8"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 4,
-    "value": 5,
-    "verify": 3,
-    "longevity": 4,
-    "integration": 5
-   },
-   "freshness": "monthly",
-   "integrations": [
-    "/farms/",
-    "/farm-spots/",
-    "/prices/"
-   ],
-   "uvp": "A week-by-week saving plan built on live farm values",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 83.0,
-   "tier": "next-20",
-   "id": 25
+   "id": 43
   },
   {
    "slug": "wow-forever-profession-cooldowns",
@@ -1092,7 +1808,7 @@
    "note": "",
    "score": 82.0,
    "tier": "next-20",
-   "id": 26
+   "id": 44
   },
   {
    "slug": "wow-forever-profession-changes",
@@ -1131,7 +1847,7 @@
    "note": "",
    "score": 82.0,
    "tier": "next-20",
-   "id": 27
+   "id": 45
   },
   {
    "slug": "wow-forever-flipping-guide",
@@ -1170,47 +1886,7 @@
    "note": "",
    "score": 81.0,
    "tier": "next-20",
-   "id": 28
-  },
-  {
-   "slug": "black-lotus-price-wow-forever",
-   "title": "Black Lotus in WoW Forever: Price, Spawns and Value",
-   "primary_query": "black lotus price wow forever",
-   "secondary_queries": [
-    "black lotus wow forever",
-    "black lotus farming"
-   ],
-   "intent": "informational",
-   "audience": "herbalists",
-   "category": "farming",
-   "cluster": "E",
-   "cluster_name": "Gold making and economy",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #13",
-    "player-demand.md, Cluster 5"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 4,
-    "value": 4,
-    "verify": 4,
-    "longevity": 3,
-    "integration": 5
-   },
-   "freshness": "monthly",
-   "integrations": [
-    "/prices/",
-    "/farm-spots/"
-   ],
-   "uvp": "Live price plus the Black Market vendor cap players don't expect",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 80.0,
-   "tier": "next-20",
-   "id": 29
+   "id": 46
   },
   {
    "slug": "wow-forever-economy-holds-gdkp-rules",
@@ -1247,82 +1923,7 @@
    "note": "",
    "score": 80.0,
    "tier": "next-20",
-   "id": 30
-  },
-  {
-   "slug": "quest-vs-dungeon-leveling-wow-forever",
-   "title": "Questing vs Dungeons for Leveling in WoW Forever",
-   "primary_query": "dungeon leveling wow forever",
-   "secondary_queries": [
-    "is dungeon leveling dead wow forever",
-    "dungeon xp wow forever"
-   ],
-   "intent": "informational",
-   "audience": "levelers",
-   "category": "leveling",
-   "cluster": "F",
-   "cluster_name": "Leveling and new players",
-   "demand_level": "High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #5",
-    "player-demand.md, Cluster 6"
-   ],
-   "scores": {
-    "demand": 5,
-    "serp": 4,
-    "value": 4,
-    "verify": 4,
-    "longevity": 3,
-    "integration": 2
-   },
-   "freshness": "after XP changes",
-   "integrations": [],
-   "uvp": "Timeline of every XP change with what it means; no invented XP-per-hour",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 79.0,
-   "tier": "next-50",
-   "id": 31
-  },
-  {
-   "slug": "wow-forever-hardcore-guide",
-   "title": "WoW Forever Hardcore Guide: Rules and Tips",
-   "primary_query": "wow forever hardcore",
-   "secondary_queries": [
-    "wow forever hardcore rules",
-    "self-found wow forever"
-   ],
-   "intent": "informational",
-   "audience": "Hardcore players",
-   "category": "beginner",
-   "cluster": "F",
-   "cluster_name": "Leveling and new players",
-   "demand_level": "Medium (rising)",
-   "demand_evidence": [
-    "player-demand.md, Cluster 13"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 4,
-    "value": 4,
-    "verify": 5,
-    "longevity": 4,
-    "integration": 2
-   },
-   "freshness": "January 2027, then after launch",
-   "integrations": [
-    "/classes/"
-   ],
-   "uvp": "Every Forever Hardcore rule in one place before February 4",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 79.0,
-   "tier": "next-50",
-   "id": 32
+   "id": 47
   },
   {
    "slug": "wow-forever-common-misconceptions",
@@ -1359,8 +1960,8 @@
    "roles": [],
    "note": "Overlaps vs-classic; keep as a short list linking to it.",
    "score": 78.0,
-   "tier": "next-50",
-   "id": 33
+   "tier": "next-20",
+   "id": 48
   },
   {
    "slug": "wow-forever-instance-cap",
@@ -1398,49 +1999,8 @@
    "roles": [],
    "note": "",
    "score": 78.0,
-   "tier": "next-50",
-   "id": 34
-  },
-  {
-   "slug": "merchants-favor-guide-wow-forever",
-   "title": "Merchant's Favor in WoW Forever: How to Earn It and What to Buy",
-   "primary_query": "merchants favor wow forever",
-   "secondary_queries": [
-    "waylaid crates wow forever",
-    "azeroth commerce authority",
-    "durotar supply and logistics"
-   ],
-   "intent": "informational",
-   "audience": "crafters",
-   "category": "professions",
-   "cluster": "D",
-   "cluster_name": "Professions",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #24",
-    "competitors.md, content gap #6"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 4,
-    "value": 5,
-    "verify": 3,
-    "longevity": 3,
-    "integration": 3
-   },
-   "freshness": "after recipe patches",
-   "integrations": [
-    "/professions/",
-    "/crafting-profits/"
-   ],
-   "uvp": "Cost to fill crates versus the value of what Favor buys, on live prices",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 77.0,
-   "tier": "next-50",
-   "id": 35
+   "tier": "next-20",
+   "id": 49
   },
   {
    "slug": "wow-forever-boe-worth-buying",
@@ -1478,8 +2038,8 @@
    "roles": [],
    "note": "",
    "score": 77.0,
-   "tier": "next-50",
-   "id": 36
+   "tier": "next-20",
+   "id": 50
   },
   {
    "slug": "wow-forever-raid-nerfs",
@@ -1517,8 +2077,8 @@
    "roles": [],
    "note": "Could live inside the hotfixes article.",
    "score": 77.0,
-   "tier": "next-50",
-   "id": 37
+   "tier": "next-20",
+   "id": 51
   },
   {
    "slug": "wow-forever-transmute-guide",
@@ -1557,8 +2117,87 @@
    "roles": [],
    "note": "Could merge into the cooldowns article.",
    "score": 76.0,
-   "tier": "next-50",
-   "id": 38
+   "tier": "next-20",
+   "id": 52
+  },
+  {
+   "slug": "best-gold-farms-30-minutes-wow-forever",
+   "title": "Best Gold Farms When You Only Have 30 Minutes",
+   "primary_query": "quick gold farm wow forever",
+   "secondary_queries": [
+    "short gold farm wow forever",
+    "gold with little time wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "time-poor players",
+   "category": "gold-making",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 5",
+    "No direct demand evidence found; inferred from cluster  E (needs validation)"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 5,
+    "value": 4,
+    "verify": 3,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/farm-spots/",
+    "/farms/"
+   ],
+   "uvp": "Filters farms by setup time and travel; uses Farm Spots",
+   "status": "idea",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 76.0,
+   "tier": "next-20",
+   "id": 53
+  },
+  {
+   "slug": "raw-gold-farms-no-ah-wow-forever",
+   "title": "Raw Gold Farms That Don't Need the Auction House",
+   "primary_query": "raw gold farm wow forever",
+   "secondary_queries": [
+    "vendor gold farm wow forever",
+    "gold without ah wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "Self-Found and casual farmers",
+   "category": "farming",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 5"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 5,
+    "value": 4,
+    "verify": 3,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/farm-spots/",
+    "/farms/"
+   ],
+   "uvp": "Vendor-only gold, useful for Hardcore Self-Found",
+   "status": "idea",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 76.0,
+   "tier": "next-20",
+   "id": 54
   },
   {
    "slug": "wow-forever-tailoring-guide",
@@ -1597,8 +2236,8 @@
    "roles": [],
    "note": "",
    "score": 75.0,
-   "tier": "next-50",
-   "id": 39
+   "tier": "next-20",
+   "id": 55
   },
   {
    "slug": "wow-forever-enchanting-guide",
@@ -1638,8 +2277,8 @@
    "roles": [],
    "note": "",
    "score": 75.0,
-   "tier": "next-50",
-   "id": 40
+   "tier": "next-20",
+   "id": 56
   },
   {
    "slug": "wow-forever-leatherworking-guide",
@@ -1678,46 +2317,8 @@
    "roles": [],
    "note": "",
    "score": 75.0,
-   "tier": "next-50",
-   "id": 41
-  },
-  {
-   "slug": "wow-forever-gold-making-mistakes",
-   "title": "Gold Making Mistakes in WoW Forever",
-   "primary_query": "wow forever gold mistakes",
-   "secondary_queries": [
-    "why am i broke wow forever"
-   ],
-   "intent": "informational",
-   "audience": "new players",
-   "category": "tips",
-   "cluster": "E",
-   "cluster_name": "Gold making and economy",
-   "demand_level": "Medium",
-   "demand_evidence": [
-    "player-demand.md, Cluster 5"
-   ],
-   "scores": {
-    "demand": 3,
-    "serp": 4,
-    "value": 4,
-    "verify": 4,
-    "longevity": 4,
-    "integration": 4
-   },
-   "freshness": "quarterly",
-   "integrations": [
-    "/prices/",
-    "/flips/"
-   ],
-   "uvp": "Corrects Classic carry-over advice",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 75.0,
-   "tier": "next-50",
-   "id": 42
+   "tier": "next-20",
+   "id": 57
   },
   {
    "slug": "best-professions-for-warrior-wow-forever",
@@ -1759,8 +2360,8 @@
    "roles": [],
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
-   "tier": "next-50",
-   "id": 43
+   "tier": "next-20",
+   "id": 58
   },
   {
    "slug": "best-professions-for-paladin-wow-forever",
@@ -1802,8 +2403,8 @@
    "roles": [],
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
-   "tier": "next-50",
-   "id": 44
+   "tier": "next-20",
+   "id": 59
   },
   {
    "slug": "best-professions-for-hunter-wow-forever",
@@ -1845,8 +2446,8 @@
    "roles": [],
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
-   "tier": "next-50",
-   "id": 45
+   "tier": "next-20",
+   "id": 60
   },
   {
    "slug": "best-professions-for-rogue-wow-forever",
@@ -1889,7 +2490,7 @@
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
    "tier": "next-50",
-   "id": 46
+   "id": 61
   },
   {
    "slug": "best-professions-for-priest-wow-forever",
@@ -1932,7 +2533,7 @@
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
    "tier": "next-50",
-   "id": 47
+   "id": 62
   },
   {
    "slug": "best-professions-for-shaman-wow-forever",
@@ -1975,7 +2576,7 @@
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
    "tier": "next-50",
-   "id": 48
+   "id": 63
   },
   {
    "slug": "best-professions-for-mage-wow-forever",
@@ -2018,7 +2619,7 @@
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
    "tier": "next-50",
-   "id": 49
+   "id": 64
   },
   {
    "slug": "best-professions-for-warlock-wow-forever",
@@ -2061,7 +2662,7 @@
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
    "tier": "next-50",
-   "id": 50
+   "id": 65
   },
   {
    "slug": "best-professions-for-druid-wow-forever",
@@ -2104,7 +2705,7 @@
    "note": "Write a single 'best professions for every class' hub first; split into class pages only where the advice really differs.",
    "score": 74.0,
    "tier": "next-50",
-   "id": 51
+   "id": 66
   },
   {
    "slug": "best-profession-combo-wow-forever",
@@ -2142,7 +2743,7 @@
    "note": "Consolidate into best-professions-for-gold-wow-forever (already has a pairs section) unless the query proves separate.",
    "score": 74.0,
    "tier": "next-50",
-   "id": 52
+   "id": 67
   },
   {
    "slug": "wow-forever-new-dungeons",
@@ -2182,45 +2783,7 @@
    "note": "",
    "score": 74.0,
    "tier": "next-50",
-   "id": 53
-  },
-  {
-   "slug": "wow-forever-rulesets-explained",
-   "title": "WoW Forever Rulesets Explained: Normal, PvP, RP and Hardcore",
-   "primary_query": "wow forever ruleset",
-   "secondary_queries": [
-    "which ruleset wow forever",
-    "wow forever realm choice"
-   ],
-   "intent": "informational",
-   "audience": "new players",
-   "category": "beginner",
-   "cluster": "F",
-   "cluster_name": "Leveling and new players",
-   "demand_level": "Medium",
-   "demand_evidence": [
-    "player-demand.md, Cluster 13"
-   ],
-   "scores": {
-    "demand": 3,
-    "serp": 4,
-    "value": 4,
-    "verify": 5,
-    "longevity": 4,
-    "integration": 2
-   },
-   "freshness": "when Hardcore launches",
-   "integrations": [
-    "/prices/"
-   ],
-   "uvp": "How rulesets split communities and auction houses",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 74.0,
-   "tier": "next-50",
-   "id": 54
+   "id": 68
   },
   {
    "slug": "prepare-for-next-patch-gold",
@@ -2257,7 +2820,7 @@
    "note": "",
    "score": 74.0,
    "tier": "next-50",
-   "id": 55
+   "id": 69
   },
   {
    "slug": "wow-forever-best-farming-spec",
@@ -2296,46 +2859,43 @@
    "note": "",
    "score": 74.0,
    "tier": "next-50",
-   "id": 56
+   "id": 70
   },
   {
-   "slug": "wow-forever-dungeon-gold-farming",
-   "title": "Dungeon Gold Farming in WoW Forever",
-   "primary_query": "wow forever dungeon farming",
+   "slug": "returning-player-guide-wow-forever",
+   "title": "Returning to WoW Forever: What Changed",
+   "primary_query": "returning player wow forever",
    "secondary_queries": [
-    "best dungeon to farm gold wow forever",
-    "zf gold farm"
+    "what changed wow forever"
    ],
    "intent": "informational",
-   "audience": "gold farmers",
-   "category": "farming",
-   "cluster": "E",
-   "cluster_name": "Gold making and economy",
+   "audience": "returning players",
+   "category": "beginner",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
    "demand_level": "Medium",
    "demand_evidence": [
-    "player-demand.md, Cluster 5"
+    "player-demand.md, Cluster 12",
+    "player-demand.md, Cluster 13"
    ],
    "scores": {
     "demand": 3,
     "serp": 4,
     "value": 4,
-    "verify": 3,
-    "longevity": 3,
-    "integration": 5
+    "verify": 5,
+    "longevity": 2,
+    "integration": 3
    },
    "freshness": "monthly",
-   "integrations": [
-    "/farms/",
-    "/farm-spots/"
-   ],
-   "uvp": "Uses the instance cap and realistic gold an hour",
+   "integrations": [],
+   "uvp": "Every big change since launch in one read",
    "status": "idea",
    "classes": [],
    "roles": [],
    "note": "",
    "score": 72.0,
    "tier": "next-50",
-   "id": 57
+   "id": 71
   },
   {
    "slug": "best-leveling-class-wow-forever",
@@ -2375,7 +2935,7 @@
    "note": "",
    "score": 71.0,
    "tier": "next-50",
-   "id": 58
+   "id": 72
   },
   {
    "slug": "wow-forever-leveling-guide",
@@ -2415,173 +2975,7 @@
    "note": "",
    "score": 71.0,
    "tier": "next-50",
-   "id": 59
-  },
-  {
-   "slug": "onyxia-attunement-wow-forever",
-   "title": "Onyxia Attunement in WoW Forever",
-   "primary_query": "onyxia attunement wow forever",
-   "secondary_queries": [
-    "drakefire amulet wow forever",
-    "onyxia key quest"
-   ],
-   "intent": "informational",
-   "audience": "fresh 60s",
-   "category": "dungeons-raids",
-   "cluster": "H",
-   "cluster_name": "Dungeons and raids",
-   "demand_level": "Medium",
-   "demand_evidence": [
-    "player-demand.md, Cluster 8"
-   ],
-   "scores": {
-    "demand": 3,
-    "serp": 3,
-    "value": 4,
-    "verify": 4,
-    "longevity": 5,
-    "integration": 3
-   },
-   "freshness": "rarely",
-   "integrations": [
-    "/raids/"
-   ],
-   "uvp": "Both faction chains with the Horde start-quest conflict resolved",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 71.0,
-   "tier": "next-50",
-   "id": 60
-  },
-  {
-   "slug": "wow-forever-tank-tier-list",
-   "title": "Best Tank in WoW Forever",
-   "primary_query": "wow forever best tank",
-   "secondary_queries": [
-    "wow forever tank tier list",
-    "can shaman tank wow forever"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "tanks",
-   "category": "tanking",
-   "cluster": "A",
-   "cluster_name": "Class rankings and tier lists",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #21",
-    "player-demand.md, Cluster 1"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 3,
-    "value": 4,
-    "verify": 4,
-    "longevity": 2,
-    "integration": 3
-   },
-   "freshness": "review after tank tuning",
-   "integrations": [
-    "/bis/",
-    "/consumables/"
-   ],
-   "uvp": "Covers the Forever-only Enhancement Shaman tank alongside the classic three",
-   "status": "idea",
-   "classes": [],
-   "roles": [
-    "tank"
-   ],
-   "note": "",
-   "score": 70.0,
-   "tier": "next-50",
-   "id": 61
-  },
-  {
-   "slug": "hunter-vs-mage-wow-forever",
-   "title": "Hunter vs Mage in WoW Forever",
-   "primary_query": "hunter vs mage wow forever",
-   "secondary_queries": [
-    "hunter or mage wow forever",
-    "should i play hunter or mage"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "players choosing between hunter and mage",
-   "category": "class-comparisons",
-   "cluster": "C",
-   "cluster_name": "Class and role comparisons",
-   "demand_level": "Medium",
-   "demand_evidence": [
-    "player-demand.md, Cluster 1",
-    "Blizzard/EU forum thread titles listed in player-demand.md, Cluster 1"
-   ],
-   "scores": {
-    "demand": 3,
-    "serp": 5,
-    "value": 4,
-    "verify": 3,
-    "longevity": 2,
-    "integration": 3
-   },
-   "freshness": "review after tuning",
-   "integrations": [
-    "/classes/",
-    "/bis/"
-   ],
-   "uvp": "Forever-specific head-to-head on farming, leveling and raiding; search results today return old Classic threads",
-   "status": "idea",
-   "classes": [
-    "hunter",
-    "mage"
-   ],
-   "roles": [],
-   "note": "",
-   "score": 70.0,
-   "tier": "next-50",
-   "id": 62
-  },
-  {
-   "slug": "mage-vs-warlock-wow-forever",
-   "title": "Mage vs Warlock in WoW Forever",
-   "primary_query": "mage vs warlock wow forever",
-   "secondary_queries": [
-    "mage or warlock wow forever",
-    "should i play mage or warlock"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "players choosing between mage and warlock",
-   "category": "class-comparisons",
-   "cluster": "C",
-   "cluster_name": "Class and role comparisons",
-   "demand_level": "Medium",
-   "demand_evidence": [
-    "player-demand.md, Cluster 1",
-    "player-demand.md, Cluster 3"
-   ],
-   "scores": {
-    "demand": 3,
-    "serp": 5,
-    "value": 4,
-    "verify": 3,
-    "longevity": 2,
-    "integration": 3
-   },
-   "freshness": "review after tuning",
-   "integrations": [
-    "/classes/",
-    "/bis/"
-   ],
-   "uvp": "Forever-specific head-to-head on raid casters; search results today return old Classic threads",
-   "status": "idea",
-   "classes": [
-    "mage",
-    "warlock"
-   ],
-   "roles": [],
-   "note": "",
-   "score": 70.0,
-   "tier": "next-50",
-   "id": 63
+   "id": 73
   },
   {
    "slug": "warrior-vs-paladin-wow-forever",
@@ -2624,7 +3018,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 64
+   "id": 74
   },
   {
    "slug": "druid-vs-paladin-wow-forever",
@@ -2666,49 +3060,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 65
-  },
-  {
-   "slug": "rogue-vs-warrior-wow-forever",
-   "title": "Rogue vs Warrior DPS in WoW Forever",
-   "primary_query": "rogue vs warrior wow forever",
-   "secondary_queries": [
-    "rogue or warrior wow forever",
-    "should i play rogue or warrior"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "players choosing between rogue and warrior",
-   "category": "class-comparisons",
-   "cluster": "C",
-   "cluster_name": "Class and role comparisons",
-   "demand_level": "Medium",
-   "demand_evidence": [
-    "player-demand.md, Cluster 3"
-   ],
-   "scores": {
-    "demand": 3,
-    "serp": 5,
-    "value": 4,
-    "verify": 3,
-    "longevity": 2,
-    "integration": 3
-   },
-   "freshness": "review after tuning",
-   "integrations": [
-    "/classes/",
-    "/bis/"
-   ],
-   "uvp": "Forever-specific head-to-head on melee damage; search results today return old Classic threads",
-   "status": "idea",
-   "classes": [
-    "rogue",
-    "warrior"
-   ],
-   "roles": [],
-   "note": "",
-   "score": 70.0,
-   "tier": "next-50",
-   "id": 66
+   "id": 75
   },
   {
    "slug": "priest-vs-warlock-wow-forever",
@@ -2750,7 +3102,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 67
+   "id": 76
   },
   {
    "slug": "paladin-vs-shaman-wow-forever",
@@ -2792,7 +3144,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 68
+   "id": 77
   },
   {
    "slug": "shaman-vs-warrior-wow-forever",
@@ -2835,7 +3187,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 69
+   "id": 78
   },
   {
    "slug": "hunter-vs-warlock-wow-forever",
@@ -2878,7 +3230,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 70
+   "id": 79
   },
   {
    "slug": "druid-vs-shaman-wow-forever",
@@ -2921,7 +3273,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 71
+   "id": 80
   },
   {
    "slug": "priest-vs-druid-wow-forever",
@@ -2963,7 +3315,7 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 72
+   "id": 81
   },
   {
    "slug": "mage-vs-priest-wow-forever",
@@ -3005,7 +3357,82 @@
    "note": "",
    "score": 70.0,
    "tier": "next-50",
-   "id": 73
+   "id": 82
+  },
+  {
+   "slug": "professions-across-alts-wow-forever",
+   "title": "Professions Across Several Characters",
+   "primary_query": "professions for alts wow forever",
+   "secondary_queries": [
+    "alt professions wow forever"
+   ],
+   "intent": "informational",
+   "audience": "alt players",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "Low-Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 4"
+   ],
+   "scores": {
+    "demand": 2,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 4,
+    "integration": 4
+   },
+   "freshness": "quarterly",
+   "integrations": [
+    "/professions/",
+    "/crafting-profits/"
+   ],
+   "uvp": "Which profession pairs to spread across alts",
+   "status": "idea",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 70.0,
+   "tier": "next-50",
+   "id": 83
+  },
+  {
+   "slug": "gear-without-raiding-wow-forever",
+   "title": "How to Gear Without Raiding in WoW Forever",
+   "primary_query": "gear without raiding wow forever",
+   "secondary_queries": [
+    "non raid gear wow forever"
+   ],
+   "intent": "informational",
+   "audience": "casual players",
+   "category": "gear",
+   "cluster": "G",
+   "cluster_name": "Gear and builds",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 8"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 3,
+    "longevity": 3,
+    "integration": 4
+   },
+   "freshness": "after loot changes",
+   "integrations": [
+    "/bis/"
+   ],
+   "uvp": "Dungeon, crafted, PvP and BoE paths",
+   "status": "idea",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 70.0,
+   "tier": "next-50",
+   "id": 84
   },
   {
    "slug": "wow-forever-class-play-styles",
@@ -3045,7 +3472,7 @@
    "note": "",
    "score": 69.0,
    "tier": "next-50",
-   "id": 74
+   "id": 85
   },
   {
    "slug": "wow-forever-new-abilities",
@@ -3084,7 +3511,7 @@
    "note": "",
    "score": 69.0,
    "tier": "next-50",
-   "id": 75
+   "id": 86
   },
   {
    "slug": "wow-forever-tank-comparison",
@@ -3126,7 +3553,7 @@
    "note": "Consolidate with wow-forever-tank-tier-list if both target the same query.",
    "score": 69.0,
    "tier": "next-50",
-   "id": 76
+   "id": 87
   },
   {
    "slug": "wow-forever-healer-comparison",
@@ -3167,7 +3594,7 @@
    "note": "Consolidate with wow-forever-healer-tier-list (same intent).",
    "score": 69.0,
    "tier": "next-50",
-   "id": 77
+   "id": 88
   },
   {
    "slug": "wow-forever-self-found-guide",
@@ -3204,7 +3631,7 @@
    "note": "",
    "score": 69.0,
    "tier": "next-50",
-   "id": 78
+   "id": 89
   },
   {
    "slug": "barrow-deeps-guide-wow-forever",
@@ -3244,7 +3671,7 @@
    "note": "Avoid duplicating the Raids tab; focus on changes and costs.",
    "score": 69.0,
    "tier": "next-50",
-   "id": 79
+   "id": 90
   },
   {
    "slug": "hyjal-summit-guide-wow-forever",
@@ -3283,58 +3710,18 @@
    "note": "",
    "score": 69.0,
    "tier": "next-50",
-   "id": 80
+   "id": 91
   },
   {
-   "slug": "which-faction-wow-forever",
-   "title": "Alliance or Horde in WoW Forever?",
-   "primary_query": "which faction wow forever",
+   "slug": "leveling-mistakes-wow-forever",
+   "title": "Leveling Mistakes in WoW Forever",
+   "primary_query": "leveling mistakes wow forever",
    "secondary_queries": [
-    "horde or alliance wow forever",
-    "horde queue times wow forever"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "new players",
-   "category": "pvp",
-   "cluster": "J",
-   "cluster_name": "PvP",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #20",
-    "player-demand.md, Cluster 10"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 3,
-    "value": 4,
-    "verify": 3,
-    "longevity": 3,
-    "integration": 3
-   },
-   "freshness": "quarterly",
-   "integrations": [
-    "/prices/"
-   ],
-   "uvp": "Faction choice including PvP queues and auction house differences",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 69.0,
-   "tier": "long-term",
-   "id": 81
-  },
-  {
-   "slug": "wow-forever-dual-spec",
-   "title": "Dual Spec in WoW Forever: Cost and How to Use It",
-   "primary_query": "wow forever dual spec",
-   "secondary_queries": [
-    "dual spec cost wow forever",
-    "respec cost wow forever"
+    "leveling tips wow forever"
    ],
    "intent": "informational",
-   "audience": "level 40+ players",
-   "category": "mechanics",
+   "audience": "new players",
+   "category": "leveling",
    "cluster": "F",
    "cluster_name": "Leveling and new players",
    "demand_level": "Medium",
@@ -3343,104 +3730,62 @@
    ],
    "scores": {
     "demand": 3,
-    "serp": 4,
+    "serp": 3,
     "value": 4,
-    "verify": 3,
+    "verify": 4,
     "longevity": 4,
-    "integration": 2
+    "integration": 3
    },
-   "freshness": "after changes",
+   "freshness": "quarterly",
    "integrations": [
-    "/classes/"
+    "/spending-guide/"
    ],
-   "uvp": "Cost (wiki-reported) and the best farming plus group spec pairs",
+   "uvp": "Forever-specific mistakes (XP rules, quest gold)",
    "status": "idea",
    "classes": [],
    "roles": [],
    "note": "",
-   "score": 68.0,
-   "tier": "long-term",
-   "id": 82
+   "score": 69.0,
+   "tier": "next-50",
+   "id": 92
   },
   {
-   "slug": "wow-forever-world-buffs",
-   "title": "World Buffs in WoW Forever",
-   "primary_query": "wow forever world buffs",
+   "slug": "things-to-do-at-60-wow-forever",
+   "title": "Things to Do When You're Bored in WoW Forever",
+   "primary_query": "bored in wow forever",
    "secondary_queries": [
-    "dragonslayer buff wow forever",
-    "world buffs all cities"
+    "things to do wow forever"
    ],
    "intent": "informational",
-   "audience": "raiders",
-   "category": "dungeons-raids",
-   "cluster": "H",
-   "cluster_name": "Dungeons and raids",
+   "audience": "level 60 players",
+   "category": "tips",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
    "demand_level": "Medium",
    "demand_evidence": [
-    "player-demand.md, Cluster 8"
+    "player-demand.md, Cluster 13"
    ],
    "scores": {
     "demand": 3,
     "serp": 4,
     "value": 3,
-    "verify": 5,
-    "longevity": 3,
-    "integration": 2
+    "verify": 4,
+    "longevity": 4,
+    "integration": 3
    },
-   "freshness": "after changes",
+   "freshness": "quarterly",
    "integrations": [
-    "/raids/"
+    "/raids/",
+    "/farm-spots/"
    ],
-   "uvp": "How world buffs work on Forever after the December 9 change",
+   "uvp": "Forever-only activities: Legacy, Favor, fishing, Hardcore",
    "status": "idea",
    "classes": [],
    "roles": [],
    "note": "",
-   "score": 68.0,
-   "tier": "long-term",
-   "id": 83
-  },
-  {
-   "slug": "wow-forever-healer-tier-list",
-   "title": "Best Healer in WoW Forever",
-   "primary_query": "wow forever best healer",
-   "secondary_queries": [
-    "wow forever healer tier list",
-    "best healing class wow forever"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "healers",
-   "category": "healing",
-   "cluster": "A",
-   "cluster_name": "Class rankings and tier lists",
-   "demand_level": "Medium-High",
-   "demand_evidence": [
-    "player-demand.md, Top 25 question #21",
-    "player-demand.md, Cluster 1"
-   ],
-   "scores": {
-    "demand": 4,
-    "serp": 3,
-    "value": 4,
-    "verify": 3,
-    "longevity": 2,
-    "integration": 3
-   },
-   "freshness": "review after healer tuning",
-   "integrations": [
-    "/bis/",
-    "/consumables/"
-   ],
-   "uvp": "Explains the December 15 healer buffs in plain language and picks by play style",
-   "status": "idea",
-   "classes": [],
-   "roles": [
-    "healer"
-   ],
-   "note": "",
-   "score": 67.0,
-   "tier": "long-term",
-   "id": 84
+   "score": 69.0,
+   "tier": "next-50",
+   "id": 93
   },
   {
    "slug": "is-warrior-good-wow-forever",
@@ -3482,8 +3827,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 85
+   "tier": "next-50",
+   "id": 94
   },
   {
    "slug": "is-paladin-good-wow-forever",
@@ -3525,8 +3870,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 86
+   "tier": "next-50",
+   "id": 95
   },
   {
    "slug": "is-hunter-good-wow-forever",
@@ -3568,8 +3913,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 87
+   "tier": "next-50",
+   "id": 96
   },
   {
    "slug": "is-rogue-good-wow-forever",
@@ -3611,8 +3956,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 88
+   "tier": "next-50",
+   "id": 97
   },
   {
    "slug": "is-priest-good-wow-forever",
@@ -3654,8 +3999,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 89
+   "tier": "next-50",
+   "id": 98
   },
   {
    "slug": "is-shaman-good-wow-forever",
@@ -3697,8 +4042,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 90
+   "tier": "next-50",
+   "id": 99
   },
   {
    "slug": "is-mage-good-wow-forever",
@@ -3740,8 +4085,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 91
+   "tier": "next-50",
+   "id": 100
   },
   {
    "slug": "is-warlock-good-wow-forever",
@@ -3783,8 +4128,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 92
+   "tier": "next-50",
+   "id": 101
   },
   {
    "slug": "is-druid-good-wow-forever",
@@ -3826,8 +4171,8 @@
    "roles": [],
    "note": "Consider one 'state of every class' page updated weekly instead of nine pages; split only when a class gets sustained search demand.",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 93
+   "tier": "next-50",
+   "id": 102
   },
   {
    "slug": "is-wow-forever-worth-it",
@@ -3864,8 +4209,8 @@
    "roles": [],
    "note": "",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 94
+   "tier": "next-50",
+   "id": 103
   },
   {
    "slug": "wow-forever-pvp-ranks-guide",
@@ -3902,8 +4247,8 @@
    "roles": [],
    "note": "",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 95
+   "tier": "next-50",
+   "id": 104
   },
   {
    "slug": "wow-forever-tips-tricks",
@@ -3939,8 +4284,8 @@
    "roles": [],
    "note": "",
    "score": 67.0,
-   "tier": "long-term",
-   "id": 96
+   "tier": "next-50",
+   "id": 105
   },
   {
    "slug": "most-unique-class-combos-wow-forever",
@@ -3977,8 +4322,8 @@
    "roles": [],
    "note": "",
    "score": 66.0,
-   "tier": "long-term",
-   "id": 97
+   "tier": "next-50",
+   "id": 106
   },
   {
    "slug": "wow-forever-hybrid-classes-dual-spec",
@@ -4017,8 +4362,8 @@
    "roles": [],
    "note": "",
    "score": 66.0,
-   "tier": "long-term",
-   "id": 98
+   "tier": "next-50",
+   "id": 107
   },
   {
    "slug": "black-market-auction-house-wow-forever",
@@ -4054,8 +4399,8 @@
    "roles": [],
    "note": "",
    "score": 66.0,
-   "tier": "long-term",
-   "id": 99
+   "tier": "next-50",
+   "id": 108
   },
   {
    "slug": "wow-forever-healer-leveling",
@@ -4094,8 +4439,45 @@
    ],
    "note": "",
    "score": 66.0,
-   "tier": "long-term",
-   "id": 100
+   "tier": "next-50",
+   "id": 109
+  },
+  {
+   "slug": "mana-downtime-wow-forever",
+   "title": "How to Cut Mana Downtime in WoW Forever",
+   "primary_query": "mana regen wow forever",
+   "secondary_queries": [
+    "drink less wow forever"
+   ],
+   "intent": "informational",
+   "audience": "casters and healers",
+   "category": "mechanics",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 6"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 3,
+    "longevity": 4,
+    "integration": 3
+   },
+   "freshness": "after changes",
+   "integrations": [
+    "/consumables/"
+   ],
+   "uvp": "Uses the Dec 1 and Dec 17 drink and mana potion changes",
+   "status": "idea",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 66.0,
+   "tier": "next-50",
+   "id": 110
   },
   {
    "slug": "most-fun-class-wow-forever",
@@ -4133,45 +4515,7 @@
    "note": "",
    "score": 65.0,
    "tier": "long-term",
-   "id": 101
-  },
-  {
-   "slug": "wow-forever-best-class-for-casual-players",
-   "title": "Best Class for Casual Players in WoW Forever",
-   "primary_query": "best class for casual players wow forever",
-   "secondary_queries": [
-    "best class with little time wow forever"
-   ],
-   "intent": "commercial-investigation",
-   "audience": "time-poor players",
-   "category": "beginner",
-   "cluster": "B",
-   "cluster_name": "Fun and play style",
-   "demand_level": "Medium",
-   "demand_evidence": [
-    "No direct demand evidence found; inferred from cluster  B (needs validation)"
-   ],
-   "scores": {
-    "demand": 2,
-    "serp": 4,
-    "value": 4,
-    "verify": 3,
-    "longevity": 4,
-    "integration": 3
-   },
-   "freshness": "twice a year",
-   "integrations": [
-    "/classes/",
-    "/spending-guide/"
-   ],
-   "uvp": "Picks by time per week, not by raid performance",
-   "status": "idea",
-   "classes": [],
-   "roles": [],
-   "note": "",
-   "score": 65.0,
-   "tier": "long-term",
-   "id": 102
+   "id": 111
   },
   {
    "slug": "wow-forever-vs-retail",
@@ -4207,7 +4551,44 @@
    "note": "",
    "score": 65.0,
    "tier": "long-term",
-   "id": 103
+   "id": 112
+  },
+  {
+   "slug": "best-duo-leveling-wow-forever",
+   "title": "Best Duo Leveling Combos in WoW Forever",
+   "primary_query": "duo leveling wow forever",
+   "secondary_queries": [
+    "best leveling duo wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "friends",
+   "category": "leveling",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 6"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 2,
+    "longevity": 4,
+    "integration": 2
+   },
+   "freshness": "twice a year",
+   "integrations": [
+    "/classes/"
+   ],
+   "uvp": "Pairs by role and toolkit",
+   "status": "idea",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 65.0,
+   "tier": "long-term",
+   "id": 113
   },
   {
    "slug": "wow-forever-mounts-list",
@@ -4245,7 +4626,7 @@
    "note": "",
    "score": 64.0,
    "tier": "long-term",
-   "id": 104
+   "id": 114
   },
   {
    "slug": "how-long-to-level-wow-forever",
@@ -4281,49 +4662,45 @@
    "note": "",
    "score": 63.0,
    "tier": "long-term",
-   "id": 105
+   "id": 115
   },
   {
-   "slug": "best-melee-dps-wow-forever",
-   "title": "Best Melee DPS in WoW Forever",
-   "primary_query": "best melee dps wow forever",
+   "slug": "best-alt-wow-forever",
+   "title": "Best Alt to Complement Your Main",
+   "primary_query": "best alt wow forever",
    "secondary_queries": [
-    "rogue vs warrior wow forever",
-    "best melee class wow forever"
+    "second character wow forever"
    ],
    "intent": "commercial-investigation",
-   "audience": "raiders",
-   "category": "dps",
-   "cluster": "A",
-   "cluster_name": "Class rankings and tier lists",
-   "demand_level": "Medium",
+   "audience": "returning players",
+   "category": "beginner",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "Low-Medium",
    "demand_evidence": [
-    "player-demand.md, Cluster 1",
-    "player-demand.md, Cluster 3"
+    "player-demand.md, Cluster 6"
    ],
    "scores": {
-    "demand": 3,
-    "serp": 3,
-    "value": 4,
+    "demand": 2,
+    "serp": 4,
+    "value": 3,
     "verify": 3,
-    "longevity": 2,
-    "integration": 2
+    "longevity": 4,
+    "integration": 3
    },
-   "freshness": "review after tuning",
+   "freshness": "twice a year",
    "integrations": [
-    "/bis/",
-    "/consumables/"
+    "/classes/",
+    "/professions/"
    ],
-   "uvp": "Sister piece to the ranged comparison, covering Rogue buffs and the Arms rework",
+   "uvp": "Pick an alt by gold and profession fit",
    "status": "idea",
    "classes": [],
-   "roles": [
-    "melee"
-   ],
+   "roles": [],
    "note": "",
-   "score": 60.0,
+   "score": 61.0,
    "tier": "long-term",
-   "id": 106
+   "id": 116
   },
   {
    "slug": "wow-forever-first-aid-cooking-fishing",
@@ -4361,7 +4738,7 @@
    "note": "",
    "score": 60.0,
    "tier": "long-term",
-   "id": 107
+   "id": 117
   },
   {
    "slug": "how-to-get-to-riverglades",
@@ -4399,7 +4776,7 @@
    "note": "",
    "score": 60.0,
    "tier": "long-term",
-   "id": 108
+   "id": 118
   },
   {
    "slug": "how-to-get-to-mount-hyjal-wow-forever",
@@ -4437,7 +4814,7 @@
    "note": "",
    "score": 60.0,
    "tier": "long-term",
-   "id": 109
+   "id": 119
   },
   {
    "slug": "wow-forever-legacy-system",
@@ -4474,7 +4851,7 @@
    "note": "",
    "score": 60.0,
    "tier": "long-term",
-   "id": 110
+   "id": 120
   },
   {
    "slug": "skyborne-best-class-wow-forever",
@@ -4511,7 +4888,7 @@
    "note": "",
    "score": 58.0,
    "tier": "long-term",
-   "id": 111
+   "id": 121
   },
   {
    "slug": "wow-forever-fishing-extravaganza",
@@ -4547,7 +4924,7 @@
    "note": "",
    "score": 58.0,
    "tier": "long-term",
-   "id": 112
+   "id": 122
   },
   {
    "slug": "wow-forever-camping-guide",
@@ -4583,7 +4960,7 @@
    "note": "",
    "score": 57.0,
    "tier": "long-term",
-   "id": 113
+   "id": 123
   },
   {
    "slug": "wow-forever-pvp-season-guide",
@@ -4618,7 +4995,7 @@
    "note": "",
    "score": 57.0,
    "tier": "long-term",
-   "id": 114
+   "id": 124
   },
   {
    "slug": "most-fun-class-to-level-wow-forever",
@@ -4655,7 +5032,7 @@
    "note": "",
    "score": 56.0,
    "tier": "long-term",
-   "id": 115
+   "id": 125
   },
   {
    "slug": "wow-forever-honor-farming",
@@ -4690,7 +5067,7 @@
    "note": "",
    "score": 54.0,
    "tier": "long-term",
-   "id": 116
+   "id": 126
   },
   {
    "slug": "wow-forever-vs-season-of-discovery",
@@ -4725,7 +5102,7 @@
    "note": "",
    "score": 51.0,
    "tier": "long-term",
-   "id": 117
+   "id": 127
   },
   {
    "slug": "wow-forever-roadmap-2027",
@@ -4761,7 +5138,7 @@
    "note": "",
    "score": 51.0,
    "tier": "long-term",
-   "id": 118
+   "id": 128
   },
   {
    "slug": "krol-dok-stronghold-guide",
@@ -4798,7 +5175,7 @@
    "note": "",
    "score": 70.0,
    "tier": "needs-data",
-   "id": 119
+   "id": 129
   },
   {
    "slug": "best-hardcore-class-wow-forever",
@@ -4835,7 +5212,7 @@
    "note": "Publish in January 2027; no Forever Hardcore data before February 4.",
    "score": 68.0,
    "tier": "needs-data",
-   "id": 120
+   "id": 130
   },
   {
    "slug": "best-race-for-each-class-wow-forever",
@@ -4872,7 +5249,7 @@
    "note": "Racial details are wiki-only; need a verified list of Forever racials first.",
    "score": 68.0,
    "tier": "needs-data",
-   "id": 121
+   "id": 131
   },
   {
    "slug": "blackmaw-hold-guide",
@@ -4911,7 +5288,7 @@
    "note": "",
    "score": 66.0,
    "tier": "needs-data",
-   "id": 122
+   "id": 132
   },
   {
    "slug": "shapers-terrace-guide",
@@ -4948,7 +5325,7 @@
    "note": "",
    "score": 66.0,
    "tier": "needs-data",
-   "id": 123
+   "id": 133
   },
   {
    "slug": "wow-forever-blacksmithing-guide",
@@ -4986,7 +5363,7 @@
    "note": "",
    "score": 64.0,
    "tier": "needs-data",
-   "id": 124
+   "id": 134
   },
   {
    "slug": "wow-forever-engineering-guide",
@@ -5024,7 +5401,7 @@
    "note": "",
    "score": 64.0,
    "tier": "needs-data",
-   "id": 125
+   "id": 135
   },
   {
    "slug": "wow-forever-tier-0-guide",
@@ -5062,7 +5439,7 @@
    "note": "",
    "score": 64.0,
    "tier": "needs-data",
-   "id": 126
+   "id": 136
   },
   {
    "slug": "wow-forever-undermine-satchel",
@@ -5098,7 +5475,7 @@
    "note": "Contents only documented on the wiki; verify in game data first.",
    "score": 63.0,
    "tier": "needs-data",
-   "id": 127
+   "id": 137
   },
   {
    "slug": "wow-forever-auction-house-addons",
@@ -5137,7 +5514,81 @@
    "note": "",
    "score": 63.0,
    "tier": "needs-data",
-   "id": 128
+   "id": 138
+  },
+  {
+   "slug": "undermine-supply-crate-wow-forever",
+   "title": "Damaged Undermine Supply Crate in WoW Forever",
+   "primary_query": "undermine supply crate",
+   "secondary_queries": [
+    "undermine crate contents"
+   ],
+   "intent": "informational",
+   "audience": "level 60 players",
+   "category": "gold-making",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "Low-Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 5"
+   ],
+   "scores": {
+    "demand": 2,
+    "serp": 5,
+    "value": 3,
+    "verify": 3,
+    "longevity": 2,
+    "integration": 3
+   },
+   "freshness": "after changes",
+   "integrations": [
+    "/prices/"
+   ],
+   "uvp": "Dec 11 contents change with live values",
+   "status": "needs-data",
+   "classes": [],
+   "roles": [],
+   "note": "Drop rates and sources unverified.",
+   "score": 61.0,
+   "tier": "needs-data",
+   "id": 139
+  },
+  {
+   "slug": "item-upgrade-check-wow-forever",
+   "title": "How to Tell if an Item Is an Upgrade",
+   "primary_query": "is it an upgrade wow forever",
+   "secondary_queries": [
+    "stat weights wow forever"
+   ],
+   "intent": "informational",
+   "audience": "all players",
+   "category": "gear",
+   "cluster": "G",
+   "cluster_name": "Gear and builds",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 8"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 1,
+    "longevity": 4,
+    "integration": 2
+   },
+   "freshness": "rarely",
+   "integrations": [
+    "/bis/"
+   ],
+   "uvp": "Needs Forever stat formulas",
+   "status": "needs-data",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 58.0,
+   "tier": "needs-data",
+   "id": 140
   },
   {
    "slug": "best-addons-wow-forever",
@@ -5174,7 +5625,7 @@
    "note": "We can't verify addon compatibility ourselves; publish only with checked sources and dates.",
    "score": 57.0,
    "tier": "needs-data",
-   "id": 129
+   "id": 141
   },
   {
    "slug": "wow-forever-dps-tier-list",
@@ -5213,7 +5664,7 @@
    "note": "Blocked: no trustworthy public Forever raid logs. Do not publish a lettered list without them.",
    "score": 56.0,
    "tier": "needs-data",
-   "id": 130
+   "id": 142
   },
   {
    "slug": "darkspear-islands-battleground",
@@ -5248,7 +5699,45 @@
    "note": "",
    "score": 56.0,
    "tier": "needs-data",
-   "id": 131
+   "id": 143
+  },
+  {
+   "slug": "why-is-my-dps-low-wow-forever",
+   "title": "Why Is My DPS Low in WoW Forever?",
+   "primary_query": "low dps wow forever",
+   "secondary_queries": [
+    "improve dps wow forever"
+   ],
+   "intent": "informational",
+   "audience": "raiders",
+   "category": "dps",
+   "cluster": "G",
+   "cluster_name": "Gear and builds",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 1"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 1,
+    "longevity": 3,
+    "integration": 2
+   },
+   "freshness": "after tuning",
+   "integrations": [
+    "/consumables/",
+    "/bis/"
+   ],
+   "uvp": "Needs verified rotations and logs",
+   "status": "needs-data",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 56.0,
+   "tier": "needs-data",
+   "id": 144
   },
   {
    "slug": "skyborne-race-guide",
@@ -5285,7 +5774,7 @@
    "note": "",
    "score": 54.0,
    "tier": "needs-data",
-   "id": 132
+   "id": 145
   },
   {
    "slug": "wow-forever-1-60-2-ptr",
@@ -5320,7 +5809,45 @@
    "note": "",
    "score": 51.0,
    "tier": "needs-data",
-   "id": 133
+   "id": 146
+  },
+  {
+   "slug": "best-professions-for-pvp-wow-forever",
+   "title": "Best Professions for PvP in WoW Forever",
+   "primary_query": "best professions for pvp wow forever",
+   "secondary_queries": [
+    "engineering pvp wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "PvP players",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "Low-Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 4",
+    "player-demand.md, Cluster 10"
+   ],
+   "scores": {
+    "demand": 2,
+    "serp": 3,
+    "value": 3,
+    "verify": 2,
+    "longevity": 3,
+    "integration": 2
+   },
+   "freshness": "after changes",
+   "integrations": [
+    "/professions/"
+   ],
+   "uvp": "Needs Forever PvP item data",
+   "status": "needs-data",
+   "classes": [],
+   "roles": [],
+   "note": "",
+   "score": 50.0,
+   "tier": "needs-data",
+   "id": 147
   },
   {
    "slug": "warrior-talent-builds-wow-forever",
@@ -5362,7 +5889,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 134
+   "id": 148
   },
   {
    "slug": "paladin-talent-builds-wow-forever",
@@ -5404,7 +5931,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 135
+   "id": 149
   },
   {
    "slug": "hunter-talent-builds-wow-forever",
@@ -5446,7 +5973,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 136
+   "id": 150
   },
   {
    "slug": "rogue-talent-builds-wow-forever",
@@ -5488,7 +6015,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 137
+   "id": 151
   },
   {
    "slug": "priest-talent-builds-wow-forever",
@@ -5530,7 +6057,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 138
+   "id": 152
   },
   {
    "slug": "shaman-talent-builds-wow-forever",
@@ -5572,7 +6099,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 139
+   "id": 153
   },
   {
    "slug": "mage-talent-builds-wow-forever",
@@ -5614,7 +6141,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 140
+   "id": 154
   },
   {
    "slug": "warlock-talent-builds-wow-forever",
@@ -5656,7 +6183,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 141
+   "id": 155
   },
   {
    "slug": "druid-talent-builds-wow-forever",
@@ -5698,7 +6225,7 @@
    "note": "Needs a reliable Forever talent calculator source; competitors already cover builds.",
    "score": 49.0,
    "tier": "needs-data",
-   "id": 142
+   "id": 156
   },
   {
    "slug": "best-pvp-class-wow-forever",
@@ -5734,7 +6261,47 @@
    "note": "Qualitative only until reliable PvP data exists.",
    "score": 47.0,
    "tier": "needs-data",
-   "id": 143
+   "id": 157
+  },
+  {
+   "slug": "wow-forever-herb-change-prices",
+   "title": "What the December 17 Herb Change Did to Prices",
+   "primary_query": "herb change wow forever",
+   "secondary_queries": [
+    "herbalism buff wow forever",
+    "black lotus bonus wow forever"
+   ],
+   "intent": "informational",
+   "audience": "gold makers",
+   "category": "patch-updates",
+   "cluster": "L",
+   "cluster_name": "Patches and hotfix strategy",
+   "demand_level": "High (new)",
+   "demand_evidence": [
+    "player-demand.md, Cluster 12",
+    "competitors.md, content gap #11"
+   ],
+   "scores": {
+    "demand": 4,
+    "serp": 5,
+    "value": 5,
+    "verify": 5,
+    "longevity": 1,
+    "integration": 5
+   },
+   "freshness": "once, then fold into hotfix articles",
+   "integrations": [
+    "/prices/",
+    "/crafting-profits/"
+   ],
+   "uvp": "Measured before and after prices from Blizzard's API",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Covered inside the Herbalism vs Mining vs Skinning, Black Lotus and Alchemy articles and the hotfixes article.",
+   "score": 87.0,
+   "tier": "consolidate",
+   "id": 158
   },
   {
    "slug": "warrior-gold-farming-wow-forever",
@@ -5776,7 +6343,7 @@
    "note": "The Class Gold Guides page /classes/warrior/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 144
+   "id": 159
   },
   {
    "slug": "paladin-gold-farming-wow-forever",
@@ -5818,7 +6385,7 @@
    "note": "The Class Gold Guides page /classes/paladin/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 145
+   "id": 160
   },
   {
    "slug": "hunter-gold-farming-wow-forever",
@@ -5860,7 +6427,7 @@
    "note": "The Class Gold Guides page /classes/hunter/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 146
+   "id": 161
   },
   {
    "slug": "rogue-gold-farming-wow-forever",
@@ -5902,7 +6469,7 @@
    "note": "The Class Gold Guides page /classes/rogue/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 147
+   "id": 162
   },
   {
    "slug": "priest-gold-farming-wow-forever",
@@ -5944,7 +6511,7 @@
    "note": "The Class Gold Guides page /classes/priest/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 148
+   "id": 163
   },
   {
    "slug": "shaman-gold-farming-wow-forever",
@@ -5986,7 +6553,7 @@
    "note": "The Class Gold Guides page /classes/shaman/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 149
+   "id": 164
   },
   {
    "slug": "mage-gold-farming-wow-forever",
@@ -6028,7 +6595,7 @@
    "note": "The Class Gold Guides page /classes/mage/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 150
+   "id": 165
   },
   {
    "slug": "warlock-gold-farming-wow-forever",
@@ -6070,7 +6637,7 @@
    "note": "The Class Gold Guides page /classes/warlock/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 151
+   "id": 166
   },
   {
    "slug": "druid-gold-farming-wow-forever",
@@ -6112,7 +6679,7 @@
    "note": "The Class Gold Guides page /classes/druid/ owns this query; link to it rather than writing a competing post.",
    "score": 83.0,
    "tier": "consolidate",
-   "id": 152
+   "id": 167
   },
   {
    "slug": "arcanite-bar-price-wow-forever",
@@ -6150,7 +6717,7 @@
    "note": "Fold into the cooldowns/transmute article; item page already shows the price.",
    "score": 79.0,
    "tier": "consolidate",
-   "id": 153
+   "id": 168
   },
   {
    "slug": "wow-forever-economy-weekly",
@@ -6189,7 +6756,7 @@
    "note": "Keep as the existing market report pages; don't duplicate in the blog.",
    "score": 78.0,
    "tier": "consolidate",
-   "id": 154
+   "id": 169
   },
   {
    "slug": "wow-forever-pre-raid-bis",
@@ -6228,7 +6795,119 @@
    "note": "The /bis/ pages own this query; a blog post would cannibalize them.",
    "score": 77.0,
    "tier": "consolidate",
-   "id": 155
+   "id": 170
+  },
+  {
+   "slug": "vendor-or-auction-wow-forever",
+   "title": "When to Vendor Instead of Selling on the AH",
+   "primary_query": "vendor or auction wow forever",
+   "secondary_queries": [
+    "should i vendor wow forever"
+   ],
+   "intent": "informational",
+   "audience": "all players",
+   "category": "gold-making",
+   "cluster": "E",
+   "cluster_name": "Gold making and economy",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 7"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 4,
+    "integration": 4
+   },
+   "freshness": "quarterly",
+   "integrations": [
+    "/prices/"
+   ],
+   "uvp": "Rule of thumb with real fees",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Part of the Gold Making Mistakes article.",
+   "score": 75.0,
+   "tier": "consolidate",
+   "id": 171
+  },
+  {
+   "slug": "gathering-vs-crafting-wow-forever",
+   "title": "Gathering vs Crafting: Which Makes More Gold?",
+   "primary_query": "gathering vs crafting wow forever",
+   "secondary_queries": [
+    "is crafting profitable wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "gold makers",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 4"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/crafting-profits/",
+    "/prices/"
+   ],
+   "uvp": "Crafting margins vs raw material sales from live data",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Covered by Best Professions for Gold and Herbalism vs Mining vs Skinning.",
+   "score": 75.0,
+   "tier": "consolidate",
+   "id": 172
+  },
+  {
+   "slug": "cheapest-profession-to-level-wow-forever",
+   "title": "Cheapest Profession to Level in WoW Forever",
+   "primary_query": "cheapest profession to level wow forever",
+   "secondary_queries": [
+    "most expensive profession wow forever"
+   ],
+   "intent": "informational",
+   "audience": "levelers",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 4"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 5
+   },
+   "freshness": "monthly",
+   "integrations": [
+    "/professions/"
+   ],
+   "uvp": "Live totals",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Answered by What It Costs to Level a Profession.",
+   "score": 75.0,
+   "tier": "consolidate",
+   "id": 173
   },
   {
    "slug": "wow-forever-class-tuning-history",
@@ -6267,7 +6946,45 @@
    "note": "Part of the hotfixes article; split only if it gets too long.",
    "score": 74.0,
    "tier": "consolidate",
-   "id": 156
+   "id": 174
+  },
+  {
+   "slug": "gold-before-60-wow-forever",
+   "title": "How Much Gold Should You Have at Level 60?",
+   "primary_query": "how much gold at 60 wow forever",
+   "secondary_queries": [
+    "gold needed for 60 wow forever"
+   ],
+   "intent": "informational",
+   "audience": "levelers",
+   "category": "beginner",
+   "cluster": "F",
+   "cluster_name": "Leveling and new players",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 6",
+    "player-demand.md, Cluster 7"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 4
+   },
+   "freshness": "quarterly",
+   "integrations": [
+    "/spending-guide/"
+   ],
+   "uvp": "Uses the Spending guide's real costs",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Answered in the 1,000 gold plan and the level 60 checklist.",
+   "score": 73.0,
+   "tier": "consolidate",
+   "id": 175
   },
   {
    "slug": "wow-forever-enchants-guide",
@@ -6304,7 +7021,7 @@
    "note": "Enchants tab owns this.",
    "score": 71.0,
    "tier": "consolidate",
-   "id": 157
+   "id": 176
   },
   {
    "slug": "wow-forever-gold-per-hour-explained",
@@ -6342,7 +7059,45 @@
    "note": "Already covered by /how-we-calculate/; link to it instead.",
    "score": 69.0,
    "tier": "consolidate",
-   "id": 158
+   "id": 177
+  },
+  {
+   "slug": "prepare-first-raid-wow-forever",
+   "title": "How to Prepare for Your First Raid in WoW Forever",
+   "primary_query": "first raid wow forever",
+   "secondary_queries": [
+    "raid prep wow forever"
+   ],
+   "intent": "informational",
+   "audience": "new raiders",
+   "category": "dungeons-raids",
+   "cluster": "H",
+   "cluster_name": "Dungeons and raids",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 8"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 4,
+    "longevity": 3,
+    "integration": 4
+   },
+   "freshness": "after raid changes",
+   "integrations": [
+    "/consumables/",
+    "/raids/"
+   ],
+   "uvp": "Checklist across attunement, consumables, buffs",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Split across the Level 60 Checklist, Onyxia Attunement, World Buffs and raid consumables articles.",
+   "score": 69.0,
+   "tier": "consolidate",
+   "id": 178
   },
   {
    "slug": "wow-forever-raid-reset-times",
@@ -6379,7 +7134,120 @@
    "note": "Answered in the level 60 checklist and raid pages.",
    "score": 68.0,
    "tier": "consolidate",
-   "id": 159
+   "id": 179
+  },
+  {
+   "slug": "easiest-class-wow-forever",
+   "title": "Easiest Class to Play in WoW Forever",
+   "primary_query": "easiest class wow forever",
+   "secondary_queries": [
+    "simple rotation class wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "new players",
+   "category": "beginner",
+   "cluster": "B",
+   "cluster_name": "Fun and play style",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 2"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 3,
+    "longevity": 4,
+    "integration": 2
+   },
+   "freshness": "twice a year",
+   "integrations": [
+    "/classes/"
+   ],
+   "uvp": "Same decision as casual players",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Covered by Best Class for Casual Players (rotation load is one of its criteria).",
+   "score": 68.0,
+   "tier": "consolidate",
+   "id": 180
+  },
+  {
+   "slug": "best-professions-for-raiders-wow-forever",
+   "title": "Best Professions for Raiders in WoW Forever",
+   "primary_query": "best professions for raiding wow forever",
+   "secondary_queries": [
+    "raid professions wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "raiders",
+   "category": "professions",
+   "cluster": "D",
+   "cluster_name": "Professions",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 4"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 3,
+    "longevity": 3,
+    "integration": 4
+   },
+   "freshness": "after raid patches",
+   "integrations": [
+    "/professions/",
+    "/consumables/"
+   ],
+   "uvp": "Combat value of each profession",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Covered by Best Professions for Every Class.",
+   "score": 66.0,
+   "tier": "consolidate",
+   "id": 181
+  },
+  {
+   "slug": "best-class-two-roles-wow-forever",
+   "title": "Best Classes for Playing Two Roles",
+   "primary_query": "best hybrid class wow forever",
+   "secondary_queries": [
+    "tank and dps wow forever"
+   ],
+   "intent": "commercial-investigation",
+   "audience": "hybrid players",
+   "category": "builds",
+   "cluster": "B",
+   "cluster_name": "Fun and play style",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 2"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 4,
+    "value": 4,
+    "verify": 3,
+    "longevity": 3,
+    "integration": 2
+   },
+   "freshness": "after tuning",
+   "integrations": [
+    "/classes/",
+    "/bis/"
+   ],
+   "uvp": "Same intent as the dual spec article",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Covered by the Dual Spec article (best pairs per hybrid).",
+   "score": 66.0,
+   "tier": "consolidate",
+   "id": 182
   },
   {
    "slug": "is-there-a-wow-token-in-wow-forever",
@@ -6414,7 +7282,7 @@
    "note": "Answer inside the AH guide and beginner guide FAQs; standalone only if demand grows.",
    "score": 65.0,
    "tier": "consolidate",
-   "id": 160
+   "id": 183
   },
   {
    "slug": "wow-forever-gold-sinks",
@@ -6451,7 +7319,7 @@
    "note": "Covered by the Spending Guide tool.",
    "score": 64.0,
    "tier": "consolidate",
-   "id": 161
+   "id": 184
   },
   {
    "slug": "wow-forever-raid-loot-guide",
@@ -6490,7 +7358,7 @@
    "note": "Raids tab owns loot; link from guides instead.",
    "score": 63.0,
    "tier": "consolidate",
-   "id": 162
+   "id": 185
   },
   {
    "slug": "wow-forever-stamina-change",
@@ -6525,7 +7393,44 @@
    "note": "Covered in the hotfixes and vs-classic articles.",
    "score": 63.0,
    "tier": "consolidate",
-   "id": 163
+   "id": 186
+  },
+  {
+   "slug": "protection-paladin-vs-warrior-forever",
+   "title": "Protection Paladin vs Protection Warrior",
+   "primary_query": "prot paladin vs prot warrior wow forever",
+   "secondary_queries": [
+    "best tank paladin or warrior"
+   ],
+   "intent": "comparison",
+   "audience": "tanks",
+   "category": "tanking",
+   "cluster": "C",
+   "cluster_name": "Class and role comparisons",
+   "demand_level": "Medium",
+   "demand_evidence": [
+    "player-demand.md, Cluster 3"
+   ],
+   "scores": {
+    "demand": 3,
+    "serp": 3,
+    "value": 4,
+    "verify": 4,
+    "longevity": 2,
+    "integration": 2
+   },
+   "freshness": "after tank tuning",
+   "integrations": [
+    "/bis/"
+   ],
+   "uvp": "Same decision the Best Tank article answers",
+   "status": "consolidate",
+   "classes": [],
+   "roles": [],
+   "note": "Covered by Best Tank in WoW Forever.",
+   "score": 63.0,
+   "tier": "consolidate",
+   "id": 187
   },
   {
    "slug": "wow-forever-reagent-bag",
@@ -6560,7 +7465,7 @@
    "note": "Fold into the beginner guide FAQ.",
    "score": 54.0,
    "tier": "consolidate",
-   "id": 164
+   "id": 188
   },
   {
    "slug": "does-questie-work-wow-forever",
@@ -6595,7 +7500,7 @@
    "note": "Unverifiable by us; would risk a wrong answer.",
    "score": 52.0,
    "tier": "do-not-pursue",
-   "id": 165
+   "id": 189
   },
   {
    "slug": "wow-forever-collections-transmog",
@@ -6630,7 +7535,7 @@
    "note": "",
    "score": 49.0,
    "tier": "do-not-pursue",
-   "id": 166
+   "id": 190
   },
   {
    "slug": "wow-forever-macros",
@@ -6665,7 +7570,7 @@
    "note": "Low demand and hard to verify; revisit if demand appears.",
    "score": 48.0,
    "tier": "do-not-pursue",
-   "id": 167
+   "id": 191
   },
   {
    "slug": "wow-forever-world-pvp",
@@ -6700,7 +7605,7 @@
    "note": "",
    "score": 47.0,
    "tier": "do-not-pursue",
-   "id": 168
+   "id": 192
   },
   {
    "slug": "wow-forever-layering",
@@ -6735,7 +7640,7 @@
    "note": "Blizzard hasn't documented how it works; would be speculation.",
    "score": 44.0,
    "tier": "do-not-pursue",
-   "id": 169
+   "id": 193
   },
   {
    "slug": "wow-forever-pets-guide",
@@ -6770,7 +7675,7 @@
    "note": "",
    "score": 39.0,
    "tier": "do-not-pursue",
-   "id": 170
+   "id": 194
   },
   {
    "slug": "wow-forever-server-issues",
@@ -6805,7 +7710,7 @@
    "note": "",
    "score": 38.0,
    "tier": "do-not-pursue",
-   "id": 171
+   "id": 195
   }
  ]
 }
