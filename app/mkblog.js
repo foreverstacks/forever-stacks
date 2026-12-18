@@ -18,6 +18,8 @@ const TODAY=new Date().toISOString().slice(0,10);
 const DRAFTS=process.env.BLOG_DRAFTS==="1";
 const CATS=JSON.parse(fs.readFileSync(path.join(DIR,"categories.json"),"utf8"));
 const CAT=Object.fromEntries(CATS.map(c=>[c.slug,c]));
+// Landing and category pages use the app's tab hero: centered gold title, ornament, short subtitle (app/hero.css look, copied in blog.css)
+const chero=(h,sub)=>h.replace(/<div class="hero">(?:<span class="kick">[^<]*<\/span>)?<h1>([^<]*)<\/h1><\/div>/,(m,t)=>`<div class="chero"><h1>${t}</h1>${sub?`<p class="chsub">${esc(sub)}</p>`:""}</div>`);
 const MINCAT=3; // a category gets its own page once it has this many articles (thinner ones are filters on /blog/ only)
 const PER=60;   // articles per listing page; older ones move to /blog/page/2/ ...
 const CLS=Object.fromEntries(CCLS.map(([id,name,color])=>[id,{name,color:color==="#FFFFFF"?"#f3f3f3":color}]));
@@ -149,8 +151,7 @@ for(let p=1;p<=pages;p++){
  const feat=live.filter(A=>A.featured!=null&&A.featured!==false).sort((a,b)=>(+a.featured||99)-(+b.featured||99)).slice(0,5);
  const ever=live.filter(A=>A.evergreen).slice(0,6);
  const cats=CATS.filter(c=>catCounts[c.slug]);
- const body=p===1?`<p class="bl-lead">Guides, comparisons and explainers written for WoW Forever, checked against Forever's own patch notes and hotfixes, and tied to live auction house prices where gold is involved. Every article lists its sources and the date its facts were last checked.</p>
-${!live.length?`<div class="bl-empty card"><b>The first guides are being written and fact-checked.</b><span>Meanwhile, every tool on the site is live: <a href="/farm-spots/">farm spots</a>, <a href="/classes/">class gold guides</a> and <a href="/prices/">live prices</a>.</span></div>`:""}
+ const body=p===1?`${!live.length?`<div class="bl-empty card"><b>The first guides are being written and fact-checked.</b><span>Meanwhile, every tool on the site is live: <a href="/farm-spots/">farm spots</a>, <a href="/classes/">class gold guides</a> and <a href="/prices/">live prices</a>.</span></div>`:""}
 ${feat.length?`<section aria-labelledby="feat-h"><h2 class="sec" id="feat-h">Featured Guides</h2><div class="bl-feat">${feat.map((A,i)=>card(A,i===0)).join("")}</div></section>`:""}
 ${ever.length?`<section aria-labelledby="ever-h"><h2 class="sec" id="ever-h">Start Here</h2><ul class="bl-ever">${ever.map(A=>`<li><a href="${A.url}"><img src="/assets/bi/${esc(A.category)}.webp" alt="" width="32" height="32" loading="lazy"><span><b>${esc(A.title)}</b><small>${esc(A.cat.name)} · ${A.mins} min read</small></span></a></li>`).join("")}</ul></section>`:""}
 ${cats.length?`<section aria-labelledby="cat-h"><h2 class="sec" id="cat-h">Browse by Topic</h2><div class="bl-cats">${cats.map(c=>`<a class="bl-catc" href="${catHref(c.slug)}" data-filter-cat="${c.slug}"><img src="/assets/bi/${c.slug}.webp" alt="" width="36" height="36" loading="lazy"><span><b>${esc(c.name)}</b><small>${catCounts[c.slug]} ${catCounts[c.slug]===1?"article":"articles"}</small></span></a>`).join("")}</div></section>`:""}
@@ -163,6 +164,7 @@ ${live.length?`<section aria-labelledby="all-h"><h2 class="sec" id="all-h">All A
   body:body+nav,head:head+(live.length?"":'<meta name="robots" content="noindex,follow">'),og:"blog",
   schema:[ld({"@type":"Blog","@id":SITE+"/blog/",name:"Forever Stacks Blog",url:SITE+"/blog/",description:desc,publisher:ORG,about:GAME,blogPost:chunk.slice(0,30).map(A=>({"@type":"BlogPosting",headline:A.title,url:SITE+A.url,datePublished:A.published,dateModified:A.updated}))}),
    ld({"@type":"CollectionPage",name:title,url:SITE+"/"+rel+"/",description:desc,isPartOf:{"@type":"WebSite",name:"Forever Stacks",url:SITE+"/"},about:GAME})]});
+ h=chero(h,p===1?"Fact-checked WoW Forever guides, class comparisons and gold-making tips, priced with live auction house data.":"");
  h=h.replace('<main class="wrap">','<main class="wrap bl">');
  out(rel,h);if(live.length)sitemap.push([SITE+"/"+rel+"/",chunk.reduce((m,A)=>A.updated>m?A.updated:m,"0")])}
 
@@ -178,6 +180,7 @@ ${feat.length?`<div class="bl-feat two">${feat.map(A=>card(A,true)).join("")}</d
  let h=page({rel:"blog/category/"+c.slug,title,desc:c.description,h1:c.title||c.name,kick:"Forever Stacks Blog",crumbs:crumbsFor([c.name,"/blog/category/"+c.slug+"/"]),body,head,og:"blog",
   schema:[ld({"@type":"CollectionPage",name:c.title||c.name,url:`${SITE}/blog/category/${c.slug}/`,description:c.description,isPartOf:{"@type":"WebSite",name:"Forever Stacks",url:SITE+"/"},about:GAME,
    mainEntity:{"@type":"ItemList",itemListElement:list.map((A,i)=>({"@type":"ListItem",position:i+1,url:SITE+A.url,name:A.title}))}})]});
+ h=chero(h,c.description);
  h=h.replace('<main class="wrap">','<main class="wrap bl">');
  out("blog/category/"+c.slug,h);sitemap.push([`${SITE}/blog/category/${c.slug}/`,list.reduce((m,A)=>A.updated>m?A.updated:m,"0")])}
 
