@@ -57,7 +57,7 @@ body.slim .fzh{display:none!important}
  .fzf-btn svg{width:15px;height:15px}
  .fzf .fzm{position:fixed;left:12px;right:12px;width:auto;bottom:calc(60px + env(safe-area-inset-bottom,0px))}
 }
-@media(max-width:360px){.fzf-btn span{display:none}.fzf-btn{padding:7px 10px}}
+
 
 /* D. Follow banner above the footer */
 .fzd{box-sizing:border-box;width:min(1124px,calc(100% - 48px));margin:44px auto 36px;border-radius:20px;border:1px solid #8a6d25;background:radial-gradient(70% 120% at 50% 0%,rgba(245,197,66,.20),transparent 60%),linear-gradient(180deg,#1a2240,#0f1528);padding:28px 28px 26px;text-align:center;box-shadow:0 0 40px rgba(245,197,66,.08),inset 0 1px 0 rgba(255,220,140,.15)}
@@ -78,4 +78,20 @@ body.slim .fzh{display:none!important}
  .fzd-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
  .fzd-g a{justify-content:center;padding:12px 8px}
  .fzd-g a small{display:none}
+}
+
+/* Dec 18 (Jared): the floating row (Follow, Share, To the top) on every page, smaller, closer together and lower,
+   so it covers as little of the page as possible. Loaded after the app CSS, so these sizes win everywhere. */
+.fabs{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px}
+.fabs .shfab,.fabs .totop,.fabs .fzf-btn{min-height:34px;padding:6px 10px 6px 8px;gap:5px;font-size:12px;letter-spacing:0}
+.fabs .shfab svg,.fabs .fzf-btn svg{width:15px;height:15px}
+.fabs .totop span{font-size:14px}
+.shp{bottom:calc(56px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){
+ .fabs{right:max(8px,env(safe-area-inset-right,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));gap:4px}
+ .fabs .shfab,.fabs .totop,.fabs .fzf-btn{min-height:30px;padding:4px 8px 4px 7px;gap:4px;font-size:11px;letter-spacing:0}
+ .fabs .shfab svg,.fabs .fzf-btn svg{width:13px;height:13px}
+ .fabs .totop span{font-size:12.5px}
+ .shp{bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+ .fzf .fzm{bottom:calc(44px + env(safe-area-inset-bottom,0px))}
 }
