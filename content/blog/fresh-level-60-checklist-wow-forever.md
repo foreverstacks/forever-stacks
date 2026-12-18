@@ -14,6 +14,10 @@ game_version: "1.60.1 (hotfixes to Dec 15, 2026)"
 published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
+image: fresh-level-60-checklist-wow-forever
+image_alt: A level 60 paladin in Lightforge Armor pointing toward Blackrock Mountain
+image_focus: 67
+image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 0
 evergreen: true
