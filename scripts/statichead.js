@@ -11,7 +11,7 @@ function serve(){return new Promise(res=>{const srv=http.createServer((q,r)=>{le
  if(f.startsWith(OUT)&&fs.existsSync(f)&&fs.statSync(f).isFile()){r.writeHead(200,{"Content-Type":MIME[path.extname(f)]||"application/octet-stream"});fs.createReadStream(f).pipe(r);return}
  r.writeHead(404);r.end()});srv.listen(0,"127.0.0.1",()=>res(srv))})}
 async function launch(){let pw;try{pw=require("playwright");return await pw.chromium.launch()}catch(e){pw=require("playwright-core");return await pw.chromium.launch({executablePath:process.env.CHROME_PATH||"/usr/bin/google-chrome",args:["--no-sandbox"]})}}
-const TABFOR=rel=>/^(farm|farms|zone)\//.test(rel)?"atlas":"";
+const TABFOR=rel=>/^(farm|farms|zone)\//.test(rel)?"atlas":/^blog\//.test(rel)?"blog":"";
 (async()=>{const srv=await serve(),port=srv.address().port;const br=await launch();
  try{
  const ctx=await br.newContext({viewport:{width:1366,height:900}});await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/,r=>r.abort());

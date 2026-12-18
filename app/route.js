@@ -101,4 +101,4 @@ function routeInit(){rLast=null;navSync();
  window.addEventListener("popstate",e=>{if(/^#google_/.test(location.hash))return;const h=rHere();if(h==null||h===rLast)return;routeGo(h);rLast=h;render();rHead(h);rRestore((e.state&&e.state.y)||0)});
  if(!PATHS)window.addEventListener("hashchange",()=>{if(/^#google_/.test(location.hash))return;const h=rHere();if(h===rLast)return;routeGo(h);rLast=h;render();rHead(h)});
  /* Links that switch pages inside the app: keep the click in the app (Ctrl/Cmd-click still opens a new tab) */
- document.addEventListener("click",e=>{rY=scrollY;const a=e.target.closest&&e.target.closest("a[data-nav]");if(!a||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault()},true)}
+ document.addEventListener("click",e=>{rY=scrollY;const a=e.target.closest&&e.target.closest("a[data-nav]");if(!a||a.hasAttribute("data-ext")||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault()},true)}

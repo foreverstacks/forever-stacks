@@ -23,7 +23,7 @@
 .bhm{flex-wrap:wrap}
 
 /* tabs: 12 now. One row on wide screens, 6x2 on tablets, 4x3 on phones */
-@media(min-width:1081px){nav.tabs{display:grid;grid-template-columns:repeat(12,minmax(0,auto));justify-content:center;gap:3px}nav.tabs button{font-size:10.5px;padding:8px 4px 8px 4px;gap:4px;justify-content:center}nav.tabs button img.ticon{width:17px;height:17px}}
+@media(min-width:1081px){nav.tabs{display:grid;grid-template-columns:repeat(13,minmax(0,auto));justify-content:center;gap:3px}nav.tabs button{font-size:10.5px;padding:8px 4px 8px 4px;gap:4px;justify-content:center}nav.tabs button img.ticon{width:17px;height:17px}}
 @media(min-width:1301px){nav.tabs{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px}nav.tabs button{flex:0 1 auto;min-width:0}}
 @media(min-width:1081px) and (max-width:1300px){nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}nav.tabs button{font-size:12px;padding:8px 8px}nav.tabs button img.ticon{width:20px;height:20px}}
 @media(max-width:1080px){nav.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}

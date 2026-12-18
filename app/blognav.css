@@ -1,0 +1,10 @@
+/* "From the Blog" boxes under app views (blognav.js) */
+.fs-blogrec{margin:28px 0 8px;border:1px solid var(--line,#2c3247);border-radius:14px;background:linear-gradient(180deg,#1a2133,#121827);padding:16px 18px}
+.fs-brh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.fs-brh h2{margin:0;font:700 20px/1.3 Cinzel,Georgia,serif;color:#ffe7a6}.fs-brh a{font-weight:700;font-size:14px;color:#ffd27a;white-space:nowrap}
+.fs-brg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fs-brc{display:flex;gap:12px;align-items:flex-start;background:#0f1320;border:1px solid #2c3247;border-radius:12px;padding:12px;color:#ece6d6;text-decoration:none}
+.fs-brc:hover{border-color:#c9a24a;text-decoration:none}.fs-brc img{border-radius:8px;border:1px solid #6b5420;flex:none}
+.fs-brc span{min-width:0;display:flex;flex-direction:column;gap:3px}.fs-brc small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#f5c542}
+.fs-brc b{font-size:15px;line-height:1.35;color:#ffe7a6}.fs-brc em{font-style:normal;font-size:13px;line-height:1.45;color:#bdb5a1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(max-width:900px){.fs-brg{grid-template-columns:minmax(0,1fr)}}

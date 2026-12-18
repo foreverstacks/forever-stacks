@@ -448,11 +448,11 @@ document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.insertAdjacentHTML("a
 $(".brand .title").insertAdjacentHTML("afterbegin",`<img class="logo" alt="Forever Stacks logo" width="86" height="91" src="/logo.webp?v=51fabaa7">`);
 const VIEWS={today:vToday,raids:vRaids,flip:vFlip,prices:vPrices,ench:vEnch,profit:vProfit,classes:vClasses,prof:vProf,cons:vCons,bis:vBis,atlas:vAtlas,passive:vPassive};
 function render(){const S=DATA.sellers[mkey()];$("#scanLine").textContent=hname(mkey())+(S&&S.read?" · sales read "+S.read:DATA.refreshed?" · prices read "+DATA.refreshed.slice(0,16).replace("T"," ")+" UTC":"");
- document.querySelectorAll("#tabs [data-tab]").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===state.tab);b.setAttribute("href",rHref(tabH(b.dataset.tab)))});
+ document.querySelectorAll("#tabs [data-tab]").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===state.tab);if(!b.hasAttribute("data-ext"))b.setAttribute("href",rHref(tabH(b.dataset.tab)))});
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+state.tab);
  document.querySelectorAll("#segFaction button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.fac));
  $("#selRule").value=state.rule;$("#selRegion").value=state.reg;
- VIEWS[state.tab]();growAfter();hdrSync()}
+ VIEWS[state.tab]();growAfter();hdrSync();try{blogRecs()}catch(e){}}
 
 document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");if(fr&&!e.target.closest("button,a,input")){openFlip(fr.dataset.flip);return}
  const t=e.target.closest("button,a[data-nav],tr,th");if(!t)return;
@@ -462,7 +462,7 @@ document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");i
  if(t.dataset.fmore){const y=window.scrollY;state.fshow=t.dataset.fmore==="all"?1e5:(state.fshow||100)+100;vFlip();window.scrollTo(0,y);return}
  if(t.dataset.zoom){openMap(t.dataset.zoom);return}
  if(t.dataset.goto){const f=FARMS.find(x=>x.id===t.dataset.goto);state.tab="atlas";state.atype="all";state.agold="all";render();const x=document.getElementById("farm-"+t.dataset.goto);if(x){x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")}return}
- if(t.dataset.tab){state.tab=t.dataset.tab;render();rTop();return}
+ if(t.dataset.tab&&!t.hasAttribute("data-ext")){state.tab=t.dataset.tab;render();rTop();return}
  if(t.dataset.f){state.fac=t.dataset.f;store.set("fac",state.fac);charHouse();render();return}
  if(t.dataset.cls){if(t.dataset.cls!==state.cls)state.cspec="all";state.cls=t.dataset.cls;state.type="all";store.set("cls",state.cls);render();return}
  if(t.dataset.cspec){state.cspec=t.dataset.cspec;state.type="all";render();return}

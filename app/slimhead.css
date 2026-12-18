@@ -1,8 +1,8 @@
 header.top .tabind{display:none}
 /* Slim header (Dec 9, desktop A + phone A). hdr.js puts body.slim on every tab but Today. */
-/* All 12 tabs in one row on desktop, on every tab */
+/* All 13 tabs in one row on desktop, on every tab */
 @media(min-width:1081px){
-header.top nav.tabs{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:6px!important;margin-top:14px;padding-bottom:12px}
+header.top nav.tabs{display:grid!important;grid-template-columns:repeat(13,minmax(0,1fr))!important;gap:6px!important;margin-top:14px;padding-bottom:12px}
 header.top nav.tabs button{min-height:58px!important;padding:7px 3px 6px!important;gap:4px!important;font-size:11.5px!important;line-height:1.12!important;border-radius:9px!important}
 header.top nav.tabs button img.ticon{width:24px!important;height:24px!important}
 }

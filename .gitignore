@@ -9,3 +9,7 @@ app/site/ip.json
 app/site/search-src.json
 app/site/market-report/
 data/ph/
+app/site/blog/
+app/site/sitemap-blog.xml
+app/site/sitemap-pages.xml
+app/site/blog-redirects.txt

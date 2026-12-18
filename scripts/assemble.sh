@@ -35,6 +35,8 @@ node app/mkroutes.js "$OUT"
 node scripts/searchindex.js "$OUT"
 # Share preview cards (og/item-<slug>.jpg) with each item's price, for links pasted in Discord, Reddit and X
 node scripts/ogitems.js "$OUT"
+# Share cards for blog articles (og/blog-<slug>.jpg) and the blog landing and categories (og/blog.jpg)
+node scripts/ogblog.js "$OUT"
 # The app's header (wordmark, house chip, search, 12 icon tabs) on the static farm, zone and item pages
 node scripts/statichead.js "$OUT"
 # One footer on every page: link columns plus About us, Contact us and Privacy policy
@@ -45,4 +47,6 @@ node scripts/titlecase.js "$OUT"
 node scripts/integrations.js "$OUT"
 # 8. Content hash on /assets/*.js and *.css links so a changed file is never served from an old cache
 node scripts/assetver.js "$OUT"
+# 9. Fail on broken links in blog articles (other pages: warnings)
+node scripts/checklinks.js "$OUT"
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"
