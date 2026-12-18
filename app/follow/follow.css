@@ -1,0 +1,81 @@
+/* Follow Forever Stacks (Dec 18, Jared picked A + C + D). Built by scripts/sitefollow.js into /assets/follow.css.
+   A: header Follow, mirrors the Search button (icon row on wide screens, a Follow button with a menu below 1280px).
+   C: floating Follow button next to Share and To the top, on every page.
+   D: follow banner above the footer, on every page. */
+.fz-b{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;color:#fff}
+.fz-b svg{width:20px;height:20px;display:block}
+.fz-youtube .fz-b,.fzd-g a.fz-youtube{background:#e62117}
+.fz-tiktok .fz-b,.fzd-g a.fz-tiktok{background:#111;box-shadow:inset 0 0 0 1px #2c2c2c}
+.fz-tiktok svg{filter:drop-shadow(-1.3px -1px 0 #25f4ee) drop-shadow(1.3px 1px 0 #fe2c55)}
+.fz-instagram .fz-b{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.fzd-g a.fz-instagram{background:linear-gradient(90deg,#f58529,#dd2a7b 50%,#8134af 80%,#515bd4)}
+.fz-x .fz-b,.fzd-g a.fz-x{background:#000;box-shadow:inset 0 0 0 1px #3a3a3a}
+
+/* A. Header: only on the big Today header (the slim bar has no room) */
+.fzh{display:none}
+body:not(.slim) header.top .fzh{display:block;position:absolute;top:12px;left:0;z-index:6}
+body.slim .fzh{display:none!important}
+.fzh-row{display:none;align-items:center;gap:8px;height:42px}
+.fzh-row>span{font:700 11.5px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#f5c542;margin-right:4px;white-space:nowrap}
+.fzh-row a{display:grid;place-items:center;width:42px;height:42px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08);transition:box-shadow .15s,transform .15s,color .15s}
+.fzh-row a svg{width:18px;height:18px}
+.fzh-row a:hover,.fzh-row a:focus-visible{color:#ffe08a;box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12);transform:translateY(-1px);outline:none}
+.fzh-btn{display:flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 15px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;font:700 15.5px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08)}
+.fzh-btn svg{width:18px;height:18px;flex:none}
+.fzh-btn:hover,.fzh-btn[aria-expanded="true"]{box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12)}
+.fzh-btn:focus-visible{outline:2px solid #f5c542;outline-offset:2px}
+@media(min-width:1280px){.fzh-row{display:flex}.fzh-btn,.fzh .fzm{display:none!important}}
+/* Phones: the same size and look as the square Search button on the other side */
+@media(max-width:760px){
+ body:not(.slim) header.top .fzh{top:8px;left:4px}
+ .fzh-btn{height:36px;padding:0 12px 0 10px;gap:6px;border-radius:10px;border-color:#4a3f22;background:rgba(245,197,66,.07);box-shadow:none;font-size:14px}
+ .fzh-btn svg{width:17px;height:17px}
+}
+/* The profiles menu (header button and floating button) */
+.fzm{position:absolute;z-index:40;top:calc(100% + 10px);left:0;width:262px;padding:8px;border-radius:14px;border:1px solid #c9a24a;background:linear-gradient(180deg,#1a2031,#0c0f19);box-shadow:0 0 0 1px #000,0 18px 48px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,220,140,.12);animation:fzIn .16s ease-out;text-align:left}
+.fzm[hidden]{display:none}
+.fzm b.fzm-h{display:block;margin:4px 6px 8px;font:700 16px Cinzel,Georgia,serif;color:#f5c542;letter-spacing:.03em}
+.fzm a{display:flex;align-items:center;gap:12px;padding:8px;border-radius:11px;color:#ece6d6;text-decoration:none;font:600 15px Inter,system-ui,sans-serif;border:1px solid transparent}
+.fzm a+a{margin-top:3px}
+.fzm a:hover,.fzm a:focus-visible{border-color:#3a3420;background:rgba(255,255,255,.035);outline:none}
+.fzm a small{display:block;font:500 12px Inter,system-ui,sans-serif;color:#9aa3b8;margin-top:1px}
+@keyframes fzIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fzm{animation:none}}
+
+/* C. Floating Follow button: joins Share and To the top in the app, or sits alone on the static pages */
+.fzfabs{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;display:flex;align-items:center;gap:8px}
+.fzf{position:relative}
+.fzf-btn{display:inline-flex;align-items:center;gap:7px;font:700 13px Cinzel,Georgia,serif;letter-spacing:.04em;color:#ffe9b0;padding:9px 15px 9px 13px;min-height:40px;border-radius:999px;border:1px solid #c9a24a;background:linear-gradient(180deg,rgba(64,48,16,.96),rgba(26,20,8,.96));box-shadow:0 0 0 1px #000,0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,140,.22);cursor:pointer;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:border-color .15s,box-shadow .15s,transform .15s}
+.fzf-btn svg{width:17px;height:17px;color:#f5c542;flex:none}
+.fzf-btn:hover,.fzf-btn[aria-expanded="true"]{border-color:#f5c542;box-shadow:0 0 0 1px #000,0 6px 18px rgba(0,0,0,.55),0 0 14px rgba(245,197,66,.32);transform:translateY(-1px)}
+.fzf-btn:focus-visible{outline:2px solid #f5c542;outline-offset:2px}
+.fzf .fzm{top:auto;bottom:calc(100% + 10px);left:auto;right:0;width:280px}
+.fzf .fzm a{border-color:#242c45;background:rgba(255,255,255,.02)}
+@media(max-width:600px){
+ .fzfabs{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .fzf-btn{font-size:12px;padding:7px 12px 7px 11px;min-height:36px}
+ .fzf-btn svg{width:15px;height:15px}
+ .fzf .fzm{position:fixed;left:12px;right:12px;width:auto;bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:360px){.fzf-btn span{display:none}.fzf-btn{padding:7px 10px}}
+
+/* D. Follow banner above the footer */
+.fzd{box-sizing:border-box;width:min(1124px,calc(100% - 48px));margin:44px auto 36px;border-radius:20px;border:1px solid #8a6d25;background:radial-gradient(70% 120% at 50% 0%,rgba(245,197,66,.20),transparent 60%),linear-gradient(180deg,#1a2240,#0f1528);padding:28px 28px 26px;text-align:center;box-shadow:0 0 40px rgba(245,197,66,.08),inset 0 1px 0 rgba(255,220,140,.15)}
+.fzd img{display:block;width:150px;height:auto;margin:0 auto 6px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+.fzd h2{display:block;margin:0 0 6px;font:700 28px/1.2 Cinzel,Georgia,serif;color:#f5c542;text-align:center;letter-spacing:.02em;border:0;padding:0}
+.fzd p{margin:0 auto 20px;max-width:580px;font:400 15px/1.5 Inter,system-ui,sans-serif;color:#c9cbd6}
+.fzd-g{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.fzd-g a{display:flex;align-items:center;gap:10px;padding:12px 20px 12px 15px;border-radius:999px;text-decoration:none;color:#fff;font:700 15.5px Inter,system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .15s,filter .15s}
+.fzd-g a:hover,.fzd-g a:focus-visible{transform:translateY(-2px);filter:brightness(1.1);outline:none}
+.fzd-g a:focus-visible{box-shadow:0 0 0 2px #f5c542}
+.fzd-g a svg{width:20px;height:20px;flex:none}
+.fzd-g a small{font:500 13px Inter,system-ui,sans-serif;opacity:.82}
+@media(max-width:600px){
+ .fzd{width:calc(100% - 24px);margin:30px auto 24px;padding:22px 14px 16px;border-radius:16px}
+ .fzd img{width:120px}
+ .fzd h2{font-size:clamp(17px,5.2vw,22px)}
+ .fzd p{font-size:14px;margin-bottom:16px}
+ .fzd-g{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+ .fzd-g a{justify-content:center;padding:12px 8px}
+ .fzd-g a small{display:none}
+}
