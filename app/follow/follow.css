@@ -131,19 +131,19 @@ body.slim #hdrHouse{display:none!important}
 @media(min-width:761px){
  body.slim .fzs{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto;margin-right:12px}
  body.slim header.top .toprow #hdrSearch{flex:0 1 280px;max-width:280px;margin-left:0;min-width:0}
- .fzs a{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 12px rgba(245,197,66,.3),inset 0 0 8px rgba(245,197,66,.08);transition:box-shadow .15s,transform .15s,color .15s}
- .fzs a svg{width:16px;height:16px}
- .fzs a:hover,.fzs a:focus-visible{color:#ffe08a;box-shadow:0 0 18px rgba(245,197,66,.5),inset 0 0 8px rgba(245,197,66,.12);transform:translateY(-1px);outline:none}
+ .fzs>a{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 12px rgba(245,197,66,.3),inset 0 0 8px rgba(245,197,66,.08);transition:box-shadow .15s,transform .15s,color .15s}
+ .fzs>a svg{width:16px;height:16px}
+ .fzs>a:hover,.fzs>a:focus-visible{color:#ffe08a;box-shadow:0 0 18px rgba(245,197,66,.5),inset 0 0 8px rgba(245,197,66,.12);transform:translateY(-1px);outline:none}
 }
-@media(min-width:761px) and (max-width:900px){body.slim .fzs{gap:6px;margin-right:10px}.fzs a{width:32px;height:32px}.fzs a svg{width:15px;height:15px}}
+@media(min-width:761px) and (max-width:900px){body.slim .fzs{gap:6px;margin-right:10px}.fzs>a{width:32px;height:32px}.fzs>a svg{width:15px;height:15px}}
 /* Phones: smaller circles between the wordmark and the search icon in the corner */
 @media(max-width:760px){
  body.slim .fzs{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;margin-right:8px}
  body.slim header.top .toprow #hdrSearch{margin-left:0}
- .fzs a{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 8px rgba(245,197,66,.25)}
- .fzs a svg{width:14px;height:14px}
+ .fzs>a{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 8px rgba(245,197,66,.25)}
+ .fzs>a svg{width:14px;height:14px}
 }
-@media(max-width:360px){body.slim .fzs{gap:3px;margin-right:6px}.fzs a{width:26px;height:26px}.fzs a svg{width:12px;height:12px}}
+@media(max-width:360px){body.slim .fzs{gap:3px;margin-right:6px}.fzs>a{width:26px;height:26px}.fzs>a svg{width:12px;height:12px}}
 /* Dec 19 (Jared): on the phone Today header, Follow and Search sit higher and tucked into their corners,
    10px from the top and side edges of the screen (the header has 16px padding, so -6px). */
 @media(max-width:760px){
@@ -208,4 +208,18 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
 @media(min-width:1025px) and (hover:hover) and (pointer:fine){
  body.slim header.top .title .logo{width:64px!important}
  body.slim header.top .wordmark{width:310px!important}
+}
+
+/* Dec 19 (Jared picked A): on phones the slim tab bar shows ONE Follow circle instead of four; it opens the list of
+   profiles with their handles (same menu as Today's Follow), and the title grows into the space that frees up. */
+.fzs-btn,.fzs .fzm{display:none}
+@media(max-width:760px){
+ body.slim .fzs{position:relative;margin-right:8px}
+ body.slim .fzs>a{display:none!important}
+ body.slim .fzs .fzs-btn{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:999px;border:1.5px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 10px rgba(245,197,66,.35);cursor:pointer}
+ body.slim .fzs .fzs-btn svg{width:17px;height:17px}
+ body.slim .fzs .fzs-btn[aria-expanded="true"]{background:rgba(245,197,66,.18)}
+ body.slim .fzs .fzm{display:block;position:absolute;top:calc(100% + 10px);left:auto;right:-46px;width:min(250px,calc(100vw - 20px))}
+ body.slim .fzs .fzm[hidden]{display:none}
+ body.slim header.top .wordmark{width:clamp(150px,calc(100vw - 150px),260px)!important}
 }
