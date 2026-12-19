@@ -35,13 +35,14 @@ function row(e,i){let ic,sub=esc(e.sub||""),right="";
  return`<a class="fss-r" role="option" id="fss-o${i}" href="${esc(e.u)}">${ic}<span class="fss-t"><b${col}>${esc(e.n)}</b><small>${sub}</small></span>${right}</a>`}
 const TRY=["Arcanite Bar","Devilsaur","Black Lotus","Fire Mage","Stratholme","Mooncloth"];
 function mount(root){if(root.dataset.fssOn)return;root.dataset.fssOn=1;root.classList.add("fss");if(root.dataset.fss==="compact")root.classList.add("compact");
- root.innerHTML=`<button type="button" class="fss-btn" aria-label="Search">${SVG.q}<span class="fss-bl">Search</span><kbd class="fss-bk">/</kbd></button><div class="fss-box"><span class="fss-ic">${SVG.q}</span><input type="search" class="fss-in" placeholder="Search items, farms, guides" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list"><kbd class="fss-k">/</kbd><button type="button" class="fss-x">Cancel</button><div class="fss-dd" role="listbox" hidden></div></div>`;
+ root.innerHTML=`<button type="button" class="fss-btn" aria-label="Search">${SVG.q}<span class="fss-bl">Search</span><kbd class="fss-bk">/</kbd></button><div class="fss-box"><span class="fss-ic">${SVG.q}</span><input type="search" class="fss-in" placeholder="Search items, farms, guides" aria-label="Search the site" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list"><kbd class="fss-k">/</kbd><button type="button" class="fss-x" aria-label="Close search">✕</button><div class="fss-dd" role="listbox" hidden></div></div>`;
  const inp=root.querySelector(".fss-in"),dd=root.querySelector(".fss-dd");let sel=-1,last="",tm=0;
  const box=root.querySelector(".fss-box");let sheet=null;
  // phones, and headers too narrow for a box (data-fss="compact"): the box opens in a sheet at the top of the screen,
  // moved under <body> so no header filter or transform can trap its fixed position
- const close=()=>{dd.hidden=true;inp.setAttribute("aria-expanded","false");if(sheet){root.appendChild(box);sheet.remove();sheet=null;root.classList.remove("open");document.documentElement.classList.remove("fss-lock")}};
- const open=()=>{if(sheet)return;sheet=document.createElement("div");sheet.className="fss fss-sheet";sheet.appendChild(box);document.body.appendChild(sheet);root.classList.add("open");document.documentElement.classList.add("fss-lock");
+ const close=()=>{dd.hidden=true;inp.setAttribute("aria-expanded","false");if(sheet){root.appendChild(box);sheet.remove();sheet=null;root.classList.remove("open");document.documentElement.classList.remove("fss-lock","fss-open")}};
+ // Dec 19 (Jared picked A): the gold bar grows across the header row at the button's height, with the drop-down card under it; no blackout
+ const open=()=>{if(sheet)return;const r=btn.getBoundingClientRect(),y=Math.max(6,Math.round(r.top+r.height/2-22));sheet=document.createElement("div");sheet.className="fss fss-sheet";sheet.style.setProperty("--fss-y",y+"px");sheet.appendChild(box);document.body.appendChild(sheet);root.classList.add("open");document.documentElement.classList.add("fss-lock","fss-open");
   sheet.addEventListener("click",e=>{if(e.target===sheet){inp.value="";close()}});inp.focus();load();draw()};
  const opts=()=>[...dd.querySelectorAll(".fss-r")];
  const mark=i=>{const L=opts();if(!L.length)return;sel=(i+L.length)%L.length;L.forEach((a,j)=>a.classList.toggle("on",j===sel));L[sel].scrollIntoView({block:"nearest"});inp.setAttribute("aria-activedescendant",L[sel].id)};
