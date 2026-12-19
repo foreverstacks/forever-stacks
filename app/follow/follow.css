@@ -178,3 +178,12 @@ body.slim #hdrHouse{display:none!important}
  body.slim header.top .fss-k{right:13px;color:#9a8f78;border-color:#4a3f22}
  body.slim header.top .fss-dd{left:auto;right:0}
 }
+/* Dec 19 (Jared picked B, +35%): a bigger logo and wordmark in the slim tab bar. 56px logo and a 270px
+   wordmark on computers; tablets scale with the room (never under the old 200px); phones grow a little,
+   and 360px and narrower keep the old size so it never meets the social circles. */
+body.slim header.top .title .logo{width:56px!important}
+body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!important}
+@media(max-width:600px){body.slim header.top .title .logo{width:32px!important}body.slim header.top .wordmark{width:clamp(118px,40vw,166px)!important}}
+@media(max-width:360px){body.slim header.top .wordmark{width:118px!important}}
+/* Under 1100px the circles step aside while Search is open and wide, so they never slide into the title */
+@media(max-width:1099px){body.slim header.top .toprow:has(#hdrSearch:focus-within) .fzs{display:none!important}}
