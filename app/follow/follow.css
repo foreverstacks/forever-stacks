@@ -104,10 +104,13 @@ body.slim .fzh{display:none!important}
   .shp,.fzf .fzm{bottom:calc(40px + env(safe-area-inset-bottom,0px))}
  }
 }
-/* Dec 19 (Jared): desktop header icons in a row level with Search (same 42px height and line), with
-   "Follow us" underneath, so the block is narrow and stays clear of the Alliance emblem. */
+/* Dec 19 (Jared): desktop header icons in a row centred on Search's middle line (Search is 42px tall at
+   top 12px, so its middle is at 33px), with "Follow us" underneath, clear of the Alliance emblem.
+   Circles are 28px (Jared's pick from 42/36/32/28/24 previews), so top = 33 - 14 = 19px. */
 @media(min-width:1280px){
- .fzh-row{display:grid!important;grid-template-columns:repeat(4,42px);gap:7px 8px;height:auto;justify-items:center}
- .fzh-row a{grid-row:1}
- .fzh-row>span{grid-row:2;grid-column:1/-1;margin:0;font-size:12px;line-height:14px;letter-spacing:.18em}
+ body:not(.slim) header.top .fzh{top:19px}
+ .fzh-row{display:grid!important;grid-template-columns:repeat(4,28px);gap:4px 5px;height:auto;justify-items:center}
+ .fzh-row a{grid-row:1;width:28px;height:28px;box-shadow:0 0 11px rgba(245,197,66,.35),inset 0 0 8px rgba(245,197,66,.08)}
+ .fzh-row a svg{width:12px;height:12px}
+ .fzh-row>span{grid-row:2;grid-column:1/-1;margin:0;font-size:9.5px;line-height:1.1;letter-spacing:.14em}
 }
