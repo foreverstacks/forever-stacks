@@ -3,6 +3,7 @@ header.top :where(a[data-nav]){display: inline-block; box-sizing: border-box; te
 header.top *{box-sizing: border-box; min-width: 0px;}
 header.top a{color: var(--accent);}
 header.top .wrap{max-width: 1240px; margin: 0px auto; padding-left: max(4vw,16px,env(safe-area-inset-left,0px)); padding-right: max(4vw,16px,env(safe-area-inset-right,0px));}
+@media (min-width: 1921px){header.top .wrap{max-width: min(61vw, 1800px); padding-left: max(48px,env(safe-area-inset-left,0px)); padding-right: max(48px,env(safe-area-inset-right,0px));}}
 header.top{background: linear-gradient(rgb(7, 8, 13), rgb(18, 23, 38)); border-bottom: 1px solid var(--trim); box-shadow: rgb(0, 0, 0) 0px 1px 0px, rgba(245, 197, 66, 0.35) 0px 2px 0px; color: rgb(244, 242, 234); padding-block: 16px 0px; margin-top: calc(-1*env(safe-area-inset-top,0px)); padding-top: calc(env(safe-area-inset-top,0px) + 16px);}
 header.top .toprow{display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; justify-content: space-between;}
 header.top .brand{display: flex; gap: 12px; align-items: center;}
