@@ -42,7 +42,7 @@ function mount(root){if(root.dataset.fssOn)return;root.dataset.fssOn=1;root.clas
  // moved under <body> so no header filter or transform can trap its fixed position
  const close=()=>{dd.hidden=true;inp.setAttribute("aria-expanded","false");if(sheet){root.appendChild(box);sheet.remove();sheet=null;root.classList.remove("open");document.documentElement.classList.remove("fss-lock")}};
  const open=()=>{if(sheet)return;sheet=document.createElement("div");sheet.className="fss fss-sheet";sheet.appendChild(box);document.body.appendChild(sheet);root.classList.add("open");document.documentElement.classList.add("fss-lock");
-  sheet.addEventListener("click",e=>{if(e.target===sheet){inp.value="";close()}});inp.focus()};
+  sheet.addEventListener("click",e=>{if(e.target===sheet){inp.value="";close()}});inp.focus();load();draw()};
  const opts=()=>[...dd.querySelectorAll(".fss-r")];
  const mark=i=>{const L=opts();if(!L.length)return;sel=(i+L.length)%L.length;L.forEach((a,j)=>a.classList.toggle("on",j===sel));L[sel].scrollIntoView({block:"nearest"});inp.setAttribute("aria-activedescendant",L[sel].id)};
  function draw(){const v=inp.value.trim();sel=-1;
@@ -57,7 +57,10 @@ function mount(root){if(root.dataset.fssOn)return;root.dataset.fssOn=1;root.clas
   else if(e.key==="Enter"){const a=opts()[sel<0?0:sel];if(a){e.preventDefault();location.href=a.href}}else if(e.key==="Escape"){inp.blur();close()}});
  dd.addEventListener("mousedown",e=>{if(e.target.closest(".fss-try"))e.preventDefault()});
  dd.addEventListener("click",e=>{const t=e.target.closest(".fss-try");if(t){inp.value=t.textContent;draw();inp.focus()}});
- root.querySelector(".fss-btn").addEventListener("click",open);
+ // iPhone (Dec 19): open on touchend too, so a tap always opens the search even if Safari swallows the click;
+ // open() ignores the second call when the click follows
+ const btn=root.querySelector(".fss-btn");btn.addEventListener("click",open);
+ btn.addEventListener("touchend",e=>{if(getComputedStyle(btn).display==="none")return;e.preventDefault();open()},{passive:false});
  root.querySelector(".fss-x").addEventListener("click",()=>{inp.value="";close()});
  document.addEventListener("click",e=>{if(!sheet&&!root.contains(e.target))close()})}
 function all(){document.querySelectorAll("[data-fss]").forEach(mount)}
