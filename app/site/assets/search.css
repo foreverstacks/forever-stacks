@@ -31,7 +31,7 @@
 .fss .fss-in:focus{border-color:#f5c542!important;box-shadow:0 0 0 3px rgba(245,197,66,.16)!important}
 /* compact headers and phones: a search button that opens a sheet at the top of the screen */
 .fss.compact{flex:none;max-width:none}.fss.compact .fss-btn{display:flex}.fss.compact .fss-box{display:none}
-.fss-sheet{position:fixed!important;inset:0;z-index:1000;max-width:none!important;background:rgba(5,6,10,.72);backdrop-filter:blur(3px);padding:14px 14px 0}
+.fss-sheet{position:fixed!important;inset:0;z-index:1000;max-width:none!important;background:rgba(5,6,10,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:14px 14px 0}
 .fss-sheet .fss-box{display:flex!important;flex-wrap:wrap;max-width:680px;margin:0 auto}
 .fss-sheet .fss-in{flex:1 1 0;min-width:0;width:auto!important;height:46px!important;font-size:16px!important}
 .fss-sheet .fss-box{flex-wrap:wrap}.fss-sheet .fss-box>.fss-in{order:0}.fss-sheet .fss-ic{left:12px;top:23px}.fss-sheet .fss-k{display:none}.fss-sheet .fss-x{display:block}
