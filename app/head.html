@@ -29,6 +29,8 @@ h3>.slot,h3>.emb{flex:none}
 h4{font-family:Inter,sans-serif;font-weight:700;letter-spacing:0}
 a{color:var(--accent)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+/* big monitors (27" 1440p and up): content grows with the screen instead of staying ~1040px wide; side padding stops at 48px. Up to 1920px wide nothing changes (Jared, Dec 19) */
+@media(min-width:1921px){.wrap{max-width:min(61vw,1800px);padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
 header.top{background:linear-gradient(180deg,#07080d,#121726);border-bottom:1px solid var(--trim);box-shadow:0 1px 0 #000,0 2px 0 rgba(245,197,66,.35);color:#f4f2ea;padding-block:16px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 .toprow{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
 .brand{display:flex;gap:12px;align-items:center}
