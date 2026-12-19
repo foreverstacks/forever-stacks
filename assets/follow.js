@@ -48,6 +48,15 @@ var FZ_SOC=[{"key":"youtube","name":"YouTube","url":"https://www.youtube.com/@fo
   if(fabs)fabs.insertBefore(f,fabs.firstChild);else{var g=document.createElement("div");g.className="fzfabs";g.appendChild(f);document.body.appendChild(g)}
   wire(f.querySelector(".fzf-btn"))}
 
- function init(){header();slim();fab()}
+ // Slim tab bar on computers (Dec 19, Jared picked B): Search is a short gold "Search" pill like Today's that widens
+ // when clicked; the placeholder reads "Search" while it is short and the full hint while it is open.
+ var MQ=window.matchMedia&&matchMedia("(min-width:761px)"),FULL="Search items, farms, guides";
+ function ph(){var i=document.querySelector("#hdrSearch .fss-in");if(!i)return;var on=MQ&&MQ.matches&&document.body.classList.contains("slim")&&document.activeElement!==i;i.placeholder=on?"Search":FULL}
+ document.addEventListener("focusin",function(e){if(e.target.classList&&e.target.classList.contains("fss-in"))ph()});
+ document.addEventListener("focusout",function(e){if(e.target.classList&&e.target.classList.contains("fss-in"))setTimeout(ph,0)});
+ if(MQ&&MQ.addEventListener)MQ.addEventListener("change",ph);
+ if(window.MutationObserver)new MutationObserver(ph).observe(document.body,{attributes:true,attributeFilter:["class"]});
+
+ function init(){header();slim();fab();ph();setTimeout(ph,600);setTimeout(ph,2000)}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
