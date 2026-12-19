@@ -94,3 +94,22 @@ header.top nav.tabs button,header.top nav.tabs a[role=tab]{display:grid!importan
 @media(max-width:600px){
 body.slim header.top nav.tabs button,body.slim header.top nav.tabs a[role=tab]{grid-template-rows:20px 2.24em!important}
 }
+
+/* ---------- Section labels that pop (Dec 19): the gold "Class / Specialization / Method type" dividers and the
+   small caps labels over pickers and forms. Sizes scale with the screen (clamp + vw) so a 27" 2560 monitor gets
+   bigger labels than a laptop, and phones keep a readable floor. ---------- */
+.pkl{gap:clamp(10px,1vw,18px);max-width:min(760px,92%);margin:4px auto 6px}
+.pkl::before,.pkl::after{height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(201,162,74,.55) 55%,#f5c542)}
+.pkl::after{background:linear-gradient(90deg,#f5c542,rgba(201,162,74,.55) 45%,transparent)}
+.pkl span{position:relative;display:inline-flex;align-items:center;gap:clamp(8px,.7vw,14px);white-space:nowrap;
+ font:800 clamp(17px,calc(12px + .62vw),27px)/1.15 Cinzel,Georgia,serif;letter-spacing:.17em;padding-left:.17em;
+ color:#ffd25e;text-shadow:0 1px 0 #000,0 2px 3px rgba(0,0,0,.7),0 0 14px rgba(245,197,66,.45)}
+.pkl span::before,.pkl span::after{content:"";flex:none;width:.34em;height:.34em;transform:rotate(45deg);background:linear-gradient(135deg,#fff1c2,#f0b93a);box-shadow:0 0 6px rgba(245,197,66,.7)}
+.pkl.sm{margin-top:clamp(16px,1.4vw,26px)}
+.pkl.sm span{font-size:clamp(15px,calc(10.5px + .5vw),23px)}
+.pick .pkl+.chips{margin-top:clamp(8px,.8vw,14px)}
+/* the smaller caps labels over pickers, forms and tool panels */
+.g-fl,.t-plab,#v-passive .pv-pl{font-size:clamp(12.5px,calc(10px + .26vw),16px);letter-spacing:.13em;color:#e9c766;text-shadow:0 1px 0 #000,0 0 8px rgba(245,197,66,.22)}
+.t-h5,.g-mk h5{font-size:clamp(13.5px,calc(10.5px + .3vw),17.5px);color:#f0c95c;text-shadow:0 1px 0 #000,0 0 8px rgba(245,197,66,.22)}
+.bhl,.tgl,.covb .lbl,.topm .lbl{font-size:clamp(12px,calc(9.5px + .24vw),15px);color:#e9c766}
+@media(max-width:420px){.pkl span{letter-spacing:.13em;padding-left:.13em}.pkl{max-width:100%}}
