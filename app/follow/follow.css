@@ -162,3 +162,19 @@ body.slim #hdrHouse{display:none!important}
  body:not(.slim) header.top .fzh{top:-2px;left:-12px}
  body:not(.slim) #hdrSearch{top:-2px!important;right:-12px!important}
 }
+/* Dec 19 (Jared picked B): on computers with a mouse, the slim tab bar's Search is the same gold glowing pill as
+   Today's "Search /" button. It is short until clicked, then widens to a full box with the drop-down under it
+   (follow.js swaps the placeholder). The circles sit 6px from it. Tablets get it too (Jared); phones keep the icon. */
+@media(min-width:761px){
+ body.slim .fzs{margin-right:6px}
+ body.slim header.top .toprow #hdrSearch{flex:0 0 auto;width:170px;max-width:none;transition:width .2s}
+ body.slim header.top .toprow #hdrSearch:focus-within{width:320px}
+ body.slim header.top .fss .fss-in{height:42px!important;border-radius:999px!important;border:1.5px solid #f5c542!important;background:rgba(20,18,12,.85)!important;box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08)!important;padding:0 40px 0 42px!important;cursor:pointer;transition:box-shadow .2s}
+ body.slim header.top .fss .fss-in:hover{box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12)!important}
+ body.slim header.top .fss .fss-in:focus{cursor:text;box-shadow:0 0 24px rgba(245,197,66,.55),0 0 0 3px rgba(245,197,66,.16)!important}
+ body.slim header.top .fss .fss-in::placeholder{color:#f5c542;font-weight:700;font-size:15.5px}
+ body.slim header.top .fss .fss-in:focus::placeholder{color:#8f876f;font-weight:500;font-size:14.5px}
+ body.slim header.top .fss-ic{left:15px;width:18px;height:18px;color:#f5c542}
+ body.slim header.top .fss-k{right:13px;color:#9a8f78;border-color:#4a3f22}
+ body.slim header.top .fss-dd{left:auto;right:0}
+}
