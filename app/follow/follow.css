@@ -187,3 +187,19 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
 @media(max-width:360px){body.slim header.top .wordmark{width:118px!important}}
 /* Under 1100px the circles step aside while Search is open and wide, so they never slide into the title */
 @media(max-width:1099px){body.slim header.top .toprow:has(#hdrSearch:focus-within) .fzs{display:none!important}}
+/* Dec 19 (Jared): Today's big header uses the same inline gold Search pill as the tab pages instead of the
+   darkened full-screen search: "Search" until clicked, then it widens (to the left) with the drop-down under it.
+   Computers and anything 1280px+; touch tablets keep the icon button (PR 81) and phones keep their icon. */
+@media(min-width:1280px),(min-width:761px) and (hover:hover) and (pointer:fine){
+ body:not(.slim) #hdrSearch .fss-btn{display:none!important}
+ body:not(.slim) #hdrSearch .fss-box{display:flex!important}
+ body:not(.slim) header.top #hdrSearch{width:170px;transition:width .2s}
+ body:not(.slim) header.top #hdrSearch:focus-within{width:320px}
+ body:not(.slim) header.top .fss .fss-in{height:42px!important;border-radius:999px!important;border:1.5px solid #f5c542!important;background:rgba(20,18,12,.85)!important;box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08)!important;padding:0 40px 0 42px!important;cursor:pointer;transition:box-shadow .2s}
+ body:not(.slim) header.top .fss .fss-in:hover{box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12)!important}
+ body:not(.slim) header.top .fss .fss-in:focus{cursor:text;box-shadow:0 0 24px rgba(245,197,66,.55),0 0 0 3px rgba(245,197,66,.16)!important}
+ body:not(.slim) header.top .fss .fss-in::placeholder{color:#f5c542;font-weight:700;font-size:15.5px}
+ body:not(.slim) header.top .fss .fss-in:focus::placeholder{color:#8f876f;font-weight:500;font-size:14.5px}
+ body:not(.slim) header.top .fss-ic{left:15px;width:18px;height:18px;color:#f5c542}
+ body:not(.slim) header.top .fss-k{right:13px;color:#9a8f78;border-color:#4a3f22}
+}
