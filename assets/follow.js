@@ -27,8 +27,17 @@ var FZ_SOC=[{"key":"youtube","name":"YouTube","url":"https://www.youtube.com/@fo
   var h=document.createElement("div");h.className="fzh";
   h.innerHTML='<div class="fzh-row"><span>Follow us</span>'+FZ_SOC.map(function(s){
     return '<a '+attrs(s,"header")+' aria-label="Forever Stacks on '+esc(s.name)+' ('+esc(s.handle)+')" title="'+esc(s.name)+' '+esc(s.handle)+'">'+ic(s)+'</a>'}).join("")+'</div>'+
-   '<button type="button" class="fzh-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="fzhMenu">'+PERSON+'Follow</button>'+menu("fzhMenu","header","","handle");
+   '<button type="button" class="fzh-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="fzhMenu" aria-label="Follow Forever Stacks">'+PERSON+'<span class="fzh-t">Follow</span></button>'+menu("fzhMenu","header","","handle");
   row.insertBefore(h,row.firstChild);wire(h.querySelector(".fzh-btn"))}
+
+ // A2. Slim tab bar (Dec 19, Jared picked A): the four circles to the left of Search, where the house chip was.
+ // It goes before #hdrSearch, or at the end of the row when the app adds #hdrSearch later (then it lands after this).
+ function slim(){
+  var row=document.querySelector("header.top .toprow");if(!row||row.querySelector(".fzs"))return;
+  var d=document.createElement("div");d.className="fzs";
+  d.innerHTML=FZ_SOC.map(function(s){
+   return '<a '+attrs(s,"slim")+' aria-label="Forever Stacks on '+esc(s.name)+' ('+esc(s.handle)+')" title="'+esc(s.name)+' '+esc(s.handle)+'">'+ic(s)+'</a>'}).join("");
+  var q=document.getElementById("hdrSearch");if(q&&q.parentNode===row)row.insertBefore(d,q);else row.appendChild(d)}
 
  // C. Floating Follow button: in front of Share in the app's .fabs, or in its own corner group on the static pages
  function fab(){
@@ -39,6 +48,6 @@ var FZ_SOC=[{"key":"youtube","name":"YouTube","url":"https://www.youtube.com/@fo
   if(fabs)fabs.insertBefore(f,fabs.firstChild);else{var g=document.createElement("div");g.className="fzfabs";g.appendChild(f);document.body.appendChild(g)}
   wire(f.querySelector(".fzf-btn"))}
 
- function init(){header();fab()}
+ function init(){header();slim();fab()}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
