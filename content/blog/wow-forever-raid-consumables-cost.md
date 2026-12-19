@@ -15,8 +15,8 @@ published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
 image: wow-forever-raid-consumables-cost
-image_alt: An undead warlock and a mage drinking a potion on the Molten Span in Blackrock Mountain, with Flask of the Titans, Elixir of the Mongoose and Major Mana Potion icons
-image_focus: 74
+image_alt: A night elf priest and an undead warlock in Molten Core, with Flask of the Titans, Flask of Supreme Power, Major Mana Potion and Elixir of the Mongoose icons
+image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 2

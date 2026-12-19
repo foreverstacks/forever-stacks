@@ -121,10 +121,10 @@ review list.
 
 ## Article pictures
 
-Every article should have an in-game picture. Make one 16:9 picture (at least 1200 px wide) that shows what the
+Every article should have an in-game picture. Make one 16:9 picture (at least 1920 px wide, so it stays sharp on big monitors) that shows what the
 article is about: a scene from the right zone or city, with characters in real gear from the 3D model viewer.
 Then run `python3 scripts/blogimg.py <picture> <slug> [focus_y] [focus_x]`, which writes
-`app/site/assets/blog-img/<slug>-1200.webp` and `-640.webp`, and set `image`, `image_alt`, `image_focus` and
+`app/site/assets/blog-img/<slug>-1920.webp`, `-1200.webp` and `-640.webp`, and set `image`, `image_alt`, `image_focus` and
 `image_credit` in the front matter. The build fails if the files are missing. Use only real game screenshots and
 models; never a made-up scene that misrepresents the game.
 

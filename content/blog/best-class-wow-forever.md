@@ -15,7 +15,7 @@ published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
 image: best-class-wow-forever
-image_alt: A hunter, mage, warrior, paladin and warlock lined up in their dungeon sets in the Valley of Heroes, Stormwind
+image_alt: A troll warlock, troll hunter, orc warrior, undead mage and undead rogue lined up in their dungeon sets outside the gates of Orgrimmar
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published

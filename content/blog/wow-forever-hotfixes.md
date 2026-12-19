@@ -15,8 +15,8 @@ published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
 image: wow-forever-hotfixes
-image_alt: A mage reading in front of Stormwind Keep
-image_focus: 69
+image_alt: A priest and a gnome mage reading the latest notes in the garden of Stormwind Keep
+image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 4

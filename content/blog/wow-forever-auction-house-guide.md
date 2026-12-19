@@ -15,8 +15,8 @@ published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
 image: wow-forever-auction-house-guide
-image_alt: A paladin and a mage talking in Stormwind's Trade District, home of the Alliance auction house
-image_focus: 69
+image_alt: A rogue and a mage talking in Stormwind's Trade District, home of the Alliance auction house
+image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 5
