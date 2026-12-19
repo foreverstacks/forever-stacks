@@ -190,3 +190,5 @@ td .bc-item.bc-ii{vertical-align:middle}
 .bc-pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 20px}.bc-pc .bc-call{margin:0}
 .bc-call ul{margin:0 0 10px;padding-left:20px}
 @media(max-width:640px){.bc-pc{grid-template-columns:1fr}}
+/* big monitors: article pages keep a reading width so the 1200px header picture is shown at its real size, never stretched (Jared, Dec 19) */
+@media(min-width:1921px){main.wrap.bp{max-width:1296px}}
