@@ -4,7 +4,8 @@
   python3 scripts/blogimg.py <source image> <name> [focus_y 0-1] [focus_x 0-1]
 
 Crops the source to 16:9 around the focus point (default: center) and writes
-app/site/assets/blog-img/<name>-1200.webp and <name>-640.webp. Then set
+app/site/assets/blog-img/<name>-1920.webp, -1200.webp and -640.webp
+(1920 keeps the article picture sharp on big monitors, so make the source at least 1920 px wide). Then set
 "image: <name>", "image_alt: ..." and "image_credit: ..." in the article's front matter.
 """
 import sys, os
@@ -20,7 +21,7 @@ y = min(max(round(fy * h - ch / 2), 0), h - ch)
 im = im.crop((x, y, x + cw, y + ch))
 out = os.path.join(os.path.dirname(__file__), "..", "app", "site", "assets", "blog-img")
 os.makedirs(out, exist_ok=True)
-for W in (1200, 640):
+for W in (1920, 1200, 640):
     if cw < W: print(f"warning: source is only {cw}px wide, upscaling to {W}")
     im.resize((W, round(W * 9 / 16)), Image.LANCZOS).save(os.path.join(out, f"{name}-{W}.webp"), quality=80, method=6)
 print("wrote", name)

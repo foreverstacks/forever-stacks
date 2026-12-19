@@ -15,7 +15,7 @@ published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
 image: best-ranged-dps-classes-wow-forever
-image_alt: A troll hunter, a human mage and an undead warlock in their dungeon sets at the gates of Stratholme
+image_alt: A night elf hunter, a gnome mage and a human warlock in their dungeon sets in Ragnaros' lair in Molten Core
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published

@@ -15,8 +15,8 @@ published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
 image: wow-forever-vs-classic
-image_alt: A troll hunter and an undead warlock at the Crossroads in the Barrens
-image_focus: 35
+image_alt: Three of WoW Forever's new race and class pairs, an orc mage, a troll warlock and an undead paladin, at the Crossroads in the Barrens
+image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 3

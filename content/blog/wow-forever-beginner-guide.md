@@ -15,8 +15,8 @@ published: 2026-12-18
 updated: 2026-12-18
 reviewed: 2026-12-18
 image: wow-forever-beginner-guide
-image_alt: A fresh level 1 human in starting gear waving outside Northshire Abbey
-image_focus: 69
+image_alt: A fresh level 1 human in starting gear pointing outside Northshire Abbey
+image_focus: 60
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
 featured: 0
