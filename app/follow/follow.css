@@ -114,3 +114,39 @@ body.slim .fzh{display:none!important}
  .fzh-row a svg{width:12px;height:12px}
  .fzh-row>span{grid-row:2;grid-column:1/-1;margin:0;font-size:9.5px;line-height:1.1;letter-spacing:.14em}
 }
+/* Dec 19 (Jared): phones show the header Follow button as the person-with-plus icon alone, and it and the
+   Search button are the same 34px square on the same line (top 8px). Tablet and desktop are unchanged. */
+@media(max-width:760px){
+ .fzh .fzh-t{display:none}
+ .fzh-btn{width:34px;height:34px;padding:0;justify-content:center}
+ .fzh-btn svg{width:17px;height:17px}
+ body:not(.slim) #hdrSearch .fss-btn{width:34px;height:34px}
+ body:not(.slim) #hdrSearch .fss-btn svg{width:17px;height:17px}
+}
+/* Dec 19 (Jared): the slim tab bar drops the "Normal · Alliance · US" chip on every device (the
+   Ruleset/Region/Faction bar on each tab still changes it). Search moves into its spot in the corner, and the
+   four glowing circles (he picked A) sit to its left, clear of the Forever Stacks wordmark. */
+body.slim #hdrHouse{display:none!important}
+.fzs{display:none}
+@media(min-width:761px){
+ body.slim .fzs{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto;margin-right:12px}
+ body.slim header.top .toprow #hdrSearch{flex:0 1 280px;max-width:280px;margin-left:0;min-width:0}
+ .fzs a{display:grid;place-items:center;width:36px;height:36px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 12px rgba(245,197,66,.3),inset 0 0 8px rgba(245,197,66,.08);transition:box-shadow .15s,transform .15s,color .15s}
+ .fzs a svg{width:16px;height:16px}
+ .fzs a:hover,.fzs a:focus-visible{color:#ffe08a;box-shadow:0 0 18px rgba(245,197,66,.5),inset 0 0 8px rgba(245,197,66,.12);transform:translateY(-1px);outline:none}
+}
+@media(min-width:761px) and (max-width:900px){body.slim .fzs{gap:6px;margin-right:10px}.fzs a{width:32px;height:32px}.fzs a svg{width:15px;height:15px}}
+/* Phones: smaller circles between the wordmark and the search icon in the corner */
+@media(max-width:760px){
+ body.slim .fzs{display:flex;align-items:center;gap:6px;flex:none;margin-left:auto;margin-right:8px}
+ body.slim header.top .toprow #hdrSearch{margin-left:0}
+ .fzs a{display:grid;place-items:center;width:30px;height:30px;border-radius:999px;border:1px solid #f5c542;background:rgba(20,18,12,.85);color:#f5c542;box-shadow:0 0 8px rgba(245,197,66,.25)}
+ .fzs a svg{width:14px;height:14px}
+}
+@media(max-width:360px){body.slim .fzs{gap:3px;margin-right:6px}.fzs a{width:26px;height:26px}.fzs a svg{width:12px;height:12px}}
+/* Dec 19 (Jared): on the phone Today header, Follow and Search sit higher and tucked into their corners,
+   10px from the top and side edges of the screen (the header has 16px padding, so -6px). */
+@media(max-width:760px){
+ body:not(.slim) header.top .fzh{top:-6px;left:-6px}
+ body:not(.slim) #hdrSearch{top:-6px!important;right:-6px!important}
+}
