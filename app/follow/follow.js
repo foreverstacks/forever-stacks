@@ -49,7 +49,7 @@
 
  // Slim tab bar on computers (Dec 19, Jared picked B): Search is a short gold "Search" pill like Today's that widens
  // when clicked; the placeholder reads "Search" while it is short and the full hint while it is open.
- var MQ=window.matchMedia&&matchMedia("(min-width:761px) and (hover:hover) and (pointer:fine)"),FULL="Search items, farms, guides";
+ var MQ=window.matchMedia&&matchMedia("(min-width:761px)"),FULL="Search items, farms, guides";
  function ph(){var i=document.querySelector("#hdrSearch .fss-in");if(!i)return;var on=MQ&&MQ.matches&&document.body.classList.contains("slim")&&document.activeElement!==i;i.placeholder=on?"Search":FULL}
  document.addEventListener("focusin",function(e){if(e.target.classList&&e.target.classList.contains("fss-in"))ph()});
  document.addEventListener("focusout",function(e){if(e.target.classList&&e.target.classList.contains("fss-in"))setTimeout(ph,0)});

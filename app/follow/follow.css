@@ -164,8 +164,8 @@ body.slim #hdrHouse{display:none!important}
 }
 /* Dec 19 (Jared picked B): on computers with a mouse, the slim tab bar's Search is the same gold glowing pill as
    Today's "Search /" button. It is short until clicked, then widens to a full box with the drop-down under it
-   (follow.js swaps the placeholder). The circles sit 6px from it. Phones and tablets keep the plain box. */
-@media(min-width:761px) and (hover:hover) and (pointer:fine){
+   (follow.js swaps the placeholder). The circles sit 6px from it. Tablets get it too (Jared); phones keep the icon. */
+@media(min-width:761px){
  body.slim .fzs{margin-right:6px}
  body.slim header.top .toprow #hdrSearch{flex:0 0 auto;width:170px;max-width:none;transition:width .2s}
  body.slim header.top .toprow #hdrSearch:focus-within{width:320px}
