@@ -4,6 +4,7 @@
 body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1b2338 0%,transparent 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 9px),var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
 .wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+@media(min-width:1921px){.wrap{max-width:min(61vw,1800px);padding:0 48px}}
 .top{border-bottom:1px solid var(--line);background:rgba(11,13,20,.85);backdrop-filter:blur(6px);position:sticky;top:0;z-index:20}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:60px;flex-wrap:wrap}
 .brand img{height:34px;width:auto;display:block}
