@@ -150,3 +150,15 @@ body.slim #hdrHouse{display:none!important}
  body:not(.slim) header.top .fzh{top:-6px;left:-6px}
  body:not(.slim) #hdrSearch{top:-6px!important;right:-6px!important}
 }
+/* Dec 19 (Jared): touch screens between phone and desktop width (a foldable opened up, tablets) get the
+   phone look on the Today header too: icon-only Follow and Search, same-size rounded squares, in the corners. */
+@media(min-width:761px) and (max-width:1279px) and (hover:none) and (pointer:coarse){
+ .fzh .fzh-t{display:none}
+ .fzh-btn{width:40px;height:40px;padding:0;justify-content:center;border-radius:11px;border-color:#4a3f22;background:rgba(245,197,66,.07);box-shadow:none}
+ .fzh-btn svg{width:19px;height:19px}
+ body:not(.slim) #hdrSearch .fss-btn{width:40px;height:40px;padding:0;justify-content:center;border-radius:11px;border:1px solid #4a3f22;background:rgba(245,197,66,.07);box-shadow:none}
+ body:not(.slim) #hdrSearch .fss-btn svg{width:19px;height:19px}
+ body:not(.slim) #hdrSearch .fss-bl,body:not(.slim) #hdrSearch .fss-bk{display:none!important}
+ body:not(.slim) header.top .fzh{top:-2px;left:-12px}
+ body:not(.slim) #hdrSearch{top:-2px!important;right:-12px!important}
+}
