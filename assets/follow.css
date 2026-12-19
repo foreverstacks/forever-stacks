@@ -203,3 +203,9 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
  body:not(.slim) header.top .fss-ic{left:15px;width:18px;height:18px;color:#f5c542}
  body:not(.slim) header.top .fss-k{right:13px;color:#9a8f78;border-color:#4a3f22}
 }
+/* Dec 19 (Jared): laptops, desktops and bigger screens (mouse, 1025px+) get the +55% size: 64px logo and a
+   310px wordmark. Tablets and phones keep the +35% size above. */
+@media(min-width:1025px) and (hover:hover) and (pointer:fine){
+ body.slim header.top .title .logo{width:64px!important}
+ body.slim header.top .wordmark{width:310px!important}
+}
