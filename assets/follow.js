@@ -17,6 +17,8 @@ var FZ_SOC=[{"key":"youtube","name":"YouTube","url":"https://www.youtube.com/@fo
   m.hidden=false;btn.setAttribute("aria-expanded","true");open=btn;var a=m.querySelector("a");if(a&&btn._kb)a.focus({preventScroll:true})}
  function wire(btn){btn.addEventListener("click",function(e){e.stopPropagation();toggle(btn)});btn.addEventListener("keydown",function(e){btn._kb=(e.key==="Enter"||e.key===" ")})}
  document.addEventListener("click",function(e){if(open&&!(e.target.closest&&e.target.closest(".fzm")))close(false)});
+ // a tap on plain page content fires no click on iPhones, so close on touchstart too (not on the menu or its button)
+ document.addEventListener("touchstart",function(e){var t=e.target;if(open&&t.closest&&!t.closest(".fzm")&&!open.contains(t))close(false)},{passive:true});
  document.addEventListener("keydown",function(e){if(e.key==="Escape")close(true)});
  // Count follow clicks in Google Analytics (event follow_click, with where and which network)
  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-fz]");if(a&&window.gtag)gtag("event","follow_click",{fz_where:a.getAttribute("data-fz"),fz_net:a.getAttribute("data-net")})});
@@ -36,7 +38,10 @@ var FZ_SOC=[{"key":"youtube","name":"YouTube","url":"https://www.youtube.com/@fo
   var row=document.querySelector("header.top .toprow");if(!row||row.querySelector(".fzs"))return;
   var d=document.createElement("div");d.className="fzs";
   d.innerHTML=FZ_SOC.map(function(s){
-   return '<a '+attrs(s,"slim")+' aria-label="Forever Stacks on '+esc(s.name)+' ('+esc(s.handle)+')" title="'+esc(s.name)+' '+esc(s.handle)+'">'+ic(s)+'</a>'}).join("");
+   return '<a '+attrs(s,"slim")+' aria-label="Forever Stacks on '+esc(s.name)+' ('+esc(s.handle)+')" title="'+esc(s.name)+' '+esc(s.handle)+'">'+ic(s)+'</a>'}).join("")+
+   // phones (Dec 19, Jared picked A): one Follow circle that opens the list of profiles, so the title can be bigger
+   '<button type="button" class="fzs-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="fzsMenu" aria-label="Follow Forever Stacks">'+PERSON+'</button>'+menu("fzsMenu","slim","Follow Forever Stacks","handle");
+  wire(d.querySelector(".fzs-btn"));
   var q=document.getElementById("hdrSearch");if(q&&q.parentNode===row)row.insertBefore(d,q);else row.appendChild(d)}
 
  // C. Floating Follow button: in front of Share in the app's .fabs, or in its own corner group on the static pages
