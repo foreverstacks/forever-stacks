@@ -1,5 +1,6 @@
 /* Tracked items tab (trk.js). Reuses the Today look: .t-hero, .t-stat, .t-board, .g-gh. */
 #v-prices{display:flex;flex-direction:column;gap:20px}
+.view[hidden],#v-prices[hidden]{display:none!important}
 #v-prices>[hidden]{display:none}
 #v-prices .card{margin:0}
 #v-prices .g-gh h3{font-size:24px;letter-spacing:.01em}
