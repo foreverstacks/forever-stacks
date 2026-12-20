@@ -425,8 +425,8 @@ function emats(x,k){const G=typeof ERG!=="undefined"&&ERG[k];
  if(!x.m||!x.m.length)return"";return `<div class="emats"><span class="eml">Mats today</span>${x.m.map(id=>emc(id,0)).join("")}</div>`}
 function eitem(k,cls){const x=EN[k];if(!x)return"";const nm=(x.n||k)+(x.v?" ("+x.v+")":"");
  return `<div class="eit ${cls||""}"><div class="eh"><b>${esc(nm)}</b>${x.f?'<span class="fv">Forever</span>':""}</div><div class="ety">${esc(x.s)}</div><p class="eeff">${esc(x.e)}</p><p class="esrc">${esc(x.src)}</p>${emats(x,k)}</div>`}
-function eslot(sl,v){const [k,label,img]=ESL[sl];const [best,bud,note]=v;const none=bud&&bud.startsWith("none:");const bn=(EN[best]&&(EN[best].n||best))||best;
- return `<article class="eslot"><header><img src="${EIMG[img]}" alt="" width="34" height="34"><h4>${esc(label)}</h4><span class="etag">Best</span></header>${eitem(best)}${note?`<p class="enote">${esc(note)}</p>`:""}
+function eslot(sl,v,id){const [k,label,img]=ESL[sl];const [best,bud,note]=v;const none=bud&&bud.startsWith("none:");const bn=(EN[best]&&(EN[best].n||best))||best;
+ return `<article class="eslot"${id?` id="${id}"`:""}><header><img src="${EIMG[img]}" alt="" width="34" height="34"><h4>${esc(label)}</h4><span class="etag">Best</span></header>${eitem(best)}${note?`<p class="enote">${esc(note)}</p>`:""}
  <div class="cbud ebud"><div class="cbh"><span class="cbl">${ic("coin")}Budget ${esc(label.toLowerCase())}</span><span class="cbs">${none?"No cheaper pick is worth it":"Cheaper alternative to "+esc(bn)}</span></div>${none?`<p class="cbn">${esc(bud.slice(5))}</p>`:eitem(bud,"bud")}</div></article>`}
 function vEnch(){const el=$("#v-ench");flHouse(hk());const c=state.ecls||"paladin";const cl=CCLS.find(x=>x[0]===c)||CCLS[1];const specs=ESPEC.filter(s=>s.c===c);
  const KM=[14344,16203,16204,12811,14343,16202,11176,7076];
@@ -436,8 +436,11 @@ function vEnch(){const el=$("#v-ench");flHouse(hk());const c=state.ecls||"paladi
 <details class="eid"><summary>Where enchants come from</summary><ul><li>Most enchants: an Enchanter applies them through the trade window. You bring the mats and a tip.</li><li>Head and legs: Arcanums. Dire Maul librams (Rapidity, Focus, Protection) go to Lorekeeper Lydros in Dire Maul West after the Elven Legends quest. Lesser librams (Voracity, Constitution and others) drop from level 42 to 58 humanoids and go to Mathredis Firestar at Flame Crest, Burning Steppes, plus 30g.</li><li>Armor kits: made by Leatherworkers and sold on the auction house.</li></ul></details>
 <div class="ekm2"><span class="ekl">Mat prices · ${esc(hname(hk()))}</span>${KM.map(id=>emc(id,0)).join("")}</div></div>
  <div class="especs">${specs.map((s,i)=>`<section class="card cspec espec" id="es-${c}-${i}"><div class="csh"><h3 style="color:${cl[2]==="#FFFFFF"?"#f3f3f3":cl[2]}">${cic(c)}${esc(s.s)}</h3><span class="pill">${esc(s.role)}</span></div>
-  <div class="efirst"><h4>Enchant these first</h4><ol>${s.first.map(([sl,why])=>`<li><img src="${EIMG[ESL[sl][2]]}" alt="" width="26" height="26"><div><b>${esc(ESL[sl][1])}: ${esc((EN[s.t[sl][0]].n||s.t[sl][0]))}</b><span>${esc(why)}</span></div></li>`).join("")}</ol></div>
-  <div class="eslots">${ESLOT.filter(x=>s.t[x[0]]).map(x=>eslot(x[0],s.t[x[0]])).join("")}</div></section>`).join("")}</div>`}
+  ${edoll(c,i,s)}<div class="efirst"><h4>Enchant these first</h4><ol>${s.first.map(([sl,why])=>`<li><img src="${EIMG[ESL[sl][2]]}" alt="" width="26" height="26"><div><b>${esc(ESL[sl][1])}: ${esc((EN[s.t[sl][0]].n||s.t[sl][0]))}</b><span>${esc(why)}</span></div></li>`).join("")}</ol></div>
+  <div class="eslots">${ESLOT.filter(x=>s.t[x[0]]).map(x=>eslot(x[0],s.t[x[0]],`es-${c}-${i}-${x[0]}`)).join("")}</div></section>`).join("")}</div>`}
+// Slot jump bar under each spec's name (like the BiS Gear slot row): tap a slot to scroll to its enchant card
+function edoll(c,i,s){const sl=ESLOT.filter(x=>s.t[x[0]]);if(!sl.length)return"";
+ return `<div class="bdoll edoll" style="--ec:${Math.ceil(sl.length/Math.ceil(sl.length/6))}" role="navigation" aria-label="Jump to a slot">${sl.map(([k,label,img])=>{const b=EN[s.t[k][0]];return `<button type="button" data-jump="es-${c}-${i}-${k}" title="${esc(label+(b?": "+(b.n||s.t[k][0]):""))}"><img src="${EIMG[img]}" alt="" width="36" height="36"><span>${esc(label)}</span></button>`}).join("")}</div>`}
 
 function toggleStar(n){stars=stars.includes(n)?stars.filter(s=>s!==n):[...stars,n];store.set("stars",stars);render()}
 
