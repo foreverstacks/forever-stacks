@@ -223,3 +223,41 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
  body.slim .fzs .fzm[hidden]{display:none}
  body.slim header.top .wordmark{width:clamp(150px,calc(100vw - 150px),260px)!important}
 }
+
+/* Dec 20 (Jared): the gold rings around the social circles and the Search pill looked thin and jagged on normal
+   (non-Retina) and scaled Windows screens. A 1px or 1.5px ring lands between screen pixels there, so it breaks up
+   and the soft glow smears it. Rings are now a whole 2px on those screens (1.5px = 3 sharp pixels on Retina), the
+   dark fill stops under the ring instead of showing through its edge, and a thin dark line outside the ring plus a
+   tighter glow keep the edge crisp. Only the gold glowing rings change; the phone's square buttons keep their look. */
+.fzh-row a,body.slim .fzs .fzs-btn{border-width:2px;background-clip:padding-box}
+@media(min-width:761px){.fzs>a{border-width:2px;background-clip:padding-box}}
+@media(min-width:761px){body:not(.slim) #hdrSearch .fss-btn{border-width:2px;background-clip:padding-box}}
+@media(min-width:761px){body.slim header.top .fss .fss-in{border-width:2px!important;background-clip:padding-box!important}}
+@media(min-width:1280px),(min-width:761px) and (hover:hover) and (pointer:fine){body:not(.slim) header.top .fss .fss-in{border-width:2px!important;background-clip:padding-box!important}}
+@media(min-width:1280px),(min-width:761px) and (hover:hover) and (pointer:fine){.fzh-btn{border-width:2px;background-clip:padding-box}}
+.fss .fss-sheet .fss-in,.fss-sheet .fss-in{border-width:2px!important;background-clip:padding-box!important}
+@media(max-width:760px){.fzs>a{border-width:2px;background-clip:padding-box}}
+@media(min-resolution:2dppx),(-webkit-min-device-pixel-ratio:2){
+ .fzh-row a,.fzs>a,body.slim .fzs .fzs-btn,body:not(.slim) #hdrSearch .fss-btn{border-width:1.5px}
+ @media(min-width:1280px),(min-width:761px) and (hover:hover) and (pointer:fine){.fzh-btn{border-width:1.5px}}
+ body.slim header.top .fss .fss-in,body:not(.slim) header.top .fss .fss-in,.fss .fss-sheet .fss-in,.fss-sheet .fss-in{border-width:1.5px!important}
+}
+/* crisp edge: a dark hairline just outside the ring, then a tighter, less hazy glow */
+.fzh-row a{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 10px rgba(245,197,66,.32),inset 0 0 8px rgba(245,197,66,.07)}
+.fzh-row a:hover,.fzh-row a:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 16px rgba(245,197,66,.5),inset 0 0 8px rgba(245,197,66,.12)}
+@media(min-width:761px){
+ .fzs>a{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 10px rgba(245,197,66,.3),inset 0 0 8px rgba(245,197,66,.07)}
+ .fzs>a:hover,.fzs>a:focus-visible{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 16px rgba(245,197,66,.5),inset 0 0 8px rgba(245,197,66,.12)}
+ body:not(.slim) #hdrSearch .fss-btn{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(245,197,66,.32),inset 0 0 10px rgba(245,197,66,.07)}
+ body:not(.slim) #hdrSearch .fss-btn:hover{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),inset 0 0 10px rgba(245,197,66,.12)}
+ body.slim header.top .fss .fss-in{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(245,197,66,.32),inset 0 0 10px rgba(245,197,66,.07)!important}
+ body.slim header.top .fss .fss-in:hover{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),inset 0 0 10px rgba(245,197,66,.12)!important}
+ body.slim header.top .fss .fss-in:focus{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),0 0 0 4px rgba(245,197,66,.16)!important}
+}
+@media(min-width:1280px),(min-width:761px) and (hover:hover) and (pointer:fine){
+ body:not(.slim) header.top .fss .fss-in{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(245,197,66,.32),inset 0 0 10px rgba(245,197,66,.07)!important}
+ body:not(.slim) header.top .fss .fss-in:hover{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),inset 0 0 10px rgba(245,197,66,.12)!important}
+ body:not(.slim) header.top .fss .fss-in:focus{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),0 0 0 4px rgba(245,197,66,.16)!important}
+ .fzh-btn{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(245,197,66,.32),inset 0 0 10px rgba(245,197,66,.07)}
+ .fzh-btn:hover,.fzh-btn[aria-expanded="true"]{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),inset 0 0 10px rgba(245,197,66,.12)}
+}
