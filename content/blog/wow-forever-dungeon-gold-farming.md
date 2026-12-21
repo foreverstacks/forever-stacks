@@ -25,7 +25,7 @@ related: [best-class-gold-farming-wow-forever, wow-forever-gold-guide, wow-forev
 tools:
   - /farms/ | Gold Farms | Every farm with today's gold-an-hour estimate
   - /farm/zulfarrak-boss-loop/ | Zul'Farrak Boss Loop | The full route, tips and drop list
-  - /enchants/paladin/ | Enchants | What disenchanted materials sell for
+  - /enchants/paladin/holy/ | Enchants | What disenchanted materials sell for
 sources:
   - Forever Stacks: Gold Farms (player-tested dungeon farms) | https://foreverstacks.com/farms/ | checked Dec 18, 2026
   - Forever Stacks: hourly auction data from Blizzard's API | https://foreverstacks.com/prices/ | checked Dec 18, 2026
@@ -83,7 +83,7 @@ You can enter five instances an hour. A dungeon farm only pays if you use that h
 
 ## How to Make Each Run Pay More
 
-- **Disenchant cheap gear.** In Zul'Farrak, disenchant anything that sells for less than about 2.5 gold. Enchanting is the reason the top reports are higher. Check shard prices on [Enchants](/enchants/paladin/).
+- **Disenchant cheap gear.** In Zul'Farrak, disenchant anything that sells for less than about 2.5 gold. Enchanting is the reason the top reports are higher. Check shard prices on [Enchants](/enchants/paladin/holy/).
 - **Skin what you kill.** Dire Maul's Gordok Mastiffs give Rugged Leather, and Sunken Temple's whelps give Black Dragonscale.
 - **Vendor first, list later.** Dungeon greens mostly vendor. List only blues and epics with steady listings. [What Sells on the AH](/blog/what-sells-on-the-ah-wow-forever/) shows which items move.
 - **Bring cheap consumables only.** A farm that needs flasks to be safe usually isn't worth it. Our [class gold farming ranking](/blog/best-class-gold-farming-wow-forever/) shows which classes need them.

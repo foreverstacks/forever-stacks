@@ -369,13 +369,14 @@ function growRoute(h){h=decodeURIComponent(h||"");if(h==="watch")h="prices";if(h
  if(t==="prof"&&a&&PROF.some(p=>p.id===a))state.prof=a;
  if(t==="raids"&&a&&TRAIDS[a])state.raid=a;
  if(t==="profit"&&a&&PA_ORDER.includes(a)){const c=paCfg();c.prof=a;const m=/^(\d+)-(\d+)$/.exec(b||"");if(m){c.from=Math.max(1,Math.min(299,+m[1]));c.to=Math.max(c.from+1,Math.min(300,+m[2]))}paSave(c)}
- if((t==="cons"||t==="ench")&&a&&CCLS.some(c=>c[0]===a))state[t==="cons"?"ccls":"ecls"]=a}
+ if((t==="cons"||t==="ench")&&a&&CCLS.some(c=>c[0]===a))state[t==="cons"?"ccls":"ecls"]=a;
+ if(t==="ench"&&a&&b&&ESPK.some(x=>x.c===a&&x.k===b))store.set("espec:"+a,b)}
 function curHash(){const t=state.tab;
  if(t==="classes"&&state.cls&&state.cls!=="all")return "classes/"+state.cls+(state.cspec&&state.cspec!=="all"?"/"+slug(state.cspec):"");
  if(t==="bis")return bisH(state.bcls||store.get("bcls",state.ccls||"warrior"));
  if(t==="prof")return "prof/"+state.prof;if(t==="raids")return "raids/"+(state.raid||"bd");
  if(t==="profit"){const c=paCfg();return "profit/"+c.prof+"/"+c.from+"-"+c.to}
- if(t==="cons")return "cons/"+state.ccls;if(t==="ench")return "ench/"+state.ecls;return t}
+ if(t==="cons")return "cons/"+state.ccls;if(t==="ench")return enchH(state.ecls);return t}
 function growAfter(){const id=G.scrollTo;if(!id)return;const x=document.getElementById(id);if(!x)return;G.scrollTo=null;setTimeout(()=>{x.scrollIntoView({behavior:"auto",block:"start"});x.classList.remove("flash");void x.offsetWidth;x.classList.add("flash")},30)}
 function doShare(btn){const url=rUrl(btn.dataset.share),t=btn.dataset.stitle;
  if(navigator.share&&matchMedia("(pointer:coarse)").matches){navigator.share({title:t+" · Forever Stacks",url}).catch(()=>{})}else copyText(t+" · Forever Stacks\n"+url,btn)}

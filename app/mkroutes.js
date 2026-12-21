@@ -19,12 +19,12 @@ for(const f of ["guides.js","farms.js","cons.js","ench.js","prof.js"])vm.runInCo
 const grab=(file,name)=>{const s=fs.readFileSync(path.join(D,file),"utf8");const i=s.indexOf("const "+name+"=");if(i<0)throw new Error(name);let j=s.indexOf("=",i)+1,depth=0,k=j;for(;k<s.length;k++){const ch=s[k];if("[{(".includes(ch))depth++;else if("]})".includes(ch))depth--;else if(ch===";"&&depth===0)break;else if(ch==='"'){k++;while(s[k]!=='"'){if(s[k]==="\\")k++;k++}}}return vm.runInContext("("+s.slice(j,k)+")",ctx)};
 ctx.TRAIDS=grab("grow.js","TRAIDS");ctx.PA_ORDER=grab("pa.js","PA_ORDER");
 vm.runInContext(fs.readFileSync(path.join(D,"route.js"),"utf8").replace(/^(const|let) /gm,"var "),ctx);
-const {CLASSES,CCLS,PROF,TRAIDS,PA_ORDER,RSEG,rslug,R_BDEF,rMeta,hToPath}=ctx;
+const {CLASSES,CCLS,PROF,TRAIDS,PA_ORDER,RSEG,rslug,R_BDEF,rMeta,hToPath,ESPK}=ctx;
 const BIS=JSON.parse(fs.readFileSync(path.join(D,"bis.json"),"utf8"));
 const meta=h=>rMeta(h,{CLASSES,CCLS,PROF,TRAIDS});
 
 /* ---------- every page ---------- */
-const ROUTES=["today","flip","prices",...CCLS.map(c=>"cons/"+c[0]),...CCLS.map(c=>"ench/"+c[0]),...BIS.specs.map(s=>"bis/"+s.k),
+const ROUTES=["today","flip","prices",...CCLS.map(c=>"cons/"+c[0]),...ESPK.map(x=>"ench/"+x.c+"/"+x.k),...BIS.specs.map(s=>"bis/"+s.k),
  ...Object.keys(TRAIDS).map(k=>"raids/"+k),...PA_ORDER.map(p=>"profit/"+p),"classes",...CLASSES.flatMap(C=>["classes/"+C.id,...C.specs.map(s=>"classes/"+C.id+"/"+rslug(s.name))]),
  ...PROF.map(p=>"prof/"+p.id),"atlas","passive"];
 const addr=h=>hToPath(h).replace(/[?#].*$/,"");
@@ -105,7 +105,7 @@ async function launch(){let pw;try{pw=require("playwright");return await pw.chro
 
  /* ---------- 3. sitemap + redirects ---------- */
  const sm=path.join(OUT,"sitemap-pages.xml");const old=fs.existsSync(sm)?[...fs.readFileSync(sm,"utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]):[];
- const all=[...new Set([...ROUTES.map(h=>SITE+addr(h)),...old.filter(u=>!/\/(farm-atlas|tracked-items|profit-assistant)\//.test(u))])];
+ const all=[...new Set([...ROUTES.map(h=>SITE+addr(h)),...old.filter(u=>!/\/(farm-atlas|tracked-items|profit-assistant)\//.test(u)&&!/\/enchants\/[a-z]+\/$/.test(u))])];
  fs.writeFileSync(sm,`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(u=>`<url><loc>${u}</loc><lastmod>${TODAY}</lastmod></url>`).join("\n")}\n</urlset>\n`);
  // sitemap.xml = the index: sitemap-pages.xml (app, farm, zone, item and trust pages) and sitemap-blog.xml (blog, with each article's real date)
  const blogSm=path.join(OUT,"sitemap-blog.xml");const blogLast=fs.existsSync(blogSm)?[...fs.readFileSync(blogSm,"utf8").matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m=>m[1]).sort().pop():null;
@@ -113,8 +113,10 @@ async function launch(){let pw;try{pw=require("playwright");return await pw.chro
  fs.writeFileSync(path.join(OUT,"sitemap.xml"),`<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>${SITE}/sitemap-pages.xml</loc><lastmod>${TODAY}</lastmod></sitemap>\n${blogHas?`<sitemap><loc>${SITE}/sitemap-blog.xml</loc><lastmod>${blogLast}</lastmod></sitemap>\n`:""}</sitemapindex>\n`);
  const R=[];const rr=(from,to)=>R.push(`RewriteRule ^${from}$ ${to} [L,R=301]`);
  // tab roots that always show one class/profession/raid go to the default one
- rr("consumables/?","/consumables/paladin/");rr("enchants/?","/enchants/paladin/");rr("bis/?","/bis/paladin/holy/");rr("raids/?","/raids/barrow-deeps/");rr("crafting-profits/?","/crafting-profits/alchemy/");rr("professions/?","/professions/mining/");
+ rr("consumables/?","/consumables/paladin/");rr("enchants/?","/enchants/paladin/holy/");rr("bis/?","/bis/paladin/holy/");rr("raids/?","/raids/barrow-deeps/");rr("crafting-profits/?","/crafting-profits/alchemy/");rr("professions/?","/professions/mining/");
  for(const c of CCLS)rr(`bis/${c[0]}/?`,`/bis/${c[0]}/${R_BDEF[c[0]]}/`);
+ // Enchants got one page per spec on Dec 21: the old class pages go to that class's default spec
+ for(const c of CCLS)rr(`enchants/${c[0]}/?`,`/enchants/${c[0]}/${R_BDEF[c[0]]}/`);
  // tab addresses renamed Dec 10 (Jared): Tracked items -> Prices, Profit Assistant -> Crafting Profits, Farm atlas -> Farm Spots
  rr("tracked-items/?","/prices/");rr("profit-assistant/?","/crafting-profits/alchemy/");rr("profit-assistant/(.+)","/crafting-profits/$1");rr("farm-atlas(/.*)?","/farm-spots/");
  // addresses of the old static pages (before Dec 7) go to the app page that replaced them
