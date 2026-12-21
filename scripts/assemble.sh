@@ -7,6 +7,8 @@ OUT="${1:-public}"
 rm -rf "$OUT"; mkdir -p "$OUT"
 # 1. The app (app/build.sh writes app/dist/index.html)
 mkdir -p app/dist
+# Rotations & Talents data (app/rot/ -> app/rotd/ and app/rot/live.js); fails the build on any invalid talent build or guide
+node app/mkrot.js
 sh app/build.sh
 # 2. Farm spot and zone pages, trust pages, sitemap, share images, maps (app/mkpages.js rebuilds app/site)
 node app/mkpages.js
@@ -15,6 +17,7 @@ rm -f "$OUT/og-tpl.html" "$OUT/og-list.json"
 # 3. Static assets the app loads by relative path
 cp app/bis.json app/pa-data.json app/pa-icons.webp app/bis-icons.webp app/emb-alliance.webp app/emb-horde.webp app/logo.webp "$OUT/"
 cp -r app/pa "$OUT/pa"
+cp -r app/rotd "$OUT/rotd"
 # 4. Price data (data/ in main; the hourly collector will keep these fresh)
 cp -r data/. "$OUT/"
 # 5. Server config and error page

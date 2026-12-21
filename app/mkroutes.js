@@ -18,19 +18,21 @@ const ctx={IIMG:{},INAME:{},TABIMG:{},SPIMG:{},CLSIMG:{},GIMG:{}};vm.createConte
 for(const f of ["guides.js","farms.js","cons.js","ench.js","prof.js"])vm.runInContext(fs.readFileSync(path.join(D,f),"utf8").replace(/^(const|let) /gm,"var "),ctx);
 const grab=(file,name)=>{const s=fs.readFileSync(path.join(D,file),"utf8");const i=s.indexOf("const "+name+"=");if(i<0)throw new Error(name);let j=s.indexOf("=",i)+1,depth=0,k=j;for(;k<s.length;k++){const ch=s[k];if("[{(".includes(ch))depth++;else if("]})".includes(ch))depth--;else if(ch===";"&&depth===0)break;else if(ch==='"'){k++;while(s[k]!=='"'){if(s[k]==="\\")k++;k++}}}return vm.runInContext("("+s.slice(j,k)+")",ctx)};
 ctx.TRAIDS=grab("grow.js","TRAIDS");ctx.PA_ORDER=grab("pa.js","PA_ORDER");
+vm.runInContext(fs.readFileSync(path.join(D,"rot","live.js"),"utf8").replace(/^(const|let) /gm,"var "),ctx);
 vm.runInContext(fs.readFileSync(path.join(D,"route.js"),"utf8").replace(/^(const|let) /gm,"var "),ctx);
 const {CLASSES,CCLS,PROF,TRAIDS,PA_ORDER,RSEG,rslug,R_BDEF,rMeta,hToPath,ESPK}=ctx;
 const BIS=JSON.parse(fs.readFileSync(path.join(D,"bis.json"),"utf8"));
 const meta=h=>rMeta(h,{CLASSES,CCLS,PROF,TRAIDS});
 
 /* ---------- every page ---------- */
-const ROUTES=["today","flip","prices",...CCLS.map(c=>"cons/"+c[0]),...ESPK.map(x=>"ench/"+x.c+"/"+x.k),...BIS.specs.map(s=>"bis/"+s.k),
+const ROUTES=["today","flip","prices",...CCLS.map(c=>"cons/"+c[0]),...ESPK.map(x=>"ench/"+x.c+"/"+x.k),...BIS.specs.map(s=>"bis/"+s.k),"rot",...[...new Set(Object.keys(ctx.ROT_LIVE).map(k=>k.split("/")[0]))].map(c=>"rot/"+c),...Object.keys(ctx.ROT_LIVE).map(k=>"rot/"+k),
  ...Object.keys(TRAIDS).map(k=>"raids/"+k),...PA_ORDER.map(p=>"profit/"+p),"classes",...CLASSES.flatMap(C=>["classes/"+C.id,...C.specs.map(s=>"classes/"+C.id+"/"+rslug(s.name))]),
  ...PROF.map(p=>"prof/"+p.id),"atlas","passive"];
 const addr=h=>hToPath(h).replace(/[?#].*$/,"");
-const TABN={today:"Today",flip:"Flips",prices:"Prices",cons:"Consumables",ench:"Enchants",bis:"BiS Gear",raids:"Raids",profit:"Crafting Profits",classes:"Class Gold Guides",prof:"Profession Leveling",atlas:"Farm Spots",passive:"Spending Guide"};
+const TABN={today:"Today",flip:"Flips",prices:"Prices",cons:"Consumables",ench:"Enchants",bis:"BiS Gear",rot:"Rotations & Talents",raids:"Raids",profit:"Crafting Profits",classes:"Class Gold Guides",prof:"Profession Leveling",atlas:"Farm Spots",passive:"Spending Guide"};
 function crumbs(h){const [t,a,b]=h.split("/");if(t==="today")return [["Forever Stacks","/"]];const L=[["Forever Stacks","/"]];
  if(t==="classes"){L.push(["Class Gold Guides","/classes/"]);if(a){const C=CLASSES.find(c=>c.id===a);L.push([C.name,"/classes/"+a+"/"]);if(b)L.push([C.specs.find(s=>rslug(s.name)===b).name,addr(h)])}return L}
+ if(t==="rot"){L.push(["Rotations & Talents","/rotations/"]);if(a){L.push([CCLS.find(c=>c[0]===a)[1],"/rotations/"+a+"/"]);const k=h.split("/").slice(1).join("/");if(b&&ctx.ROT_LIVE[k])L.push([ctx.ROT_LIVE[k][3]+" "+ctx.ROT_LIVE[k][5],addr(h)])}return L}
  L.push([meta(h).h1,addr(h)]);return L}
 
 /* ---------- 1. shell + external assets ---------- */
@@ -116,6 +118,9 @@ async function launch(){let pw;try{pw=require("playwright");return await pw.chro
  rr("consumables/?","/consumables/paladin/");rr("enchants/?","/enchants/paladin/holy/");rr("bis/?","/bis/paladin/holy/");rr("raids/?","/raids/barrow-deeps/");rr("crafting-profits/?","/crafting-profits/alchemy/");rr("professions/?","/professions/mining/");
  for(const c of CCLS)rr(`bis/${c[0]}/?`,`/bis/${c[0]}/${R_BDEF[c[0]]}/`);
  // Enchants got one page per spec on Dec 21: the old class pages go to that class's default spec
+ // Rotations & Talents: a spec address opens its first guide; classes without a guide yet go to the guide list
+ {const RL=Object.keys(ctx.ROT_LIVE),seen=new Set();for(const k of RL){const [c,sp]=k.split("/");if(!seen.has(c+"/"+sp)){seen.add(c+"/"+sp);rr(`rotations/${c}/${sp}/?`,`/rotations/${k}/`)}}
+  for(const c of CCLS)if(!RL.some(k=>k.startsWith(c[0]+"/")))rr(`rotations/${c[0]}(/.*)?`,"/rotations/")}
  for(const c of CCLS)rr(`enchants/${c[0]}/?`,`/enchants/${c[0]}/${R_BDEF[c[0]]}/`);
  // tab addresses renamed Dec 10 (Jared): Tracked items -> Prices, Profit Assistant -> Crafting Profits, Farm atlas -> Farm Spots
  rr("tracked-items/?","/prices/");rr("profit-assistant/?","/crafting-profits/alchemy/");rr("profit-assistant/(.+)","/crafting-profits/$1");rr("farm-atlas(/.*)?","/farm-spots/");
