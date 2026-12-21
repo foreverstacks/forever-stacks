@@ -84,7 +84,7 @@ main .controls .cstat #refreshMsg{color:#8fd16a}
 @media(min-width:1081px){
 /* Desktop tabs (Dec 18): every icon on one line and every label on one line below it, and each box is as wide as its words need
    (long names like Consumables get more room, Blog and Raids less), so no label spills out of its box */
-header.top nav.tabs{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.4fr) minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr)!important}
+header.top nav.tabs{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.4fr) minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr) minmax(0,.9fr)!important}
 header.top nav.tabs button,header.top nav.tabs a[role=tab]{display:grid!important;grid-template-rows:24px 2.24em!important;align-content:center!important;justify-items:center!important;align-items:center!important;row-gap:5px!important;padding:6px 3px!important;font-size:clamp(10px,.8vw,11.5px)!important;text-wrap:balance}
 }
 @media(max-width:1080px){
