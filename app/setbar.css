@@ -5,10 +5,14 @@ main .controls{padding-top:0;overflow:hidden}
 .setbar:hover{background:linear-gradient(180deg,rgba(245,197,66,.17),rgba(245,197,66,.06))}
 .setbar:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 .setbar .sb-t{font:800 15px/1.2 Cinzel,Georgia,serif;letter-spacing:.05em;color:var(--gold);white-space:nowrap;text-shadow:0 0 10px rgba(245,197,66,.28),0 1px 1px #000}
-.setbar .sb-v{display:none;align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.setbar .sb-v,.setbar .sb-h,.setbar .sb-c{align-items:center;gap:8px;min-width:0;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap}
+.setbar .sb-v{display:none}.setbar .sb-h,.setbar .sb-c{display:flex}
 .setbar .sb-v img{height:24px;width:auto;flex:none}
 .setbar .sb-v i{flex:none;width:4px;height:4px;transform:rotate(45deg);background:var(--gold)}
-.setbar .sb-c{overflow:hidden;text-overflow:ellipsis}
+.setbar .sb-h{flex:none}
+.setbar .sb-c img{border-radius:50%}
+.setbar .sb-c b{font-weight:700;color:var(--cc,var(--ink));min-width:0;overflow:hidden;text-overflow:ellipsis}
+.setbar .sb-h span,.setbar .sb-c span{flex:none}
 .setbar .sb-f[data-f=alliance]{color:#8fb1ff}.setbar .sb-f[data-f=horde]{color:#ff8a7d}
 .setbar .sb-b{display:inline-flex;align-items:center;gap:6px;flex:none;padding:5px 12px;border:1px solid var(--gold2);border-radius:999px;background:rgba(245,197,66,.08);font:700 13px/1.2 Inter,system-ui,sans-serif;color:var(--gold);white-space:nowrap}
 .setbar .sb-b svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -19,13 +23,14 @@ main .controls.setoff .market,main .controls.setoff .cstat{display:none}
 .setoff .setbar .sb-v{display:flex}
 .setoff .setbar .sb-show{display:inline}.setoff .setbar .sb-hide{display:none}
 .setoff .setbar .sb-b svg{transform:rotate(180deg)}
-@media(max-width:900px){.setbar .sb-c,.setbar .sb-ci{display:none}}
+/* Tablets and phones: the character goes on its own line under the auction house */
+@media(max-width:900px){.setbar .sb-v{flex-direction:column;align-items:center;gap:4px;max-width:100%}.setbar .sb-h,.setbar .sb-c{max-width:100%}.setbar .sb-ci,.setbar .sb-c.none{display:none}}
 @media(max-width:620px){
 .setbar{width:calc(100% + 20px);margin:0 -10px;padding:6px 10px;gap:3px 8px}
 .setbar .sb-t{font-size:14px}
-.setbar .sb-v{gap:6px;font-size:12.5px}.setbar .sb-v img{height:20px}
+.setbar .sb-v{align-items:flex-start;gap:3px;font-size:12.2px}.setbar .sb-h,.setbar .sb-c{gap:5px}.setbar .sb-v img{height:18px}
 .setoff .setbar{display:grid;grid-template-columns:minmax(0,1fr) auto;justify-items:start}
-.setoff .setbar .sb-b{grid-area:1/2/3/3;align-self:center}
+.setoff .setbar .sb-b{grid-area:1/2/3/3;align-self:center;padding-inline:8px;gap:5px}
 }
-@media(max-width:374px){.setbar .sb-t{font-size:12.5px;letter-spacing:.02em}.setbar .sb-v{font-size:11.5px;gap:5px}.setbar .sb-v img{display:none}.setbar .sb-b{padding:5px 9px;font-size:12px}}
-@media(max-width:344px){.setbar .sb-hide,.setoff .setbar .sb-show{display:none}.setbar .sb-b{padding:8px}}
+@media(max-width:374px){.setbar .sb-t{font-size:12.5px;letter-spacing:.02em}.setbar .sb-v{font-size:11px}.setbar{padding-inline:8px}.setbar .sb-h{gap:4px}.setbar .sb-c{gap:5px}.setbar .sb-h img{display:none}.setbar .sb-c img{height:18px}.setoff .setbar .sb-b{padding-inline:7px;font-size:12px}}
+@media(max-width:344px){.setbar .sb-hide,.setoff .setbar .sb-show{display:none}.setoff .setbar .sb-b{padding:7px}.setbar .sb-v{font-size:10.6px}}
