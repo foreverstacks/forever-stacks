@@ -40,16 +40,16 @@ function fill(repo,dir,put,first){
  const since=new Date((DAY0+first*1440)*6e4).toISOString(),DF=path.join(dir,"hh","_done.json");
  let done=[];try{done=JSON.parse(fs.readFileSync(DF,"utf8"))}catch(e){}
  const all=git("log","--format=%H","--since="+since,"--grep=^Prices 20","refs/hourly/live").split("\n").filter(Boolean);
- const todo=all.filter(c=>!done.includes(c.slice(0,10))).reverse();
+ const bad=new Set(),todo=all.filter(c=>!done.includes(c.slice(0,10))).reverse();
  for(let i=0;i<todo.length;i+=10){const part=todo.slice(i,i+10);const files=[];
-  for(const c of part)for(const l of git("ls-tree",c,"fl/").split("\n")){const m=l.match(/^\d+ blob (\w+)\tfl\/(.+)\.json$/);if(m&&HOUSES.includes(m[2]))files.push([m[1],m[2]])}
+  for(const c of part)for(const l of git("ls-tree",c,"fl/").split("\n")){const m=l.match(/^\d+ blob (\w+)\tfl\/(.+)\.json$/);if(m&&HOUSES.includes(m[2]))files.push([m[1],m[2],c])}
   // the history is fetched without file contents: get these files in one request
   const ids=[...new Set(files.map(f=>f[0]))];
   spawnSync("git",["-C",repo,"-c","fetch.negotiationAlgorithm=noop","fetch","-q","origin","--no-tags","--no-write-fetch-head","--filter=blob:none","--stdin"],{input:ids.join("\n")+"\n",stdio:["pipe","ignore","inherit"]});
   const buf=execFileSync("git",["-C",repo,"cat-file","--batch"],{input:ids.join("\n")+"\n",maxBuffer:1<<29}),blob={};
   for(let o=0;o<buf.length;){const e=buf.indexOf(10,o),[id,,n]=buf.toString("utf8",o,e).split(" ");o=e+1;if(!(+n>=0))continue;blob[id]=buf.toString("utf8",o,o+ +n);o+= +n+1}
-  for(const [id,h] of files){let f;try{f=JSON.parse(blob[id])}catch(e){continue}put(h,f)}}
- fs.mkdirSync(path.join(dir,"hh"),{recursive:true});fs.writeFileSync(DF,JSON.stringify(all.map(c=>c.slice(0,10))));
+  for(const [id,h,c] of files){let f;try{f=JSON.parse(blob[id])}catch(e){bad.add(c);continue}put(h,f)}}
+ fs.mkdirSync(path.join(dir,"hh"),{recursive:true});fs.writeFileSync(DF,JSON.stringify(all.filter(c=>!bad.has(c)).map(c=>c.slice(0,10))));
  return todo.length}
 module.exports={run,enc,dec};
 if(require.main===module)run(process.argv[2]||".",process.argv[3]);
