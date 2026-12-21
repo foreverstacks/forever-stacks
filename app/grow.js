@@ -254,7 +254,7 @@ function vRaids(){const el=$("#v-raids");const k=TRAIDS[state.raid]?state.raid:"
 /* The front page. It has to be useful before anyone sets up a character: live market board, raid week, best farms by level,
    cooldown profits and a map of the site. A saved character swaps the generic farms for the personal Farm finder and adds a goal. */
 const TRAIDCONS=["Flask of the Titans","Flask of Supreme Power","Elixir of the Mongoose","Greater Arcane Elixir","Major Healing Potion","Major Mana Potion","Greater Fire Protection Potion","Greater Stoneshield Potion","Smoked Desert Dumplings","Major Rejuvenation Potion"];
-const TEXPL=[["blog","Blog","WoW Forever guides, class comparisons and gold articles, fact-checked against Forever's own notes."],["flip","Flips","Items listed under what they resell for, with a buy-under price for each."],["prices","Prices","Hourly prices and history for the items you care about."],["atlas","Farm Spots","Every farm spot on a map, with /way points and gold an hour."],["classes","Class Gold Guides","The best ways each class and spec makes gold, level 10 to 60."],["bis","BiS Gear","Pre-raid and Tier 1 gear for all 28 specs."],["ench","Enchants","Every enchant your spec wants, with live material costs."],["cons","Consumables","What your spec brings to a raid and what it costs today."],["prof","Profession Leveling","Trainers, steps and a shopping list from 1 to 300."],["profit","Crafting Profits","Level a profession cheaply, then see which crafts sell."],["raids","Raids","Tier 1 bosses, entrances, loot and your raid week cost."],["passive","Spending Guide","Plan mounts, raid costs and one-time spends."]];
+const TEXPL=[["blog","Blog","WoW Forever guides, class comparisons and gold articles, fact-checked against Forever's own notes."],["flip","Flips","Items listed under what they resell for, with a buy-under price for each."],["prices","Prices","Hourly prices and history for the items you care about."],["atlas","Farm Spots","Every farm spot on a map, with /way points and gold an hour."],["classes","Class Gold Guides","The best ways each class and spec makes gold, level 10 to 60."],["rot","Rotations & Talents","Interactive talent trees and what to press, by spec and activity."],["bis","BiS Gear","Pre-raid and Tier 1 gear for all 28 specs."],["ench","Enchants","Every enchant your spec wants, with live material costs."],["cons","Consumables","What your spec brings to a raid and what it costs today."],["prof","Profession Leveling","Trainers, steps and a shopping list from 1 to 300."],["profit","Crafting Profits","Level a profession cheaply, then see which crafts sell."],["raids","Raids","Tier 1 bosses, entrances, loot and your raid week cost."],["passive","Spending Guide","Plan mounts, raid costs and one-time spends."]];
 function tMarket(){const k=hk();if(typeof FL==="undefined"||!FL||FL.v!==2||!flHouse(k))return null;
  if(G.tmk&&G.tmk.k===k&&G.tmk.made===FL.made&&G.tmk.n===(FL.h[k]||[]).length)return G.tmk;
  const rows=(FL.h[k]||[]).map(r=>{try{return fcalc(r,k)}catch(_){return null}}).filter(Boolean);
@@ -367,12 +367,14 @@ function growRoute(h){h=decodeURIComponent(h||"");if(h==="watch")h="prices";if(h
  if(t==="classes"&&a&&CLASSES.some(c=>c.id===a)){state.cls=a;const C=clsObj(a);const s=b&&C.specs.find(x=>slug(x.name)===b);state.cspec=s?s.name:"all";state.type="all"}
  if(t==="bis"&&a&&CCLS.some(c=>c[0]===a)){state.bcls=a;if(b)store.set("bspec:"+a,a+"/"+b)}
  if(t==="prof"&&a&&PROF.some(p=>p.id===a))state.prof=a;
+ if(t==="rot")rotRoute(h);
  if(t==="raids"&&a&&TRAIDS[a])state.raid=a;
  if(t==="profit"&&a&&PA_ORDER.includes(a)){const c=paCfg();c.prof=a;const m=/^(\d+)-(\d+)$/.exec(b||"");if(m){c.from=Math.max(1,Math.min(299,+m[1]));c.to=Math.max(c.from+1,Math.min(300,+m[2]))}paSave(c)}
  if((t==="cons"||t==="ench")&&a&&CCLS.some(c=>c[0]===a))state[t==="cons"?"ccls":"ecls"]=a;
  if(t==="ench"&&a&&b&&ESPK.some(x=>x.c===a&&x.k===b))store.set("espec:"+a,b)}
 function curHash(){const t=state.tab;
  if(t==="classes"&&state.cls&&state.cls!=="all")return "classes/"+state.cls+(state.cspec&&state.cspec!=="all"?"/"+slug(state.cspec):"");
+ if(t==="rot")return rotH();
  if(t==="bis")return bisH(state.bcls||store.get("bcls",state.ccls||"warrior"));
  if(t==="prof")return "prof/"+state.prof;if(t==="raids")return "raids/"+(state.raid||"bd");
  if(t==="profit"){const c=paCfg();return "profit/"+c.prof+"/"+c.from+"-"+c.to}

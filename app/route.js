@@ -3,7 +3,7 @@
    Anywhere else (the claude.ai preview) they stay #hash routes, still with Back/Forward.
    The route key is the same string growRoute()/curHash() use ("bis/druid/balance").
    mkroutes.js reads RSEG, rslug, R_BSPEC and rMeta from this file to prerender every page, so keep them plain data/functions. */
-const RSEG={today:"",flip:"flips",prices:"prices",cons:"consumables",ench:"enchants",bis:"bis",raids:"raids",profit:"crafting-profits",classes:"classes",prof:"professions",atlas:"farm-spots",passive:"spending-guide"};
+const RSEG={today:"",flip:"flips",prices:"prices",cons:"consumables",ench:"enchants",bis:"bis",rot:"rotations",raids:"raids",profit:"crafting-profits",classes:"classes",prof:"professions",atlas:"farm-spots",passive:"spending-guide"};
 const rslug=s=>String(s).toLowerCase().replace(/'/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const R_BSPEC={"feral-cat":"Feral (cat)","feral":"Feral (bear)"};
 const R_BDEF={warrior:"arms",paladin:"holy",hunter:"beast-mastery",rogue:"assassination",priest:"discipline",shaman:"elemental",mage:"arcane",warlock:"affliction",druid:"balance"};
@@ -21,6 +21,7 @@ function rMeta(h,D){const [t,a,b]=String(h||"").split("/");const cn=id=>{const c
  if(t==="ench")return m("WoW Forever Enchants by Class: Best Enchant Every Slot With Live Costs","The best enchant for every slot for each WoW Forever class and spec, with material costs at live auction house prices.","Enchants by class");
  if(t==="bis"&&a&&b){const sp=R_BSPEC[b]||tc(b),nm=`${sp} ${cn(a)}`;return m(`${nm} BiS in WoW Forever: Pre-Raid and Tier 1 Gear`,`${nm} best in slot gear for WoW Forever: the best item and five alternatives for every slot, before raids and for Tier 1, with where each one drops.`,`${nm} best in slot gear`)}
  if(t==="bis")return m("WoW Forever BiS Lists: Best in Slot Gear for All 28 Specs","Pre-raid and Tier 1 best in slot gear for every WoW Forever class and spec, with the best item and five alternatives per slot.","Best in slot lists");
+ if(t==="rot")return rotMeta(h,m,cn);
  if(t==="raids"&&a&&D.TRAIDS[a]){const R=D.TRAIDS[a];return m(`${R.n} WoW Forever Raid Guide: Bosses, Loot and Entrance`,`${R.n} in WoW Forever: ${R.sz}-player raid with ${R.bosses.length} boss${R.bosses.length>1?"es":""}. Entrances with /way coordinates, bosses, known loot, weekly reset and what to bring.`,`${R.n} raid guide`)}
  if(t==="raids")return m("WoW Forever Raids: Barrow Deeps, Hyjal Summit and Onyxia's Lair","The WoW Forever Tier 1 raids: sizes, bosses, entrances, attunement, reset times and what each one drops.","Tier 1 raids");
  if(t==="profit"&&a)return m(`WoW Forever ${pn(a)} 1-300: Cheapest Leveling and Best Profits`,`Plan ${pn(a)} in WoW Forever at live auction house prices: the cheapest recipes to level 1-300, what you can sell along the way and which crafts make a profit right now.`,`${pn(a)} profit planner`);
@@ -34,20 +35,29 @@ function rMeta(h,D){const [t,a,b]=String(h||"").split("/");const cn=id=>{const c
  if(t==="atlas")return m("WoW Forever Gold Farming Map: Spots, /way Coordinates, Gold per Hour","An interactive map of every WoW Forever gold farming spot from level 10 to 60 and dungeons: real zone maps, /way coordinates, what drops, and gold per hour priced on your auction house. The Farm finder picks the best farm for your character.","WoW Forever farm spots");
  if(t==="passive")return m("WoW Forever Spending Guide: Raid Costs, Mount Costs and Gold Tips","What WoW Forever really costs: a raid night consumables planner at live prices, one-time costs like mounts and training, and the gold rules that save the most.","WoW Forever spending guide");
  return m("Forever Stacks: WoW Forever Gold Making, Class Guides & Live AH Prices","The best WoW Forever gold farming resources, class tools and tips, profession guides, and live AH prices on all 24 auction houses, plus AH flips, BiS gear, consumables and enchants.","WoW Forever Gold Making, Class Guides and Live AH Prices")}
+/* Rotations & Talents pages (app/rot/live.js lists the guides that exist; mkroutes.js loads it next to this file) */
+const ROT_SUF={dps:"Talents and Rotation",heal:"Talents and Healing Priorities",tank:"Talents and Threat Rotation",farm:"Talents and Pull Routine",level:"Talents Level by Level"};
+function rotKey(h){const R=typeof ROT_LIVE!=="undefined"?ROT_LIVE:{};const [,a,b,c]=String(h||"").split("/");if(!a||!b)return null;
+ if(c)return R[a+"/"+b+"/"+c]?a+"/"+b+"/"+c:null;return Object.keys(R).find(k=>k.startsWith(a+"/"+b+"/"))||null}
+function rotMeta(h,m,cn){const R=typeof ROT_LIVE!=="undefined"?ROT_LIVE:{};const a=String(h).split("/")[1];const k=rotKey(h);
+ if(k){const [ti,de,fm,sn,cl,an]=R[k];return m(`${sn} ${cl} ${an} Guide for WoW Forever: ${ROT_SUF[fm]||"Talents and Rotation"}`,de,`${ti} for WoW Forever`)}
+ if(a){const n=cn(a);const G=Object.keys(R).filter(x=>x.startsWith(a+"/"));
+  return m(`WoW Forever ${n} Talent Builds and Rotations by Spec`,G.length?`${n} talent builds and rotation guides for WoW Forever: ${G.map(x=>R[x][3]+" "+R[x][5]).join(", ")}, with interactive talent trees, priorities, level-by-level talents and the mistakes to avoid.`:`${n} talent builds and rotation guides for WoW Forever, with interactive talent trees and priorities checked against the live game.`,`${n} talents and rotations`)}
+ return m("WoW Forever Rotations and Talent Builds: Guides by Class, Spec and Activity","Interactive WoW Forever talent trees and rotation guides by class, spec and activity: raid DPS priorities, healer decisions, leveling talents level by level and AoE farming, checked against the live game.","Rotations and talent builds")}
 /* route key -> address */
-function hToPath(h){const [t,a,b]=String(h||"").split("/");const seg=RSEG[t];if(!seg)return "/";
+function hToPath(h){const [t,a,b,c]=String(h||"").split("/");const seg=RSEG[t];if(!seg)return "/";
  if(t==="raids")return "/raids/"+(a&&TRAIDS[a]?rslug(TRAIDS[a].n)+"/":"");
  if(t==="profit")return "/crafting-profits/"+(a?a+"/":"")+(b&&b!=="1-300"?"?skill="+b:"");
  if(t==="atlas")return "/farm-spots/"+(a?"#"+a:"");
- return "/"+seg+"/"+[a,b].filter(Boolean).map(x=>x+"/").join("")}
+ return "/"+seg+"/"+[a,b,t==="rot"?c:""].filter(Boolean).map(x=>x+"/").join("")}
 /* address -> route key ("today" for /; null = not an app page) */
 function pathToH(pathname,search,hash){const p=String(pathname||"/").split("/").filter(Boolean);const s=p[0]||"";
  const t=Object.keys(RSEG).find(k=>RSEG[k]===s);if(t==null)return null;if(t==="today")return "today";
- let a=p[1]||"",b=p[2]||"";
+ let a=p[1]||"",b=p[2]||"",c=t==="rot"?p[3]||"":"";
  if(t==="raids"&&a){const id=Object.keys(TRAIDS).find(k=>rslug(TRAIDS[k].n)===a);a=id||""}
  if(t==="profit"){const m=/[?&]skill=(\d+-\d+)/.exec(search||"");b=m?m[1]:""}
  if(t==="atlas"){a=String(hash||"").slice(1);if(/^google_/.test(a))a="";b=""} /* #google_vignette is the ad's, not a farm spot */
- return [t,a,b].filter(Boolean).join("/")}
+ return [t,a,b,c].filter(Boolean).join("/")}
 const PATHS=typeof window!=="undefined"&&window.FS_PATHS===true;
 const rHref=h=>PATHS?hToPath(h):"#"+h;
 const rUrl=h=>PATHS?location.origin+hToPath(h):baseUrl()+"#"+h;
