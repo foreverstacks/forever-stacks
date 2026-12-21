@@ -117,3 +117,16 @@ module.exports = {
   ]
  }]
 };
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ Object.assign(W, require("../why/extra.js")["hunter"] || {});
+ let P = null; try { P = require("../why/hunter.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever hunter builds", "https://www.google.com/search?q=wow+forever+hunter+talent+builds", "2026-12-21"];
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "7-39-5", name: "7/39/5 Sniper Shot Build", levels: "60", diff: 2, for: "Raids, with Sniper Shot",
+   summary: "39 points in Marksmanship for Ranged Weapon Specialization, Mortal Shots, Improved Arcane Shot and Sniper Shot, 7 in Beast Mastery for Deadly Aspects and Focused Fire, 5 in Survival for Improved Tracking.",
+   pros: ["Sniper Shot after Aimed Shot", "Full Efficiency and Improved Arcane Shot"], cons: ["No Lone Wolf, so you keep a pet out"],
+   talents: {"Deadly Aspects": 5, "Focused Fire": 2, "Lethal Attacks": 5, "Improved Stings": 3, "Efficiency": 5, "Careful Aim": 5, "Rapid Killing": 2, "Improved Arcane Shot": 5, "Trueshot Aura": 1, "Mortal Shots": 5, "Rapid Recuperation": 2, "Ranged Weapon Specialization": 5, "Sniper Shot": 1, "Improved Tracking": 5},
+   why: null, note: "Rotation with this build: Hunter's Mark, Serpent Sting, Arcane Shot, Aimed Shot (with Rapid Killing), Sniper Shot right after Aimed Shot, auto shot; Rapid Fire on cooldown."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+})();

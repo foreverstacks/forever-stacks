@@ -128,3 +128,15 @@ module.exports = {
   sources: src
  }]
 };
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ let P = null; try { P = require("../why/priest.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever priest builds", "https://www.google.com/search?q=wow+forever+priest+talent+builds", "2026-12-21"];
+ {const A = M.activities.find(x => x.id === "dungeons"); const b = {id: "33-18-0", name: "33/18/0 Holy Nova Build", levels: "60", diff: 2, for: "Dungeons with Holy Nova for packs",
+   summary: "33 points in Discipline for Renewed Hope, Divine Aegis, Power Infusion and Penance, 18 in Holy for Divine Fury and Holy Nova.",
+   pros: ["Holy Nova for stacked packs", "Wand Specialization for farming"], cons: ["Less raid-style throughput"],
+   talents: {"Wand Specialization": 2, "Twin Disciplines": 5, "Holy Precision": 1, "Mental Strength": 5, "Mental Agility": 2, "Inner Focus": 1, "Improved Power Word: Shield": 3, "Meditation": 3, "Soul Warding": 1, "Penance": 1, "Renewed Hope": 5, "Divine Aegis": 3, "Power Infusion": 1, "Improved Renew": 1, "Holy Specialization": 5, "Divine Fury": 5, "Holy Nova": 1, "Inspiration": 3, "Improved Healing": 3},
+   why: null, note: "Healing with this build: Power Word: Shield before the pull, Renew, Penance on cooldown, Greater Heal, Holy Nova when the group is stacked."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+})();

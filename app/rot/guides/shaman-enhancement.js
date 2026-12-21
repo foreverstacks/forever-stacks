@@ -131,3 +131,19 @@ module.exports = {
   links: [["rot/shaman/enhancement/raiding", "Enhancement Shaman Raid Build"], ["classes/shaman", "Shaman Gold Guides"]],
   sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/shaman", "2026-12-21"], ["Method: Shaman leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-shaman-leveling-guide-and-talents", "2026-11-14"]]
  });})();
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ let P = null; try { P = require("../why/shaman.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever shaman builds", "https://www.google.com/search?q=wow+forever+shaman+talent+builds", "2026-12-21"];
+ {const R = M.activities.find(x => x.id === "raiding"); const b = {id: "17-26-8", name: "Enhancement Dungeon Build", levels: "60", diff: 2, for: "Dungeons, with mana talents",
+   summary: "26 points in Enhancement for Stormstrike and Spirit Weapons, 17 in Elemental, 8 in Restoration for Tidal Focus and Mindfulness for more mana.",
+   pros: ["More mana for long dungeon runs", "Instant Ghost Wolf"], cons: ["No Rage of the Farseer", "Weak against 3 or more mobs"],
+   talents: {"Concussion": 5, "Elemental Devastation": 3, "Reverberation": 3, "Call of Flame": 3, "Elemental Focus": 1, "Trial by Fire": 2, "Thundering Strikes": 5, "Ancestral Knowledge": 3, "Mental Dexterity": 3, "Elemental Weapons": 3, "Shamanistic Focus": 1, "Flurry": 2, "Stormstrike": 1, "Improved Ghost Wolf": 2, "Spirit Weapons": 1, "Mental Quickness": 2, "Improved Stormstrike": 2, "Maelstrom Weapon": 1, "Tidal Focus": 5, "Mindfulness": 3},
+   why: null, note: "Rotation with this build: Lightning Shield and totems, Stormstrike on cooldown, top-rank Earth Shock (or hold it to interrupt), Fire Nova with spare mana."}; b.why = pk(b.talents); b.def = true;
+ M.activities.push({id: "dungeons", name: "Dungeons", format: R.format, verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Enhancement Shaman Dungeon Build", desc: "The Enhancement Shaman dungeon build for WoW Forever: mana talents for long runs, Stormstrike and Earth Shock interrupts.", intro: "Dungeon runs are long, so this build trades Rage of the Farseer for Restoration mana talents.",
+  builds: [b], sections: R.sections.filter(s => ["prepull", "st", "aoe", "mana", "mistakes"].includes(s.id)).map(s => s.items ? Object.assign({}, s, {items: s.items.filter(i => i.a !== "Rage of the Farseer")}) : s),
+  links: R.links, sources: R.sources.concat([GS])});}
+})();

@@ -93,3 +93,15 @@ module.exports = {
   links: [["rot/rogue/assassination/raiding", "Assassination Rogue Raid Build"], ["rot/rogue/assassination/leveling", "Assassination Leveling"], ["rot/rogue/combat/leveling", "Combat Leveling"], ["rot/rogue/subtlety/leveling", "Subtlety Leveling"], ["classes/rogue", "Rogue Gold Guides"]].filter(l => l[0] !== "rot/rogue/assassination/leveling"),
   sources: C.lvlSrc
  });})();
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ let P = null; try { P = require("../why/rogue.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever rogue builds", "https://www.google.com/search?q=wow+forever+rogue+talent+builds", "2026-12-21"];
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "31-19-1", name: "31/19/1 Raid Build", levels: "60", diff: 2, for: "Raids and dungeons with daggers",
+   summary: "31 points in Assassination for Vile Poisons, Cold Blood, Seal Fate and Mutilate, 19 in Combat for Precision, Aggression and Coup de Grace, 1 in Subtlety for Opportunity.",
+   pros: ["Aggression and Coup de Grace for bigger Eviscerates", "Cheaper Eviscerate with Flawless Execution"], cons: ["Fewer poison talents than the Mutilate build"],
+   talents: {"Malice": 5, "Ruthlessness": 3, "Improved Slice and Dice": 3, "Vigor": 1, "Blood Splatter": 1, "Lethality": 2, "Vile Poisons": 3, "Cold Blood": 1, "Improved Poisons": 2, "Relentless Strikes": 5, "Venom": 1, "Seal Fate": 3, "Mutilate": 1, "Coup de Grace": 3, "Efficient Strikes": 2, "Puncturing Wounds": 3, "Precision": 3, "Endurance": 2, "Composure": 2, "Flawless Execution": 1, "Aggression": 3, "Opportunity": 1},
+   why: null, note: "Rotation with this build: Slice and Dice (refresh with 1 combo point), Shank on cooldown, Mutilate under 3 combo points, Eviscerate at 3 or more, Cold Blood before a 5 combo point Eviscerate."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+})();

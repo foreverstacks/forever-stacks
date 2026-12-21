@@ -290,3 +290,25 @@ module.exports = {
   links: [["rot/paladin/protection/raiding", "Protection Paladin Raid Build"], ["rot/paladin/protection/aoe-farming", "Protection Paladin AoE Farming"], ["rot/paladin/retribution/leveling", "Retribution Paladin Leveling"], ["classes/paladin", "Paladin Gold Guides"]],
   sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/paladin", "2026-12-21"], ["Method: Paladin leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-paladin-leveling-guide-and-talents", "2026-11-14"]]
  });})();
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ Object.assign(W, require("../why/extra.js")["paladin"] || {});
+ let P = null; try { P = require("../why/paladin.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever paladin builds", "https://www.google.com/search?q=wow+forever+paladin+talent+builds", "2026-12-21"];
+ {const R = M.activities.find(x => x.id === "raiding"); const b = {id: "0-32-19", name: "0/32/19 Dungeon Build", levels: "60", diff: 2, for: "Dungeons and leveling",
+   summary: "32 points in Protection for Holy Shield, Reckoning and Shieldsworn, 19 in Retribution for Benediction, Vindication and Pursuit of Justice.",
+   pros: ["Benediction for mana", "Pursuit of Justice", "Vindication weakens mobs"], cons: ["No Anticipation or Deflection"],
+   talents: {"Redoubt": 5, "Precision": 3, "Guardian's Favor": 2, "Sacred Duty": 2, "Templar's Bulwark": 1, "Shield Specialization": 2, "Toughness": 3, "Swift Judgement": 1, "Improved Righteous Fury": 3, "Holy Shield": 1, "Reckoning": 5, "Iron Creed": 3, "Shieldsworn": 1, "Benediction": 5, "Improved Judgement": 2, "Conviction": 3, "Sanctified Judgement": 3, "Vindication": 3, "Pursuit of Justice": 2, "Sacred Arbiter": 1},
+   why: null, note: "Rotation with this build: Judgement and Holy Strike, Holy Shield, Swift Judgement, Exorcism, Hammer of Wrath. On packs, Consecration and Holy Shield first."}; b.why = pk(b.talents); b.def = true;
+ M.activities.push({id: "dungeons", name: "Dungeons", format: R.format, verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Protection Paladin Dungeon Tank Build", desc: "The Protection Paladin dungeon tank build for WoW Forever: Benediction, Vindication and Pursuit of Justice instead of raid defense, and how to tank packs.", intro: "Dungeon mobs hit softer than raid bosses, so these builds trade Anticipation and Deflection for mana and speed.",
+  builds: [b], sections: R.sections.filter(s => ["prepull", "st", "aoe", "cds", "mistakes"].includes(s.id)).concat([]),
+  links: R.links, sources: R.sources.concat([GS])});}
+ {const A = M.activities.find(x => x.id === "dungeons"); const b = {id: "7-31-13", name: "7/31/13 Tank-First Build", levels: "60", diff: 2, for: "Dungeons, more mana and Strength",
+   summary: "31 points in Protection, 13 in Retribution, 7 in Holy for Divine Strength and Divine Intellect.",
+   pros: ["More Strength and Intellect", "Full Deflection"], cons: ["No Sanctified or Improved Judgement"],
+   talents: {"Divine Strength": 5, "Reverence": 2, "Divine Intellect": 5, "Redoubt": 5, "Guardian's Favor": 2, "Sacred Duty": 2, "Templar's Bulwark": 1, "Shield Specialization": 2, "Swift Judgement": 1, "Improved Righteous Fury": 3, "Holy Shield": 1, "Reckoning": 5, "Iron Creed": 3, "Shieldsworn": 1, "Deflection": 5, "Benediction": 3, "Conviction": 3, "Pursuit of Justice": 2},
+   why: null, note: "A tank-first variant of the dungeon build with Holy stat talents."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+})();

@@ -132,3 +132,19 @@ module.exports = {
   links: [["rot/priest/shadow/raiding", "Shadow Priest Raid Build"], ["rot/priest/discipline/dungeons", "Discipline Priest Dungeon Healing"], ["classes/priest", "Priest Gold Guides"]],
   sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/priest", "2026-12-21"], ["Method: Priest leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-priest-leveling-guide-and-talents", "2026-11-14"]]
  });})();
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ let P = null; try { P = require("../why/priest.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever priest builds", "https://www.google.com/search?q=wow+forever+priest+talent+builds", "2026-12-21"];
+ {const R = M.activities.find(x => x.id === "raiding"); const b = {id: "13-0-38", name: "Shadow Priest Dungeon Build", levels: "60", diff: 2, for: "Dotting packs in dungeons",
+   summary: "38 points in Shadow with Spirit Tap and Shadow Reach, 13 in Discipline for Twin Disciplines, Silent Resolve and Meditation.",
+   pros: ["Spirit Tap mana on pack kills", "Longer reach with Shadow Reach"], cons: ["Less raid damage than the raid build"],
+   talents: {"Twin Disciplines": 5, "Silent Resolve": 3, "Mental Strength": 2, "Meditation": 3, "Shadow Focus": 5, "Spirit Tap": 5, "Improved Mind Blast": 4, "Improved Shadow Word: Pain": 2, "Shadow Reach": 2, "Mind Flay": 1, "Improved Mind Flay": 2, "Dark Inspiration": 5, "Vampiric Embrace": 1, "Shadow Weaving": 3, "Devouring Contagion": 2, "Darkness": 5, "Shadowform": 1},
+   why: null, note: "Use: Shadow Word: Pain on every mob, Devouring Plague on the main target, then kill the plagued target with Shadow Word: Death so Devouring Contagion spreads it."}; b.why = pk(b.talents); b.def = true;
+ M.activities.push({id: "dungeons", name: "Dungeons", format: R.format, verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Shadow Priest Dungeon Build and Rotation", desc: "The Shadow Priest dungeon build for WoW Forever: Spirit Tap and pack dotting, Devouring Contagion and Shadow Word: Death.", intro: "In dungeons Shadow spreads damage over time across packs. Spirit Tap refills mana as mobs die.",
+  builds: [b], sections: R.sections.filter(s => ["prepull", "st", "death", "ve", "mistakes"].includes(s.id)).concat([{id: "aoe", t: "Packs", type: "list", q: 1, items: [{a: "Shadow Word: Pain", t: "On every mob."}, {a: "Devouring Plague", t: "On the main target."}, {a: "Shadow Word: Death", t: "Kill the plagued target with it so Devouring Contagion spreads the plague to 2 more mobs."}]}]),
+  links: R.links, sources: R.sources.concat([GS])});}
+})();
