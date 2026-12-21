@@ -263,7 +263,7 @@ button.btn2,a:where([data-nav]).btn2{background:#1d1609;cursor:pointer}button.bt
 .mbx .note{padding:8px 14px 12px;margin:0}
 
 .cspecs{display:grid;gap:18px}
-.csh{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:6px}.csh h3{margin:0;font-size:19px}
+.csh{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-bottom:6px}.csh h3{margin:0;font-size:19px}.csh h2.esh{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}.espec .csh .g-shr{margin-left:auto}.esame{margin:2px 0 10px}
 .pill.gap{background:#3a2e10;border-color:#8a6d3a;color:#ffe7a3}
 .cgroups{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:10px 18px;margin-top:8px}
 .cg h4{font-family:Cinzel,serif;color:var(--gold2);font-size:13px;letter-spacing:.04em;margin:4px 0 4px;border-bottom:1px solid var(--line);padding-bottom:3px}
@@ -478,6 +478,9 @@ nav.tabs button,nav.tabs a:where([data-nav]){line-height:1.2}
 .eslot .ebud{margin-top:12px}
 .ebud .eit .eh b{font-size:14.5px}
 .ebud .eeff{font-size:14px}
+.edoll{margin:10px 0 14px}.edoll img{width:36px;height:36px;border-radius:6px;border:1px solid #000;box-shadow:0 0 0 1px rgba(214,178,94,.55),0 2px 6px rgba(0,0,0,.6)}
+@media (max-width:760px){.edoll img{width:32px;height:32px}}
+@media (max-width:600px){.view .edoll button,.view .edoll a:where([data-nav]){width:calc((100% - (var(--ec) - 1)*5px)/var(--ec))}.edoll button span:last-child,.edoll a:where([data-nav]) span:last-child{font-size:9.5px}}
 @media (max-width:760px){.eslots{grid-template-columns:minmax(0,1fr)}.eslot{padding:11px 12px}.efirst ol{grid-template-columns:minmax(0,1fr)}}
 
 /* Header v2: logo behind the wordmark, faction emblems either side */
@@ -782,7 +785,7 @@ nav.tabs{padding-bottom:16px}
 
 
 /* ===== BIS Lists tab ===== */
-.bico{--s:40px;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:6px;background:#000 url(/bis-icons.webp) no-repeat;background-size:calc(var(--s)*24) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);border:1px solid #000;box-shadow:0 0 0 1px #4a4a4a,0 2px 6px rgba(0,0,0,.6)}
+.bico{--s:40px;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:6px;background:#000 url(/bis-icons.webp?v=t1-1221b) no-repeat;background-size:calc(var(--s)*24) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);border:1px solid #000;box-shadow:0 0 0 1px #4a4a4a,0 2px 6px rgba(0,0,0,.6)}
 .bico.q2{box-shadow:0 0 0 1px #1a9e0a,0 2px 6px rgba(0,0,0,.6)}.bico.q3{box-shadow:0 0 0 1px #2d6fd6,0 2px 6px rgba(0,0,0,.6)}.bico.q4{box-shadow:0 0 0 1px #9a49e0,0 2px 6px rgba(0,0,0,.6)}.bico.q5{box-shadow:0 0 0 1px #e07300,0 2px 6px rgba(0,0,0,.6)}
 .bico.big{--s:52px}
 .bphase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
@@ -937,6 +940,16 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .btav b{margin-right:4px}
 .btav.rare b{color:#e7b4ff}.btav.later b{color:#ff9c9c}.btav.r14 b{color:#ffb27a}.btav.raid b{color:#8fd0ff}
 .brow:has(.brk.x) .bnm{opacity:.75}
+.btype.raid{color:#ffb36b;border-color:#7a4a1f;background:rgba(255,179,107,.10)}
+.btype.tier{color:#ffd76a;border-color:#7a6320;background:linear-gradient(90deg,rgba(255,215,106,.16),rgba(182,92,255,.12))}
+.btok{margin-top:10px}.btok b{color:var(--gold)}
+.braids{margin-top:14px}
+/* Dec 21 (Jared): section headers are one gold title, same size, centered. No grey kicker above them. */
+.bbph,.bth{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;flex-wrap:nowrap}
+.bbph h3,.bth h3{margin:2px auto 0;max-width:100%;font:700 22px/1.3 Cinzel,Georgia,serif;letter-spacing:.01em;color:var(--gold);text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);text-wrap:balance;overflow-wrap:anywhere}
+.bbph .pill,.bth .pill{align-self:center}
+.bbps,.btier .btok{text-align:center;max-width:76ch;margin-left:auto;margin-right:auto;text-wrap:pretty}
+@media(max-width:600px){.bbph h3,.bth h3{font-size:18px}.btier .btok{text-align:left}}
 /* Passive & rules tab (pas.js) */
 #v-passive{--pg:linear-gradient(180deg,rgba(26,33,51,.82),rgba(13,17,28,.9))}
 #v-passive .pv-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-4px auto 18px}
@@ -1863,6 +1876,7 @@ a[data-nav],a[data-nav] img{-webkit-user-drag:none;user-drag:none}
 @media(max-width:640px){.hgx b{font-size:26px}}
 /* Tracked items tab (trk.js). Reuses the Today look: .t-hero, .t-stat, .t-board, .g-gh. */
 #v-prices{display:flex;flex-direction:column;gap:20px}
+.view[hidden],#v-prices[hidden]{display:none!important}
 #v-prices>[hidden]{display:none}
 #v-prices .card{margin:0}
 #v-prices .g-gh h3{font-size:24px;letter-spacing:.01em}
@@ -2165,7 +2179,7 @@ main .controls .cstat #refreshMsg{color:#8fd16a}
 @media(min-width:1081px){
 /* Desktop tabs (Dec 18): every icon on one line and every label on one line below it, and each box is as wide as its words need
    (long names like Consumables get more room, Blog and Raids less), so no label spills out of its box */
-header.top nav.tabs{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.15fr) minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr)!important}
+header.top nav.tabs{grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.15fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.4fr) minmax(0,1.35fr) minmax(0,1.15fr) minmax(0,.9fr) minmax(0,1.1fr)!important}
 header.top nav.tabs button,header.top nav.tabs a[role=tab],header.top nav.tabs a:where([data-nav]){display:grid!important;grid-template-rows:24px 2.24em!important;align-content:center!important;justify-items:center!important;align-items:center!important;row-gap:5px!important;padding:6px 3px!important;font-size:clamp(10px,.8vw,11.5px)!important;text-wrap:balance}
 }
 @media(max-width:1080px){
@@ -2175,6 +2189,25 @@ header.top nav.tabs button,header.top nav.tabs a[role=tab]{display:grid!importan
 @media(max-width:600px){
 body.slim header.top nav.tabs button,body.slim header.top nav.tabs a[role=tab]{grid-template-rows:20px 2.24em!important}
 }
+
+/* ---------- Section labels that pop (Dec 19): the gold "Class / Specialization / Method type" dividers and the
+   small caps labels over pickers and forms. Sizes scale with the screen (clamp + vw) so a 27" 2560 monitor gets
+   bigger labels than a laptop, and phones keep a readable floor. ---------- */
+.pkl{gap:clamp(10px,1vw,18px);max-width:min(760px,92%);margin:4px auto 6px}
+.pkl::before,.pkl::after{height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,rgba(201,162,74,.55) 55%,#f5c542)}
+.pkl::after{background:linear-gradient(90deg,#f5c542,rgba(201,162,74,.55) 45%,transparent)}
+.pkl span{position:relative;display:inline-flex;align-items:center;gap:clamp(8px,.7vw,14px);white-space:nowrap;
+ font:800 clamp(17px,calc(12px + .62vw),27px)/1.15 Cinzel,Georgia,serif;letter-spacing:.17em;padding-left:.17em;
+ color:#ffd25e;text-shadow:0 1px 0 #000,0 2px 3px rgba(0,0,0,.7),0 0 14px rgba(245,197,66,.45)}
+.pkl span::before,.pkl span::after{content:"";flex:none;width:.34em;height:.34em;transform:rotate(45deg);background:linear-gradient(135deg,#fff1c2,#f0b93a);box-shadow:0 0 6px rgba(245,197,66,.7)}
+.pkl.sm{margin-top:clamp(16px,1.4vw,26px)}
+.pkl.sm span{font-size:clamp(15px,calc(10.5px + .5vw),23px)}
+.pick .pkl+.chips{margin-top:clamp(8px,.8vw,14px)}
+/* the smaller caps labels over pickers, forms and tool panels */
+.g-fl,.t-plab,#v-passive .pv-pl{font-size:clamp(12.5px,calc(10px + .26vw),16px);letter-spacing:.13em;color:#e9c766;text-shadow:0 1px 0 #000,0 0 8px rgba(245,197,66,.22)}
+.t-h5,.g-mk h5{font-size:clamp(13.5px,calc(10.5px + .3vw),17.5px);color:#f0c95c;text-shadow:0 1px 0 #000,0 0 8px rgba(245,197,66,.22)}
+.bhl,.tgl,.covb .lbl,.topm .lbl{font-size:clamp(12px,calc(9.5px + .24vw),15px);color:#e9c766}
+@media(max-width:420px){.pkl span{letter-spacing:.13em;padding-left:.13em}.pkl{max-width:100%}}
 /* "From the Blog" boxes under app views (blognav.js) */
 .fs-blogrec{margin:28px 0 8px;border:1px solid var(--line,#2c3247);border-radius:14px;background:linear-gradient(180deg,#1a2133,#121827);padding:16px 18px}
 .fs-brh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
