@@ -16,6 +16,7 @@ function rMeta(h,D){const [t,a,b]=String(h||"").split("/");const cn=id=>{const c
  if(t==="prices")return m("WoW Forever Auction House Prices: Live Item Prices, Updated Hourly","Live WoW Forever auction house prices for herbs, ore, cloth, leather, flasks and raid materials on every realm type, region and faction, with price history and what sells fastest.","WoW Forever auction house prices");
  if(t==="cons"&&a)return m(`Best ${cn(a)} Consumables in WoW Forever: Flasks, Food and Prices`,`The consumables every ${cn(a)} spec uses in WoW Forever, from must-haves to budget picks: flasks, elixirs, potions, food and buffs, with what each one does and today's auction house price.`,`${cn(a)} consumables`);
  if(t==="cons")return m("WoW Forever Consumables by Class: Flasks, Elixirs, Food and Live Prices","The best consumables for every WoW Forever class and spec, with budget picks and live auction house prices.","Consumables by class");
+ if(t==="ench"&&a&&b){const sp=R_BSPEC[b]||tc(b),nm=`${sp} ${cn(a)}`;return m(`Best ${nm} Enchants in WoW Forever: Every Slot With Live Costs`,`The best enchant for every slot on a WoW Forever ${nm}, with a cheaper pick for each slot, the three to enchant first and what each one costs in materials at today's auction house prices.`,`Best ${nm} enchants`)}
  if(t==="ench"&&a)return m(`Best ${cn(a)} Enchants in WoW Forever: Every Slot With Live Costs`,`The best enchant for every slot on a WoW Forever ${cn(a)}, by spec, with budget options and what each one costs in materials at today's auction house prices.`,`${cn(a)} enchants`);
  if(t==="ench")return m("WoW Forever Enchants by Class: Best Enchant Every Slot With Live Costs","The best enchant for every slot for each WoW Forever class and spec, with material costs at live auction house prices.","Enchants by class");
  if(t==="bis"&&a&&b){const sp=R_BSPEC[b]||tc(b),nm=`${sp} ${cn(a)}`;return m(`${nm} BiS in WoW Forever: Pre-Raid and Tier 1 Gear`,`${nm} best in slot gear for WoW Forever: the best item and five alternatives for every slot, before raids and for Tier 1, with where each one drops.`,`${nm} best in slot gear`)}
@@ -56,6 +57,8 @@ function rHead(h){const M=rMeta(h,{CLASSES,CCLS,PROF,TRAIDS});document.title=M.t
  const d=q('meta[name="description"]');if(d)d.content=M.desc;
  if(PATHS){const u=R_SITE+hToPath(h).replace(/[?#].*$/,"");const c=q('link[rel="canonical"]');if(c)c.href=u;const o=q('meta[property="og:url"]');if(o)o.content=u;
   const ot=q('meta[property="og:title"]');if(ot)ot.content=M.title;const od=q('meta[property="og:description"]');if(od)od.content=M.desc}}
+/* Enchants page for a class: the spec picked last time, else the same default spec as BiS Gear */
+const enchH=c=>{const k=store.get("espec:"+c,"");return "ench/"+c+"/"+(ESPK.some(x=>x.c===c&&x.k===k)?k:R_BDEF[c]||"")};
 const bisH=c=>{const k=store.get("bspec:"+c,"");return "bis/"+c+"/"+(k&&k.split("/")[0]===c?k.split("/")[1]:R_BDEF[c]||"")};
 /* The route a tab button leads to, keeping the class/spec/profession picked last time */
 function tabH(t){const was=state.tab;state.tab=t;let h=t;try{h=curHash()}catch(_){}state.tab=was;return h}

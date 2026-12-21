@@ -428,16 +428,21 @@ function eitem(k,cls){const x=EN[k];if(!x)return"";const nm=(x.n||k)+(x.v?" ("+x
 function eslot(sl,v,id){const [k,label,img]=ESL[sl];const [best,bud,note]=v;const none=bud&&bud.startsWith("none:");const bn=(EN[best]&&(EN[best].n||best))||best;
  return `<article class="eslot"${id?` id="${id}"`:""}><header><img src="${EIMG[img]}" alt="" width="34" height="34"><h4>${esc(label)}</h4><span class="etag">Best</span></header>${eitem(best)}${note?`<p class="enote">${esc(note)}</p>`:""}
  <div class="cbud ebud"><div class="cbh"><span class="cbl">${ic("coin")}Budget ${esc(label.toLowerCase())}</span><span class="cbs">${none?"No cheaper pick is worth it":"Cheaper alternative to "+esc(bn)}</span></div>${none?`<p class="cbn">${esc(bud.slice(5))}</p>`:eitem(bud,"bud")}</div></article>`}
-function vEnch(){const el=$("#v-ench");flHouse(hk());const c=state.ecls||"paladin";const cl=CCLS.find(x=>x[0]===c)||CCLS[1];const specs=ESPEC.filter(s=>s.c===c);
+function vEnch(){const el=$("#v-ench");flHouse(hk());const c=state.ecls||"paladin";const cl=CCLS.find(x=>x[0]===c)||CCLS[1];
+ /* One page per spec (Dec 21): /enchants/<class>/<spec>/ shows that spec only. Specs that want the same enchants share one ESPEC list. */
+ const L=ESPK.filter(x=>x.c===c);const sk=enchH(c).split("/")[2];const sp=L.find(x=>x.k===sk)||L[0];const s=sp.e,i=sp.i;
+ const col=cl[2]==="#FFFFFF"?"#f3f3f3":cl[2];const same=L.filter(x=>x.i===i).length>1;
  const KM=[14344,16203,16204,12811,14343,16202,11176,7076];
- el.innerHTML=`<div class="chero"><h1>Best ${esc(cl[1])} enchants in WoW Forever</h1><p class="chsub">Pick your class to see the best enchant for each slot, what it does in WoW Forever, where it comes from, and a cheaper enchant when gold is tight.</p></div>
- ${pickers(CCLS.map(([k,n,col])=>`<a data-nav href="${rHref("ench/"+k)}" data-ecls="${k}" aria-pressed="${k===c}" style="--cc:${col==="#FFFFFF"?"#f3f3f3":col}">${cic(k)}${n}</a>`).join(""),specs,c,"es")}
-<div class="card einfo"><p class="eil"><b>Best and budget.</b> Each slot shows the strongest enchant and a cheaper one that still helps, and the three slots to enchant first lead every spec. <span class="fv">Forever</span> marks new or changed enchants.</p>
+ el.innerHTML=`<div class="chero"><h1>${esc(rMeta("ench/"+c+"/"+sp.k,{CLASSES,CCLS,PROF,TRAIDS}).h1)} in WoW Forever</h1><p class="chsub">Pick your class and spec to see the best enchant for each slot, what it does in WoW Forever, where it comes from, and a cheaper enchant when gold is tight.</p></div>
+ <div class="pick"><div class="pkl"><span>Class</span></div><div class="chips ctr" role="group" aria-label="Class">${CCLS.map(([k,n,cc])=>`<a data-nav href="${rHref(enchH(k))}" data-ecls="${k}" aria-pressed="${k===c}" style="--cc:${cc==="#FFFFFF"?"#f3f3f3":cc}">${cic(k)}${n}</a>`).join("")}</div>
+ <div class="pkl"><span>Specialization</span></div><div class="chips ctr spk" role="group" aria-label="Specialization">${L.map(x=>`<a data-nav href="${rHref("ench/"+c+"/"+x.k)}" data-espec="${c}/${x.k}" aria-pressed="${x.k===sp.k}">${spIco(c,x.n)}<span class="spn">${esc(x.n)}<small>${esc(x.e.role)}</small></span></a>`).join("")}</div></div>
+<div class="card einfo"><p class="eil"><b>Best and budget.</b> Each slot shows the strongest enchant and a cheaper one that still helps, and the three slots to enchant first come right under the slot icons. <span class="fv">Forever</span> marks new or changed enchants.</p>
 <details class="eid"><summary>Where enchants come from</summary><ul><li>Most enchants: an Enchanter applies them through the trade window. You bring the mats and a tip.</li><li>Head and legs: Arcanums. Dire Maul librams (Rapidity, Focus, Protection) go to Lorekeeper Lydros in Dire Maul West after the Elven Legends quest. Lesser librams (Voracity, Constitution and others) drop from level 42 to 58 humanoids and go to Mathredis Firestar at Flame Crest, Burning Steppes, plus 30g.</li><li>Armor kits: made by Leatherworkers and sold on the auction house.</li></ul></details>
 <div class="ekm2"><span class="ekl">Mat prices · ${esc(hname(hk()))}</span>${KM.map(id=>emc(id,0)).join("")}</div></div>
- <div class="especs">${specs.map((s,i)=>`<section class="card cspec espec" id="es-${c}-${i}"><div class="csh"><h3 style="color:${cl[2]==="#FFFFFF"?"#f3f3f3":cl[2]}">${cic(c)}${esc(s.s)}</h3><span class="pill">${esc(s.role)}</span></div>
+ <div class="especs"><section class="card cspec espec" id="es-${c}-${i}"><div class="csh"><h2 class="esh" style="color:${col}">${cic(c)}${esc(sp.n)} ${esc(cl[1])}</h2><span class="pill">${esc(s.role)}</span>${shareBtn("ench/"+c+"/"+sp.k,sp.n+" "+cl[1]+" enchants")}</div>
+  ${same?`<p class="note esame">${esc(s.s)} ${esc(cl[1])}s want the same enchants, so each of their pages shows this list.</p>`:""}
   ${edoll(c,i,s)}<div class="efirst"><h4>Enchant these first</h4><ol>${s.first.map(([sl,why])=>`<li><img src="${EIMG[ESL[sl][2]]}" alt="" width="26" height="26"><div><b>${esc(ESL[sl][1])}: ${esc((EN[s.t[sl][0]].n||s.t[sl][0]))}</b><span>${esc(why)}</span></div></li>`).join("")}</ol></div>
-  <div class="eslots">${ESLOT.filter(x=>s.t[x[0]]).map(x=>eslot(x[0],s.t[x[0]],`es-${c}-${i}-${x[0]}`)).join("")}</div></section>`).join("")}</div>`}
+  <div class="eslots">${ESLOT.filter(x=>s.t[x[0]]).map(x=>eslot(x[0],s.t[x[0]],`es-${c}-${i}-${x[0]}`)).join("")}</div></section></div>`}
 // Slot jump bar under each spec's name (like the BiS Gear slot row): tap a slot to scroll to its enchant card
 function edoll(c,i,s){const sl=ESLOT.filter(x=>s.t[x[0]]);if(!sl.length)return"";
  return `<div class="bdoll edoll" style="--ec:${Math.ceil(sl.length/Math.ceil(sl.length/6))}" role="navigation" aria-label="Jump to a slot">${sl.map(([k,label,img])=>{const b=EN[s.t[k][0]];return `<button type="button" data-jump="es-${c}-${i}-${k}" title="${esc(label+(b?": "+(b.n||s.t[k][0]):""))}"><img src="${EIMG[img]}" alt="" width="36" height="36"><span>${esc(label)}</span></button>`}).join("")}</div>`}
@@ -479,6 +484,7 @@ document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");i
  if(t.dataset.praid){const r=state.praids||["bd","hs","ony"];state.praids=r.includes(t.dataset.praid)?r.filter(x=>x!==t.dataset.praid):[...r,t.dataset.praid];store.set("praids",state.praids);const y=window.scrollY;vPassive();window.scrollTo(0,y);return}
  if(t.dataset.ccls){state.ccls=t.dataset.ccls;store.set("ccls",state.ccls);vCons();return}
  if(t.dataset.ecls){state.ecls=t.dataset.ecls;store.set("ecls",state.ecls);vEnch();return}
+ if(t.dataset.espec){const [c,k]=t.dataset.espec.split("/");state.ecls=c;store.set("ecls",c);store.set("espec:"+c,k);vEnch();return}
  if(t.dataset.atype){state.atype=t.dataset.atype;vAtlas();return}
  if(t.dataset.agold){state.agold=t.dataset.agold;vAtlas();return}
   if(t.dataset.type){state.type=t.dataset.type;render();return}
