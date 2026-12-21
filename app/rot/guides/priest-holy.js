@@ -14,7 +14,7 @@ module.exports = {
   desc: "The Holy Priest raid healing build for WoW Forever: talents explained, which heal to cast in every situation, mana control with Litany of Light and downranked Greater Heal, dispels and cooldowns.",
   intro: "Healing is not a rotation. You watch health bars and incoming damage and pick the cheapest spell that saves the player in time. This guide teaches which spell fits which situation, so you stay useful and keep mana for the end of the fight.",
   builds: [{
-   id: "general", name: "Holy Priest Raid Healing Build", def: true, levels: "60", diff: 2,
+   id: "general", name: "General Raid", def: true, levels: "60", diff: 2,
    summary: "20 points in Discipline for Meditation, Inner Focus and a better Shield, 31 in Holy for Divine Fury and Prayer of Mending. Works whether you heal a tank or the raid.",
    pros: ["Faster Greater Heal and Heal (Divine Fury)", "Meditation keeps half your regeneration while casting", "Inner Focus for a free, likely-critical big heal"],
    cons: ["Less critical chance than the throughput build", "No Holy Nova"],
@@ -42,7 +42,7 @@ module.exports = {
     "Prayer of Mending": ["core", "The capstone: heals the next player who takes damage, then jumps up to 5 times within 20 yards. 10 sec cooldown. Cast it every time it is ready."]
    }
   }, {
-   id: "throughput", name: "Holy Priest Raid Healing Build, Alternative", levels: "60", diff: 3, whyFrom: "general",
+   id: "throughput", name: "Throughput Raid", levels: "60", diff: 3, whyFrom: "general",
    summary: "Drops Divine Fury and Inner Focus for 5 points of Holy Specialization and Holy Nova. More critical heals and group healing, slower tank heals.",
    pros: ["+3% more critical heals than the main build", "Holy Nova for stacked groups", "Holy Reach widens Prayer of Healing"],
    cons: ["Greater Heal is back to a 3 sec cast", "Weak if you are the only tank healer"],
