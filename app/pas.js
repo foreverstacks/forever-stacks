@@ -43,7 +43,8 @@ function pv_dur(n){const e=(CI[n]||{}).e||"";if(/2 hours/.test(e))return 120;if(
 // Per raid quantity by raid style. st 0 Relaxed: buffs on hard bosses only. 1 Standard: buffs for about every other boss, flasks per Jared (2 a Hyjal raid).
 // 2 Progression: 30/60 min buffs up all raid, food and potions every boss.
 const PSTYLE=[["Relaxed","New to raiding or a farmed raid","Food, an elixir and an oil for the hard bosses, a few potions. No flask."],["Standard","What most raiders bring","Buffs for about every other boss, potions as needed, flasks in the two Hyjal raids."],["Progression","Learning new bosses","Every buff up all raid, food and a potion on every boss."]];
-function pv_qty(n,R,st){const k=(CI[n]||{}).k||"",b=R[3];const per=st===0?x=>Math.ceil(x/4):st===1?x=>Math.ceil(x/2):x=>x;
+function pv_qty(n,R,st){const k=(CI[n]||{}).k||"",b=R[3]+(st===2&&R[0]==="bd"?1:0); // Progression also kills the hidden Umbrinoth
+const per=st===0?x=>Math.ceil(x/4):st===1?x=>Math.ceil(x/2):x=>x;
  if(/^(Mana Ruby|Major Healthstone)$/.test(n))return[0,"conjured"];
  if(/Feast|Banquet/.test(n))return[0,"raid feast"];
  const sit=/Protection Potion|Free Action|Living Action|Limited Invulnerability|Beast Slaying|Dragonfire/.test(n);
