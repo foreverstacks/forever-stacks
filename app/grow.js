@@ -47,7 +47,7 @@ function chipHtml(){const c=curChar();if(!c)return "";const others=chars().filte
  <div id="charQuick" class="g-quick" role="group" aria-label="Switch character">${others.slice(0,6).map(x=>`<button type="button" data-gswitch="${x.id}" style="--cc:${ccolor(x.cls)}" title="Switch to ${esc(x.name||"Unnamed")} (${esc(charLine(x))})" aria-label="Switch to ${esc(x.name||"Unnamed")}">${cic(x.cls)}<span>${esc((x.name||"?").slice(0,12))}</span></button>`).join("")}<button type="button" class="g-qadd" data-gnew title="Add another character" aria-label="Add another character">+</button><button type="button" class="g-qall" data-gall>View all characters${chars().length>1?` (${chars().length})`:""}</button></div>`}
 function renderChip(){const s=$("#charSlot");if(s)s.innerHTML=chipHtml();renderBar()}
 /* Market bar character button (Dec 7: Jared, every character owns its ruleset, region and faction). */
-function renderBar(){const b=$("#barChar");if(!b)return;const c=curChar(),n=chars().length;
+function renderBar(){const b=$("#barChar");if(!b)return;setbarSync();const c=curChar(),n=chars().length;
  b.style.setProperty("--cc",c?ccolor(c.cls):"var(--gold)");
  b.innerHTML=c?`${cic(c.cls)}<span><b>${esc(c.name||"My character")}</b><small>${n>1?`View all ${n} characters`:"View characters"}</small></span>`:`<span><b>No character yet</b><small>Set one up</small></span>`;
  b.setAttribute("aria-label",c?`Characters: playing ${c.name||"my character"}. View all characters`:"Set up your character")}
