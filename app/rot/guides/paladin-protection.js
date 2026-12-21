@@ -13,7 +13,7 @@ module.exports = {
   desc: "The Protection Paladin AoE gold farming build for WoW Forever: talents level by level, the pull, Consecration and Holy Shield timing, mana from blocks, defensives and where the build fails.",
   intro: "Gather a pack of melee mobs, put your back to a wall and let blocks do the work. Every block can return mana, deal Holy damage and store an extra swing, while [[Seal of Light]] and its Judgement heal you as you hit. This guide is for clearing packs for gold, not for raid tanking.",
   builds: [{
-   id: "seal-of-light", name: "AoE Farm: Seal of Light", def: true, levels: "10 to 60", diff: 2,
+   id: "seal-of-light", name: "Protection Paladin AoE Farming Build", def: true, levels: "10 to 60", diff: 2,
    summary: "Deep Protection for blocks, avoidance and damage reduction, Holy for heals you can cast while being hit and a cheaper Consecration, and 5 points of parry.",
    pros: ["Very hard to kill against melee packs", "Mana comes back from blocks, so pulls can chain", "Self heals keep going while you are hit"],
    cons: ["No Pursuit of Justice, so you travel slower", "Casters and stuns still hurt", "Shields lose durability fast: carry a spare"],
