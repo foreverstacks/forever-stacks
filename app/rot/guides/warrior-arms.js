@@ -1,0 +1,112 @@
+// Arms Warrior: raid DPS. Verified 2026-12-21 against Forever client data and live tooltips (talents.json),
+// Method's Arms guide (Dec 14, build "Standard Arms", exact points and level order read from its talent calculator)
+// and Icy Veins' Arms rotation page (Dec 17).
+module.exports = {
+ cls: "warrior", spec: "Arms", slug: "arms", tree: 0, role: "Melee DPS",
+ blurb: "A two-handed Battle Stance warrior built on Rend, Overpower procs, Mortal Strike and Slam, with burst cleave from Sweeping Strikes.",
+ difficulty: 3,
+ strengths: ["Steady single-target damage", "Strong burst cleave with Sweeping Strikes", "Good survivability for a melee DPS"],
+ weaknesses: ["Depends a lot on weapon quality", "Slam is a cast, so you lose damage while moving", "Low mobility"],
+ activities: [{
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Arms Warrior Raid DPS Build and Rotation",
+  desc: "The Arms Warrior raid build and rotation for WoW Forever: the two-handed talent build explained, Rend and Bloodthrill Overpower procs, Mortal Strike and Slam priority, Sweeping Strikes cleave, the execute phase and cooldowns.",
+  intro: "Arms in WoW Forever is a Battle Stance spec built around a few big hits. Keep Rend on the target so Bloodthrill can give you Overpower procs, use Mortal Strike and Slam on cooldown, and spend leftover Rage on Heroic Strike. It is a priority list, not a fixed rotation.",
+  builds: [{
+   id: "standard", name: "Standard Arms", def: true, levels: "60", diff: 3,
+   summary: "32 points in Arms for Mortal Strike, Bloodthrill, Improved Slam, Sweeping Strikes and Weaponmaster, 19 in Fury for Cruelty, Unbridled Wrath, Enrage and Reckless Swings.",
+   pros: ["Every core Arms damage talent", "Bloodthrill turns Rend into Overpower procs", "Improved Slam makes Slam a fast, swing-safe hit"],
+   cons: ["Wants a strong two-handed weapon", "Little to spare for utility"],
+   talents: {"Improved Rend":3,"Improved Heroic Strike":3,"Improved Tactical Mastery":3,"Improved Overpower":2,"Anger Management":1,"Deep Wounds":3,"Two-Handed Weapon Specialization":3,"Impale":2,"Spearing Strike":1,"Sweeping Strikes":1,"Bloodthrill":2,"Weaponmaster":5,"Improved Slam":2,"Mortal Strike":1,
+    "Cruelty":5,"Unbridled Wrath":5,"Enrage":5,"Reckless Swings":1,"Improved Execute":2,"Lingering Rage":1},
+   order: [["Improved Rend",3],["Improved Heroic Strike",2],["Improved Tactical Mastery",3],["Improved Overpower",2],["Anger Management",1],["Deep Wounds",3],["Improved Heroic Strike",1],["Two-Handed Weapon Specialization",3],["Impale",2],["Spearing Strike",1],["Sweeping Strikes",1],["Bloodthrill",2],["Weaponmaster",5],["Improved Slam",2],["Mortal Strike",1],["Cruelty",5],["Unbridled Wrath",5],["Enrage",5],["Reckless Swings",1],["Improved Execute",2],["Lingering Rage",1]],
+   why: {
+    "Improved Rend": ["core", "Rend does 35% more bleed damage. You keep Rend up all fight because Bloodthrill needs it."],
+    "Improved Heroic Strike": ["core", "Heroic Strike costs 3 less Rage. It is where your extra Rage goes."],
+    "Improved Tactical Mastery": ["core", "Keep up to 25 Rage when you change stance, so a quick Berserker Stance Whirlwind costs little."],
+    "Improved Overpower": ["core", "+50% critical chance on Overpower, which you press every time Bloodthrill gives you a proc."],
+    "Anger Management": ["core", "1 Rage every 3 sec in combat. Free Rage for the whole fight."],
+    "Deep Wounds": ["core", "Your critical hits make the target bleed for 60% of your weapon's average damage over 12 sec."],
+    "Two-Handed Weapon Specialization": ["core", "+6% damage with two-handed weapons."],
+    "Impale": ["core", "+20% critical damage on your abilities."],
+    "Spearing Strike": ["core", "A Battle Stance attack that generates 15 Rage, 15 sec cooldown. Use it when you are at 80 Rage or less."],
+    "Sweeping Strikes": ["core", "Your next 5 melee attacks also hit a nearby enemy. Your burst cleave on 2 targets."],
+    "Bloodthrill": ["core", "Main-hand hits on a target with your Rend have a 20% chance to let you use Overpower. This is the heart of the spec."],
+    "Weaponmaster": ["core", "A bonus for your weapon type: 5% critical chance with axes and polearms, 15% armor ignored with maces and staves, and a sword bonus."],
+    "Improved Slam": ["core", "Slam cooldown 5 sec shorter, cast and global cooldown 0.5 sec faster, and it no longer delays your swing."],
+    "Mortal Strike": ["core", "150% weapon damage plus 85, 6 sec cooldown. Your biggest hit."],
+    "Cruelty": ["core", "+5% critical chance. Critical hits feed Deep Wounds and Impale."],
+    "Unbridled Wrath": ["core", "60% chance for 1 extra Rage when you hit with a weapon."],
+    "Enrage": ["flex", "After being hit, a 30% chance of 10% more physical damage (100% chance and 25% after a critical hit) for 12 sec. Raid damage can trigger it."],
+    "Reckless Swings": ["core", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown. Costs 25% of base health. Use it when you are short on Rage."],
+    "Improved Execute": ["core", "Execute costs 5 less Rage."],
+    "Lingering Rage": ["flex", "One leftover point: your Rage waits 2 sec longer before it starts to decay after combat."]
+   },
+   note: "Icy Veins lists a close variant (32/17/2) for the same playstyle. The core talents are the same."
+  }],
+  sections: [
+   {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {a: "Battle Stance", t: "Arms plays most of the fight in Battle Stance, where Rend, Overpower, Spearing Strike and Sweeping Strikes all work."},
+    {a: "Battle Shout", t: "Attack power for your party for 3 min. Refresh it before it drops."},
+    {a: "Bloodrage", t: "Use it as the pull starts if you have room for the Rage. It costs 20% of your base health."}
+   ]},
+   {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
+    {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Sunder Armor, Demoralizing Shout or Thunder Clap up, those come first."},
+    {a: "Rend", w: "Not on the target", t: "Keep it up all fight. Without Rend there are no Bloodthrill procs."},
+    {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},
+    {a: "Mortal Strike", w: "Ready", t: "On cooldown. Keep 30 Rage ready as it comes back."},
+    {a: "Slam", w: "Ready", t: "Only when you can finish the cast without moving."},
+    {a: "Spearing Strike", w: "80 Rage or less", t: "Free Rage every 15 sec."},
+    {a: "Heroic Strike", w: "Above about 60 Rage", t: "Dump extra Rage, but never if it would delay Mortal Strike or Slam."}
+   ]},
+   {id: "execute", t: "Execute Phase", type: "text", items: [
+    {t: "Below 20% health, keep using [[Mortal Strike]] when you have the Rage, and use [[Execute]] with what is left. If Execute is all you can afford, press it instead of waiting."}
+   ]},
+   {id: "aoe", t: "Cleave and AoE", type: "prio", q: 1, items: [
+    {a: "Rend", w: "Main target", t: "Keep Bloodthrill procs coming. Rend a second target too if it will live a while."},
+    {a: "Sweeping Strikes", w: "2 or more enemies", t: "Only when a second enemy will live through its 5 hits. Line up Mortal Strike and Overpower inside it, because white swings use up charges too."},
+    {a: "Overpower", w: "Proc ready", t: "Still a top button."},
+    {a: "Mortal Strike", w: "Ready", t: "On the main target."},
+    {a: "Cleave", w: "Above about 60 Rage", t: "Replaces Heroic Strike when a second enemy is close."},
+    {a: "Whirlwind", w: "3 or more enemies", t: "Needs Berserker Stance. Improved Tactical Mastery keeps up to 25 Rage on the swap, but watch your Rage."},
+    {a: "Slam", w: "Ready", t: "When nothing above is ready."}
+   ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Sweeping Strikes", a: ["Sweeping Strikes"], x: "30 Rage, 30 sec cooldown. Burst cleave on 2 targets: do not use it on a target about to die."},
+    {t: "Recklessness", a: ["Recklessness"], x: "+100% critical chance for 15 sec and immune to fear, but you take 20% more damage. Berserker Stance only, 30 min cooldown: save it for a boss when you can stay in melee."},
+    {t: "Bloodrage", a: ["Bloodrage"], x: "10 Rage now and 10 more over 10 sec for 20% of base health, 1 min cooldown."},
+    {t: "Reckless Swings", a: ["Reckless Swings"], x: "When you are short on Rage, ideally right after a Slam. 15 sec cooldown."}
+   ]},
+   {id: "rage", t: "Rage Management", type: "list", items: [
+    {a: "Mortal Strike", t: "Save 30 Rage as Mortal Strike comes off cooldown. Holding Rage for it beats spending it on something weaker."},
+    {a: "Heroic Strike", t: "Only with Rage to spare, about 60 or more."},
+    {a: "Improved Tactical Mastery", t: "Stance swaps keep up to 25 Rage. Don't swap back and forth more than the extra attack is worth."},
+    {a: "Hamstring", t: "Some players use it with spare Rage to fish for procs. It is a low-value filler."}
+   ]},
+   {id: "procs", t: "Procs to Watch", type: "list", items: [
+    {a: "Bloodthrill", t: "Your Overpower proc. Use it before the next one can land."},
+    {a: "Deep Wounds", t: "A bleed from your critical hits. Nothing to press."},
+    {a: "Enrage", t: "Extra damage after you are hit."}
+   ]},
+   {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "Hit chance", x: "Up to 8% first. See the BiS page for gear."},
+    {t: "Critical chance", x: "Feeds Impale, Deep Wounds and Improved Overpower."},
+    {t: "Haste, then Strength", x: "Then Agility and Stamina. A better two-handed weapon is a big upgrade for every hit."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Letting Rend fall off", x: "No Rend means no Bloodthrill procs."},
+    {t: "Sitting on an Overpower proc", x: "Procs don't stack, so a second proc is lost."},
+    {t: "Slamming while you need to move", x: "The cast is lost. Move first, Slam after."},
+    {t: "Sweeping Strikes on a dying target", x: "The extra hits go nowhere. Wait for a second target that will live."},
+    {t: "Heroic Strike starving Mortal Strike", x: "Keep 30 Rage for Mortal Strike."}
+   ]}
+  ],
+  links: [["bis/warrior/arms", "Arms Warrior BiS Gear"], ["ench/warrior/arms", "Arms Warrior Enchants"], ["cons/warrior", "Warrior Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/warrior", "2026-12-21"],
+   ["Method: Arms Warrior talents", "https://www.method.gg/wow-forever/class-guides/arms-warrior/talents", "2026-12-14"],
+   ["Method: Arms Warrior rotation", "https://www.method.gg/wow-forever/class-guides/arms-warrior/rotation-and-playstyle", "2026-12-14"],
+   ["Icy Veins: Arms Warrior rotation", "https://www.icy-veins.com/wow-forever/arms-warrior-melee-dps-pve-rotation-cooldowns-abilities", "2026-12-17"]
+  ]
+ }]
+};

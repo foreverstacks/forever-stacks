@@ -1,0 +1,141 @@
+// Feral Druid: cat raid DPS and bear tanking. Verified 2026-12-21 against Forever client data and live tooltips (talents.json),
+// Method's Feral DPS guide (Dec 2, builds "Mono Cat / Pure Dps" and "Cat / Bear Hybrid") and Method's Feral Tank guide
+// (Dec 11, builds "Main Bear Spec" and "Single Target Only Optimized Spec"), exact points and level order read from its talent calculator.
+const pick = require("../why/druid.js");
+const C0 = {"Naturalist": 5, "Genesis": 5, "Nature's Majesty": 2, "Nature's Reach": 2, "Ferocity": 5, "Furor": 3, "Feral Swiftness": 2, "Feral Charge": 1, "Shredding Attacks": 3, "Sharpened Claws": 2, "Blood Frenzy": 2, "Savage Fury": 2, "Natural Instinct": 2, "Predatory Discipline": 1, "Predatory Strikes": 3, "Rend and Tear": 4, "Leader of the Pack": 1, "Heart of the Wild": 5, "Shifting Power": 1}, C1 = {"Naturalist": 5, "Genesis": 5, "Nature's Majesty": 2, "Nature's Reach": 2, "Ferocity": 5, "Feral Instinct": 3, "Thick Hide": 3, "Feral Swiftness": 2, "Feral Charge": 1, "Sharpened Claws": 2, "Savage Fury": 2, "Lacerate": 1, "Natural Instinct": 2, "Predatory Discipline": 1, "Predatory Strikes": 3, "Rend and Tear": 4, "Leader of the Pack": 1, "Primal Bite": 1, "Heart of the Wild": 5, "Shifting Power": 1};
+const T0 = {"Naturalist": 5, "Ferocity": 5, "Feral Instinct": 3, "Thick Hide": 3, "Feral Swiftness": 2, "Feral Charge": 1, "Shredding Attacks": 3, "Sharpened Claws": 2, "Savage Fury": 2, "Lacerate": 1, "Natural Instinct": 2, "Predatory Discipline": 1, "Predatory Strikes": 3, "Rend and Tear": 5, "Natural Reaction": 5, "Leader of the Pack": 1, "Primal Bite": 1, "Heart of the Wild": 5, "Shifting Power": 1}, T1 = {"Naturalist": 5, "Genesis": 5, "Nature's Majesty": 2, "Nature's Reach": 2, "Ferocity": 5, "Thick Hide": 3, "Feral Swiftness": 2, "Feral Charge": 1, "Shredding Attacks": 3, "Sharpened Claws": 2, "Savage Fury": 2, "Lacerate": 1, "Natural Instinct": 2, "Predatory Discipline": 1, "Predatory Strikes": 3, "Rend and Tear": 5, "Leader of the Pack": 1, "Heart of the Wild": 5, "Shifting Power": 1};
+module.exports = {
+ cls: "druid", spec: "Feral", slug: "feral", tree: 1, role: "Tank or Melee DPS",
+ blurb: "A shapeshifter: a cat that builds combo points into Rip and Ferocious Bite, or a bear that tanks with Primal Bite, Lacerate and Maul, and can swap between the two.",
+ difficulty: 3,
+ strengths: ["Can deal damage or tank in the same raid", "Leader of the Pack crit for the raid", "Weapon damage now counts"],
+ weaknesses: ["Little cleave as a cat", "Shred needs you behind the target"],
+ activities: [{
+  id: "raiding", name: "Raid DPS (Cat)", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Feral Druid Cat DPS Build and Rotation",
+  desc: "The Feral Druid cat DPS build and rotation for WoW Forever: Mono Cat and Cat / Bear Hybrid builds explained, Rake, Shred, Rip and Ferocious Bite, Shifting Power, energy rules and AoE.",
+  intro: "Build combo points with Shred (or Claw), keep Rake and Rip up, Ferocious Bite when Rip has time left and you have the energy, and use Shifting Power to turn mana into energy. Weapon damage now counts for your paws.",
+  builds: [{
+   id: "mono-cat", name: "Mono Cat / Pure Dps", def: true, levels: "60", diff: 3,
+   summary: "32 Feral with Shredding Attacks, Blood Frenzy and Furor, 10 Restoration for Heart of the Wild and Naturalist, 9 Balance for Genesis, Nature's Majesty and Nature's Reach.",
+   pros: ["The most cat damage", "Blood Frenzy gives extra combo points on crits"],
+   cons: ["Cannot off-tank well"],
+   talents: C0,
+   order: [["Ferocity", 5], ["Furor", 3], ["Feral Swiftness", 2], ["Shredding Attacks", 3], ["Savage Fury", 2], ["Feral Charge", 1], ["Sharpened Claws", 2], ["Predatory Strikes", 3], ["Predatory Discipline", 1], ["Blood Frenzy", 2], ["Natural Instinct", 2], ["Leader of the Pack", 1], ["Rend and Tear", 4], ["Shifting Power", 1], ["Heart of the Wild", 5], ["Genesis", 5], ["Nature's Majesty", 2], ["Nature's Reach", 2], ["Naturalist", 5]],
+   why: pick(C0)
+  }, {
+   id: "hybrid", name: "Cat / Bear Hybrid", levels: "60", diff: 3,
+   summary: "Trades Shredding Attacks, Blood Frenzy and Furor for Lacerate, Primal Bite, Feral Instinct and Thick Hide. About 95% as good at both jobs.",
+   pros: ["Can off-tank when needed"],
+   cons: ["Less cat damage; Claw is the builder"],
+   talents: C1,
+   order: [["Ferocity", 5], ["Feral Swiftness", 2], ["Feral Instinct", 3], ["Savage Fury", 2], ["Feral Charge", 1], ["Sharpened Claws", 2], ["Lacerate", 1], ["Predatory Strikes", 3], ["Predatory Discipline", 1], ["Leader of the Pack", 1], ["Natural Instinct", 2], ["Thick Hide", 2], ["Rend and Tear", 4], ["Thick Hide", 1], ["Primal Bite", 1], ["Shifting Power", 1], ["Heart of the Wild", 5], ["Naturalist", 5], ["Genesis", 5], ["Nature's Majesty", 2], ["Nature's Reach", 2]],
+   why: pick(C1)
+  }],
+  sections: [
+   {id: "st", t: "Single-Target Priority (Mono Cat)", type: "prio", q: 1, items: [
+    {a: "Faerie Fire", w: "Not on target", t: "Armor reduction, usable in all forms now."},
+    {a: "Ferocious Bite", w: "4-5 combo points, Rip 3+ sec left", t: "With 75 energy at 4 points or 70 at 5 (45 and 40 with Clearcasting)."},
+    {a: "Shifting Power", w: "55 energy or less", t: "On cooldown when it will not overcap."},
+    {a: "Shred", w: "Omen of Clarity proc"},
+    {a: "Rip", w: "Not on target", t: "Ideally 5 points, but a 4-point Rip gets the same attack power scaling, so do not lose uptime."},
+    {a: "Rake", w: "Not on target", t: "Never overwrite one that is still running."},
+    {a: "Shred", w: "Spare energy", t: "Claw if you cannot get behind the target."}
+   ]},
+   {id: "st2", t: "Single-Target Priority (Hybrid)", type: "prio", items: [
+    {a: "Faerie Fire", w: "Not on target"},
+    {a: "Shifting Power", w: "55 energy or less"},
+    {a: "Shred", w: "Omen of Clarity proc"},
+    {a: "Rip", w: "Not on target"},
+    {a: "Rake", w: "Not on target"},
+    {a: "Claw", w: "Spare energy", t: "Ferocious Bite only at 5 points with 70 energy (35 with Clearcasting), or 4 points with 90."}
+   ]},
+   {id: "aoe", t: "AoE", type: "prio", q: 1, items: [
+    {a: "Shifting Power", w: "Below 55 energy"},
+    {a: "Rip", w: "Priority kill target", t: "5 combo points."},
+    {a: "Rake", w: "Targets without it", t: "On as many targets as you can."},
+    {a: "Shred", w: "Rake on everything", t: "Claw for the Hybrid build. Rip when you reach 5 points while waiting on Rake."}
+   ]},
+   {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "Hit to 8%", x: "Nature's Reach gives 4%. Expertise caps at 6.5%."},
+    {t: "Weapon DPS, Strength, Agility", x: "Paw damage now uses your weapon DPS. Then critical chance and haste."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Overwriting Rake", x: "Let it run out first."},
+    {t: "Standing in front of the boss", x: "You get cleaved and parries speed up the boss's attacks on the tank."},
+    {t: "Overcapping energy with Shifting Power", x: "Use it at 55 energy or less."}
+   ]}
+  ],
+  links: [["bis/druid/feral-cat", "Feral Cat Druid BiS Gear"], ["ench/druid/feral-cat", "Feral Cat Druid Enchants"], ["cons/druid", "Druid Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/druid", "2026-12-21"],
+   ["Method: Feral Druid DPS talents", "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/talents", "2026-12-02"],
+   ["Method: Feral Druid DPS rotation", "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/rotation-and-playstyle", "2026-12-02"]
+  ]
+ }, {
+  id: "tanking", name: "Raid Tanking (Bear)", format: "tank", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Feral Druid Bear Tank Build and Rotation",
+  desc: "The Feral Druid bear tank build and rotation for WoW Forever: Main Bear and Single Target builds explained, Primal Bite, Lacerate stacks, Maul, Swipe and defensive cooldowns.",
+  intro: "Keep Primal Bite on cooldown, hold 5 Lacerate stacks, keep Faerie Fire and Demoralizing Roar on the boss, and dump extra rage into Maul. Rage is close to endless on raid bosses now.",
+  builds: [{
+   id: "main-bear", name: "Main Bear Spec", def: true, levels: "60", diff: 2,
+   summary: "41 Feral with Thick Hide, Natural Reaction, Feral Instinct, Lacerate and Primal Bite, 10 Restoration for Heart of the Wild and Naturalist. Handles every kind of tank fight and still does good cat damage.",
+   pros: ["Best survival", "Works for single target, tank swaps and packs"],
+   cons: ["Less cat damage than a DPS build"],
+   talents: T0,
+   order: [["Heart of the Wild", 5], ["Naturalist", 5], ["Ferocity", 5], ["Feral Swiftness", 2], ["Feral Instinct", 3], ["Thick Hide", 3], ["Sharpened Claws", 2], ["Feral Charge", 1], ["Savage Fury", 2], ["Shredding Attacks", 3], ["Predatory Strikes", 3], ["Lacerate", 1], ["Predatory Discipline", 1], ["Natural Instinct", 2], ["Leader of the Pack", 1], ["Rend and Tear", 5], ["Primal Bite", 1], ["Shifting Power", 1], ["Natural Reaction", 5]],
+   why: pick(T0)
+  }, {
+   id: "single-target", name: "Single Target Only Optimized Spec", levels: "60", diff: 3,
+   summary: "Trades Feral Instinct, Natural Reaction and Primal Bite for Balance talents. Lacerate's buff to full weapon damage makes skipping Primal Bite a net gain on one target.",
+   pros: ["High single-target damage as an off-spec that can still take hits"],
+   cons: ["Not meant as your main tanking spec", "Weak on packs"],
+   talents: T1,
+   order: [["Heart of the Wild", 5], ["Naturalist", 5], ["Genesis", 5], ["Nature's Majesty", 2], ["Nature's Reach", 2], ["Ferocity", 5], ["Feral Swiftness", 2], ["Thick Hide", 3], ["Shredding Attacks", 3], ["Savage Fury", 2], ["Feral Charge", 1], ["Sharpened Claws", 2], ["Predatory Discipline", 1], ["Lacerate", 1], ["Predatory Strikes", 3], ["Leader of the Pack", 1], ["Natural Instinct", 2], ["Rend and Tear", 5], ["Shifting Power", 1]],
+   why: pick(T1)
+  }],
+  sections: [
+   {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {a: "Dire Bear Form", t: "About 10 sec before the pull."},
+    {a: "Enrage", t: "For starting rage."},
+    {a: "Maul", t: "Queue it on the pull for quick threat."},
+    {a: "Faerie Fire", t: "Then Feral Charge in."}
+   ]},
+   {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
+    {a: "Lacerate", w: "5 stacks, 3 sec or less left", t: "Never let a 5-stack drop."},
+    {a: "Faerie Fire", w: "No armor reduction on target", t: "Or Curse of Recklessness or Sunder."},
+    {a: "Primal Bite", w: "Ready", t: "Your highest damage ability. Do not miss a cooldown."},
+    {a: "Demoralizing Roar", w: "No attack power reduction", t: "Or another class's shout, screech or hex."},
+    {a: "Lacerate", w: "Filler", t: "Stacks build naturally."},
+    {a: "Maul", w: "Above 35 rage"}
+   ]},
+   {id: "aoe", t: "Packs", type: "prio", q: 1, items: [
+    {a: "Faerie Fire", w: "Main target without armor reduction"},
+    {a: "Primal Bite", w: "Ready", t: "2 targets only."},
+    {a: "Demoralizing Roar", w: "Not applied"},
+    {a: "Lacerate", w: "2 targets", t: "Tab between them."},
+    {a: "Swipe", w: "3+ targets", t: "Your filler."},
+    {a: "Maul", w: "Above 35 rage"}
+   ]},
+   {id: "cds", t: "Defensive Cooldowns", type: "cards", q: 1, items: [
+    {t: "Barkskin", a: ["Barkskin"], x: "Now usable in forms. 20% less physical damage for 15 sec. Use it early and often unless a big hit is coming."},
+    {t: "Frenzied Regeneration", a: ["Frenzied Regeneration"], x: "Turns rage into health. Good in dungeons and solo; do not count on it to save you in a raid."}
+   ]},
+   {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "Hit to 8%", x: "There is no miss chance past it."},
+    {t: "Armor, Stamina, Agility, Strength", x: "Most of your survival comes from gear and consumables picked before the fight."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Letting 5 Lacerate stacks fall off", x: "Rebuilding costs threat and damage."},
+    {t: "Missing Primal Bite", x: "It is your strongest attack."},
+    {t: "Saving Barkskin forever", x: "Use it often unless the fight needs it for a set mechanic."}
+   ]}
+  ],
+  links: [["bis/druid/feral", "Feral Bear Druid BiS Gear"], ["ench/druid/feral", "Feral Bear Druid Enchants"], ["cons/druid", "Druid Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/druid", "2026-12-21"],
+   ["Method: Feral Druid Tank talents", "https://www.method.gg/wow-forever/class-guides/feral-tank-druid/talents", "2026-12-11"],
+   ["Method: Feral Druid Tank rotation", "https://www.method.gg/wow-forever/class-guides/feral-tank-druid/rotation-and-playstyle", "2026-12-11"]
+  ]
+ }]
+};

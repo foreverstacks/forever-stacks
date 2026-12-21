@@ -7,7 +7,7 @@ Everything the **Rotations & Talents** tab shows comes from this folder. The app
 | `talents.json` | WoW Forever talent trees and class spells (names, icons, ranks, per-rank text, costs, cooldowns, learn levels), client build in `build`. Written by `tools/fetch_talents.py` from Wowhead's Forever data and live tooltips. |
 | `icons.json` + `../rotd/<class>.webp` | Game icon sheets (56 px, 12 per row), written by `tools/sprites.py`. |
 | `classes.js` | One-line class blurbs. |
-| `guides/<class>-<spec>.js` | One file per spec: its activities (raiding, leveling, aoe-farming...), builds and guide sections. |
+| `guides/<class>-<spec>.js` | One file per spec: its activities (raiding, dungeons, tanking, leveling, aoe-farming...), builds and guide sections. |
 | `live.js` | Written by `../mkrot.js`: the list of guides that exist (router titles, prerender list, BiS Gear links). Do not edit. |
 
 `node app/mkrot.js` validates every guide and writes `app/rotd/` + `live.js`; `scripts/assemble.sh` runs it first, so a broken build stops the deploy.

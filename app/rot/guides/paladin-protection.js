@@ -1,6 +1,43 @@
 // Protection Paladin: AoE gold farming. Verified 2026-12-21 against Forever client data (talents.json) and live tooltips.
 // Build: 13/33/5 "Seal of Light" AoE farm build (Mobalytics Forever build page, updated Dec 17; same build on kami-labs, Dec 1).
 // Level order: Mobalytics' 10-60 order, checked point by point by mkrot.js.
+// Raid tanking: Method's Protection Paladin guide (Dec 19), 4 builds with exact points and level order from its talent calculator.
+const T = {"sa": {"Templar's Bulwark": 1, "Redoubt": 5, "Reckoning": 5, "Holy Shield": 1, "Toughness": 3, "Sacred Duty": 2, "Improved Righteous Fury": 3, "Anticipation": 5, "Precision": 3, "Pursuit of Justice": 2, "Sacred Arbiter": 1, "Sanctified Judgement": 3, "Conviction": 3, "Improved Judgement": 2, "Deflection": 5, "Shield Specialization": 2, "Shieldsworn": 1, "Swift Judgement": 1, "Iron Creed": 3}, "is": {"Improved Seals": 5, "Templar's Bulwark": 1, "Redoubt": 5, "Reckoning": 5, "Holy Shield": 1, "Toughness": 2, "Sacred Duty": 2, "Improved Righteous Fury": 3, "Anticipation": 2, "Precision": 3, "Sanctified Judgement": 3, "Improved Judgement": 2, "Deflection": 5, "Shield Specialization": 2, "Shieldsworn": 1, "Swift Judgement": 1, "Iron Creed": 3, "Divine Strength": 5}, "poj": {"Improved Seals": 3, "Templar's Bulwark": 1, "Redoubt": 5, "Reckoning": 5, "Holy Shield": 1, "Toughness": 2, "Sacred Duty": 2, "Improved Righteous Fury": 3, "Anticipation": 2, "Precision": 3, "Pursuit of Justice": 2, "Sanctified Judgement": 3, "Improved Judgement": 2, "Deflection": 5, "Shield Specialization": 2, "Shieldsworn": 1, "Swift Judgement": 1, "Iron Creed": 3, "Divine Strength": 5}, "shock": {"Holy Shock": 1, "Divine Precision": 2, "Divine Favor": 1, "Purifying Power": 2, "Divine Intellect": 5, "Improved Seals": 5, "Templar's Bulwark": 1, "Redoubt": 5, "Holy Shield": 1, "Improved Righteous Fury": 3, "Precision": 3, "Sanctified Judgement": 3, "Holy Conduit": 2, "Benediction": 5, "Reverence": 2, "Consecrated Ground": 1, "Infusion of Light": 1, "Shield Specialization": 2, "Swift Judgement": 1, "Divine Strength": 5}};
+const O = {"sa": [["Redoubt", 5], ["Sacred Duty", 2], ["Precision", 3], ["Templar's Bulwark", 1], ["Toughness", 2], ["Shield Specialization", 2], ["Anticipation", 5], ["Improved Righteous Fury", 3], ["Swift Judgement", 1], ["Holy Shield", 1], ["Reckoning", 5], ["Iron Creed", 3], ["Shieldsworn", 1], ["Deflection", 5], ["Sanctified Judgement", 3], ["Conviction", 3], ["Improved Judgement", 2], ["Pursuit of Justice", 2], ["Sacred Arbiter", 1], ["Toughness", 1]], "is": [["Redoubt", 5], ["Precision", 3], ["Sacred Duty", 2], ["Templar's Bulwark", 1], ["Shield Specialization", 2], ["Toughness", 2], ["Anticipation", 2], ["Improved Righteous Fury", 3], ["Swift Judgement", 1], ["Holy Shield", 1], ["Reckoning", 5], ["Iron Creed", 3], ["Shieldsworn", 1], ["Divine Strength", 5], ["Improved Seals", 5], ["Deflection", 5], ["Sanctified Judgement", 3], ["Improved Judgement", 2]], "poj": [["Redoubt", 5], ["Precision", 3], ["Sacred Duty", 2], ["Templar's Bulwark", 1], ["Shield Specialization", 2], ["Toughness", 2], ["Anticipation", 2], ["Improved Righteous Fury", 3], ["Swift Judgement", 1], ["Holy Shield", 1], ["Reckoning", 5], ["Iron Creed", 3], ["Shieldsworn", 1], ["Divine Strength", 5], ["Improved Seals", 2], ["Deflection", 5], ["Sanctified Judgement", 3], ["Improved Seals", 1], ["Improved Judgement", 2], ["Pursuit of Justice", 2]], "shock": [["Redoubt", 5], ["Precision", 3], ["Divine Intellect", 5], ["Shield Specialization", 2], ["Templar's Bulwark", 1], ["Swift Judgement", 1], ["Improved Righteous Fury", 3], ["Holy Shield", 1], ["Divine Strength", 5], ["Improved Seals", 5], ["Holy Conduit", 2], ["Reverence", 2], ["Purifying Power", 2], ["Divine Favor", 1], ["Divine Precision", 2], ["Infusion of Light", 1], ["Holy Shock", 1], ["Consecrated Ground", 1], ["Benediction", 5], ["Sanctified Judgement", 3]]};
+const PW = {
+ "Anticipation": ["core", "+20 Defense. 5/5 helps reach 440 Defense, where bosses can no longer critically hit you."],
+ "Benediction": ["flex", "Instant spells cost 10% less mana."],
+ "Consecrated Ground": ["core", "+10% Holy spell damage against enemies in your Consecration. The AoE reason to pick Shock Prot."],
+ "Conviction": ["core", "+6% critical chance. Part of the Retribution row that all adds threat. Without a warrior for Demoralizing Shout, Method suggests moving these 3 points to Vindication."],
+ "Deflection": ["core", "+5% parry chance, so fewer hits land on you."],
+ "Divine Favor": ["flex", "A path talent on the way to Holy Shock."],
+ "Divine Intellect": ["core", "+10% Intellect: a bigger mana pool for a mana-hungry build."],
+ "Divine Precision": ["core", "+8% hit with Holy spells."],
+ "Divine Strength": ["flex", "+10% Strength. The path to Improved Seals."],
+ "Holy Conduit": ["core", "Consecration, Holy Wrath, Exorcism and Hammer of Wrath cost 40% less mana."],
+ "Holy Shield": ["core", "+30% block for 10 sec, Holy damage on every block with extra threat, 4 charges. Your main active threat and mitigation."],
+ "Holy Shock": ["core", "Instant Holy damage on a 10 sec cooldown for snap threat."],
+ "Improved Judgement": ["core", "Judgement every 8 sec instead of 10. More threat and a faster taunt."],
+ "Improved Righteous Fury": ["core", "12% less damage taken while Righteous Fury is active. One of the must-have talents."],
+ "Improved Seals": ["core", "+15% seal and Judgement damage at 5 points, so more threat from every swing."],
+ "Infusion of Light": ["flex", "A path point to Holy Shock."],
+ "Iron Creed": ["core", "Holy Strike makes 30% more threat and, with Righteous Fury, cuts your damage taken by 6% for 6 sec."],
+ "Precision": ["core", "+3% hit. With an 8% hit cap in Forever, free hit is too good to skip."],
+ "Purifying Power": ["flex", "Shorter Exorcism and Holy Wrath cooldowns: strong against Undead and Demons."],
+ "Pursuit of Justice": ["core", "+15% movement speed. Your only mobility talent."],
+ "Reckoning": ["core", "Blocks (40%) and critical hits against you (100%) store extra attacks, up to 4. Each one also triggers your seal."],
+ "Redoubt": ["core", "Melee hits on you can give 30% more block chance for 10 sec or 5 blocks. More blocks means more Holy Shield and Reckoning."],
+ "Reverence": ["core", "30% of your mana regeneration continues while casting. Shock Prot needs the mana."],
+ "Sacred Arbiter": ["core", "Holy Strike does 20% more damage and refreshes all your Judgements."],
+ "Sacred Duty": ["core", "1 min off Divine Shield, Divine Protection and Templar's Bulwark, and a shorter Forbearance."],
+ "Sanctified Judgement": ["core", "Judgement returns 60% of the seal's mana cost."],
+ "Shield Specialization": ["core", "Your shield absorbs 30% more, and blocks restore 4% of your maximum mana (once every 3 sec)."],
+ "Shieldsworn": ["core", "The Protection capstone: Holy Strike every 6 sec, it triggers Holy Shield and Shield Specialization without using charges, and lets you block spells for 6 sec."],
+ "Swift Judgement": ["core", "A second Judgement on its own 1 min cooldown. A backup taunt and the key to the bubble taunt trick."],
+ "Templar's Bulwark": ["core", "An absorb equal to your full health for 8 sec. Your big defensive cooldown."],
+ "Toughness": ["core", "+10% armor from items."]
+};
+const W = t => Object.fromEntries(Object.keys(t).map(n => [n, PW[n]]));
 module.exports = {
  cls: "paladin", spec: "Protection", slug: "protection", tree: 1, role: "Tank",
  blurb: "A plate tank that holds threat with Holy damage. Seal of Fury, Holy Shield and Consecration carry both tanking and big solo pulls.",
@@ -108,6 +145,98 @@ module.exports = {
    ["kami-labs: Protection Paladin AoE farming", "https://kami-labs.fr/en/wow-forever/farm-aoe-paladin-protection-wow-forever/", "2026-12-01"],
    ["Icy Veins: Protection Paladin leveling and talents", "https://www.icy-veins.com/wow-forever/protection-paladin-leveling", "2026-11-16"],
    ["Wowhead: Protection Paladin talent builds", "https://www.wowhead.com/forever/guide/classes/paladin/protection/talent-builds-pve-tank", "2026-12"]
+  ]
+ }, {
+  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Protection Paladin Raid Tank Build and Rotation",
+  desc: "The Protection Paladin raid tank build and threat rotation for WoW Forever: Shieldsworn builds explained, Seal of Fury, Holy Shield, Judgement taunts, Consecration, Reckoning and bubble tricks.",
+  intro: "Protection Paladin builds threat mostly through passive and reflected Holy damage: your seal on every swing, Holy Shield and Reckoning on blocks, and Consecration. There is no proc chain to track, just a short priority list with plenty of free time for blessings and Cleanse.",
+  builds: [{
+   id: "sacred-arbiter", name: "Standard Prot: Sacred Arbiter", def: true, levels: "60", diff: 2,
+   summary: "35 points in Protection for Holy Shield, Reckoning, Iron Creed and Shieldsworn, 16 in Retribution for Precision's partner talents, Sacred Arbiter and Pursuit of Justice.",
+   pros: ["Every Holy Strike talent", "Pursuit of Justice for movement", "5/5 Anticipation for the 440 Defense goal"],
+   cons: ["No Improved Seals"],
+   talents: T.sa, order: O.sa, why: W(T.sa)
+  }, {
+   id: "improved-seals", name: "Standard Prot: Improved Seals", levels: "60", diff: 2,
+   summary: "The same Protection core, but Divine Strength and Improved Seals from Holy instead of Sacred Arbiter and Pursuit of Justice, with only 2 points in Anticipation.",
+   pros: ["+15% seal and Judgement damage"],
+   cons: ["Drops 3 points of Anticipation, so you need more Defense from gear", "No Pursuit of Justice"],
+   talents: T.is, order: O.is, why: W(T.is)
+  }, {
+   id: "seals-poj", name: "Improved Seals and Pursuit of Justice", levels: "60", diff: 2,
+   summary: "A middle ground: 3 points of Improved Seals and still Pursuit of Justice, with 2 points in Anticipation.",
+   pros: ["Some seal damage and the movement speed"],
+   cons: ["Needs Defense from gear"],
+   talents: T.poj, order: O.poj, why: W(T.poj)
+  }, {
+   id: "shock-prot", name: "Shock Prot", levels: "60", diff: 3,
+   summary: "22 points in Holy for Holy Shock and Consecrated Ground, 21 in Protection up to Holy Shield, 8 in Retribution. Trades Shieldsworn and mitigation for damage.",
+   pros: ["More AoE damage from Consecrated Ground", "Holy Shock for snap threat"],
+   cons: ["No Shieldsworn, Iron Creed or Pursuit of Justice", "The least mana efficient build: plan on mana potions and Dark Runes"],
+   talents: T.shock, order: O.shock, why: W(T.shock)
+  }],
+  sections: [
+   {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {a: "Righteous Fury", t: "Must be active, with over 5 minutes left. Improved Righteous Fury's damage reduction depends on it."},
+    {a: "Retribution Aura", t: "The usual tanking aura: Holy damage to anything that hits your party."},
+    {a: "Seal of Fury", t: "Your tanking seal. Each swing adds Holy damage and, with a shield, an absorb."},
+    {a: "Holy Shield", t: "Cast it before the pull."},
+    {a: "Judgement", t: "As soon as you are within 10 yards. Judgement of Fury is also your taunt."},
+    {a: "Holy Strike", t: "On the pull, then Consecration, then the priority below."}
+   ]},
+   {id: "st", t: "Single-Target Threat Priority", type: "prio", q: 1, items: [
+    {a: "Holy Shield", w: "Ready", t: "On cooldown."},
+    {a: "Seal of Fury", w: "About to drop", t: "Seals last 30 sec. Never let it fall off."},
+    {a: "Holy Shock", w: "Shock Prot only", t: "On cooldown."},
+    {a: "Judgement", w: "Ready", t: "On cooldown."},
+    {a: "Holy Strike", w: "Ready", t: "Every 6 sec with Shieldsworn, and it triggers Holy Shield without using a charge."},
+    {a: "Consecration", w: "Ready", t: "Cut it back if mana gets tight."}
+   ]},
+   {id: "aoe", t: "AoE Threat Priority", type: "prio", q: 1, items: [
+    {a: "Consecration", w: "Ready", t: "Top priority. Its full damage hits the first 4 enemies (they show the Consecration debuff)."},
+    {a: "Holy Shield", w: "Ready", t: "Blocks against a pack mean Holy damage and Reckoning swings."},
+    {a: "Seal of Fury", w: "About to drop", t: "Keep it up."},
+    {a: "Judgement", w: "Taunting is safe", t: "Use it on enemies outside the first 4 of Consecration."},
+    {a: "Holy Strike", w: "Ready", t: "Also on enemies Consecration isn't fully hitting."}
+   ]},
+   {id: "offtank", t: "When You Are Not the Active Tank", type: "list", items: [
+    {a: "Seal of Righteousness", t: "Swap to it so your Judgement doesn't taunt the boss off the other tank."},
+    {a: "Seal of Wisdom", t: "If no other paladin keeps Judgement of Wisdom up, judge it for the raid's mana."},
+    {a: "Consecration", t: "Limit it when mana gets low."}
+   ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Templar's Bulwark", a: ["Templar's Bulwark"], x: "An absorb equal to 100% of your maximum health for 8 sec. Shares Forbearance with Divine Shield, and Sacred Duty shortens both."},
+    {t: "Swift Judgement", a: ["Swift Judgement"], x: "A second Judgement on its own 1 min cooldown. Your backup taunt if Judgement of Fury is resisted."},
+    {t: "Divine Shield", a: ["Divine Shield"], x: "12 sec immune and removes debuffs, but drops threat. See the bubble taunt trick below."},
+    {t: "Blessing of Protection", a: ["Blessing of Protection"], x: "Save someone who pulled threat from a physical enemy."}
+   ]},
+   {id: "tech", t: "Protection Paladin Tricks", type: "list", items: [
+    {a: "Reckoning", t: "Reckoning stores up to 4 extra attacks, and each one also triggers your seal. Build stacks on trash before a boss, then unload them on the pull for big opening threat."},
+    {a: "Swift Judgement", t: "Bubble taunt: cast Divine Shield, then Judgement of Fury; its 3 sec fixate holds the boss. Swift Judgement refreshes it, so you can tank about 6 sec fully immune."},
+    {a: "Divine Shield", t: "Bubble also clears stacking debuffs from a boss. Cancel it right after to keep threat."}
+   ]},
+   {id: "utility", t: "Utility in Free Globals", type: "list", items: [
+    {a: "Blessing of Freedom", t: "Frees you or an ally from roots and slows."},
+    {a: "Cleanse", t: "Removes 1 poison, 1 disease and 1 magic effect."}
+   ]},
+   {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "Defense to 440", x: "Removes critical hits against you."},
+    {t: "Stamina, then hit to 8%", x: "Precision gives 3%."},
+    {t: "Expertise and spell power", x: "Then block chance and critical chance."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Seal of Fury while off-tanking", x: "Judgement of Fury taunts. Use Seal of Righteousness."},
+    {t: "Letting Righteous Fury expire", x: "Threat and the 12% damage reduction go with it."},
+    {t: "Consecration with no mana plan", x: "It is your most expensive spell. Watch your mana on long fights."},
+    {t: "Thinking one Consecration holds 10 enemies", x: "Full damage only hits 4. Judge and Holy Strike the rest."}
+   ]}
+  ],
+  links: [["bis/paladin/protection", "Protection Paladin BiS Gear"], ["ench/paladin/protection", "Protection Paladin Enchants"], ["cons/paladin", "Paladin Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/paladin", "2026-12-21"],
+   ["Method: Protection Paladin talents", "https://www.method.gg/wow-forever/class-guides/protection-paladin/talents", "2026-12-19"],
+   ["Method: Protection Paladin rotation", "https://www.method.gg/wow-forever/class-guides/protection-paladin/rotation-and-playstyle", "2026-12-19"]
   ]
  }]
 };

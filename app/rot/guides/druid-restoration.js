@@ -1,0 +1,67 @@
+// Restoration Druid: raid healing. Verified 2026-12-21 against Forever client data and live tooltips (talents.json) and
+// Method's Restoration guide (Dec 13, "Suggested Resto" build, exact points and level order read from its talent calculator).
+const pick = require("../why/druid.js");
+const B0 = {"Improved Tranquility": 2, "Wild Growth": 1, "Living Spirit": 3, "Swiftmend": 1, "Improved Regrowth": 5, "Improved Rejuvenation": 3, "Gift of Nature": 5, "Bloom": 1, "Reflection": 3, "Nature's Swiftness": 1, "Naturalist": 5, "Genesis": 5, "Moonglow": 3, "Nature's Majesty": 2, "Nature's Splendor": 1, "Nature's Focus": 5, "Heart of the Wild": 5};
+module.exports = {
+ cls: "druid", spec: "Restoration", slug: "restoration", tree: 2, role: "Healer",
+ blurb: "A heal-over-time healer: Rejuvenation and Regrowth on everyone who needs it, Bloom when they expire, Swiftmend for emergencies, and Wild Growth and Tranquility for groups.",
+ difficulty: 2,
+ strengths: ["Strong heals over time on the move", "Rebirth and Innervate", "Tranquility every 2 min"],
+ weaknesses: ["Healing Touch is weak and expensive", "Mana needs care"],
+ activities: [{
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Restoration Druid Raid Healing Build and Guide",
+  desc: "The Restoration Druid raid and dungeon healing build for WoW Forever: the Suggested Resto build explained, Rejuvenation, Regrowth, Bloom, Swiftmend, Wild Growth, Tranquility, Omen of Clarity and downranking.",
+  intro: "There is no fixed rotation: blanket Rejuvenation before damage lands, Regrowth for quick spot heals, Swiftmend in emergencies, and Wild Growth or Tranquility for group damage. Spend Omen of Clarity procs on your expensive spells.",
+  builds: [{
+   id: "suggested", name: "Suggested Resto", def: true, levels: "60", diff: 2,
+   summary: "40 Restoration for Bloom, Swiftmend, Improved Regrowth, Living Spirit and Wild Growth, 11 Balance for Genesis, Nature's Majesty, Nature's Splendor and Moonglow.",
+   pros: ["For raids and dungeons", "Good mana with Reflection"],
+   cons: ["Few flexible points"],
+   talents: B0,
+   order: [["Genesis", 5], ["Nature's Majesty", 2], ["Moonglow", 3], ["Nature's Splendor", 1], ["Nature's Focus", 5], ["Heart of the Wild", 5], ["Naturalist", 5], ["Reflection", 3], ["Gift of Nature", 5], ["Bloom", 1], ["Improved Rejuvenation", 3], ["Swiftmend", 1], ["Living Spirit", 3], ["Nature's Swiftness", 1], ["Improved Tranquility", 2], ["Improved Regrowth", 5], ["Wild Growth", 1]],
+   why: pick(B0),
+   note: "You can move the 2 Improved Tranquility points into Improved Wrath, so Rank 1 Wrath is cheaper when fishing for Omen of Clarity."
+  }],
+  sections: [
+   {id: "spells", t: "Healing Spells", type: "list", q: 1, items: [
+    {a: "Rejuvenation", t: "Blanket the raid before damage. Max rank on tanks under heavy damage, Rank 8 as the efficient choice, Rank 1 when low on mana (Bloom still heals at the end)."},
+    {a: "Regrowth", t: "Max rank for spot healing; it is mana-efficient too."},
+    {a: "Swiftmend", t: "An instant emergency heal on a target with your Rejuvenation or Regrowth."},
+    {a: "Wild Growth", t: "Group heal over time. Best with Omen of Clarity because it is expensive."},
+    {a: "Tranquility", t: "Big group heal, 2 min cooldown with Improved Tranquility."},
+    {a: "Healing Touch", t: "Big single heal for tanks, but weak for its cost. Use it as little as you can."}
+   ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Nature's Swiftness", a: ["Nature's Swiftness", "Healing Touch"], x: "An instant Healing Touch for an emergency, or an instant Wild Growth."},
+    {t: "Innervate", a: ["Innervate"], x: "Use it when it will give the most mana over long fights."}
+   ]},
+   {id: "mana", t: "Mana", type: "list", items: [
+    {a: "Omen of Clarity", t: "Spend procs on max-rank Regrowth, Wild Growth and Tranquility."},
+    {a: "Wrath", t: "Rank 1 during downtime to fish for Omen of Clarity. Melee swings can proc it too."},
+    {t: "Avoid overhealing and downrank where it fits."}
+   ]},
+   {id: "utility", t: "Utility", type: "list", items: [
+    {a: "Rebirth", t: "Combat resurrection; save it for when it saves the fight."},
+    {a: "Abolish Poison", t: "Removes poisons over 8 sec."},
+    {a: "Remove Curse", t: "Removes a curse."},
+    {a: "Barkskin", t: "Less physical damage and no spell pushback."}
+   ]},
+   {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "Healing power", x: "Your top stat."},
+    {t: "Intellect, Spirit", x: "Then mana every 5 sec, critical chance (heals over time can crit now) and haste. Living Spirit and Bloom make Spirit better."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Spamming Healing Touch", x: "It is expensive for its healing. Lean on your heals over time."},
+    {t: "Wasting Omen of Clarity on cheap spells", x: "Use it on Regrowth, Wild Growth or Tranquility."},
+    {t: "Holding Tranquility", x: "It comes back every 2 min with the talent."}
+   ]}
+  ],
+  links: [["bis/druid/restoration", "Restoration Druid BiS Gear"], ["ench/druid/restoration", "Restoration Druid Enchants"], ["cons/druid", "Druid Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/druid", "2026-12-21"],
+   ["Method: Restoration Druid talents", "https://www.method.gg/wow-forever/class-guides/restoration-druid/talents", "2026-12-13"],
+   ["Method: Restoration Druid rotation", "https://www.method.gg/wow-forever/class-guides/restoration-druid/rotation-and-playstyle", "2026-12-13"]
+  ]
+ }]
+};

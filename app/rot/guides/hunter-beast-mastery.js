@@ -1,5 +1,6 @@
 // Beast Mastery Hunter: leveling 1-60. Verified 2026-12-21 against Forever client data (ability levels, talent grid) and live tooltips.
 // Build and level order: Wowhead BM leveling guide (Dec 17, 31/16/4), cross-checked with Icy Veins BM leveling (Nov 16).
+const RT = {"Deadly Aspects":5,"Focused Fire":2,"Improved Revive Pet":2,"Endurance Training":1,"Bestial Swiftness":1,"Unleashed Fury":5,"Summon Hawk":1,"Ferocity":5,"Intimidation":1,"Bestial Discipline":2,"Frenzy":5,"Bestial Wrath":1,"Lethal Attacks":5,"Careful Aim":5,"Hawk Eye":3,"Rapid Killing":2,"Trueshot Aura":1,"Mortal Shots":4};
 module.exports = {
  cls: "hunter", spec: "Beast Mastery", slug: "beast-mastery", tree: 0, role: "Ranged DPS",
  blurb: "Your pet does much of the damage and takes the hits. In Forever, Summon Hawk adds two hawks that attack alongside it.",
@@ -120,6 +121,94 @@ module.exports = {
    ["Wowhead: Beast Mastery Hunter leveling guide", "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/dps-leveling-tips", "2026-12-17"],
    ["Wowhead: Beast Mastery Hunter talent builds", "https://www.wowhead.com/forever/guide/classes/hunter/beast-mastery/talent-builds-pve-dps", "2026-12-17"],
    ["Icy Veins: Beast Mastery Hunter leveling", "https://www.icy-veins.com/wow-forever/beast-mastery-hunter-leveling", "2026-11-16"]
+  ]
+ }, {
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Beast Mastery Hunter Raid DPS Build and Rotation",
+  desc: "The Beast Mastery Hunter raid build and rotation for WoW Forever: the 31/20 talents explained, Serpent Sting, Summon Hawk, Aimed Shot and Multi-Shot priority, Bestial Wrath and Rapid Fire, and mana tips.",
+  intro: "Beast Mastery has no fixed rotation: you press what is off cooldown while Auto Shot keeps firing. The real skill is mana, since a careless Beast Mastery hunter runs dry long before the boss dies. Your pet and two hawks do a big share of the damage.",
+  builds: [{
+   id: "optimal", name: "Optimal Beast Mastery", def: true, levels: "60", diff: 2,
+   summary: "31 points in Beast Mastery for Summon Hawk, Intimidation, Frenzy and Bestial Wrath, 20 in Marksmanship for Lethal Attacks, Careful Aim, Rapid Killing and Mortal Shots.",
+   pros: ["Bestial Wrath every 2 min", "Two hawks and a pet doing damage", "Bestial Discipline helps your mana"],
+   cons: ["Mana is tight if you press everything"],
+   talents: RT,
+   order: [["Deadly Aspects",5],["Focused Fire",2],["Improved Revive Pet",2],["Endurance Training",1],["Bestial Swiftness",1],["Unleashed Fury",4],["Summon Hawk",1],["Unleashed Fury",1],["Ferocity",3],["Intimidation",1],["Ferocity",2],["Bestial Discipline",2],["Frenzy",5],["Bestial Wrath",1],["Lethal Attacks",5],["Careful Aim",5],["Hawk Eye",3],["Rapid Killing",2],["Trueshot Aura",1],["Mortal Shots",4]],
+   why: {
+    "Deadly Aspects": ["core", "With Aspect of the Hawk, Auto Shot has a 10% chance to give 30% ranged attack speed for 12 sec."],
+    "Focused Fire": ["core", "+2% damage for you and your pet while the pet is out."],
+    "Improved Revive Pet": ["flex", "Faster, cheaper Revive Pet. A path point."],
+    "Endurance Training": ["flex", "A little more pet health and armor. Add more if your pet keeps dying."],
+    "Bestial Swiftness": ["flex", "+30% pet movement speed, so it reaches targets sooner."],
+    "Unleashed Fury": ["core", "+15% pet and hawk damage."],
+    "Summon Hawk": ["core", "A hawk attacks for 18 sec, up to 2 at once. Shares a cooldown with Arcane Shot: keep 2 hawks up."],
+    "Ferocity": ["core", "+10% critical chance for your pet and hawks. Pet crits trigger Frenzy."],
+    "Intimidation": ["core", "Your pet stuns for 3 sec with a guaranteed critical hit and high threat. Use it to keep threat on your pet."],
+    "Bestial Discipline": ["core", "20% faster pet Focus and 50% of your mana regeneration continues while casting. Key for mana."],
+    "Frenzy": ["core", "After a pet critical hit, 30% pet attack speed for 8 sec."],
+    "Bestial Wrath": ["core", "Your pet deals 50% more damage for 18 sec, 2 min cooldown."],
+    "Lethal Attacks": ["core", "+5% critical chance with all attacks."],
+    "Careful Aim": ["core", "Attack power equal to 100% of your Intellect."],
+    "Hawk Eye": ["core", "+6 yards range, so enemies have further to run before they reach you."],
+    "Rapid Killing": ["core", "Rapid Fire 2 min sooner, and kills empower your next shot by 20%."],
+    "Trueshot Aura": ["flex", "+15 ranged attack power for the raid. Keep one in the raid; other hunters can move this point into Mortal Shots."],
+    "Mortal Shots": ["core", "+24% critical damage on ranged abilities at 4 points."]
+   }
+  }],
+  sections: [
+   {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {a: "Aspect of the Hawk", t: "Your default aspect."},
+    {a: "Hunter's Mark", t: "On the target before combat."},
+    {t: "Feed your pet, and send it in first with its abilities on auto-cast."}
+   ]},
+   {id: "opener", t: "Opener", type: "steps", q: 1, items: [
+    {a: "Bestial Wrath", t: "With Rapid Fire and your racial once the pet is on the target."},
+    {a: "Aimed Shot", t: "Then Summon Hawk and Multi-Shot, and follow the priority."}
+   ]},
+   {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
+    {a: "Serpent Sting", w: "Not on the boss", t: "Keep it up on bosses. Skip it on enemies that die fast."},
+    {a: "Summon Hawk", w: "Ready", t: "Keep 2 hawks up at all times."},
+    {a: "Aimed Shot", w: "Ready", t: "On cooldown. Shares its cooldown with Multi-Shot."},
+    {a: "Arcane Shot", w: "2 hawks will last 6+ sec", t: "It shares a cooldown with Summon Hawk, so only use it when your hawks won't drop."},
+    {a: "Immolation Trap", w: "Enemy in melee range", t: "When something reaches you."}
+   ]},
+   {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
+    {a: "Multi-Shot", w: "2 to 7 enemies", t: "Hits 3 targets, on cooldown."},
+    {a: "Explosive Trap", w: "Ready", t: "On cooldown."},
+    {a: "Summon Hawk", w: "Ready", t: "Keep hawks up."},
+    {a: "Volley", w: "8 or more enemies", t: "Channel it, and Multi-Shot while moving."}
+   ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Bestial Wrath", a: ["Bestial Wrath"], x: "Pet deals 50% more damage for 18 sec, 2 min cooldown. Use it every time it is ready."},
+    {t: "Rapid Fire", a: ["Rapid Fire"], x: "40% attack speed for 15 sec, 3 min with Rapid Killing. Stack it with Bestial Wrath, racials and trinkets."},
+    {t: "Intimidation", a: ["Intimidation"], x: "If you pull threat, this stun puts big threat on your pet."}
+   ]},
+   {id: "mana", t: "Managing Mana", type: "list", items: [
+    {a: "Serpent Sting", t: "Only on targets that live long enough to pay for it."},
+    {a: "Bestial Discipline", t: "Keeps some regeneration going while you cast."},
+    {t: "On trash your pet, hawks and Auto Shot do plenty. Use gaps to move or wait instead of spending mana."}
+   ]},
+   {id: "safety", t: "Staying Safe", type: "list", items: [
+    {a: "Feign Death", t: "Drops threat, but your pet keeps attacking."},
+    {a: "Frost Trap", t: "Slows enemies around it. All traps share a cooldown."},
+    {a: "Disengage", t: "Lowers threat in melee range."}
+   ]},
+   {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "Agility and Intellect", x: "About equal with Careful Aim."},
+    {t: "Strength", x: "After both."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Running out of mana by mid-fight", x: "Skip Serpent Sting on short-lived targets and don't spam every shot."},
+    {t: "Letting hawks drop", x: "Keep 2 up; only Arcane Shot when they will last."},
+    {t: "Holding Bestial Wrath", x: "It is a 2 min cooldown. Use it on cooldown."}
+   ]}
+  ],
+  links: [["bis/hunter/beast-mastery", "Beast Mastery Hunter BiS Gear"], ["ench/hunter/beast-mastery", "Beast Mastery Hunter Enchants"], ["cons/hunter", "Hunter Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/hunter", "2026-12-21"],
+   ["Method: Beast Mastery Hunter talents", "https://www.method.gg/wow-forever/class-guides/beast-mastery-hunter/talents", "2026-11-29"],
+   ["Method: Beast Mastery Hunter rotation", "https://www.method.gg/wow-forever/class-guides/beast-mastery-hunter/rotation-and-playstyle", "2026-11-29"],
+   ["Icy Veins: Beast Mastery Hunter rotation", "https://www.icy-veins.com/wow-forever/beast-mastery-hunter-ranged-dps-pve-rotation-cooldowns-abilities", "2026-11-04"]
   ]
  }]
 };

@@ -1,0 +1,73 @@
+// Restoration Shaman: raid healing. Verified 2026-12-21 against Forever client data and live tooltips (talents.json),
+// Method's Restoration guide (Dec 3, "Deep Resto" build, exact points and level order read from its talent calculator)
+// and Icy Veins' Restoration rotation page (Nov 4).
+const pick = require("../why/shaman.js");
+const B0 = {"Riptide": 1, "Purification": 5, "Nature's Swiftness": 1, "Healing Way": 3, "Mana Tide Totem": 1, "Tidal Focus": 5, "Restorative Totems": 5, "Ancestral Healing": 3, "Water Shield": 1, "Healing Focus": 3, "Mindfulness": 3, "Totemic Focus": 5, "Tidal Mastery": 5, "Improved Healing Wave": 5, "Ancestral Knowledge": 5};
+module.exports = {
+ cls: "shaman", spec: "Restoration", slug: "restoration", tree: 2, role: "Healer",
+ blurb: "A group healer: Riptide on damaged targets, Chain Heal bouncing through the raid, Healing Wave for big single heals, and totems for everyone.",
+ difficulty: 2,
+ strengths: ["Very strong group healing with Chain Heal", "Totems for the whole group", "Flexible healing"],
+ weaknesses: ["Long cast times", "Weak solo"],
+ activities: [{
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Restoration Shaman Raid Healing Build and Guide",
+  desc: "The Restoration Shaman raid healing build for WoW Forever: Deep Resto talents explained, Riptide, Chain Heal, Healing Wave and downranking, Ancestral Healing on tanks, Nature's Swiftness, totems and mana.",
+  intro: "Keep Riptide on whoever takes steady damage, Chain Heal targets that have Riptide for 50% more healing, and use Healing Wave (downranked when you can) for single targets. Match the rank to the damage to save mana.",
+  builds: [{
+   id: "deep-resto", name: "Deep Resto", def: true, levels: "60", diff: 2,
+   summary: "46 points in Restoration for Water Shield, Mana Tide Totem, Nature's Swiftness, Purification and Riptide, 5 in Enhancement for Ancestral Knowledge.",
+   pros: ["Almost the whole Restoration tree", "Water Shield, Mindfulness and Mana Tide for mana"],
+   cons: ["No points to spare"],
+   talents: B0,
+   order: [["Tidal Focus", 5], ["Mindfulness", 3], ["Totemic Focus", 2], ["Water Shield", 1], ["Ancestral Healing", 3], ["Totemic Focus", 1], ["Mana Tide Totem", 1], ["Restorative Totems", 4], ["Healing Way", 3], ["Nature's Swiftness", 1], ["Restorative Totems", 1], ["Purification", 5], ["Riptide", 1], ["Improved Healing Wave", 5], ["Totemic Focus", 2], ["Tidal Mastery", 5], ["Ancestral Knowledge", 5], ["Healing Focus", 3]],
+   why: pick(B0)
+  }],
+  sections: [
+   {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {a: "Call of the Elements", t: "Drop your totems. Pick what the group needs: Windfury Totem and Strength of Earth Totem for melee, Mana Spring Totem, resistance totems on fire fights."},
+    {a: "Water Shield", t: "Keep it up all fight."}
+   ]},
+   {id: "st", t: "Single-Target Healing", type: "prio", q: 1, items: [
+    {a: "Riptide", w: "Ready", t: "On targets taking steady damage, usually tanks."},
+    {a: "Healing Wave", w: "Big damage", t: "Your efficient single-target heal. Downrank it when max rank would overheal."},
+    {a: "Lesser Healing Wave", w: "Fast heal needed", t: "Quick but less efficient."},
+    {a: "Healing Wave", w: "Tank without Ancestral Healing", t: "Low ranks (2 or 3) on the main tank to fish for Ancestral Healing's 25% armor."}
+   ]},
+   {id: "aoe", t: "Group Healing", type: "prio", q: 1, items: [
+    {a: "Riptide", w: "Ready", t: "On someone taking damage."},
+    {a: "Chain Heal", w: "Group damage", t: "Start it on an injured target with Riptide for 50% more healing. Downrank when damage is light."}
+   ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Nature's Swiftness", a: ["Nature's Swiftness", "Healing Wave"], x: "An instant max-rank Healing Wave or Chain Heal, 3 min cooldown. Keep it for the tank dropping suddenly."},
+    {t: "Mana Tide Totem", a: ["Mana Tide Totem"], x: "Mana for your group for 12 sec, 5 min cooldown. Use it around 80% mana so none is wasted."}
+   ]},
+   {id: "mana", t: "Mana", type: "list", items: [
+    {a: "Water Shield", t: "2% of your maximum mana per globe when you are hit or land a critical spell."},
+    {a: "Mindfulness", t: "50% of your regeneration continues while casting."},
+    {t: "Pick the rank that fits the damage. Big heals on small damage burn mana."}
+   ]},
+   {id: "totems", t: "Useful Totems", type: "list", items: [
+    {a: "Windfury Totem", t: "Big for melee groups."},
+    {a: "Tremor Totem", t: "Removes fear, charm and sleep."},
+    {a: "Fire Resistance Totem", t: "On fights with heavy fire damage."}
+   ]},
+   {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "Healing power", x: "Your top stat."},
+    {t: "Critical chance", x: "Ancestral Healing and Water Shield. Then Intellect, mana every 5 sec and Spirit."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Chain Heal without Riptide on the first target", x: "You lose 50% on the biggest bounce."},
+    {t: "Max-rank heals on small damage", x: "Downrank to match the damage."},
+    {t: "Mana Tide Totem at full mana", x: "Use it when you have room for the mana."}
+   ]}
+  ],
+  links: [["bis/shaman/restoration", "Restoration Shaman BiS Gear"], ["ench/shaman/restoration", "Restoration Shaman Enchants"], ["cons/shaman", "Shaman Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/shaman", "2026-12-21"],
+   ["Method: Restoration Shaman talents", "https://www.method.gg/wow-forever/class-guides/restoration-shaman/talents", "2026-12-03"],
+   ["Method: Restoration Shaman rotation", "https://www.method.gg/wow-forever/class-guides/restoration-shaman/rotation-and-playstyle", "2026-12-03"],
+   ["Icy Veins: Restoration Shaman rotation", "https://www.icy-veins.com/wow-forever/restoration-shaman-healer-pve-rotation-cooldowns-abilities", "2026-11-04"]
+  ]
+ }]
+};

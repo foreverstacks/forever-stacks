@@ -1,0 +1,80 @@
+// Combat Rogue: raid DPS. Verified 2026-12-21 against Forever client data and live tooltips (talents.json),
+// Method's Combat guide (Dec 10, builds "Sinister Strike Focused" and "Backstab Focused", exact points and level order read from its
+// talent calculator) and Icy Veins' Combat rotation page (Dec 9).
+const pick = require("../why/rogue.js"), C = require("../why/rogue-common.js");
+const B0 = {"Coup de Grace": 3, "Cold Blood": 1, "Lethality": 2, "Blood Splatter": 1, "Vigor": 2, "Ruthlessness": 2, "Malice": 5, "Adrenaline Rush": 1, "Weapon Expertise": 2, "Hack and Slash": 5, "Blade Flurry": 1, "Aggression": 3, "Improved Sprint": 2, "Endurance": 2, "Precision": 3, "Deflection": 1, "Improved Slice and Dice": 3, "Flash of Steel": 5, "Efficient Strikes": 2, "Composure": 2, "Flawless Execution": 1, "Dual Wield Specialization": 2}, B1 = {"Coup de Grace": 3, "Lethality": 2, "Puncturing Wounds": 3, "Ruthlessness": 2, "Malice": 5, "Adrenaline Rush": 1, "Weapon Expertise": 2, "Hack and Slash": 4, "Blade Flurry": 1, "Aggression": 3, "Endurance": 2, "Precision": 3, "Improved Slice and Dice": 3, "Flash of Steel": 5, "Composure": 2, "Opportunity": 5, "Flawless Execution": 1, "Lightning Reflexes": 2, "Dual Wield Specialization": 2};
+module.exports = {
+ cls: "rogue", spec: "Combat", slug: "combat", tree: 1, role: "Melee DPS",
+ blurb: "An auto-attack rogue built on Slice and Dice, Shank, Blade Flurry and Adrenaline Rush, with a sword, axe or mace build and a dagger build.",
+ difficulty: 2,
+ strengths: ["Damage comes from auto attacks, not poisons or bleeds", "Strong cleave with Blade Flurry", "Strong burst windows"],
+ weaknesses: ["Loses damage on downtime", "Little raid utility beyond damage", "No real AoE"],
+ activities: [{
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Combat Rogue Raid DPS Build and Rotation",
+  desc: "The Combat Rogue raid build and rotation for WoW Forever: Sinister Strike and Backstab builds explained, Hack and Slash weapon choices, the opener, Slice and Dice, Shank, Eviscerate, Blade Flurry, Adrenaline Rush and poisons.",
+  intro: "Combat keeps Slice and Dice up all fight and spends extra combo points on Eviscerate. Pick your build by weapon: Sinister Strike if you don't use daggers, Backstab if you do. Blade Flurry and Adrenaline Rush are your big cooldowns.",
+  builds: [{
+   id: "sinister-strike", name: "Sinister Strike Focused", def: true, levels: "60", diff: 2,
+   summary: "35 points in Combat for Aggression, Blade Flurry, Hack and Slash, Flash of Steel and Adrenaline Rush, 16 in Assassination for Malice, Improved Slice and Dice and Cold Blood.",
+   pros: ["For swords, axes, maces and fist weapons", "Full Hack and Slash"],
+   cons: ["No poison talents"],
+   talents: B0,
+   order: [["Efficient Strikes", 2], ["Coup de Grace", 3], ["Precision", 3], ["Improved Sprint", 2], ["Endurance", 2], ["Composure", 2], ["Deflection", 1], ["Weapon Expertise", 2], ["Flawless Execution", 1], ["Aggression", 2], ["Blade Flurry", 1], ["Dual Wield Specialization", 2], ["Aggression", 1], ["Hack and Slash", 5], ["Flash of Steel", 1], ["Adrenaline Rush", 1], ["Flash of Steel", 4], ["Malice", 5], ["Improved Slice and Dice", 3], ["Ruthlessness", 2], ["Lethality", 2], ["Blood Splatter", 1], ["Vigor", 2], ["Cold Blood", 1]],
+   why: pick(B0)
+  }, {
+   id: "backstab", name: "Backstab Focused", levels: "60", diff: 3,
+   summary: "34 points in Combat with Puncturing Wounds, 12 in Assassination, 5 in Subtlety for Opportunity. For a dagger in the main hand.",
+   pros: ["Backstab crits more and can add an extra combo point", "Opportunity for more Backstab and Garrote damage"],
+   cons: ["Needs a main-hand dagger and to stand behind the target"],
+   talents: B1,
+   order: [["Coup de Grace", 3], ["Lightning Reflexes", 2], ["Puncturing Wounds", 3], ["Precision", 3], ["Composure", 2], ["Endurance", 2], ["Weapon Expertise", 2], ["Flawless Execution", 1], ["Aggression", 2], ["Blade Flurry", 1], ["Dual Wield Specialization", 2], ["Hack and Slash", 4], ["Flash of Steel", 5], ["Adrenaline Rush", 1], ["Malice", 5], ["Improved Slice and Dice", 3], ["Ruthlessness", 2], ["Lethality", 1], ["Opportunity", 5], ["Lethality", 1], ["Aggression", 1]],
+   why: pick(B1)
+  }],
+  sections: [
+   {id: "opener", t: "Opener", type: "steps", q: 1, items: [
+    {t: "Apply Instant Poison and Deadly Poison before the pull."},
+    {a: "Blade Flurry", t: "Then Sinister Strike (Backstab in the dagger build)."},
+    {a: "Vanish", t: "Then Garrote from the new stealth."},
+    {a: "Shank", t: "Then Slice and Dice."},
+    {a: "Adrenaline Rush", t: "Once your opening Energy is spent and threat is safe."},
+    {a: "Cold Blood", t: "Into a 5 combo point Eviscerate."}
+   ]},
+   {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
+    {a: "Slice and Dice", w: "Not active", t: "Keep it up with as few combo points as possible."},
+    {a: "Garrote", w: "After Vanish", t: "Vanish to put Garrote back on."},
+    {a: "Shank", w: "Ready", t: "On cooldown, unless it would overcap your Energy."},
+    {a: "Eviscerate", w: "5 combo points", t: "4 or more in the dagger build, so Puncturing Wounds doesn't waste points."},
+    {a: "Sinister Strike", w: "Under 5 combo points", t: "Your builder (Backstab with a dagger)."}
+   ]},
+   {id: "weapons", t: "Hack and Slash Weapon Choices", type: "list", items: [
+    {a: "Hack and Slash", t: "Maces: the armor ignore works for both weapons with only one mace. Axes and swords: extra attacks always come from the main hand, even if the sword or axe is in the off hand. Daggers and fist weapons: the critical bonus only works for that slot."},
+    {t: "Avoid: mace with mace, main-hand dagger with off-hand axe or sword, and main-hand dagger with off-hand fist weapon."}
+   ]},
+   C.basics,
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Blade Flurry", a: ["Blade Flurry"], x: "+20% attack speed and cleave for 15 sec, 2 min cooldown. Use it whenever a second enemy is close; on pure single target, use it early for the speed."},
+    {t: "Adrenaline Rush", a: ["Adrenaline Rush"], x: "Double Energy for 15 sec, 5 min cooldown. Use it once your opening Energy is spent."},
+    {t: "Cold Blood", a: ["Cold Blood"], x: "Pair it with a 5 combo point Eviscerate."},
+    {t: "Vanish", a: ["Vanish"], x: "Skip a mechanic, drop threat, or refresh Garrote."}
+   ]},
+   {id: "aoe", t: "AoE", type: "text", items: [
+    {t: "Combat has no real AoE. [[Blade Flurry]] is your cleave: use it whenever a second enemy is in reach."}
+   ]},
+   C.poisons, C.expose, C.stealth, C.utility, C.stats,
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Letting Slice and Dice drop", x: "It is a big part of your damage."},
+    {t: "Sitting at full Energy", x: "Every second at full Energy is wasted damage."},
+    {t: "Bad weapon pairs for Hack and Slash", x: "See the weapon list above."},
+    {t: "Adrenaline Rush at full Energy", x: "Spend your opening Energy first."}
+   ]}
+  ],
+  links: [["bis/rogue/combat", "Combat Rogue BiS Gear"], ["ench/rogue/combat", "Combat Rogue Enchants"], ["cons/rogue", "Rogue Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/rogue", "2026-12-21"],
+   ["Method: Combat Rogue talents", "https://www.method.gg/wow-forever/class-guides/combat-rogue/talents", "2026-12-10"],
+   ["Method: Combat Rogue rotation", "https://www.method.gg/wow-forever/class-guides/combat-rogue/rotation-and-playstyle", "2026-12-10"],
+   ["Icy Veins: Combat Rogue rotation", "https://www.icy-veins.com/wow-forever/combat-rogue-melee-dps-pve-rotation-cooldowns-abilities", "2026-12-09"]
+  ]
+ }]
+};
