@@ -30,7 +30,7 @@ exports.basics = {id: "basics", t: "Resource Rules", type: "list", items: [
 
 /* leveling sections (Method's Rogue leveling guide, Nov 14) */
 exports.lvl = (gen, extra) => [
- {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+ {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
   {from: 1, to: 9, t: "Builder and Eviscerate", items: [
    {a: "Stealth", t: "Open from Stealth when you can."},
    {a: gen[0], lv: gen[1], t: gen[2]},

@@ -101,7 +101,7 @@ module.exports = {
    note: "Method's leveling build with a level-by-level order (Nov 14)."
   }],
   sections: [
-   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
     {from: 1, to: 29, t: "Rockbiter and shocks", items: [
      {a: "Rockbiter Weapon", t: "On a two-hander or a one-hander and shield: far better than the other weapon buffs at these levels."},
      {a: "Flame Shock", lv: 10, t: "Open with it, re-apply when it runs out."},

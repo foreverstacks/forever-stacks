@@ -77,7 +77,7 @@ module.exports = {
 
 /* leveling sections shared by the three Warlock guides (Method Warlock leveling guide, Nov 14) */
 const lvlSecs = (spec) => [
- {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+ {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
   {from: 1, to: 9, t: "Imp, Immolate and Shadow Bolt", items: [
    {a: "Demon Skin", t: "Keep it up: armor and health regeneration."},
    {a: "Summon Imp", t: "Keep it out at all times."},

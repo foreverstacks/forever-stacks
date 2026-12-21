@@ -100,7 +100,7 @@ module.exports = {
    note: "Method's level 1-39 build (30 points). At 40, respec into the Shadow build."
   }],
   sections: [
-   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
     {from: 1, to: 3, t: "Smite", items: [
      {a: "Smite", t: "Until the mob is low or you run out of mana, then melee to finish it."}
     ]},

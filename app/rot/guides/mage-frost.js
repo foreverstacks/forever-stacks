@@ -150,7 +150,7 @@ module.exports = {
    note: "Method's leveling build (Nov 14). For lots of AoE pulls or farming, it suggests 1-2 points in Improved Blizzard instead of the last Arcane Meditation points. Wand Specialization at 12-13 is only worth it on an alt with spare gold for a respec."
   }],
   sections: [
-   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
     {from: 1, to: 19, t: "Frostbolt", items: [
      {a: "Frostbolt", lv: 4, t: "Your main spell: it slows, and with Frostbite it can freeze."},
      {a: "Fireball", t: "Before Frostbolt."},

@@ -140,7 +140,7 @@ module.exports = {
    note: "Method's alternative: after Pursuit of Justice at 21, go into Holy for Divine Strength, Improved Seals and Holy Conduit, keep Seal of Righteousness, then finish Retribution. Both paths end the same."
   }],
   sections: [
-   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
     {from: 1, to: 19, t: "Seal, Judgement, Holy Strike", items: [
      {a: "Seal of Righteousness", t: "Keep it up. It scales with spell power."},
      {a: "Judgement", lv: 4, t: "Whenever it is ready. It is off the global cooldown and keeps your Seal."},

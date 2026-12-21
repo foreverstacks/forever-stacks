@@ -260,7 +260,7 @@ module.exports = {
    note: "Method's dual-spec example for leveling as Protection from level 40 (Nov 14). It skips some endgame talents for Divine Intellect; swap them back at 60."
   }],
   sections: [
-   {id: "phases", tab: "Threat", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
     {from: 1, to: 19, t: "Seal, Judgement, Holy Strike", items: [
      {a: "Seal of Righteousness", t: "Keep it up until you learn Seal of Fury."},
      {a: "Judgement", lv: 4, t: "Whenever it is ready. It is off the global cooldown and keeps your Seal."},

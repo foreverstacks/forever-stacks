@@ -168,7 +168,7 @@ module.exports = {
    note: "Method's tank-oriented leveling build."
   }],
   sections: [
-   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
     {from: 1, to: 9, t: "Caster", items: [
      {a: "Wrath", t: "Your main spell."},
      {a: "Moonfire", lv: 4, t: "Keep it on the target."},

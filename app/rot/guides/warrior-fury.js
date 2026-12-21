@@ -217,7 +217,7 @@ module.exports = {
    note: "Level order and points from a calculator build with a level-by-level order. A second leveling guide uses the same 11/40 split."
   }],
   sections: [
-   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
     {from: 1, to: 29, t: "Before Bloodthirst", items: [
      {a: "Charge", lv: 4, t: "Open every pull. 15 Rage."},
      {a: "Battle Shout", t: "Keep it up."},
