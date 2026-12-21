@@ -65,3 +65,30 @@ module.exports = {
   ]
  }]
 };
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ let P = null; try { P = require("../why/druid.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever druid builds", "https://www.google.com/search?q=wow+forever+druid+talent+builds", "2026-12-21"];
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "18-0-33", name: "18/0/33 Raid Build", levels: "60", diff: 2, for: "Raids and dungeons",
+   summary: "33 points in Restoration for Swiftmend, Nature's Swiftness, Living Spirit and Wild Growth, 18 in Balance for Starlight Wrath, Genesis and Insect Swarm.",
+   pros: ["Wild Growth and Swiftmend", "Balance points help when you deal damage"], cons: ["No Nature's Focus or Improved Tranquility"],
+   talents: {"Starlight Wrath": 5, "Genesis": 5, "Moonglow": 2, "Nature's Majesty": 2, "Nature's Reach": 2, "Nature's Splendor": 1, "Insect Swarm": 1, "Heart of the Wild": 5, "Naturalist": 5, "Reflection": 3, "Gift of Nature": 5, "Bloom": 1, "Improved Rejuvenation": 3, "Swiftmend": 1, "Nature's Swiftness": 1, "Living Spirit": 3, "Improved Regrowth": 5, "Wild Growth": 1},
+   why: null, note: "Healing with this build: Rejuvenation on the tank, Regrowth, Swiftmend in emergencies, a low-rank Healing Touch; spread Rejuvenation, Wild Growth when 3 or more are hurt, Nature's Swiftness and Healing Touch when someone would die."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "21-0-30", name: "Nature's Grace and Regrowth Build", levels: "60", diff: 2, for: "Regrowth healing with Nature's Grace",
+   summary: "30 points in Restoration with full Improved Regrowth, 21 in Balance for Nature's Grace, Improved Entangling Roots and Insect Swarm.",
+   pros: ["Nature's Grace speeds up the next cast after a crit", "Strong Regrowth"], cons: ["No Wild Growth"],
+   talents: {"Starlight Wrath": 5, "Genesis": 5, "Moonglow": 3, "Nature's Majesty": 2, "Improved Entangling Roots": 3, "Nature's Splendor": 1, "Insect Swarm": 1, "Nature's Grace": 1, "Heart of the Wild": 5, "Naturalist": 5, "Reflection": 3, "Gift of Nature": 5, "Bloom": 1, "Improved Rejuvenation": 3, "Swiftmend": 1, "Nature's Swiftness": 1, "Living Spirit": 1, "Improved Regrowth": 5},
+   why: null, note: "Healing with this build leans on Regrowth: a crit triggers Nature's Grace for a faster next cast."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "30-0-21", name: "30/0/21 Restokin Build", levels: "60", diff: 2, for: "Healing and damage in easier content",
+   summary: "30 points in Balance for Vengeance, Eclipse and Nature's Grace, 21 in Restoration for Gift of Nature, Swiftmend and Nature's Swiftness.",
+   pros: ["Can deal real damage between heals"], cons: ["Much less healing than a full Restoration build"],
+   talents: {"Starlight Wrath": 5, "Genesis": 5, "Moonglow": 3, "Moon and Stars": 2, "Nature's Majesty": 2, "Nature's Reach": 2, "Nature's Splendor": 1, "Insect Swarm": 1, "Vengeance": 5, "Nature's Grace": 1, "Eclipse": 3, "Heart of the Wild": 5, "Naturalist": 5, "Reflection": 3, "Gift of Nature": 5, "Bloom": 1, "Swiftmend": 1, "Nature's Swiftness": 1},
+   why: null, note: "A hybrid for content where you also deal damage between heals."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "0-32-19", name: "0/32/19 Restocat Build", levels: "60", diff: 2, for: "Easy dungeons only",
+   summary: "32 points in Feral for Cat Form damage, 19 in Restoration for Heart of the Wild, Naturalist, Improved Rejuvenation and Swiftmend.",
+   pros: ["Cat damage when nobody needs healing"], cons: ["Only for easy dungeons", "Weak healing"],
+   talents: {"Ferocity": 5, "Furor": 5, "Shredding Attacks": 3, "Savage Fury": 2, "Sharpened Claws": 2, "Predatory Strikes": 3, "Predatory Discipline": 1, "Blood Frenzy": 2, "Leader of the Pack": 1, "Natural Instinct": 2, "Rend and Tear": 5, "Shifting Power": 1, "Heart of the Wild": 5, "Naturalist": 5, "Reflection": 3, "Gift of Nature": 1, "Bloom": 1, "Improved Rejuvenation": 3, "Swiftmend": 1},
+   why: null, note: "The guide that publishes it says it is for easy dungeons only."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+})();
