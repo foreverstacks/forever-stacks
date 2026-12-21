@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-21
 reviewed: 2026-12-18
 image: wow-forever-vs-classic
 image_alt: Three of WoW Forever's new race and class pairs, an orc mage, a troll warlock and an undead paladin, at the Crossroads in the Barrens
@@ -114,7 +114,7 @@ The experience curve is the same as Classic, but the world is bigger:
 
 ## Raids
 
-Forever's raids opened on December 9 with **The Barrow Deeps** (10 players, 8 bosses), **Hyjal Summit** (20 players, 13 bosses) and **Onyxia's Lair** (40 players). Molten Core was not part of the first set. All three reset weekly: Tuesday morning in the Americas, Wednesday morning in Europe. Onyxia still needs the Drakefire Amulet in every raider's bags. Blizzard has already lowered raid damage and health twice and improved raid loot.
+Forever's raids opened on December 9 with **The Barrow Deeps** (10 players, 9 bosses counting the hidden Umbrinoth), **Hyjal Summit** (20 players, 13 bosses) and **Onyxia's Lair** (40 players). Molten Core was not part of the first set. All three reset weekly: Tuesday morning in the Americas, Wednesday morning in Europe. Onyxia still needs the Drakefire Amulet in every raider's bags. Blizzard has already lowered raid damage and health twice and improved raid loot.
 
 ## Professions
 

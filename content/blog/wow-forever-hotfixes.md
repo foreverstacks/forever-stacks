@@ -10,10 +10,10 @@ type: news
 tags: [hotfixes, patch notes, balance, nerfs, buffs]
 classes: [warrior, paladin, hunter, rogue, priest, shaman, mage, warlock, druid]
 roles: []
-game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
+game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
-reviewed: 2026-12-18
+updated: 2026-12-21
+reviewed: 2026-12-21
 image: wow-forever-hotfixes
 image_alt: A priest and a gnome mage reading the latest notes in the garden of Stormwind Keep
 image_focus: 50
@@ -50,7 +50,7 @@ methodology: >
 Blizzard posts every Forever change in a "WoW: Forever Hotfixes" thread on its forums. The notes are accurate but dense, and they rarely say what a change does to your class or your gold. This page lists every hotfix that matters, newest first, with a plain reading of what it means. It is updated in place, so bookmark this address rather than looking for a new article each week.
 
 > [!NOTE] Latest changes covered
-> This page covers hotfixes up to **December 17, 2026**, read from Blizzard's own hotfix article and forum thread.
+> This page covers hotfixes up to **December 18, 2026**, read from Blizzard's own hotfix article and forum thread.
 
 ## The Biggest Changes So Far
 
@@ -63,6 +63,15 @@ If you only read one section, read this one:
 5. **Flask and elixir recipes got cheaper** on December 11, and elixirs that lasted 30 minutes now last an hour. That cuts the cost of a raid night.
 6. **Stamina gives 15 health per point above 20** since December 1, and food, bandages and potions heal more.
 7. **Most quests from level 48 up pay gold** since November 10.
+
+## December 18: Free Apprentice Riding and Bug Fixes
+
+- [[class:paladin]] and [[class:warlock]] players who finished the level 40 class mount quest but never got Apprentice Riding can now learn it free: Lord Grayson Shadowbreaker (Stormwind Cathedral) or Danitha Morr (Bandarion Keep) for Paladins, Ursula Deline (Slaughtered Lamb, Stormwind) or Zevrost (Cleft of Shadow, Orgrimmar) for Warlocks.
+- [[class:warrior]] Protection's reworked Iron Will talent was fixed to work as the December 15 notes described.
+- Blackmaw Hold and Maraudon now use group loot.
+- Sonya Darkhallow's Cache of the Wardens in the Barrow Deeps was fixed.
+
+**What it means:** if your Paladin or Warlock has been running on foot since 40, go see the class trainer named above before buying anything. The rest are fixes, with no effect on prices.
 
 ## December 17: Twice the Herbs, Bonus Black Lotus
 
