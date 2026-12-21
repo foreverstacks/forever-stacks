@@ -6,7 +6,7 @@
 let ROTI=null,ROTIL=null;const ROTC={},ROTCL={};
 const ROT_TAG={core:["Core","core","Take it in every version of this build."],flex:["Flexible","flex","Good, but these points can move to the alternative."],situational:["Situational","sit","Only worth it for some fights or play styles."]};
 const ROT_FMT={dps:"DPS rotation",heal:"Healing guide",tank:"Tank guide",farm:"Farming guide",level:"Leveling guide"};
-const ROT_DIFF=["","Easy to play","Medium difficulty","Hard to play well"];
+const ROT_DIFF=["","Easy","Medium","Hard"];
 const rotS=()=>state.rot||(state.rot={c:"",s:"",a:""});
 const rotV=()=>typeof ROT_V!=="undefined"?ROT_V:"1";
 function rotLoad(c){
@@ -137,11 +137,11 @@ function rotGuide(c,C,CI,sp,A){const col=rotCol(c);const key=c+"/"+sp.k+"/"+A.k;
  ${rotPick(c,sp.k,A.k,B.id)}
  <section class="card rbhd" style="--cc:${col}">
   <div class="rbhr">${rotSpIco(c,sp.n)}<div class="rbht"><h2 class="rbhn">${esc(B.n)}</h2>
-   <div class="rbhm"><span class="rchip rpts">${fullPts.join(" / ")}</span>${B.for?`<span class="rchip rfor">Best for: ${esc(B.for)}</span>`:""}${B.def&&A.builds.length>1?`<span class="rchip rdef">Recommended</span>`:""}<span class="rchip">${esc(ROT_DIFF[B.diff]||"")}</span></div></div>
-   <div class="rbha">${shareBtn("rot/"+key+(B.def?"":"/"+B.id),sp.n+" "+CI.n+" "+B.n)}${dcBtn("rot",copy,"Copy talents")}</div></div>
-  <p class="rbsum">${rotTxt(c,B.sum)}</p>
+   <div class="rbhm"><span class="rchip rpts">${fullPts.join(" / ")}</span>${B.def&&A.builds.length>1?`<span class="rchip rdef">Recommended</span>`:""}${B.diff?`<span class="rchip" title="How hard it is to play well">Difficulty: ${ROT_DIFF[B.diff]}</span>`:""}<span class="rverx">Checked ${rotFd(A.ver)} · ${esc(A.patch)}</span></div></div>
+</div>
+  <p class="rbsum" tabindex="0">${B.for?`<b class="rfor2">Best for ${esc(B.for.charAt(0).toLowerCase()+B.for.slice(1))}.</b> `:""}${rotTxt(c,B.sum)}</p>
   <div class="rbhf"><div class="rmode2" role="group" aria-label="Guide mode"><button type="button" data-rmode="quick" aria-pressed="${quick}">Quick</button><button type="button" data-rmode="full" aria-pressed="${!quick}">Advanced</button></div>
-  <span class="rverx">Checked ${rotFd(A.ver)} · patch ${esc(A.patch)}</span></div>
+  <span class="rverx rverp" title="Checked ${rotFd(A.ver)}, patch ${esc(A.patch)}">✓ ${rotFd(A.ver).replace(/,? \d{4}$/,"")}</span><div class="rbha">${shareBtn("rot/"+key+(B.def?"":"/"+B.id),sp.n+" "+CI.n+" "+B.n)}${dcBtn("rot",copy,"Copy talents")}</div></div>
  </section>
  ${tabN.length?`<section class="card rrot" id="rs-rot" style="--cc:${col}"><h2 class="rsh rsh2">${esc(roleTab)}</h2>
   <div class="rtabs sw" role="tablist" aria-label="${esc(roleTab)}">${tabN.map(t=>`<button type="button" role="tab" data-rtab="${esc(t)}" aria-selected="${t===U.tab}">${esc(t)}</button>`).join("")}</div>
@@ -224,7 +224,7 @@ function rotSec(c,S,lvl){const it=S.items||[];let body="";
 /* ---------- live updates while the level slider moves (no full redraw, so the slider keeps the finger) ---------- */
 let ROTW=null;
 function rotWire(c,C,sp,A){ROTW={c,C,sp,A};
- const ri=document.querySelector("#v-rot .rintro");if(ri)ri.addEventListener("click",e=>{if(!e.target.closest("a,button"))ri.classList.add("open")});
+ for(const ri of document.querySelectorAll("#v-rot .rintro,#v-rot .rbsum"))ri.addEventListener("click",e=>{if(!e.target.closest("a,button"))ri.classList.add("open")});
  /* swipe rows (builds, classes on phones): bring the chosen chip into view without moving the page */
  for(const row of document.querySelectorAll("#v-rot .rpkb,#v-rot .rpkc")){const on=row.querySelector('[aria-pressed="true"],.on');if(!on||row.scrollWidth<=row.clientWidth+2)continue;
   const l=on.offsetLeft-row.offsetLeft,r=l+on.offsetWidth;if(l<row.scrollLeft||r>row.scrollLeft+row.clientWidth)row.scrollLeft=Math.max(0,l-(row.clientWidth-on.offsetWidth)/2)}}
