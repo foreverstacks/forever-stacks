@@ -1,5 +1,8 @@
 // Talent notes shared by the three Rogue guides (checked against talents.json tooltips, Dec 21 2026).
 const W = {
+ "Remorseless Attacks": ["core", "After a kill, +40% critical chance on your next Sinister Strike, Backstab, Ambush, Mutilate or Ghostly Strike. Great while leveling, where you kill mob after mob."],
+ "Riposte": ["core", "After you parry, a strike for 150% weapon damage that disarms the target for 6 sec. Press it whenever it lights up."],
+ "Camouflage": ["flex", "You move faster in Stealth and it comes back sooner, so you open more fights from Stealth."],
  "Malice": ["core", "+5% critical chance with attacks and poisons."],
  "Ruthlessness": ["core", "Finishing moves have a 20% chance per point to add a combo point to your next target. Better energy and combo point economy."],
  "Improved Slice and Dice": ["core", "Slice and Dice lasts 45% longer, so you can keep it up with fewer combo points."],

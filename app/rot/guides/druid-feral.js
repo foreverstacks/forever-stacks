@@ -139,3 +139,75 @@ module.exports = {
   ]
  }]
 };
+/* leveling (Method Druid leveling guide: exact points + level order from its talent calculators) */
+;(() => {const M = module.exports;
+ const T1 = {"Ferocity":5,"Furor":5,"Feral Swiftness":2,"Sharpened Claws":2,"Savage Fury":2,"Feral Charge":1,"Blood Frenzy":2,"Predatory Strikes":3,"Leader of the Pack":1,"Predatory Discipline":1,"Natural Instinct":2,"Rend and Tear":5,"Shifting Power":1,"Genesis":5,"Nature's Reach":2,"Nature's Majesty":2,"Heart of the Wild":5,"Naturalist":5};
+ const T2 = {"Ferocity":5,"Thick Hide":3,"Feral Instinct":3,"Feral Swiftness":2,"Feral Charge":1,"Savage Fury":2,"Sharpened Claws":2,"Lacerate":1,"Predatory Discipline":1,"Leader of the Pack":1,"Natural Instinct":2,"Predatory Strikes":3,"Rend and Tear":5,"Primal Bite":1,"Shifting Power":1,"Natural Reaction":4,"Heart of the Wild":5,"Genesis":5,"Nature's Majesty":2,"Nature's Reach":2};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Feral Druid Leveling Build and Talent Order",
+  desc: "The Feral Druid leveling builds for WoW Forever: a damage build for solo questing and a Bear/Cat hybrid build for tanking dungeons, every talent point in order and what to press at each level.",
+  intro: "Feral is the fastest and most popular way to level a Druid: Bear Form from level 10, Cat Form from 20, and you heal yourself between pulls. Train every even level from 4 for new spell ranks.",
+  builds: [{
+   id: "damage", name: "Damage-Focused Feral Leveling Build", def: true, levels: "10-60", diff: 2, for: "Solo leveling as Cat",
+   summary: "32 points in Feral for Ferocity, Feral Swiftness, Savage Fury, Leader of the Pack, Predatory Strikes, Rend and Tear and Shifting Power, 9 in Balance for Nature's Majesty and Nature's Reach, 10 in Restoration for Heart of the Wild and Naturalist.",
+   pros: ["Fastest Druid leveling build", "Fast Cat Form travel", "Heals itself between pulls"],
+   cons: ["No tanking talents"],
+   talents: T1,
+   order: [["Ferocity",5],["Furor",3],["Feral Swiftness",2],["Sharpened Claws",2],["Savage Fury",2],["Feral Charge",1],["Blood Frenzy",2],["Predatory Strikes",3],["Leader of the Pack",1],["Predatory Discipline",1],["Natural Instinct",2],["Furor",1],["Rend and Tear",5],["Shifting Power",1],["Furor",1],["Genesis",5],["Nature's Reach",2],["Nature's Majesty",2],["Heart of the Wild",5],["Naturalist",5]],
+   why: pick(T1),
+   note: "Method's recommended build for solo leveling."
+  }, {
+   id: "hybrid", name: "Hybrid Feral Leveling Build", levels: "10-60", diff: 2, for: "Tanking dungeons while leveling",
+   summary: "37 points in Feral with Thick Hide, Feral Instinct, Lacerate, Primal Bite and Natural Reaction for Bear tanking, still with Cat damage talents, 9 in Balance and 5 in Restoration.",
+   pros: ["Tank dungeons as Bear", "Still quests well as Cat"],
+   cons: ["Less Cat damage than the damage build"],
+   talents: T2,
+   order: [["Ferocity",5],["Thick Hide",3],["Feral Instinct",3],["Feral Swiftness",2],["Feral Charge",1],["Savage Fury",2],["Sharpened Claws",2],["Lacerate",1],["Predatory Discipline",1],["Leader of the Pack",1],["Natural Instinct",2],["Predatory Strikes",3],["Rend and Tear",4],["Primal Bite",1],["Shifting Power",1],["Rend and Tear",1],["Natural Reaction",4],["Heart of the Wild",5],["Genesis",5],["Nature's Majesty",2],["Nature's Reach",2]],
+   why: pick(T2),
+   note: "Method's tank-oriented leveling build."
+  }],
+  sections: [
+   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 9, t: "Caster", items: [
+     {a: "Wrath", t: "Your main spell."},
+     {a: "Moonfire", lv: 4, t: "Keep it on the target."},
+     {a: "Rejuvenation", lv: 4, t: "Keep your health up. Auto attack when you run out of mana."}
+    ]},
+    {from: 10, to: 19, t: "Bear Form", items: [
+     {a: "Wrath", t: "Twice as the mob runs in, then Moonfire."},
+     {a: "Bear Form", lv: 10, t: "When the mob reaches you (level 10 class quest)."},
+     {a: "Enrage", lv: 12, t: "For Rage."},
+     {a: "Demoralizing Roar", t: "Less melee damage from nearby mobs."},
+     {a: "Maul", t: "Until it dies."}
+    ]},
+    {from: 20, to: 29, t: "Cat Form", items: [
+     {a: "Prowl", lv: 20, t: "Stealth to open."},
+     {a: "Shred", lv: 20, t: "Open from behind."},
+     {a: "Faerie Fire", t: "Less armor on the target."},
+     {a: "Rake", lv: 24, t: "Then Claw to build combo points."},
+     {a: "Rip", t: "If the target lives through the bleed; otherwise Ferocious Bite."}
+    ]},
+    {from: 30, to: 60, t: "Ravage and Shifting Power", items: [
+     {a: "Ravage", lv: 32, t: "Open from Prowl (or skip Prowl and open with Rake when chain pulling)."},
+     {a: "Faerie Fire", t: "Then Rake."},
+     {a: "Claw", t: "Build to 5 combo points."},
+     {a: "Ferocious Bite", t: "Finish."},
+     {a: "Shifting Power", lv: 44, t: "Below 50 Energy. Not too often, or you lack mana to heal between pulls."}
+    ]}
+   ]},
+   {id: "aoe", tab: "AoE", t: "More Than One Mob", type: "list", q: 1, items: [
+    {a: "Bear Form", t: "Switch when a pull gets dangerous."},
+    {a: "Demoralizing Roar", t: "First, then Swipe."},
+    {a: "Swipe", t: "Hits several mobs."},
+    {a: "Entangling Roots", t: "Keep an extra mob away."},
+    {a: "Nature's Grasp", t: "A chance to root attackers so you can escape."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Skipping the trainer", x: "New ranks come every even level from 4."},
+    {t: "Overusing Shifting Power", x: "It costs mana you need for healing between pulls."}
+   ]}
+  ],
+  links: [["rot/druid/feral/raiding", "Feral Cat Raid Build"], ["rot/druid/feral/tanking", "Feral Bear Tanking"], ["rot/druid/balance/leveling", "Balance Druid Leveling"], ["classes/druid", "Druid Gold Guides"]],
+  sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/druid", "2026-12-21"], ["Method: Druid leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents", "2026-11-29"]]
+ });})();

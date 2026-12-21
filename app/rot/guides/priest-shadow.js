@@ -70,3 +70,65 @@ module.exports = {
   ]
  }]
 };
+/* leveling (Method Priest leveling guide, Nov 14: exact points + level order from its talent calculators) */
+;(() => {const M = module.exports;
+ const T1 = {"Spirit Tap":5,"Improved Shadow Word: Pain":2,"Improved Mind Blast":4,"Mind Flay":1,"Improved Mind Flay":2,"Shadow Focus":5,"Shadow Weaving":3,"Vampiric Embrace":1,"Dark Inspiration":5,"Devouring Contagion":2,"Silence":1,"Darkness":5,"Shadowform":1,"Twin Disciplines":5,"Martyrdom":2,"Mental Strength":3,"Meditation":3,"Inner Focus":1};
+ const T2 = {"Wand Specialization":2,"Spirit Tap":5,"Improved Shadow Word: Pain":2,"Twin Disciplines":5,"Martyrdom":2,"Mental Strength":1,"Inner Focus":1,"Meditation":3,"Mental Agility":2,"Improved Inner Fire":3,"Improved Power Word: Shield":3,"Penance":1};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Shadow Priest Leveling Build and Talent Order",
+  desc: "The Priest leveling builds for WoW Forever: a Discipline wand build to level 39, Shadow from level 40 with Shadowform and Mind Flay, every talent point in order and what to press at each level.",
+  intro: "Priests level on a wand and Shadow Word: Pain until Shadowform at 40. Method's guide levels Discipline to 39 for mana and toughness, then respecs to Shadow at 40. The Shadow build below also works from level 10 if you never want to respec. Damage over time spells tag a mob instantly in Forever.",
+  builds: [{
+   id: "shadow", name: "Shadow Leveling Build", def: true, levels: "10-60", diff: 1, for: "Leveling, Shadowform from level 40",
+   summary: "37 points in Shadow for Spirit Tap, Mind Flay, Vampiric Embrace and Shadowform at 40, then 14 in Discipline for Twin Disciplines, Meditation and Inner Focus.",
+   pros: ["Shadowform at level 40", "Spirit Tap means little drinking", "Can still heal dungeons"],
+   cons: ["No AoE", "Slow before your first wand"],
+   talents: T1,
+   order: [["Spirit Tap",5],["Improved Shadow Word: Pain",2],["Improved Mind Blast",3],["Mind Flay",1],["Improved Mind Flay",2],["Improved Mind Blast",1],["Shadow Focus",1],["Shadow Weaving",3],["Vampiric Embrace",1],["Dark Inspiration",1],["Devouring Contagion",2],["Silence",1],["Dark Inspiration",2],["Darkness",5],["Shadowform",1],["Twin Disciplines",5],["Martyrdom",2],["Mental Strength",3],["Meditation",3],["Inner Focus",1],["Dark Inspiration",2],["Shadow Focus",4]],
+   milestones: {"40": "Shadowform, and Shadow Word: Death from the trainer."},
+   why: pick(T1),
+   note: "Method's 40-60 build. Its own path levels the Discipline build below to 39, then respecs to this at 40 (the first 31 points here are its level 40 respec)."
+  }, {
+   id: "discipline", name: "Discipline Leveling Build (10-39)", levels: "10-39", diff: 1, for: "Wand leveling to 39, then respec",
+   summary: "23 points in Discipline for Twin Disciplines, Meditation, Penance and a stronger Power Word: Shield, 7 in Shadow for Spirit Tap and Improved Shadow Word: Pain. Respec to Shadow at 40.",
+   pros: ["Very mana efficient", "Very tanky with Shield and Inner Fire", "Penance for damage and healing"],
+   cons: ["Damage falls off in the mid to late 30s", "Needs a respec at 40"],
+   talents: T2,
+   order: [["Wand Specialization",2],["Spirit Tap",5],["Improved Shadow Word: Pain",2],["Twin Disciplines",5],["Martyrdom",2],["Mental Strength",1],["Inner Focus",1],["Meditation",3],["Mental Agility",2],["Improved Inner Fire",3],["Improved Power Word: Shield",1],["Penance",1],["Improved Power Word: Shield",2]],
+   why: pick(T2),
+   note: "Method's level 1-39 build (30 points). At 40, respec into the Shadow build."
+  }],
+  sections: [
+   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 3, t: "Smite", items: [
+     {a: "Smite", t: "Until the mob is low or you run out of mana, then melee to finish it."}
+    ]},
+    {from: 4, to: 9, t: "Shadow Word: Pain", items: [
+     {a: "Power Word: Shield", lv: 6, t: "Before the pull when mana allows: no pushback on your casts."},
+     {a: "Smite", t: "Pre-cast it."},
+     {a: "Shadow Word: Pain", lv: 4, t: "Then melee to save mana. Open with it if you compete for the tag: it tags instantly."}
+    ]},
+    {from: 10, to: 39, t: "Mind Blast and the wand", items: [
+     {a: "Power Word: Shield", t: "Pre-cast."},
+     {a: "Mind Blast", lv: 10, t: "Pre-cast, and again whenever it is ready."},
+     {a: "Shadow Word: Pain", t: "Refresh it on tanky mobs."},
+     {t: "Wand the rest: craft or buy a Lesser Magic Wand as soon as you can, and keep upgrading it."}
+    ]},
+    {from: 40, to: 60, t: "Shadowform", items: [
+     {a: "Shadowform", lv: 40, t: "Stay in it."},
+     {a: "Power Word: Shield", t: "Pre-cast."},
+     {a: "Mind Blast", t: "Pre-cast, then on cooldown."},
+     {a: "Shadow Word: Pain", t: "On every mob."},
+     {a: "Shadow Word: Death", lv: 40, t: "On cooldown."},
+     {a: "Mind Flay", t: "Filler."}
+    ]}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "No wand", x: "Before Shadowform the wand is most of your damage. Get one at level 10 and keep it upgraded."},
+    {t: "Casting with no Shield up", x: "Pushback costs time and mana. Pre-shield when mana allows."}
+   ]}
+  ],
+  links: [["rot/priest/shadow/raiding", "Shadow Priest Raid Build"], ["rot/priest/discipline/dungeons", "Discipline Priest Dungeon Healing"], ["classes/priest", "Priest Gold Guides"]],
+  sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/priest", "2026-12-21"], ["Method: Priest leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-priest-leveling-guide-and-talents", "2026-11-14"]]
+ });})();

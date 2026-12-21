@@ -27,3 +27,42 @@ exports.basics = {id: "basics", t: "Resource Rules", type: "list", items: [
  {t: "Never sit at full Energy, and never build past 5 combo points."},
  {t: "Use your cooldowns as often as you can make good use of them."}
 ]};
+
+/* leveling sections (Method's Rogue leveling guide, Nov 14) */
+exports.lvl = (gen, extra) => [
+ {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+  {from: 1, to: 9, t: "Builder and Eviscerate", items: [
+   {a: "Stealth", t: "Open from Stealth when you can."},
+   {a: gen[0], lv: gen[1], t: gen[2]},
+   {a: "Eviscerate", t: "Spend combo points."}
+  ]},
+  {from: 10, to: 21, t: "Slice and Dice", items: [
+   {a: "Slice and Dice", lv: 10, t: "Keep it up. It is your main finisher while leveling."},
+   {a: gen[0], t: "To build combo points."},
+   {a: "Eviscerate", t: "When Slice and Dice is already up."},
+   {a: "Ambush", lv: 18, t: "Out of Stealth when the target will die fast; Garrote when it will live through the bleed."}
+  ]},
+  {from: 22, to: 60, t: "Full rotation", items: [
+   {a: "Shank", lv: 24, t: "Off cooldown."}
+  ].concat(extra, [
+   {a: "Slice and Dice", t: "Keep it up."},
+   {a: "Eviscerate", t: "When Slice and Dice is already up."},
+   {a: "Expose Armor", t: "Only on a target that will live for the whole debuff, with Slice and Dice up."}
+  ])}
+ ]},
+ {id: "aoe", tab: "AoE", t: "More Than One Mob", type: "list", q: 1, items: [
+  {a: "Gouge", t: "Take one mob out of the fight for a moment."},
+  {a: "Kick", t: "Stop a dangerous cast."},
+  {a: "Evasion", t: "Your main defensive when you pull too much."},
+  {a: "Vanish", t: "From level 22: drop the fight completely and reset."},
+  {a: "Cheap Shot", t: "From level 26: stun a dangerous mob from Stealth."}
+ ]},
+ {id: "poisons", t: "Poisons", type: "text", items: [
+  {t: "Put Instant Poison and Deadly Poison on your weapons before you fight once you have them (level 20 class quest)."}
+ ]},
+ {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+  {t: "Not training Dual Wield at 10", x: "Train it right away: it is a huge damage boost."},
+  {t: "Expose Armor on mobs that die fast", x: "Only worth it when the target lives for the whole debuff."}
+ ]}
+];
+exports.lvlSrc = [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/rogue", "2026-12-21"], ["Method: Rogue leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-rogue-leveling-guide-and-talents", "2026-11-14"]];

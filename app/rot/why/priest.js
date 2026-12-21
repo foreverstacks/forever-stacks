@@ -1,5 +1,10 @@
 // Talent notes shared by the Discipline and Shadow Priest guides (checked against talents.json tooltips, Dec 21 2026).
 const W = {
+ "Spirit Tap": ["core", "After a kill, +100% Spirit for 15 sec and half your mana regeneration keeps going while you cast. Less drinking between mobs."],
+ "Improved Inner Fire": ["flex", "More armor and more charges on Inner Fire, so you take less melee damage while leveling."],
+ "Martyrdom": ["flex", "After a critical hit taken, your casts are not pushed back for 6 sec."],
+ "Wand Specialization": ["core", "+25% wand damage. Before Shadowform, the wand is your main damage while leveling."],
+ "Silence": ["flex", "Silences the target for 5 sec: stop a caster mob's heal or big spell."],
  "Twin Disciplines": ["core", "+5% damage and healing from instant spells: Power Word: Shield, Renew, Shadow Word: Pain, Devouring Plague and more."],
  "Mental Strength": ["core", "+10% Intellect: a bigger mana pool and more spell critical chance."],
  "Holy Precision": ["core", "+18% hit with Holy spells, enough for Smite, Holy Fire and offensive Penance to hit bosses in healing gear."],

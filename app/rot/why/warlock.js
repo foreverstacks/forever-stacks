@@ -1,5 +1,8 @@
 // Talent notes shared by the three Warlock guides (checked against talents.json tooltips, Dec 21 2026).
 const W = {
+ "Fel Concentration": ["core", "70% chance that Drain Life and your other drains are not pushed back when you are hit. The key to drain tanking."],
+ "Improved Drains": ["core", "+20% damage and health from Drain Life, Drain Soul and Drain Mana."],
+ "Grim Reach": ["flex", "+20% range on Affliction spells: pull from further away."],
  "Improved Life Tap": ["core", "Life Tap gives 20% more mana. Warlocks run on Life Tap, so this is free mana all fight."],
  "Improved Corruption": ["core", "Corruption becomes instant at 5/5 and deals 10% more. Lets you dot up several targets quickly."],
  "Suppression": ["core", "+5% hit and 20% less threat. Eases the 17% hit cap; worth keeping even when capped for the threat cut."],

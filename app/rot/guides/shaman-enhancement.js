@@ -81,3 +81,53 @@ module.exports = {
   ]
  }]
 };
+/* leveling (Method Shaman leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports;
+ const T = {"Thundering Strikes":5,"Mental Dexterity":3,"Ancestral Knowledge":3,"Shamanistic Focus":1,"Elemental Weapons":3,"Stormstrike":1,"Improved Ghost Wolf":2,"Flurry":5,"Improved Stormstrike":2,"Mental Quickness":2,"Maelstrom Weapon":5,"Rage of the Farseer":1,"Spirit Weapons":1,"Concussion":5,"Elemental Devastation":3,"Convection":5,"Elemental Focus":1,"Reverberation":1,"Earthbound":1,"Trial by Fire":1};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Enhancement Shaman Leveling Build and Talent Order",
+  desc: "The Enhancement Shaman leveling build for WoW Forever: every talent point from level 10 to 60, Stormstrike at 25, instant Ghost Wolf, Rage of the Farseer, and what to press at each level.",
+  intro: "Enhancement is the strongest Shaman leveling spec in Forever: a melee spec with totems, off-heals and Earth Shock as damage, taunt and interrupt. Use Rockbiter Weapon until 30, then a slow two-hander with Windfury Weapon.",
+  builds: [{
+   id: "enhancement", name: "Enhancement Leveling Build", def: true, levels: "10-60", diff: 2, for: "Leveling from 10 to 60",
+   summary: "34 points in Enhancement for Stormstrike at 25, instant Ghost Wolf, Flurry, Maelstrom Weapon and Rage of the Farseer, 17 in Elemental for Concussion, Convection and Elemental Devastation.",
+   pros: ["Strong damage and self-sustain", "Instant Ghost Wolf for fast travel", "Can still heal or tank a dungeon"],
+   cons: ["No crowd control", "Damage swings with Windfury procs"],
+   talents: T,
+   order: [["Thundering Strikes",5],["Mental Dexterity",3],["Ancestral Knowledge",2],["Shamanistic Focus",1],["Elemental Weapons",3],["Ancestral Knowledge",1],["Stormstrike",1],["Improved Ghost Wolf",2],["Flurry",2],["Improved Stormstrike",2],["Mental Quickness",2],["Flurry",1],["Maelstrom Weapon",5],["Rage of the Farseer",1],["Flurry",2],["Spirit Weapons",1],["Concussion",5],["Elemental Devastation",3],["Convection",2],["Elemental Focus",1],["Convection",3],["Reverberation",1],["Earthbound",1],["Trial by Fire",1]],
+   milestones: {"25": "Stormstrike.", "27": "Improved Ghost Wolf 2/2: instant Ghost Wolf."},
+   why: pick(T),
+   note: "Method's leveling build with a level-by-level order (Nov 14)."
+  }],
+  sections: [
+   {id: "phases", tab: "Single Target", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 29, t: "Rockbiter and shocks", items: [
+     {a: "Rockbiter Weapon", t: "On a two-hander or a one-hander and shield: far better than the other weapon buffs at these levels."},
+     {a: "Flame Shock", lv: 10, t: "Open with it, re-apply when it runs out."},
+     {a: "Searing Totem", lv: 10, t: "Drop it, then melee."},
+     {a: "Earth Shock", lv: 4, t: "When it is ready; it also interrupts. Frost Shock if you need a slow."},
+     {a: "Stormstrike", lv: 25, t: "On cooldown."}
+    ]},
+    {from: 30, to: 60, t: "Windfury", items: [
+     {a: "Windfury Weapon", lv: 30, t: "Switch to a slow two-hander with Windfury."},
+     {a: "Flame Shock", t: "Keep it up."},
+     {a: "Searing Totem", t: "Drop it each pull."},
+     {a: "Stormstrike", t: "On cooldown."},
+     {a: "Earth Shock", t: "When it is ready."},
+     {a: "Rage of the Farseer", lv: 40, t: "A personal Bloodlust: burst a tough mob, heal yourself out of trouble, or take a bigger pull."}
+    ]}
+   ]},
+   {id: "aoe", tab: "AoE", t: "More Than One Mob", type: "list", q: 1, items: [
+    {a: "Fire Nova", t: "Your burst AoE around your fire totem. Good single-target damage too."},
+    {a: "Earthbind Totem", t: "Slow mobs to kite them, or stop a low mob from running away."},
+    {a: "Rage of the Farseer", t: "For a bigger pull."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Flametongue or Frostbrand before 30", x: "Rockbiter Weapon gives far more Attack Power at low levels."},
+    {t: "A fast weapon", x: "Pick slow weapons for big Stormstrike and Windfury hits."}
+   ]}
+  ],
+  links: [["rot/shaman/enhancement/raiding", "Enhancement Shaman Raid Build"], ["classes/shaman", "Shaman Gold Guides"]],
+  sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/shaman", "2026-12-21"], ["Method: Shaman leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-shaman-leveling-guide-and-talents", "2026-11-14"]]
+ });})();

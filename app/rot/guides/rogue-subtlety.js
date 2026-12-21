@@ -72,3 +72,25 @@ module.exports = {
   ]
  }]
 };
+
+/* leveling (Method leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports, T = {"Coup de Grace": 3, "Ruthlessness": 2, "Malice": 5, "Remorseless Attacks": 2, "Weapon Expertise": 2, "Blade Flurry": 1, "Aggression": 2, "Riposte": 1, "Endurance": 1, "Precision": 3, "Deflection": 3, "Efficient Strikes": 2, "Premeditation": 1, "Hemorrhage": 1, "Improved Ambush": 3, "Serrated Blades": 3, "Elusiveness": 2, "Ghostly Strike": 1, "Initiative": 3, "Camouflage": 2, "Composure": 2, "Opportunity": 5, "Flawless Execution": 1};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Subtlety Rogue Leveling Build and Talent Order",
+  desc: "The Subtlety Rogue leveling build for WoW Forever: every talent point from level 10 to 60 in order, and what to press at each level.",
+  intro: "Rogue builds combo points and spends them on finishers. Keep Slice and Dice up once you have it, use Shank off cooldown, and open from Stealth. All three specs can level; Method suggests Combat solo and Subtlety in a group.",
+  builds: [{
+   id: "subtlety", name: "Subtlety Leveling Build", def: true, levels: "10-60", diff: 2, for: "Ambush leveling with a dagger, in a group",
+   summary: "21 points in Subtlety for Improved Ambush, Initiative, Ghostly Strike and Hemorrhage, 21 in Combat for Riposte and Blade Flurry, 9 in Assassination for Malice.",
+   pros: ["Opens with huge Ambushes", "Best in a group", "Hemorrhage as your builder later"],
+   cons: ["Needs a dagger in your main hand", "More Stealth and Vanish play"],
+   talents: T,
+   order: [["Remorseless Attacks", 2], ["Efficient Strikes", 2], ["Opportunity", 5], ["Improved Ambush", 3], ["Camouflage", 2], ["Initiative", 3], ["Premeditation", 1], ["Serrated Blades", 1], ["Ghostly Strike", 1], ["Serrated Blades", 2], ["Elusiveness", 2], ["Hemorrhage", 1], ["Coup de Grace", 3], ["Precision", 3], ["Deflection", 3], ["Riposte", 1], ["Composure", 2], ["Endurance", 1], ["Flawless Execution", 1], ["Weapon Expertise", 2], ["Aggression", 2], ["Blade Flurry", 1], ["Malice", 5], ["Ruthlessness", 2]],
+   why: pick(T),
+   note: "Method recommends Subtlety in a group, or from level 30 if you have a strong dagger."
+  }],
+  sections: C.lvl(["Sinister Strike", 1, "Your builder until Hemorrhage."], [{a: "Ambush", t: "As often as you can: from Stealth, after Vanish, and with Ghostly Strike."}, {a: "Hemorrhage", lv: 34, t: "Your builder once you have it; keep its debuff up."}, {a: "Rupture", t: "Worth it on longer fights once Hemorrhage is up."}]),
+  links: [["rot/rogue/subtlety/raiding", "Subtlety Rogue Raid Build"], ["rot/rogue/assassination/leveling", "Assassination Leveling"], ["rot/rogue/combat/leveling", "Combat Leveling"], ["rot/rogue/subtlety/leveling", "Subtlety Leveling"], ["classes/rogue", "Rogue Gold Guides"]].filter(l => l[0] !== "rot/rogue/subtlety/leveling"),
+  sources: C.lvlSrc
+ });})();
