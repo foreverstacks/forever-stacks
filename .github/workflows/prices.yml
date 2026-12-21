@@ -66,6 +66,10 @@ jobs:
       - name: Publish to the live branch
         if: steps.collect.outputs.code == '0' && (github.event_name == 'schedule' || inputs.publish)
         run: |
+          # the live branch's last two weeks of commits (no file contents), so scripts/hourly.js can fill in any missing hour
+          git init -q --bare ../hist && git -C ../hist remote add origin "$(git remote get-url origin)"
+          git config --get-regexp '^http\..*extraheader$' | while read -r k v; do git -C ../hist config "$k" "$v"; done
+          git -C ../hist fetch -q --filter=blob:none --shallow-since="15 days ago" origin +live:refs/hourly/live || true
           git config --global user.name 'github-actions[bot]'
           git config --global user.email '41898282+github-actions[bot]@users.noreply.github.com'
           at=$(python3 -c "import json;print(json.load(open('out/meta.json'))['refreshed'])")
@@ -76,6 +80,7 @@ jobs:
             mkdir -p ../live/pa && cp out/pa/*.json ../live/pa/
             node scripts/itemprices.js ../live   # ip.json: live prices for the /item/ pages
             node scripts/pricearchive.js ../live   # ph/<id>.json: one price a day per house, kept for good (item page charts)
+            node scripts/hourly.js ../live ../hist   # hh/: every hourly price of the last 14 days (chart hover)
             cd ../live
             git add -A
             if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi

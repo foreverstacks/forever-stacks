@@ -13,17 +13,17 @@ module.exports=function({D,OUT,page,write,esc,IT,FARMS,PJ,PJMAP,money}){
  const range=(r,full)=>{const a=dd(r.start),b=dd(r.end),N=full?MF:M;return a.m===b.m?`${N[a.m]} ${a.d}–${b.d}`:`${N[a.m]} ${a.d} – ${N[b.m]} ${b.d}`};
  const pct=c=>(c>0?"▲ ":"▼ ")+Math.abs(c)+"%";
  const gk=c=>{const g=c/1e4;return g>=1e6?(g/1e6).toFixed(1)+"M":g>=1e3?Math.round(g/1e3)+"K":Math.round(g)+""};
- const spark=(ser,up)=>{const v=ser.map((x,i)=>[i,x]).filter(x=>x[1]>0);if(v.length<2)return"";const lo=Math.min(...v.map(x=>x[1])),hi=Math.max(...v.map(x=>x[1])),r=hi-lo||1;
-  return`<svg class="rsp" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="${v.map(([i,x])=>`${(i/6*96).toFixed(1)},${(25-(x-lo)/r*22).toFixed(1)}`).join(" ")}" fill="none" stroke="${up?"#4ade80":"#f87171"}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
+ const spark=(ser,up,t0)=>{const v=ser.map((x,i)=>[i,x]).filter(x=>x[1]>0);if(v.length<2)return"";const lo=Math.min(...v.map(x=>x[1])),hi=Math.max(...v.map(x=>x[1])),r=hi-lo||1;
+  return`<svg class="rsp" data-past="1" data-hs="${v.map(([i,x])=>t0+i*864e5+":"+Math.round(x)).join(",")}" viewBox="0 0 96 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="${v.map(([i,x])=>`${(i/6*96).toFixed(1)},${(25-(x-lo)/r*22).toFixed(1)}`).join(" ")}" fill="none" stroke="${up?"#4ade80":"#f87171"}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`};
  const ilink=x=>{const inner=`${IT.icon(x.id)}<span style="color:${IT.qc(x.id)}">${esc(x.n)}</span>`;return IT.S[x.id]?`<a class="il" href="/item/${IT.S[x.id]}/">${inner}</a>`:`<span class="il">${inner}</span>`};
- const table=(L,up)=>`<div class="tbl"><table class="rpt"><thead><tr><th>Item</th><th>Price now</th><th>7 days</th><th>Change</th></tr></thead><tbody>${L.map(x=>`<tr><td>${ilink(x)}</td><td class="c-p">${money(x.p)}</td><td class="c-s">${spark(x.ser,up)}</td><td class="c-c ${up?"up":"dn"}">${pct(x.ch)}</td></tr>`).join("")}</tbody></table></div>`;
+ const table=(L,up,t0)=>`<div class="tbl"><table class="rpt"><thead><tr><th>Item</th><th>Price now</th><th>7 days</th><th>Change</th></tr></thead><tbody>${L.map(x=>`<tr><td>${ilink(x)}</td><td class="c-p">${money(x.p)}</td><td class="c-s">${spark(x.ser,up,t0)}</td><td class="c-c ${up?"up":"dn"}">${pct(x.ch)}</td></tr>`).join("")}</tbody></table></div>`;
  // Farm spots whose loot tables drop the week's risers, ranked by what that drop is worth an hour at today's price
  function farms(r){const out=[],seen=new Set();
   const spots=FARMS.map(f=>[f,PJ[PJMAP[f.id]||f.id]]).filter(x=>x[1]);
   const cand=[];for(const x of r.risers){for(const [f,m] of spots){const its=[...m.it,...(m.s?m.s.it:[])];const hit=its.find(i=>String(i[0])===String(x.id));if(!hit)continue;
    const perHr=m.k*hit[1];if(perHr<0.5)continue;cand.push({f,x,perHr,g:perHr*x.p*0.95/1e4})}}
   cand.sort((a,b)=>b.g-a.g);for(const c of cand){if(seen.has(c.f.id)||out.length>=3)continue;seen.add(c.f.id);out.push(c)}return out}
- const CSS=`<link rel="stylesheet" href="/assets/item.css"><style>
+ const CSS=`<link rel="stylesheet" href="/assets/item.css"><link rel="stylesheet" href="/assets/hchart.css"><script src="/assets/hchart.js" defer></script><style>
 .rintro{border-left:3px solid var(--gold2);padding:2px 0 2px 16px;margin:0 0 20px;font-size:16.5px;line-height:1.6;color:#d8d2c0;max-width:860px}
 .rpt{width:100%;border-collapse:collapse;font-size:14.5px}.rpt th{text-align:left;color:#a99f84;font-weight:600;font-size:12.5px;padding:8px 10px;border-bottom:1px solid #2a2a33;text-transform:uppercase;letter-spacing:.04em}
 .rpt td{padding:9px 10px;border-bottom:1px solid #1f2029;vertical-align:middle}.rpt td:nth-child(n+2),.rpt th:nth-child(n+2){text-align:right;white-space:nowrap}
@@ -38,8 +38,8 @@ module.exports=function({D,OUT,page,write,esc,IT,FARMS,PJ,PJMAP,money}){
   const still=r.fallers.slice(0,3).map(x=>esc(x.n));
   const body=`${CSS}<p class="rintro">${intro}</p>
 <div class="lead"><div class="facts">${facts.map(([l,v])=>`<div><small>${l}</small><b>${esc(v)}</b></div>`).join("")}</div></div>
-<div class="two"><div><h2 class="sec">Biggest risers</h2>${r.risers.length?table(r.risers.slice(0,6),true):`<p class="note">No item rose 10% or more this week.</p>`}</div>
-<div><h2 class="sec">Biggest fallers</h2>${r.fallers.length?table(r.fallers.slice(0,6),false):`<p class="note">No item fell 10% or more this week.</p>`}</div></div>
+<div class="two"><div><h2 class="sec">Biggest risers</h2>${r.risers.length?table(r.risers.slice(0,6),true,Date.parse(r.start)):`<p class="note">No item rose 10% or more this week.</p>`}</div>
+<div><h2 class="sec">Biggest fallers</h2>${r.fallers.length?table(r.fallers.slice(0,6),false,Date.parse(r.start)):`<p class="note">No item fell 10% or more this week.</p>`}</div></div>
 ${F.length||still.length?`<h2 class="sec">What to farm next week</h2><div class="card rfarm">${F.map(c=>`<p><a href="/farm/${c.f._s}/"><b>${esc(c.f.n)}</b></a>${c.f.n.includes(c.f.zone)?"":" in "+esc(c.f.zone)}. ${esc(c.x.n)} is up ${c.x.ch}% to ${money(c.x.p)}, and drops about ${c.perHr>=10?Math.round(c.perHr):c.perHr.toFixed(1).replace(/\.0$/,"")} an hour there.</p>`).join("")}${still.length?`<p><b>Sell rather than hold</b> ${still.length>1?still.slice(0,-1).join(", ")+" and "+still[still.length-1]:still[0]}: ${still.length>1?"they're":"it's"} still falling.</p>`:""}</div>`:""}
 <p class="note">Prices are daily medians on the Normal Alliance US auction house from Blizzard's auction data. An item counts if it sells at least 40 a day and is worth at least 5 silver. Change compares the start of the week with its last days and today's price.</p>
 ${R[i+1]?`<p class="note"><a href="/market-report/${R[i+1].start}/">← ${range(R[i+1])} report</a>${i>0?` · <a href="/market-report/${R[i-1].start}/">${range(R[i-1])} report →</a>`:""}</p>`:i>0?`<p class="note"><a href="/market-report/${R[i-1].start}/">${range(R[i-1])} report →</a></p>`:""}`;

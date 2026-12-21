@@ -45,8 +45,8 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
  const recipeRow=(r,focus)=>`<li class="rec"><div class="rh">${r.out&&r.out!==+focus?ilink(r.out):""}<b>${esc(r.name)}</b><small>${esc(r.prof)} ${r.learn}${r.min>1||r.max>1?` · makes ${r.min===r.max?r.min:r.min+"-"+r.max}`:""} · ${SRC[r.src]||"Trainer"}</small></div><div class="rr">${r.re.map(([rid,q])=>`<span class="rq">${q}× ${ilink(rid)}</span>`).join("")}</div></li>`;
  const catOf=id=>{const m=meta[id];return m?m[5]:"Other"};
  const CATN={Material:"Materials",Consumable:"Consumables",Gear:"Gear",Recipe:"Recipes",Usable:"Usable items",Bag:"Bags",Food:"Food and drink",Pet:"Pets","Darkmoon card":"Darkmoon cards",Other:"Other"};
- const CSS='<link rel="stylesheet" href="/assets/item.css">';
- const JS=`<script src="/assets/item.js" defer></script>`;
+ const CSS='<link rel="stylesheet" href="/assets/item.css"><link rel="stylesheet" href="/assets/hchart.css">';
+ const JS=`<script src="/assets/hchart.js" defer></script><script src="/assets/item.js" defer></script>`;
  const made=new Date(Math.max(...Object.values(fl).map(h=>h.made||0))*1e3).toISOString();
  for(const id of pick){const m=meta[id]||[],n=names[id],rel="item/"+S[id],c=cur(id,DEF);
   const us=avg(id,"us"),eu=avg(id,"eu");const cat=catOf(id);
@@ -62,7 +62,7 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
   const body=`${CSS}<div class="ihero">${icon(id,true)}<p class="isub"><b style="color:${qc(id)}">${esc(n)}</b>${kick?`<span>${esc(kick)}</span>`:""}</p><a class="wh" href="https://www.wowhead.com/forever/item=${id}" rel="noopener" target="_blank">Wowhead ↗</a></div>
 <section class="card ilive" data-id="${id}" data-made="${made}"><div class="ihead"><h2>Price on <span class="ihn">Normal Alliance US</span></h2><div class="ipick" hidden><select class="ip-r" aria-label="Ruleset">${Object.entries(RUL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><select class="ip-f" aria-label="Faction">${Object.entries(FAC).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><select class="ip-g" aria-label="Region"><option value="us">US</option><option value="eu">EU</option></select></div></div>
 <div class="facts">${facts.map(([l,k,v])=>`<div><small>${l}</small><b class="${k}">${v}</b></div>`).join("")}</div>
-<div class="ichw">${chart(id,DEF)}</div><p class="note iupd">Prices from Blizzard's auction house data, ${made.slice(0,16).replace("T"," ")} UTC. Each point on the chart is one day's market price. Point at the line, or touch it, to see the price that day.</p></section>
+<div class="ichw">${chart(id,DEF)}</div><p class="note iupd">Prices from Blizzard's auction house data, ${made.slice(0,16).replace("T"," ")} UTC.</p></section>
 <div class="two"><div><h2 class="sec">Price on every auction house</h2>${houseTable(id)}<p class="note">Cheapest house in green, most expensive in red. Americas average ${money(us)}, Europe average ${money(eu)}.</p></div>
 <div><h2 class="sec">Item facts</h2><div class="card"><dl class="idl">${[["Category",CATN[cat]?CATN[cat].replace(/s$/,"").replace(/Food and drin$/,"Food and drink"):cat],m[12]?["Slot",m[12]]:0,m[6]?["Binds",m[6]==="BoE"?"When equipped":"When picked up"]:0,m[3]?["Stack size",m[3]]:0,vendor?["Sells to a vendor for",money(vendor)]:0,m[7]&&!mb.length?["Made with",m[7]]:0].filter(Boolean).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>
 ${sources.length?`<h2 class="sec">How to get it</h2><div class="card">${sources.join("")}</div>`:""}</div></div>

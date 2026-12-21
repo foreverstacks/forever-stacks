@@ -267,10 +267,10 @@ function tMarket(){const k=hk();if(typeof FL==="undefined"||!FL||FL.v!==2||!flHo
  const sold=rows.reduce((s,c)=>s+c.real*c.M,0);
  return G.tmk={k,made:FL.made,n:(FL.h[k]||[]).length,rows,now,watch,byName,sold,count:rows.length,
   up:mv.filter(x=>x.d>0).sort((a,b)=>b.d-a.d),dn:mv.filter(x=>x.d<0).sort((a,b)=>a.d-b.d)}}
-function tSpark(c,w,h){w=w||64;h=h||22;const v=[...c.hv];if(!v.length||Math.abs(v[v.length-1]-c.M)>1e-6)v.push(c.M);if(v.length<2)return "";
+function tSpark(c,w,h){w=w||64;h=h||22;const v=[...c.hv],H=FL.hist&&FL.hist[hk()]&&FL.hist[hk()][c.id],T=H?H[1].map((x,i)=>x>0?BASEMS+(H[0]+i)*864e5:0).filter(Boolean):[];if(!v.length||Math.abs(v[v.length-1]-c.M)>1e-6){v.push(c.M);T.push(Date.now())}if(v.length<2)return "";
  const lo=Math.min(...v),hi=Math.max(...v),sp=hi-lo||1,up=v[v.length-1]>=v[0];
  const pts=v.map((x,i)=>`${(i/(v.length-1)*(w-4)+2).toFixed(1)},${(h-3-(x-lo)/sp*(h-6)).toFixed(1)}`);
- return `<svg class="t-sp ${up?"up":"down"}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1].split(",")[0]}" cy="${pts[pts.length-1].split(",")[1]}" r="2.4" fill="currentColor"/></svg>`}
+ return `<svg class="t-sp ${up?"up":"down"}" data-hs="${v.map((x,i)=>T[i]+":"+Math.round(x*1e4)).join(",")}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts.join(" ")}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${pts[pts.length-1].split(",")[0]}" cy="${pts[pts.length-1].split(",")[1]}" r="2.4" fill="currentColor"/></svg>`}
 function tHero(c,M){
  const open=Date.now()<RAIDOPEN,rs=nextReset(state.reg),at=FL&&FL.at&&FL.at[state.reg];const top=M&&M.up[0];
  const tile=(cls,ico,lab,val,sub,attr)=>{const bt=/data-tab/.test(attr||"");return `<${bt?"button type=\"button\"":"div"} class="t-stat ${cls}"${attr||""}>${ico}<span class="t-stx"><small>${lab}</small><b>${val}</b><em>${sub}</em></span></${bt?"button":"div"}>`};

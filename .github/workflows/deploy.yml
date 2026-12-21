@@ -34,6 +34,8 @@ jobs:
           else echo "using the prices in data/"; fi
           # long-term price history (ph/, written only by the hourly job): always carried over, never rebuilt
           rm -rf data/ph; git archive FETCH_HEAD ph 2>/dev/null | tar -x -C data/ || true
+          # hourly prices of the last 14 days (hh/, also written only by the hourly job)
+          rm -rf data/hh; git archive FETCH_HEAD hh 2>/dev/null | tar -x -C data/ || true
       - name: Build app and search pages
         env:
           PREV_ASSETS: ${{ github.workspace }}/prev-assets/assets
