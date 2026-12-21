@@ -336,7 +336,7 @@ const CLASSES=[
 "forever": "Iron Grenade vendor price was cut from 5s to 1s 25c on Nov 10, so crafting to vendor no longer pays."
 }
 ],
-"tips": [
+"tips": [ "Dec 15 Warrior changes: Mortal Strike deals 150% weapon damage (was 100%), Spearing Strike now generates 15 Rage on a 15-second cooldown, Fury's Enrage was reworked to trigger off hits and crits you take, and Iron Will is now 3 points for 5/10/15% shorter fears and stuns (fixed to work on Dec 18).",
 "Take Mining and Skinning from level 1: both feed the auction house all the way to 60, and Thorium Bars and Rugged Leather each sell over 14,000 a day.",
 "Tactical Mastery is baseline from level 14 in Forever, so stance dancing for Overpower and Intercept costs little Rage while farming.",
 "Mighty Rage Potion sells about 1g 63s (400 a day), but only Warriors use it. Buy below median rather than crafting it, since three Gromsblood cost about as much.",
@@ -715,7 +715,7 @@ const CLASSES=[
 ],
 "req": "Herbalism 285-300.",
 "how": "Mix Plaguebloom, Dreamfoil and Black Lotus nodes into the undead camp loop so you gather while you farm.",
-"drops": "Plaguebloom about 27s, Dreamfoil about 43s (17,000 a day), Gromsblood about 50s, Black Lotus about 15g.",
+"drops": "Plaguebloom about 14s, Dreamfoil about 40s, Gromsblood about 35s, Black Lotus about 10g (US) or 7g (EU). Nodes give twice the herbs since Dec 17.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+making+guide",
 "gm": "herb60"
 },
@@ -779,13 +779,12 @@ const CLASSES=[
 "lvl": "55-60",
 "g": null,
 "req": "Herbalism 300, Alchemy 275+.",
-"how": "Transmute Arcanite and turn the Essences of Undeath from your undead farm into Essence of Water. Brew flasks as raids open on Dec 9.",
-"drops": "Transmute: Arcanite about 22g margin (600 a day), Undeath to Water about 6g 30s margin (1,350 a day), Flask of Supreme Power about 22 to 27g.",
+"how": "Transmute Arcanite and turn the Essences of Undeath from your undead farm into Essence of Water. Brew flasks for the weekly raid reset. Flasks take 20 herbs since Dec 11 (was 30).", "drops": "Transmute: Arcanite about 12g margin (Arcanite Bar about 25g), Undeath to Water about 3g margin, Flask of Supreme Power about 20g.",
 "src": "https://ahledger.com/guides/gold/paladin"
 }
 ],
-"tips": [
-"Forever's game files show no Summon Warhorse or Summon Charger spell, though some players report a level 40 class mount quest for Paladins and Warlocks. Check your trainer and quest log before buying a mount.",
+"tips": [ "Dec 15 Holy changes: Holy Shock heals twice as much at base, Oath of Light adds up to 600 to Holy Shock and 350 to Flash of Light and costs no mana, Infusion of Light cuts Holy Light's cast by 1 second for its full 15 seconds, and Illumination refunds 70% of the mana.",
+"Paladins get their mounts from class quests at 40 and 60, so don't buy one. The level 60 quest also teaches Journeyman Riding (Nov 25), and if you missed Apprentice Riding after the level 40 quest, Lord Grayson Shadowbreaker (Stormwind Cathedral) or Danitha Morr (Bandarion Keep) teaches it free since Dec 18.",
 "Dec 7 class changes: Holy Shield, Seal of Fury and Judgement of Fury deal about 18% less damage, Righteous Fury's threat bonus rose to 80%, and Improved Righteous Fury cuts damage taken by 4/8/12%. AoE farms lean more on block and reflect gear now.",
 "Hammer of the Righteous (40) hits the target and three more, which matches the Consecration cap. In the open world pull four, not eight; the big dungeon pulls rely on block and reflect damage instead.",
 "Blessings last an hour in Forever, so a farm session needs few rebuffs. Buy Symbol of Kings from the vendor (30s for 20) rather than the auction house.",
@@ -1435,9 +1434,9 @@ const CLASSES=[
 ]
 ],
 "req": "Good dungeon gear and Enchanting to disenchant boss drops. Hearth set to Gadgetzan.",
-"how": "Clear the bosses, and do the pyramid event on the last run of the hour. Disenchant anything worth less than about 2.5g into Large Radiant Shards.",
+"how": "Clear the bosses. The pyramid stairs event isn't on a timer: you start it yourself each run by freeing Sergeant Bly's crew, so most players do it on the last of their five runs in an hour, since it's slow but drops many blues. Disenchant anything worth less than about 2.5g into Large Radiant Shards.",
 "drops": "Large Radiant Shards, Mageweave, vendor items, blues.",
-"gn": "One timed clear made 103g in 70 minutes (Dec 3): 26 Large Radiant Shards (about 66g at 2.55g each), 36g of vendor loot and Mageweave. Shards now sell for under 2g.",
+"gn": "One timed clear made 103g in 70 minutes (Dec 3): 26 Large Radiant Shards (about 66g at 2.55g each), 36g of vendor loot and Mageweave. Shards now sell for about 1g each.",
 "nopj": "Boss route with disenchanting, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+rogue+gold+farm"
 },
@@ -1493,7 +1492,7 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300.",
 "how": "Loop the endgame herb zones in Stealth, picking nodes inside camps without fighting. Black Lotus is the main prize.",
-"drops": "Black Lotus about 15g, Gromsblood about 50s, Dreamfoil about 43s, Blindweed about 31s.",
+"drops": "Black Lotus about 10g (US) or 7g (EU), Gromsblood about 35s, Dreamfoil about 40s, Blindweed about 25s. Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/rogue",
 "gm": "herb60"
 },
@@ -1564,7 +1563,7 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300, Alchemy 275+.",
 "how": "Feed your stealth herb loop into transmutes and flasks. Arcanite needs Thorium Bars and Arcane Crystals, so Mining alts help.",
-"drops": "Transmute: Arcanite about 22g margin, Flask of Supreme Power about 22 to 27g, Free Action Potion small steady profit.",
+"drops": "Transmute: Arcanite about 12g margin, Flask of Supreme Power about 20g.",
 "src": "https://ahledger.com/guides/gold/rogue"
 }
 ],
@@ -1789,10 +1788,10 @@ const CLASSES=[
 ],
 "req": "Herbalism 300. Levitate (34) crosses water to reach shoreline nodes.",
 "how": "In Eastern Plaguelands, loop the north half between Plaguewood and the Noxious Glade for Plaguebloom, Dreamfoil, Arthas' Tears and Black Lotus. Kill maggots for Larval Acid and the lake elementals for Elemental Water and Essence of Water on the way. Pick herbs between dungeon runs. Shadow and Discipline can clear node guards; Holy should avoid elite camps.",
-"drops": "Black Lotus about 15g, Dreamfoil about 43s, Gromsblood about 50s, Plaguebloom about 27s.",
+"drops": "Black Lotus about 10g (US) or 7g (EU), Dreamfoil about 40s, Gromsblood about 35s, Plaguebloom about 14s. Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/priest",
 "gm": "herb60",
-"gn": "A Shadow Priest made about 100g in 1 hour 15 minutes on the north half of Eastern Plaguelands (Dec 7), with herbs up in price before raids."
+"gn": "A Shadow Priest made about 100g in 1 hour 15 minutes on the north half of Eastern Plaguelands (Dec 7), when herbs sold for about twice today's prices."
 },
 {
 "n": "Thorium mining",
@@ -1843,12 +1842,11 @@ const CLASSES=[
 "lvl": "55-60",
 "g": null,
 "req": "Herbalism 300, Alchemy 275+. Natural flasks need Alchemy 300+.",
-"how": "Brew the mana potions and caster elixirs every healer burns in raids, and transmute Arcanite on cooldown. Raids open Dec 9, so stock up the week before.",
-"drops": "Major Mana Potion about 1g 60s to 1g 75s, Greater Arcane Elixir about 1g 60s, Transmute: Arcanite about 22g margin.",
+"how": "Brew the mana potions and caster elixirs every healer burns in raids, and transmute Arcanite on cooldown. Raiders restock before each weekly reset, so list early in the week.", "drops": "Major Mana Potion about 1g, Greater Arcane Elixir about 1g, Transmute: Arcanite about 12g margin.",
 "src": "https://ahledger.com/guides/gold/priest"
 }
 ],
-"tips": [
+"tips": [ "Dec 15 changes: Penance heals twice as much at base, Soul Warding makes Power Word: Shield cost 60% less mana, and Power Infusion now always buffs both you and your target.",
 "Prayer of Fortitude and Divine Spirit last an hour in Forever. Buy Holy and Sacred Candles from the vendor, which is cheaper than the auction house.",
 "Shadow Word: Death costs you 10% of your health if it does not kill, so save it for execute range when farming.",
 "Meditation keeps 50% of mana regeneration while casting in Forever (15% in Classic), which shortens drinking breaks for every spec."
@@ -2129,7 +2127,7 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300. Ghost Wolf (20), Astral Recall (30). Improved Ghost Wolf now works indoors.",
 "how": "Loop the herb zones in Ghost Wolf and hearth or Astral Recall back to sell. Keep Dreamfoil and Mountain Silversage for your own flasks.",
-"drops": "Black Lotus about 15g, Dreamfoil about 43s, Gromsblood about 50s, Mountain Silversage about 18s.",
+"drops": "Black Lotus about 10g (US) or 7g (EU), Dreamfoil about 40s, Gromsblood about 35s, Mountain Silversage about 5s. Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/shaman",
 "gm": "herb60"
 },
@@ -2186,7 +2184,7 @@ const CLASSES=[
 "src": "https://ahledger.com/guides/gold/shaman"
 }
 ],
-"tips": [
+"tips": [ "Dec 15 Restoration changes: Riptide has an 8-second cooldown (was 12), ticks right away and gets more from spell power, its Chain Heal bonus is 50%, Tidal Focus saves up to 10% mana and Mana Tide Totem gives 25% more mana.",
 "Totems that buff for a long time now last 5 minutes, and Call of the Elements drops four at once, so totem upkeep costs much less mana on farms.",
 "Buy Ankhs from the vendor (20s), not the auction house (about 32s).",
 "Shamans are available to both factions in Forever, so Alliance Shamans compete for the same healer spots as Paladins."
@@ -2489,7 +2487,7 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300.",
 "how": "Run an herb loop between farms. Blink and Frost Nova get you out of node guards, and Slow Fall saves time on cliff routes.",
-"drops": "Black Lotus about 15g, Dreamfoil about 43s, Gromsblood about 50s.",
+"drops": "Black Lotus about 10g (US) or 7g (EU), Dreamfoil about 40s, Gromsblood about 35s. Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/mage",
 "gm": "herbFel"
 },
@@ -2523,8 +2521,7 @@ const CLASSES=[
 "lvl": "55-60",
 "g": null,
 "req": "Herbalism 300, Alchemy 300 for the flasks.",
-"how": "Brew the caster flasks and elixirs that Mages and Warlocks buy for raids, which open on Dec 9. Transmute Arcanite on cooldown.",
-"drops": "Flask of Supreme Power about 22 to 27g (600 a day), Greater Arcane Elixir about 1g 60s to 1g 70s, Transmute: Arcanite about 22g margin.",
+"how": "Brew the caster flasks and elixirs that Mages and Warlocks buy for raids, every reset week. Transmute Arcanite on cooldown.", "drops": "Flask of Supreme Power about 20g (600 a day), Greater Arcane Elixir about 1g, Transmute: Arcanite about 12g margin.",
 "src": "https://ahledger.com/guides/gold/mage"
 },
 {
@@ -2545,7 +2542,7 @@ const CLASSES=[
 "src": "https://ahledger.com/guides/gold/mage"
 }
 ],
-"tips": [
+"tips": [ "Dec 14: Winter's Chill now procs based on Frostbolt's cast time, so lower-rank Frostbolts no longer stack it faster.",
 "Conjured food and water vanish if you stay logged out for more than 15 minutes in Forever, so do not stockpile them.",
 "Cone of Cold slows by 40% for 6 seconds, with an extra 10% on the first four targets, so plan pulls of about four for kiting.",
 "Cold Snap's cooldown is 10 minutes in Forever, so an Ice Block plus Cold Snap reset is rarer than in Classic.",
@@ -2763,7 +2760,7 @@ const CLASSES=[
 "lvl": "20-60",
 "g": null,
 "req": "Ritual of Summoning (20). Portal of Summoning at 60 needs you plus two group members.",
-"how": "Summon players to dungeons and, from Dec 9, raids for tips, which skip the auction house cut.",
+"how": "Summon players to dungeons and raids for tips, which skip the auction house cut.",
 "drops": "Tips. Raid groups pay most in the first weeks of new content.",
 "src": "https://ahledger.com/guides/gold/warlock",
 "nopj": "Paid by players, not loot"
@@ -2800,7 +2797,7 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300.",
 "how": "Pick Gromsblood, Dreamfoil and Plaguebloom on the way between Felwood demon camps.",
-"drops": "Gromsblood about 50s, Dreamfoil about 44s, Black Lotus about 15g.",
+"drops": "Gromsblood about 35s, Dreamfoil about 40s, Black Lotus about 10g (US) or 7g (EU). Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/warlock",
 "gm": "herbFel"
 },
@@ -2839,7 +2836,7 @@ const CLASSES=[
 "src": "https://ahledger.com/guides/gold/warlock"
 }
 ],
-"tips": [
+"tips": [ "Dec 18: Warlocks who missed free Apprentice Riding after their level 40 mount quest can get it from Zevrost (Cleft of Shadow, Orgrimmar) or Ursula Deline (Slaughtered Lamb, Stormwind).",
 "Dec 8: demons have 25% more health and Health Funnel heals 25% more, but pets hit 20% softer. Dec 11 buffed Drain Life at ranks 1-5 only.",
 "Felcloth swings a lot week to week. Hold your Felwood farm and sell near the top of the range.",
 "Drain Soul can now grant a shard on damage, not only on kills, so you need fewer shard runs.",
@@ -2903,9 +2900,9 @@ const CLASSES=[
 ],
 "gk": [],
 "req": "Feral gear; the Mallet of Zul'Farrak (from the Hinterlands) to summon Gahz'rilla; Enchanting adds about 30g an hour.",
-"how": "Solo the bosses, with the pyramid event once an hour. Five entries an hour.",
+"how": "Solo the bosses. The pyramid stairs event is a scripted fight you start yourself each run (kill the Sandfury Executioner and open Sergeant Bly's cage), so it fits on the last of your five runs an hour.",
 "drops": "Boss greens and blues, Large Radiant Shards if you disenchant, coin.",
-"gn": "A timed 34-minute run made 42g, but that run had the pyramid event, which comes once an hour; the next run in the hour makes less. Without Enchanting an hour is nearer 50-65g, and 95-105g claims include disenchanting at launch-week shard prices. A Balance Druid made about 40g an hour vendoring and 65-70g with Enchanting (Dec 8), disenchanting anything worth less than a Large Radiant Shard.",
+"gn": "A timed 34-minute run made 42g, but that run included the pyramid stairs event, which is slow, so most players do it only on their last run of the hour; runs without it make less. Without Enchanting an hour is nearer 50-65g, and 95-105g claims include disenchanting at launch-week shard prices. A Balance Druid made about 40g an hour vendoring and 65-70g with Enchanting (Dec 8), disenchanting anything worth less than a Large Radiant Shard.",
 "nopj": "Boss route with disenchanting, not modeled yet",
 "src": "https://www.google.com/search?q=WoW+Forever+druid+gold+farm"
 },
@@ -3093,7 +3090,7 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300, Teleport: Moonglade (10).",
 "how": "Teleport to Moonglade, run through Felwood for Gromsblood, Dreamfoil and Plaguebloom, then on to Winterspring for Icecap, Mountain Silversage and Black Lotus.",
-"drops": "Black Lotus about 15g, Gromsblood about 50s, Dreamfoil about 43s, Plaguebloom about 27s, Icecap about 17s.",
+"drops": "Black Lotus about 10g (US) or 7g (EU), Gromsblood about 35s, Dreamfoil about 40s, Plaguebloom about 14s, Icecap about 10s. Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/druid",
 "gm": "herbFel"
 },
@@ -3185,8 +3182,7 @@ const CLASSES=[
 "lvl": "55-60",
 "g": null,
 "req": "Herbalism 300, Alchemy 300+ for the new Natural flasks.",
-"how": "Brew flasks and transmute Arcanite from your own herbs. Forever's Flask of Natural Precision (level 55, +60 Stamina for 2 hours) uses Death Lotus, Marefoil and Dreamfoil.",
-"drops": "Transmute: Arcanite about 21g margin, Flask of Supreme Power about 22 to 27g, Death Lotus about 8 to 9g.",
+"how": "Brew flasks and transmute Arcanite from your own herbs. Forever's Flask of Natural Precision (level 55, +30 Stamina for 2 hours, plus 2% less chance to be dodged or parried in the Hyjal raids) uses 1 Death Lotus, 12 Marefoil, 9 Dreamfoil and an Imbued Vial. Learn it from the Guardians of Hyjal quest \"A Useful Concoction\" at Friendly.", "drops": "Flask of Natural Precision about 26 to 34g, Transmute: Arcanite about 12g margin, Flask of Supreme Power about 20g, Death Lotus under 1g.",
 "src": "https://warcraft.wiki.gg/wiki/Flask_of_Natural_Precision"
 }
 ],
@@ -3255,7 +3251,6 @@ const RULES=[
 ];
 const COSTS=[
 ["Apprentice Riding (40)",100,"90g at Honored"],
-["Paladin Charger quest (60)",350,"Classic quest text, not yet confirmed for Forever"],
 ["Dual Spec (40)",50,""],
 ["Journeyman Riding (60)",1000,""],
 ["Epic mount (60)",200,"mount itself"],
