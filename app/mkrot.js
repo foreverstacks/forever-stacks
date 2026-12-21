@@ -20,7 +20,7 @@ const ROLE = {0: "Tank", 1: "Healer", 2: "DPS"};
 const SPEC_ROLE = {warrior: ["Melee DPS", "Melee DPS", "Tank"], paladin: ["Healer", "Tank", "Melee DPS"], hunter: ["Ranged DPS", "Ranged DPS", "Melee DPS"], rogue: ["Melee DPS", "Melee DPS", "Melee DPS"],
  priest: ["Healer", "Healer", "Ranged DPS"], shaman: ["Ranged DPS", "Melee DPS", "Healer"], mage: ["Ranged DPS", "Ranged DPS", "Ranged DPS"], warlock: ["Ranged DPS", "Ranged DPS", "Ranged DPS"], druid: ["Ranged DPS", "Tank or Melee DPS", "Healer"]};
 const SPEC_NAME = {"Feral Combat": "Feral"};
-const ACT = {raiding: "Raiding", dungeons: "Dungeons", leveling: "Leveling", solo: "Solo Content", "gold-farming": "Gold Farming", "aoe-farming": "AoE Farming", pvp: "PvP"};
+const ACT = {raiding: "Raiding", dungeons: "Dungeons", leveling: "Leveling", solo: "Solo Content", "gold-farming": "Gold Farming", "aoe-farming": "AoE Farming", tanking: "Tanking", pvp: "PvP"};
 const FORMATS = ["dps", "heal", "tank", "farm", "level"];
 const TYPES = ["steps", "prio", "list", "cards", "phases", "text", "stats", "mistakes"];
 const MAXPTS = 51, FIRST = 10; /* first talent point at level 10 (Forever's "Talented" legacy perk can move it to 5-9) */
