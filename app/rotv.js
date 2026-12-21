@@ -93,7 +93,7 @@ function rotLanding(){const M=rMeta("rot",{CLASSES,CCLS,PROF,TRAIDS});
  <li><div><b>Forever only</b> Spells, ranks and numbers come from WoW Forever's own data, not from old Classic guides. Anything that could not be confirmed is left out.</div></li></ul></section>
 `}
 function rotClass(c,C,CI){const col=rotCol(c);
- return `${rotCrumb([["rot","Rotations & Talents"],["rot/"+c,CI.n]])}<div class="chero"><h1>${esc(CI.n)} Talents and Rotations for WoW Forever</h1><p class="chsub">${esc(CI.blurb)}</p></div>
+ return `${rotCrumb([["rot","Rotations & Talents"],["rot/"+c,CI.n]])}<div class="chero"><h1>${esc(CI.n)}: Talents and Rotations for WoW Forever</h1><p class="chsub">${esc(CI.blurb)}</p></div>
  ${rotPick(c,"","")}
  <div class="rspecs">${C.specs.map(s=>`<section class="card rspc" style="--cc:${col}"><div class="rspch">${rotSpIco(c,s.n)}<div><h2 style="color:${col}">${esc(s.n)} ${esc(CI.n)}</h2><span class="pill">${esc(s.role)}</span></div></div>
  ${s.blurb?`<p>${esc(s.blurb)}</p>`:""}
