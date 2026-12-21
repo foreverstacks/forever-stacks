@@ -40,4 +40,4 @@ const BISBP={
 "druid/feral":["Reach 440 Defense, then hit and Stamina. Bear Form armor carries the rest.",[BP_DEF,BP_MEL("8%","Missed Maul and Swipe cost threat."),BP_EXT,BP_CR,BP_ARM]],
 "druid/restoration":["No caps to chase. Healing power and Spirit come first.",[BP_HEAL,BP_HOT]]};
 function bisBP(sp){const b=BISBP[sp.k];if(!b)return "";const [sum,tiles]=b;
- return `<section class="card bbp"><div class="bbph"><div><span class="bkick">Raid breakpoints</span><h3>Stats to hit before you stack the rest</h3></div><span class="pill">Raid bosses count as level 63</span></div><p class="bbps">${esc(sum)}</p><div class="bbpg">${tiles.map(([k,v,l,n])=>`<div class="bbpt ${k}"><b>${esc(v)}</b><span class="bbpl">${esc(l)}</span><p>${esc(n)}</p></div>`).join("")}</div></section>`}
+ return `<section class="card bbp"><div class="bbph"><h3>Raid breakpoints: stats to hit before you stack the rest</h3><span class="pill">Raid bosses count as level 63</span></div><p class="bbps">${esc(sum)}</p><div class="bbpg">${tiles.map(([k,v,l,n])=>`<div class="bbpt ${k}"><b>${esc(v)}</b><span class="bbpl">${esc(l)}</span><p>${esc(n)}</p></div>`).join("")}</div></section>`}
