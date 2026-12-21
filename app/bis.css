@@ -1,5 +1,5 @@
 /* ===== BIS Lists tab ===== */
-.bico{--s:40px;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:6px;background:#000 url(bis-icons.webp) no-repeat;background-size:calc(var(--s)*24) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);border:1px solid #000;box-shadow:0 0 0 1px #4a4a4a,0 2px 6px rgba(0,0,0,.6)}
+.bico{--s:40px;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:6px;background:#000 url(bis-icons.webp?v=t1-1221) no-repeat;background-size:calc(var(--s)*24) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);border:1px solid #000;box-shadow:0 0 0 1px #4a4a4a,0 2px 6px rgba(0,0,0,.6)}
 .bico.q2{box-shadow:0 0 0 1px #1a9e0a,0 2px 6px rgba(0,0,0,.6)}.bico.q3{box-shadow:0 0 0 1px #2d6fd6,0 2px 6px rgba(0,0,0,.6)}.bico.q4{box-shadow:0 0 0 1px #9a49e0,0 2px 6px rgba(0,0,0,.6)}.bico.q5{box-shadow:0 0 0 1px #e07300,0 2px 6px rgba(0,0,0,.6)}
 .bico.big{--s:52px}
 .bphase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
@@ -154,3 +154,7 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .btav b{margin-right:4px}
 .btav.rare b{color:#e7b4ff}.btav.later b{color:#ff9c9c}.btav.r14 b{color:#ffb27a}.btav.raid b{color:#8fd0ff}
 .brow:has(.brk.x) .bnm{opacity:.75}
+.btype.raid{color:#ffb36b;border-color:#7a4a1f;background:rgba(255,179,107,.10)}
+.btype.tier{color:#ffd76a;border-color:#7a6320;background:linear-gradient(90deg,rgba(255,215,106,.16),rgba(182,92,255,.12))}
+.btok{margin-top:10px}.btok b{color:var(--gold)}
+.braids{margin-top:14px}
