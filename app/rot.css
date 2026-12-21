@@ -216,6 +216,12 @@ li.later{opacity:.55}
 .rtip-w{margin-top:10px;padding-top:8px;border-top:1px solid #333a55;color:var(--ink);font-size:13.5px}
 .rtip-w .ralt{margin-top:5px}
 .rtip-w.rno{opacity:.8}
-@media(max-width:600px){#rottip{align-items:flex-end;padding:0}#rottip .btbox{width:100%;max-height:85vh;max-height:85dvh;border-radius:14px 14px 0 0;border-bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}}
+/* Phones (Dec 21, Jared): the tooltip is a centered card, never a sheet stuck to the bottom edge, because Safari's
+   floating address bar covers the bottom of the screen. It keeps clear of both bars and scrolls inside if it is long. */
+@media(max-width:600px){#rottip{align-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
+ #rottip .btbox{width:100%;max-height:72vh;max-height:72svh;border-radius:12px;padding:14px 14px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
 .brot img{border-radius:3px;flex:none}
 .rclx small{font-size:11px;font-weight:700;color:var(--gold2);margin-left:2px}
+@supports(height:100svh){#rottip .btbox{max-height:calc(100svh - 48px)}}
+@media(max-width:600px){@supports(height:100svh){#rottip .btbox{max-height:72svh}}}
+@media(max-height:500px){#rottip{padding:8px}#rottip .btbox{max-height:calc(100svh - 16px)}}

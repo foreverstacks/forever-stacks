@@ -13,7 +13,7 @@ module.exports = {
   desc: "The Fury Warrior raid build and rotation for WoW Forever: dual-wield talents explained, the opener, Bloodthirst and Whirlwind priority, Rage control, the execute phase, Death Wish and Recklessness timing.",
   intro: "Fury is a priority system, not a fixed rotation: you press the most valuable button that is ready and that your Rage allows. Rage comes from your swings and from being hit, so the whole spec is about never wasting it and never running dry.",
   builds: [{
-   id: "dual-wield", name: "Dual-Wield Bloodthirst", def: true, levels: "60", diff: 3,
+   id: "dual-wield", name: "Dual-Wield Fury", def: true, levels: "60", diff: 3,
    summary: "18 points in Arms for Improved Tactical Mastery, Deep Wounds, Impale and Spearing Strike, 33 in Fury for Bloodthirst, Flurry and Death Wish.",
    pros: ["Every core damage talent", "Keeps up to 25 Rage on a stance swap", "Spearing Strike gives Rage in Battle Stance"],
    cons: ["Wants a lot of hit chance", "Needs care with Rage in early gear"],

@@ -12,7 +12,7 @@ module.exports = {
   desc: "Level a Beast Mastery Hunter 1-60 in WoW Forever: talents level by level, what to press at every level as new abilities unlock, pet care, Summon Hawk, mana and how to stay alive.",
   intro: "Beast Mastery puts most of the damage on your pet, so a mistake costs less. Your rotation changes as you level: pick your level below and the talents, the tree and the priority all update to what you can use right now.",
   builds: [{
-   id: "bm-leveling", name: "Beast Mastery Leveling", def: true, levels: "10 to 60", diff: 1,
+   id: "bm-leveling", name: "BM Leveling", def: true, levels: "10 to 60", diff: 1,
    summary: "All 31 points in Beast Mastery first for a stronger pet, hawks and Bestial Wrath, then 16 in Marksmanship and 4 in Survival.",
    pros: ["Stronger pet every level", "Summon Hawk from level 25", "No respec needed on the way"],
    cons: ["Your own damage rises late (Marksmanship points come after 40)"],
