@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-21
 reviewed: 2026-12-18
 image: wow-forever-alchemy-guide
 image_alt: An undead alchemist at the Apothecarium in Undercity with flask icons beside him
@@ -92,10 +92,10 @@ The parts left out of the table were cheap on December 18: 6 Mountain Silversage
 
 ### Natural Flasks: Forever's Own
 
-Forever added four **Natural** flasks: [[item:Flask of Natural Aggression]], [[item:Flask of Natural Precision]], [[item:Flask of Natural Accuracy]] and [[item:Flask of Natural Swiftness]]. Per the community wiki and Mobalytics, each gives +60 Stamina for two hours, plus a bonus (crit, hit and so on) that works only in **Mount Hyjal, Hyjal Summit and the Barrow Deeps**, the zone and raids most raiders are in. They use one [[item:Death Lotus]] ([[price:Death Lotus]]) and Forever's new herbs such as [[item:Demonsage]] ([[price:Demonsage]]) and [[item:Marefoil]] ([[price:Marefoil]]) instead of Black Lotus.
+Forever added four **Natural** flasks: [[item:Flask of Natural Aggression]], [[item:Flask of Natural Precision]], [[item:Flask of Natural Accuracy]] and [[item:Flask of Natural Swiftness]]. Each gives +30 Stamina for two hours, plus a 2% bonus (hit, crit, haste, or less chance to be dodged or parried) that works only in **Mount Hyjal, Hyjal Summit and the Barrow Deeps**, the zone and raids most raiders are in. They use one [[item:Death Lotus]] ([[price:Death Lotus]]) and Forever's new herbs such as [[item:Demonsage]] ([[price:Demonsage]]) and [[item:Marefoil]] ([[price:Marefoil]]) instead of Black Lotus.
 
-> [!UNVERIFIED] Natural flask recipes
-> The wiki doesn't yet say where the Natural flask recipes come from, and only Natural Aggression's full recipe is documented there. Check the recipe in game before you buy materials in bulk.
+> [!TIP] Where the recipes come from
+> Aisarra Nightmeadow in the Summit of Eternity inn, Mount Hyjal, gives the Guardians of Hyjal quest "A Useful Concoction" at Friendly. You pick one of the four recipes, and each needs Alchemy 300. Every flask takes one Death Lotus and an Imbued Vial, plus: Accuracy 12 Demonsage and 9 Golden Sansam; Aggression 18 Demonsage and 6 Mountain Silversage; Precision 12 Marefoil and 9 Dreamfoil; Swiftness 18 Marefoil and 6 Icecap.
 
 ## Elixirs and Potions Worth Making
 

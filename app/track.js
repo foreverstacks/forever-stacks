@@ -2,10 +2,15 @@
 // FDB = ForeverDB best sellers (sold per day, sell-through), CWF = classicwowforever paper-trade ledger,
 // AHL = AHledger fastest sellers, MS, RB, MB, S = guides found on Google, DES = destructoid.
 const TRACK=[
-// Raid consumables. Raids open Dec 9.
-{id:13510,n:"Flask of the Titans",cat:"Raid consumable",why:"Raid flask. Up to +42g a craft in the alchemy paper trades. Demand jumps when raids open Dec 9.",ev:"CWF, DES"},
+// Raid consumables. Tier 1 raids opened Dec 9.
+{id:13510,n:"Flask of the Titans",cat:"Raid consumable",why:"Raid flask for tanks. Since Dec 11 it takes 20 herbs + 6 instead of 30 + 10, so crafting got cheaper. Raids are open, so demand resets every week.",ev:"CWF, DES"},
 {id:13512,n:"Flask of Supreme Power",cat:"Raid consumable",why:"+150 spell damage flask for mages and warlocks. Needs a Black Lotus, so its price follows Lotus.",ev:"FDB"},
-{id:13511,n:"Flask of Distilled Wisdom",cat:"Raid consumable",why:"Best single alchemy trade in the paper-trade test (+62g).",ev:"CWF"},
+{id:274030,n:"Malleable Essence of Nature",cat:"Forever material",why:"Epic Forever reagent from disenchanting Barrow Deeps and Hyjal Summit drops, used in 97 crafting recipes. Since Dec 11 crafted raid items no longer disenchant into it, so supply only comes from raid loot.",ev:"MB"},
+{id:274273,n:"Flask of Natural Accuracy",cat:"Raid consumable",why:"New Forever flask: +30 Stamina, plus 2% Hit Chance inside Mount Hyjal, Hyjal Summit and the Barrow Deeps. Recipe from the Guardians of Hyjal quest \"A Useful Concoction\". Sells hundreds a day.",ev:"MB"},
+{id:274274,n:"Flask of Natural Aggression",cat:"Raid consumable",why:"New Forever flask: +30 Stamina, plus 2% Critical Strike Chance inside Mount Hyjal, Hyjal Summit and the Barrow Deeps. Recipe from the Guardians of Hyjal quest \"A Useful Concoction\". Sells hundreds a day.",ev:"MB"},
+{id:274275,n:"Flask of Natural Precision",cat:"Raid consumable",why:"New Forever flask: +30 Stamina, plus 2% less chance to be dodged or parried inside Mount Hyjal, Hyjal Summit and the Barrow Deeps. Recipe from the Guardians of Hyjal quest \"A Useful Concoction\". Sells hundreds a day.",ev:"MB"},
+{id:274276,n:"Flask of Natural Swiftness",cat:"Raid consumable",why:"New Forever flask: +30 Stamina, plus 2% Haste inside Mount Hyjal, Hyjal Summit and the Barrow Deeps. Recipe from the Guardians of Hyjal quest \"A Useful Concoction\". Sells hundreds a day.",ev:"MB"},
+{id:13511,n:"Flask of Distilled Wisdom",cat:"Raid consumable",why:"Was the best single alchemy trade in the launch paper-trade test. Cheaper to craft since the Dec 11 herb cut.",ev:"CWF"},
 {id:13454,n:"Greater Arcane Elixir",cat:"Raid consumable",why:"Caster raid elixir. Profitable in the alchemy paper trades.",ev:"CWF"},
 {id:13452,n:"Elixir of the Mongoose",cat:"Raid consumable",why:"Melee raid elixir. Lost money in paper trades, so only buy well under the market price.",ev:"CWF"},
 {id:5634,n:"Free Action Potion",cat:"Raid consumable",why:"Needed for several raid bosses. Small, steady profit.",ev:"CWF, RB"},
@@ -28,7 +33,7 @@ const TRACK=[
 {id:3860,n:"Mithril Bar",cat:"Crafting reagent",why:"Levelling blacksmiths and engineers buy it in bulk.",ev:"MB, AHL"},
 {id:12365,n:"Dense Stone",cat:"Crafting reagent",why:"Dense Sharpening Stones are a top seller on Normal Alliance US.",ev:"FDB"},
 // Herbs
-{id:13468,n:"Black Lotus",cat:"Herb",why:"Every flask needs one. A vendor sells it at 50g, which caps the price.",ev:"FDB, MS"},
+{id:13468,n:"Black Lotus",cat:"Herb",why:"The four classic flasks each need one (the new Natural flasks use Death Lotus). Herb nodes give twice the herbs since Dec 17, with a small bonus Lotus chance on high-level herbs, so the price fell to about 10g.",ev:"FDB, MS"},
 {id:13463,n:"Dreamfoil",cat:"Herb",why:"Herb for Major Mana Potions, Greater Arcane Elixirs and flasks.",ev:"AHL, MB"},
 {id:13465,n:"Mountain Silversage",cat:"Herb",why:"Up 44% in a week on some markets. Flask herb.",ev:"AHL"},
 {id:13466,n:"Plaguebloom",cat:"Herb",why:"Flask herb from the Plaguelands.",ev:"DES, S"},
@@ -38,14 +43,14 @@ const TRACK=[
 {id:8836,n:"Arthas' Tears",cat:"Herb",why:"Flask of the Titans herb.",ev:"DES"},
 // Enchanting
 {id:16203,n:"Greater Eternal Essence",cat:"Enchanting",why:"The top enchanting essence. Most level 60 enchants use it.",ev:"FDB"},
-{id:14344,n:"Large Brilliant Shard",cat:"Enchanting",why:"Hot item at about 2g 40s. Raid enchants use it.",ev:"DES"},
+{id:14344,n:"Large Brilliant Shard",cat:"Enchanting",why:"Raid enchants use it. Sells a lot every day.",ev:"DES"},
 {id:16204,n:"Illusion Dust",cat:"Enchanting",why:"Listed on 9 of 10 markets. Endgame enchant dust.",ev:"AHL"},
 {id:11176,n:"Dream Dust",cat:"Enchanting",why:"Mid-level dust that sells steadily to levelling enchanters.",ev:"AHL"},
 {id:16252,n:"Formula: Enchant Weapon - Crusader",cat:"Recipe",why:"The most wanted weapon enchant. Each enchanter buys the formula once, at a high price.",ev:"FDB"},
 // Elemental and gems
 {id:7080,n:"Essence of Water",cat:"Elemental",why:"Farmed from water elementals. Used in transmutes and high-end crafts.",ev:"FDB, DES"},
-{id:7076,n:"Essence of Earth",cat:"Elemental",why:"Hot item at about 5g 70s.",ev:"DES"},
-{id:7082,n:"Essence of Air",cat:"Elemental",why:"Hot item at about 3g 90s. Farm Cyclone Warriors.",ev:"DES"},
+{id:7076,n:"Essence of Earth",cat:"Elemental",why:"Steady seller. Enchanters and alchemists use it.",ev:"DES"},
+{id:7082,n:"Essence of Air",cat:"Elemental",why:"Steady seller. Farm Cyclone Warriors.",ev:"DES"},
 {id:7078,n:"Essence of Fire",cat:"Elemental",why:"Fire resistance gear and Arcanite crafts.",ev:"DES"},
 {id:12808,n:"Essence of Undeath",cat:"Elemental",why:"Converts to Essence of Water.",ev:"AHL"},
 {id:12363,n:"Arcane Crystal",cat:"Gem",why:"Rare find in Thorium veins and the base of every Arcanite Bar. A vendor sells it at 50g, a price ceiling.",ev:"FDB, MS"},
@@ -78,7 +83,7 @@ const TRACK=[
 {id:7077,n:"Heart of Fire",cat:"Elemental",why:"Fire elemental drop that alchemists transmute into Essence of Fire.",ev:"FDB"},
 {id:12361,n:"Blue Sapphire",cat:"Gem",why:"Found in Thorium veins. Used in high-end crafts.",ev:"FDB"},
 {id:18335,n:"Pristine Black Diamond",cat:"Gem",why:"Rare gem from level 60 dungeons. Used in top crafts and sells at a high price.",ev:"FDB"},
-{id:12820,n:"Winterfall Firewater",cat:"Farm drop",why:"Drops from Winterfall furbolgs in Winterspring. +35 attack power for 20 minutes, and melee raiders buy it.",ev:"FDB"},
+{id:12820,n:"Winterfall Firewater",cat:"Farm drop",why:"Drops from Winterfall furbolgs in Winterspring. +35 attack power for 30 minutes (since Dec 11), and melee raiders buy it.",ev:"FDB"},
 {id:12809,n:"Guardian Stone",cat:"Farm drop",why:"Crafting reagent from level 60 mobs. Steady sales at a few gold each.",ev:"FDB"},
 {id:248822,n:"Death Lotus",cat:"Forever material",why:"Herb new in Forever. Crafting reagent that sells at a high price every day.",ev:"FDB"},
 {id:251290,n:"Legionite Bar",cat:"Forever material",why:"Bar new in Forever, transmuted by alchemists. Sells for tens of gold each.",ev:"FDB"},
