@@ -24,13 +24,15 @@
 </header>
 <main class="wrap">
  <div class="controls">
-    <div class="market">
+    <button type="button" class="setbar" id="setBar" aria-expanded="true" aria-controls="setMarket setStat"><span class="sb-t">Auction House &amp; Character</span><span class="sb-v"><img src="emb-alliance.webp" alt="" width="235" height="300" decoding="async"><span class="sb-r">Normal (PvE)</span><i></i><span class="sb-f" data-f="alliance">Alliance</span><i></i><span class="sb-g">Americas</span><i class="sb-ci"></i><span class="sb-c">No character yet</span></span><span class="sb-b"><span class="sb-hide">Hide</span><span class="sb-show">Show</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 8l4-4 4 4"/></svg></span></button>
+    <script data-setbar>try{if(localStorage.getItem("fgl:setoff")==="true"){var sb=document.getElementById("setBar");sb.parentNode.classList.add("setoff");sb.setAttribute("aria-expanded","false")}}catch(e){}</script>
+    <div class="market" id="setMarket">
      <div><label for="selRule">Ruleset</label><select id="selRule"><option value="normal">Normal (PvE)</option><option value="pvp">PvP</option><option value="rp">Roleplay</option><option value="rppvp">Roleplay PvP</option></select></div>
      <div><label for="selRegion">Region</label><select id="selRegion"><option value="us">Americas</option><option value="eu">Europe</option></select></div>
      <div><label>Faction</label><div class="seg" id="segFaction"><button type="button" data-f="alliance" aria-pressed="true">Alliance</button><button type="button" data-f="horde" aria-pressed="false">Horde</button></div></div>
      <div class="mchar"><label for="barChar">Character</label><button type="button" id="barChar" class="g-barc" data-gall></button></div>
     </div>
-    <div class="cstat">
+    <div class="cstat" id="setStat">
     <div class="scan" id="scanLine">Loading prices…</div>
     <div class="refresh"><span id="freshLine">Checking when prices were last refreshed…</span> <button type="button" class="rbtn" id="refreshBtn">Refresh prices now</button></div>
     <div class="scan" id="refreshMsg" role="status"></div>

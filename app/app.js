@@ -459,7 +459,7 @@ function render(){const S=DATA.sellers[mkey()];$("#scanLine").textContent=hname(
  document.querySelectorAll("#tabs [data-tab]").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===state.tab);if(!b.hasAttribute("data-ext"))b.setAttribute("href",rHref(tabH(b.dataset.tab)))});
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+state.tab);
  document.querySelectorAll("#segFaction button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.fac));
- $("#selRule").value=state.rule;$("#selRegion").value=state.reg;
+ $("#selRule").value=state.rule;$("#selRegion").value=state.reg;setbarSync();
  VIEWS[state.tab]();growAfter();hdrSync();try{blogRecs()}catch(e){}}
 
 document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");if(fr&&!e.target.closest("button,a,input")){openFlip(fr.dataset.flip);return}
