@@ -1,5 +1,7 @@
 // Talent notes shared by the three Shaman guides (checked against talents.json tooltips, Dec 21 2026).
 const W = {
+ "Improved Ghost Wolf": ["core", "Ghost Wolf becomes an instant cast and works indoors. One of the fastest ways to travel from level 20 to 39."],
+ "Earthbound": ["flex", "Earthbind Totem roots nearby mobs for 5 sec when you drop it: stop a runner or escape a bad pull."],
  "Concussion": ["core", "+5% Lightning Bolt, Chain Lightning and Earth Shock damage."],
  "Convection": ["core", "Shocks, Lightning Bolt and Chain Lightning cost 10% less mana."],
  "Call of Flame": ["core", "+15% Fire totem, Flame Shock and Fire Nova damage, and Flame Shock lasts 9 sec longer."],

@@ -76,3 +76,49 @@ module.exports = {
   ]
  }]
 };
+
+/* leveling sections shared by the three Warlock guides (Method Warlock leveling guide, Nov 14) */
+const lvlSecs = (spec) => [
+ {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+  {from: 1, to: 9, t: "Imp, Immolate and Shadow Bolt", items: [
+   {a: "Demon Skin", t: "Keep it up: armor and health regeneration."},
+   {a: "Summon Imp", t: "Keep it out at all times."},
+   {a: "Immolate", t: "Open with it (train it right away for 10 copper)."},
+   {a: "Corruption", lv: 4, t: "On mobs that will live long enough."},
+   {a: "Bane of Agony", lv: 8, t: "Same: only if the mob lives long enough."},
+   {a: "Shadow Bolt", t: "Then auto attacks to save mana."}
+  ]},
+  {from: 10, to: 60, t: spec.t, items: spec.items}
+ ]},
+ {id: "aoe", tab: "AoE", t: "More Than One Mob", type: "list", q: 1, items: [
+  {a: "Fear", t: "Take one mob out of the fight while you kill the other."},
+  {a: "Corruption", t: "On every mob before you drain or wand."},
+  {a: "Life Tap", t: "Turn health into mana, then Drain Life it back."}
+ ]},
+ {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+  {t: "No wand", x: "Get one early: it saves mana and cuts downtime."},
+  {t: "Attacking before your pet", x: "Send the pet in first so the mob attacks it."}
+ ]}
+];
+const lvlSrc = [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/warlock", "2026-12-21"], ["Method: Warlock leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-warlock-leveling-guide-and-talents", "2026-11-14"]];
+
+;(() => {const M = module.exports, T = {"Suppression": 5, "Improved Corruption": 5, "Improved Life Tap": 2, "Pandemic": 3, "Fel Concentration": 3, "Nightfall": 2, "Malevolence": 5, "Soul Siphon": 3, "Shadow Mastery": 5, "Siphon Life": 1, "Improved Drains": 3, "Unholy Power": 5, "Demonic Energies": 2, "Fel Vitality": 3, "Improved Bane of Agony": 2, "Grim Reach": 2};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Affliction Warlock Leveling Build and Talent Order",
+  desc: "The Affliction Warlock leveling build for WoW Forever: every talent point from level 10 to 60 in order, pets, and what to press at each level.",
+  intro: "All three Warlock specs play the same at low levels: pet out, Immolate, DoTs, Shadow Bolt and a wand. Method recommends Affliction with drain tanking for leveling; Demonology comes online later.",
+  builds: [{
+   id: "affliction", name: "Affliction Leveling Build", def: true, levels: "10-60", diff: 2, for: "Drain tanking, the recommended leveling spec",
+   summary: "41 points in Affliction for instant Corruption, Pandemic, Nightfall, Soul Siphon, Shadow Mastery and Improved Drains, 10 in Demonology for Unholy Power and Fel Vitality.",
+   pros: ["Method's recommended leveling spec", "Drain tanking: almost no eating or drinking", "Uses your health as a resource"],
+   cons: ["Slow kills on single mobs compared with Destruction burst"],
+   talents: T,
+   order: [["Suppression", 4], ["Improved Corruption", 5], ["Improved Life Tap", 1], ["Pandemic", 3], ["Fel Concentration", 3], ["Nightfall", 2], ["Malevolence", 2], ["Soul Siphon", 3], ["Malevolence", 2], ["Shadow Mastery", 5], ["Malevolence", 1], ["Siphon Life", 1], ["Improved Life Tap", 1], ["Improved Drains", 3], ["Unholy Power", 5], ["Demonic Energies", 2], ["Fel Vitality", 3], ["Improved Bane of Agony", 2], ["Grim Reach", 2], ["Suppression", 1]],
+   why: pick(T),
+   note: "Method recommends Affliction for leveling, though all three specs work. Drain tanking starts with the Succubus at 20 but is best from about 30."
+  }],
+  sections: lvlSecs({t: "Corruption, Bane of Agony, then drain", items: [{a: "Summon Voidwalker", t: "From the level 10 class quest: it tanks for you. From 20-30, the Succubus does more damage while you drain tank."}, {a: "Corruption", t: "On every mob."}, {a: "Bane of Agony", t: "On every mob that lives long enough."}, {a: "Drain Life", lv: 14, t: "Drain tank from about level 30: let the mob hit you and drain the health back."}, {a: "Life Tap", t: "For mana, then Drain Life the health back."}, {a: "Shadow Bolt", t: "With a Nightfall proc it is instant."}]}),
+  links: [["rot/warlock/affliction/raiding", "Affliction Warlock Raid Build"], ["rot/warlock/affliction/leveling", "Affliction Leveling"], ["rot/warlock/destruction/leveling", "Destruction Leveling"], ["classes/warlock", "Warlock Gold Guides"]].filter(l => l[0] !== "rot/warlock/affliction/leveling"),
+  sources: lvlSrc
+ });})();

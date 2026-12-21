@@ -71,3 +71,25 @@ module.exports = {
   ]
  }]
 };
+
+/* leveling (Method leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports, T = {"Coup de Grace": 3, "Mutilate": 1, "Seal Fate": 3, "Venom": 1, "Improved Poisons": 5, "Cold Blood": 1, "Lethality": 2, "Puncturing Wounds": 3, "Ruthlessness": 3, "Malice": 5, "Remorseless Attacks": 2, "Endurance": 2, "Precision": 3, "Deflection": 2, "Improved Slice and Dice": 3, "Efficient Strikes": 2, "Opportunity": 4, "Flawless Execution": 1, "Relentless Strikes": 5};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Assassination Rogue Leveling Build and Talent Order",
+  desc: "The Assassination Rogue leveling build for WoW Forever: every talent point from level 10 to 60 in order, and what to press at each level.",
+  intro: "Rogue builds combo points and spends them on finishers. Keep Slice and Dice up once you have it, use Shank off cooldown, and open from Stealth. All three specs can level; Method suggests Combat solo and Subtlety in a group.",
+  builds: [{
+   id: "assassination", name: "Assassination Leveling Build", def: true, levels: "10-60", diff: 2, for: "Backstab with a dagger, then Mutilate",
+   summary: "31 points in Assassination for Puncturing Wounds, Cold Blood, Seal Fate and Mutilate, 16 in Combat for Precision, Coup de Grace and Deflection, 4 in Subtlety.",
+   pros: ["Clear power spikes as you level", "Mutilate at the end", "Does not rely on poisons for its damage"],
+   cons: ["Needs a dagger in your main hand", "Backstab means getting behind the mob"],
+   talents: T,
+   order: [["Remorseless Attacks", 2], ["Efficient Strikes", 2], ["Coup de Grace", 3], ["Puncturing Wounds", 3], ["Precision", 3], ["Malice", 3], ["Improved Slice and Dice", 3], ["Ruthlessness", 2], ["Malice", 2], ["Lethality", 2], ["Ruthlessness", 1], ["Cold Blood", 1], ["Endurance", 2], ["Deflection", 2], ["Flawless Execution", 1], ["Improved Poisons", 4], ["Venom", 1], ["Relentless Strikes", 5], ["Seal Fate", 3], ["Improved Poisons", 1], ["Mutilate", 1], ["Opportunity", 4]],
+   why: pick(T),
+   note: "Method recommends Combat for solo play and Subtlety in a group; this is its Assassination option."
+  }],
+  sections: C.lvl(["Backstab", 4, "With a dagger: your builder. Sinister Strike when you cannot get behind."], [{a: "Cold Blood", lv: 36, t: "A sure critical hit, before a big Eviscerate."}, {a: "Backstab", t: "Your builder from behind; Mutilate once you have it."}]),
+  links: [["rot/rogue/assassination/raiding", "Assassination Rogue Raid Build"], ["rot/rogue/assassination/leveling", "Assassination Leveling"], ["rot/rogue/combat/leveling", "Combat Leveling"], ["rot/rogue/subtlety/leveling", "Subtlety Leveling"], ["classes/rogue", "Rogue Gold Guides"]].filter(l => l[0] !== "rot/rogue/assassination/leveling"),
+  sources: C.lvlSrc
+ });})();

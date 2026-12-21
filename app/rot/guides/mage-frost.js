@@ -131,3 +131,51 @@ module.exports = {
   sources: SRC
  }]
 };
+/* leveling (Method Mage leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports;
+ const T = {"Improved Frostbolt":5,"Precision":3,"Frostbite":3,"Ice Lance":1,"Ice Shards":5,"Ice Block":1,"Shatter":3,"Fingers of Frost":2,"Improved Cone of Cold":3,"Cold Snap":1,"Winter's Chill":5,"Ice Barrier":1,"Improved Channeling":5,"Arcane Concentration":5,"Missile Barrage":2,"Arcane Subtlety":2,"Arcane Blast":1,"Arcane Meditation":3};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Frost Mage Leveling Build and Talent Order",
+  desc: "The Frost Mage leveling build for WoW Forever: every talent point from level 10 to 60, Frostbite and Ice Lance early, Shatter and Fingers of Frost, Arcane for mana from 43, and what to press at each level.",
+  intro: "Frost is the best Mage leveling spec: you chill and freeze mobs at range and kill them before they land more than a hit or two. Frostbite freezes give you big Ice Lances, Frostbolt and Ice Lance build Winter's Chill for Cone of Cold, and Frost Nova keeps melee off you.",
+  builds: [{
+   id: "frost", name: "Frost Leveling Build", def: true, levels: "10-60", diff: 1, for: "Leveling from 10 to 60",
+   summary: "33 points in Frost for Frostbite, Ice Lance, Shatter, Fingers of Frost, Winter's Chill and Ice Barrier, then 18 in Arcane from level 43 for Arcane Concentration, Missile Barrage and Arcane Meditation.",
+   pros: ["Very safe: freezes, slows and Ice Block", "Kites and solos tough quest mobs", "Good AoE with Blizzard and Cone of Cold"],
+   cons: ["Less single-target damage than Arcane solo", "Mana runs out without care before Arcane talents"],
+   talents: T,
+   order: [["Improved Frostbolt",5],["Precision",3],["Frostbite",2],["Ice Lance",1],["Frostbite",1],["Ice Shards",3],["Ice Block",1],["Shatter",3],["Ice Shards",1],["Fingers of Frost",2],["Improved Cone of Cold",2],["Cold Snap",1],["Winter's Chill",5],["Ice Barrier",1],["Improved Cone of Cold",1],["Ice Shards",1],["Improved Channeling",5],["Arcane Concentration",5],["Missile Barrage",2],["Arcane Subtlety",2],["Arcane Blast",1],["Arcane Meditation",3]],
+   why: pick(T),
+   note: "Method's leveling build (Nov 14). For lots of AoE pulls or farming, it suggests 1-2 points in Improved Blizzard instead of the last Arcane Meditation points. Wand Specialization at 12-13 is only worth it on an alt with spare gold for a respec."
+  }],
+  sections: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 19, t: "Frostbolt", items: [
+     {a: "Frostbolt", lv: 4, t: "Your main spell: it slows, and with Frostbite it can freeze."},
+     {a: "Fireball", t: "Before Frostbolt."},
+     {a: "Frost Nova", lv: 10, t: "When a mob reaches you: freeze it and step back."}
+    ]},
+    {from: 20, to: 60, t: "Freeze and shatter", items: [
+     {a: "Frostbolt", t: "Open and fill."},
+     {a: "Ice Lance", lv: 20, t: "On frozen targets (Frostbite, Frost Nova) and later with Fingers of Frost."},
+     {a: "Cone of Cold", lv: 26, t: "With Winter's Chill stacks, even on one mob."},
+     {a: "Frost Nova", t: "Then back away and keep casting."},
+     {a: "Ice Barrier", lv: 40, t: "Keep it up: it absorbs damage and boosts your Frost damage."},
+     {a: "Cold Snap", lv: 34, t: "Reset Ice Block, Frost Nova or Cone of Cold."}
+    ]}
+   ]},
+   {id: "aoe", tab: "AoE", t: "More Than One Mob", type: "list", q: 1, items: [
+    {a: "Frost Nova", t: "Freeze the pack, step back."},
+    {a: "Blizzard", t: "Chills and damages a group."},
+    {a: "Cone of Cold", t: "Can freeze with Frostbite."},
+    {a: "Polymorph", t: "Take one mob out of a fight."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Ice Lance on a target that is not frozen", x: "It hits hard only on frozen targets or with Fingers of Frost."},
+    {t: "Buying water", x: "Conjure Water and Conjure Food are free."}
+   ]}
+  ],
+  links: [["rot/mage/frost/raiding", "Frost Mage Raid Build"], ["rot/mage/frost/dungeons", "Frost Mage Dungeons"], ["classes/mage", "Mage Gold Guides"]],
+  sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/mage", "2026-12-21"], ["Method: Mage leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-mage-leveling-guide-and-talents", "2026-11-14"]]
+ });})();

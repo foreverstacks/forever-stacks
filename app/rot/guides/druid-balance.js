@@ -67,3 +67,48 @@ module.exports = {
   ]
  }]
 };
+/* leveling (Method Druid leveling guide: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports;
+ const T = {"Starlight Wrath":5,"Moonglow":3,"Nature's Reach":2,"Nature's Majesty":2,"Nature's Splendor":1,"Moon and Stars":2,"Insect Swarm":1,"Improved Starfire":2,"Vengeance":5,"Nature's Grace":1,"Eclipse":3,"Genesis":5,"Moonkin Form":1,"Nature's Focus":5,"Reflection":3,"Improved Entangling Roots":3,"Naturalist":5,"Overgrowth":2};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Balance Druid Leveling Build and Talent Order",
+  desc: "The Balance Druid leveling build for WoW Forever: every talent point from level 10 to 60, Insect Swarm at 25, Eclipse and Moonkin Form, and what to press at each level.",
+  intro: "Balance is not the fastest Druid leveling spec, but it has improved a lot and can take you all the way to 60. Method suggests respeccing to it after level 30. Keep Moonfire and Insect Swarm up and alternate Wrath and Starfire with Eclipse.",
+  builds: [{
+   id: "balance", name: "Balance Leveling Build", def: true, levels: "10-60", diff: 2, for: "Ranged leveling as Moonkin",
+   summary: "38 points in Balance for Moonglow, Nature's Splendor, Insect Swarm, Eclipse and Moonkin Form, 13 in Restoration for Reflection and Naturalist.",
+   pros: ["Kills from range", "Strong damage over time", "Good mana with Moonglow and Reflection"],
+   cons: ["Slower than Feral", "Best after level 30"],
+   talents: T,
+   order: [["Starlight Wrath",5],["Moonglow",3],["Nature's Reach",2],["Nature's Majesty",2],["Nature's Splendor",1],["Moon and Stars",2],["Insect Swarm",1],["Improved Starfire",2],["Vengeance",2],["Nature's Grace",1],["Eclipse",3],["Vengeance",3],["Genesis",3],["Moonkin Form",1],["Nature's Focus",5],["Reflection",3],["Improved Entangling Roots",3],["Naturalist",5],["Genesis",2],["Overgrowth",2]],
+   why: pick(T),
+   note: "Method's Balance leveling build."
+  }],
+  sections: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 24, t: "Wrath and Moonfire", items: [
+     {a: "Wrath", t: "Your main spell."},
+     {a: "Moonfire", lv: 4, t: "Keep it on the target."},
+     {a: "Rejuvenation", lv: 4, t: "Keep your health up."}
+    ]},
+    {from: 25, to: 60, t: "DoTs and Eclipse", items: [
+     {a: "Moonfire", t: "Keep it up."},
+     {a: "Insect Swarm", lv: 25, t: "Keep it up."},
+     {a: "Wrath", t: "Alternate with Starfire using Eclipse."},
+     {a: "Starfire", t: "Alternate with Wrath using Eclipse."},
+     {a: "Moonkin Form", lv: 40, t: "Stay in it while you fight."}
+    ]}
+   ]},
+   {id: "aoe", tab: "AoE", t: "More Than One Mob", type: "list", q: 1, items: [
+    {a: "Entangling Roots", t: "Root extra mobs; Overgrowth lets you root more."},
+    {a: "Moonfire", t: "On each mob."},
+    {a: "Nature's Grasp", t: "Roots attackers so you can back away."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Letting DoTs fall off", x: "Much of your damage comes from Moonfire and Insect Swarm."}
+   ]}
+  ],
+  links: [["rot/druid/balance/raiding", "Balance Druid Raid Build"], ["rot/druid/feral/leveling", "Feral Druid Leveling"], ["classes/druid", "Druid Gold Guides"]],
+  sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/druid", "2026-12-21"], ["Method: Druid leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-druid-leveling-guide-and-talents", "2026-11-29"]]
+ });})();

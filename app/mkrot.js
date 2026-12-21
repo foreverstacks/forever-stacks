@@ -148,7 +148,8 @@ for (const c of ORDER) {
       if (JSON.stringify(Rs) !== JSON.stringify(R)) err(wb, "level order does not end in the build's talents");
       for (const L of Object.keys(b.milestones || {})) if (+L < FIRST || +L > 60) err(wb, "milestone level " + L);
      } else if (A.format === "level") err(wb, "leveling builds need a level order");
-     builds.push({id: b.id, n: b.name, def: !!b.def, lv: b.levels, diff: b.diff || 2, sum: b.summary, pros: b.pros || [], cons: b.cons || [], note: b.note || "", respec: b.respec || "",
+     if (b.for && b.for.length > 48) err(wb, `"for" label is ${b.for.length} characters (keep it under 48)`);
+     builds.push({id: b.id, n: b.name, def: !!b.def, lv: b.levels, diff: b.diff || 2, for: b.for || "", secs: b.secs || null, sum: b.summary, pros: b.pros || [], cons: b.cons || [], note: b.note || "", respec: b.respec || "",
       tal: R.map(a => a.join("")), why: Object.fromEntries(Object.entries(b.why || {}).map(([n, y]) => { const x = info.by[n]; return [x ? x.ti + "." + x.k : n, y]; })),
       seq: seq ? seq.map(n => { const x = info.by[n]; return x ? x.ti * 32 + x.k : -1; }) : null, ms: b.milestones || null, total});
     }
@@ -158,7 +159,11 @@ for (const c of ORDER) {
     if (defB && defB.order) expandOrder("", defB.order).forEach((n, i) => { if (talLvl[n] == null) talLvl[n] = lvlOfPoint(i + 1); });
     const learnLvl = n => { const t = info.by[n] ? (talLvl[n] != null ? talLvl[n] : (A.format === "level" ? 99 : null)) : null; const a = abil(n) ? abil(n).lvl : null; return a == null ? t : t == null ? a : Math.min(a, t); };
     const secs = [];
-    for (const s of A.sections || []) {
+    const allSecs = (A.sections || []).concat(...(A.builds || []).map(b => b.secs || []));
+    const TABS = ["Opener", "Single Target", "Cleave", "AoE", "Execute", "Cooldowns", "Tank", "Group", "Mana", "Threat", "Defensives", "Healing"];
+    for (const s of allSecs) {
+     if (s.tab && !TABS.includes(s.tab)) err(`${w} section ${s.id}`, `unknown tab "${s.tab}" (use one of ${TABS.join(", ")})`);
+     if (s.for) for (const id of s.for) if (!(A.builds || []).some(b => b.id === id)) err(`${w} section ${s.id}`, "for: no build " + id);
      const ws = `${w} section ${s.id}`;
      if (!TYPES.includes(s.type)) err(ws, "unknown type " + s.type);
      if (!s.t || !s.items || !s.items.length) err(ws, "missing title or items");
@@ -178,12 +183,13 @@ for (const c of ORDER) {
       if (prev !== 60) err(ws, "phases must reach level 60");
      } else for (const it of s.items) chk(it, A.format === "level" ? 60 : null);
      if (s.note) refs(ws, s.note, knownSpell);
-     secs.push(s);
+     if ((A.sections || []).includes(s)) secs.push(s);
     }
+    if (A.sim) { for (const id of Object.keys(A.sim.v || {})) if (!(A.builds || []).some(b => b.id === id)) err(w, "sim: no build " + id); if (!A.sim.tool || !A.sim.setup) err(w, "sim: say which tool and setup produced the numbers"); }
     for (const [h] of A.links || []) if (!linkOk(h)) err(w, "link to a page that does not exist: " + h);
     for (const s of A.sources || []) { if (!/^https:\/\//.test(s[1] || "")) err(w, "source needs an https link: " + s[0]); if (/youtube\.com|youtu\.be|conquestcapped|ownedcore|playerauctions|g2g|eldorado/i.test(s[1])) err(w, "source not allowed on the site: " + s[1]); }
     for (const b of A.builds || []) for (const n of Object.keys(b.talents || {})) { const x = info.by[n]; if (x) usedAb.add("\u0000t" + n); }
-    S.acts.push({k: A.id, n: A.name || ACT[A.id], fmt: A.format, title: A.title, desc: A.desc, intro: A.intro, lv: A.level, ver: A.verified, patch: A.patch, builds, secs, links: A.links || [], src: A.sources || []});
+    S.acts.push({k: A.id, n: A.name || ACT[A.id], fmt: A.format, title: A.title, desc: A.desc, intro: A.intro, lv: A.level, ver: A.verified, patch: A.patch, builds, secs, links: A.links || [], src: A.sources || [], sim: A.sim || null});
     routes.push(`rot/${c}/${sp.k}/${A.id}`);
     live[`${c}/${sp.k}/${A.id}`] = [A.title, A.desc, A.format, S.n, out.n, A.name || ACT[A.id]];
    }

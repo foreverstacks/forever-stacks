@@ -1,5 +1,8 @@
 // Talent notes shared by the Druid guides (checked against talents.json tooltips, Dec 21 2026).
 const W = {
+ "Improved Entangling Roots": ["flex", "Entangling Roots does 75% more damage and breaks less easily. Keeps extra mobs away while leveling."],
+ "Improved Starfire": ["flex", "Starfire can stun the target for 3 sec."],
+ "Overgrowth": ["flex", "Root up to 2 more mobs at once with Entangling Roots."],
  "Starlight Wrath": ["core", "Wrath and Starfire cast 0.5 sec faster and Wrath costs 50% less mana."],
  "Genesis": ["core", "+10% periodic damage and healing: Moonfire, Insect Swarm, Rake, Rip and Lacerate, and your heals over time."],
  "Moonglow": ["core", "Damaging spells cost 25% less mana."],
