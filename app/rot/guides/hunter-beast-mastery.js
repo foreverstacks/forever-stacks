@@ -212,3 +212,20 @@ module.exports = {
   ]
  }]
 };
+/* second leveling build (Method leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ const pk = (t, x) => Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n]]));
+ const T = {"Deadly Aspects":5,"Focused Fire":2,"Improved Revive Pet":2,"Endurance Training":1,"Pathfinding":2,"Unleashed Fury":4,"Summon Hawk":1,"Bestial Swiftness":1,"Ferocity":5,"Intimidation":1,"Bestial Discipline":2,"Frenzy":4,"Bestial Wrath":1,"Lethal Attacks":5,"Careful Aim":5,"Rapid Killing":2,"Efficiency":3,"Trueshot Aura":1,"Mortal Shots":4};
+ const A = M.activities.find(a => a.id === "leveling");
+ A.builds.push({
+  id: "pathfinding", name: "31/20/0 Leveling Build", levels: "10-60", diff: 1, for: "Faster travel and pet revives",
+  summary: "The same Beast Mastery core with Pathfinding for faster Aspect of the Cheetah, Improved Revive Pet, and Efficiency and Mortal Shots in Marksmanship instead of extra pet health and tracking talents.",
+  pros: ["Faster travel with Pathfinding", "Cheaper shots with Efficiency", "Bigger critical shots with Mortal Shots"],
+  cons: ["Less pet health than the main build", "4/5 Frenzy and 4/5 Unleashed Fury"],
+  talents: T,
+  order: [["Deadly Aspects",5],["Focused Fire",2],["Improved Revive Pet",2],["Endurance Training",1],["Pathfinding",2],["Unleashed Fury",3],["Summon Hawk",1],["Bestial Swiftness",1],["Unleashed Fury",1],["Ferocity",2],["Intimidation",1],["Bestial Discipline",2],["Ferocity",3],["Frenzy",4],["Bestial Wrath",1],["Lethal Attacks",5],["Careful Aim",5],["Rapid Killing",2],["Efficiency",3],["Trueshot Aura",1],["Mortal Shots",4]],
+  why: pk(T, {"Pathfinding": ["flex", "Aspect of the Cheetah and Aspect of the Pack are faster. Saves a lot of time traveling."], "Improved Revive Pet": ["flex", "Revive Pet casts faster and costs less, and the pet comes back with more health."], "Efficiency": ["core", "Your shots and stings cost less mana, so you drink less."], "Mortal Shots": ["core", "Bigger critical hits with your ranged shots."]}),
+  note: "A second published leveling build (Nov 14) with a level-by-level order. Both builds share the core Beast Mastery talents."
+ });
+ A.sources = A.sources.concat([["Method: Hunter leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-hunter-leveling-guide-and-talents", "2026-11-14"]]);
+})();

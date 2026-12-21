@@ -6,7 +6,7 @@
 let ROTI=null,ROTIL=null;const ROTC={},ROTCL={};
 const ROT_TAG={core:["Core","core","Take it in every version of this build."],flex:["Flexible","flex","Good, but these points can move to the alternative."],situational:["Situational","sit","Only worth it for some fights or play styles."]};
 const ROT_FMT={dps:"DPS rotation",heal:"Healing guide",tank:"Tank guide",farm:"Farming guide",level:"Leveling guide"};
-const ROT_DIFF=["","Easy to play","Medium difficulty","Hard to play well"];
+const ROT_DIFF=["","Easy","Medium","Hard"];
 const rotS=()=>state.rot||(state.rot={c:"",s:"",a:""});
 const rotV=()=>typeof ROT_V!=="undefined"?ROT_V:"1";
 function rotLoad(c){
@@ -15,9 +15,9 @@ function rotLoad(c){
 function rotErr(){const el=$("#v-rot");if(el&&state.tab==="rot")el.innerHTML=`<div class="card bis-err"><p>The guides could not load. Check your connection and <button type="button" class="rbtn" data-rretry="1">try again</button>.</p></div>`}
 /* name -> [tree, index] for talents, so a guide can point at a talent the same way it points at a spell */
 function rotPrep(C){C.tn={};C.trees.forEach((T,ti)=>T.t.forEach((t,k)=>{C.tn[t.n]=[ti,k]}))}
-function rotRoute(h){const [,a,b,c]=String(h).split("/");const R=rotS();R.c=a&&typeof ROT_LIVE!=="undefined"&&Object.keys(ROT_LIVE).some(k=>k.startsWith(a+"/"))?a:"";R.s=R.c&&b?b:"";R.a=R.s&&c?c:"";if(R.c)store.set("rcls",R.c)}
+function rotRoute(h){const [,a,b,c,d]=String(h).split("/");const R=rotS();R.c=a&&typeof ROT_LIVE!=="undefined"&&Object.keys(ROT_LIVE).some(k=>k.startsWith(a+"/"))?a:"";R.s=R.c&&b?b:"";R.a=R.s&&c?c:"";R.b=R.a&&d?d:"";if(R.c)store.set("rcls",R.c)}
 function rotH(){const R=rotS();if(!R.c)return "rot";if(!R.s)return "rot/"+R.c;const k=typeof rotKey==="function"?rotKey("rot/"+R.c+"/"+R.s+"/"+(R.a||"")):null;
- if(k)return "rot/"+k;const d=typeof ROT_LIVE!=="undefined"&&Object.keys(ROT_LIVE).find(x=>x.startsWith(R.c+"/"+R.s+"/"));return d?"rot/"+d:"rot/"+R.c}
+ if(k){const A=ROTW&&ROTW.c===R.c&&ROTW.sp.k===R.s&&ROTW.A.k===k.split("/")[2]?ROTW.A:null;const U=A&&ROTU[k];const B=U&&A.builds.find(b=>b.id===U.b);return "rot/"+k+(B?(B.def?"":"/"+B.id):R.b?"/"+R.b:"")}const d=typeof ROT_LIVE!=="undefined"&&Object.keys(ROT_LIVE).find(x=>x.startsWith(R.c+"/"+R.s+"/"));return d?"rot/"+d:"rot/"+R.c}
 /* the guides of one spec, for links from BiS Gear and other tabs */
 function rotFor(c,s){if(typeof ROT_LIVE==="undefined")return [];return Object.keys(ROT_LIVE).filter(k=>k.startsWith(c+"/"+s+"/")).map(k=>["rot/"+k,ROT_LIVE[k][5]])}
 const rotCol=c=>{const x=CCLS.find(y=>y[0]===c);const v=x?x[2]:"#f5c542";return v==="#FFFFFF"?"#f3f3f3":v};
@@ -62,18 +62,24 @@ function vRot(){const el=$("#v-rot");const R=rotS();if(!ROTI){rotLoad(R.c);if(!e
  if(!R.c){el.innerHTML=rotLanding();return}
  const CI=ROTI.classes.find(x=>x.k===R.c);const C=ROTC[R.c];
  const sp=R.s&&C.specs.find(s=>s.k===R.s);const A=sp&&(sp.acts.find(a=>a.k===R.a)||sp.acts[0]);
- if(sp&&A){R.a=A.k;el.innerHTML=rotGuide(R.c,C,CI,sp,A);rotWire(R.c,C,sp,A);return}
+ if(sp&&A){R.a=A.k;if(R.b){const key=R.c+"/"+R.s+"/"+A.k;if(A.builds.some(x=>x.id===R.b)){rotU(key,A).b=R.b}R.b=""}el.innerHTML=rotGuide(R.c,C,CI,sp,A);rotWire(R.c,C,sp,A);return}
  R.s="";R.a="";el.innerHTML=rotClass(R.c,C,CI)}
 function rotCrumb(L){return `<nav class="rcrumb" aria-label="Breadcrumb">${L.map(([h,n],i)=>i<L.length-1?`<a data-nav data-rgo="${h}" href="${rHref(h)}">${esc(n)}</a><span aria-hidden="true">›</span>`:`<span aria-current="page">${esc(n)}</span>`).join("")}</nav>`}
-function rotPick(c,s,a){const R=rotS();
- const cb=ROTI.classes.map(x=>x.has?`<a data-nav href="${rHref("rot/"+x.k)}" data-rcls="${x.k}" aria-pressed="${x.k===c}" style="--cc:${rotCol(x.k)}">${cic(x.k)}${esc(x.n)}</a>`:`<span class="rspx rclx" aria-disabled="true" title="${esc(x.n)} guides are being written">${cic(x.k)}${esc(x.n)}<small>Soon</small></span>`).join("");
- let sb="";const CI=c&&ROTI.classes.find(x=>x.k===c);
- if(CI)sb=CI.specs.map(x=>x.acts.length?`<a data-nav href="${rHref("rot/"+c+"/"+x.k+"/"+x.acts[0].k)}" data-rspec="${x.k}" aria-pressed="${x.k===s}">${rotSpIco(c,x.n)}<span class="spn">${esc(x.n)}<small>${esc(x.role)}</small></span></a>`:`<span class="rspx" aria-disabled="true">${rotSpIco(c,x.n)}<span class="spn">${esc(x.n)}<small>Guide coming soon</small></span></span>`).join("");
- const SI=CI&&s&&CI.specs.find(x=>x.k===s);
- const ab=SI&&SI.acts.length>0?SI.acts.map(x=>`<a data-nav href="${rHref("rot/"+c+"/"+s+"/"+x.k)}" data-ract="${x.k}" aria-pressed="${x.k===a}"><b>${esc(x.n)}</b><small>Level ${esc(x.lv)}</small></a>`).join(""):"";
- return `<div class="pick"><div class="pkl"><span>Class</span></div><div class="chips ctr" role="group" aria-label="Class">${cb}</div>
- ${CI?`<div class="pkl"><span>Specialization</span></div><div class="chips ctr spk" role="group" aria-label="Specialization">${sb}</div>`:""}
- ${ab?`<div class="pkl"><span>Activity</span></div><div class="ract" role="group" aria-label="Activity">${ab}</div>`:""}</div>`}
+/* Compact picker (Dec 21 overhaul): class icons in one row, specs in one row, and on a guide page every build of the spec,
+   grouped by what it is for (Raid, Dungeons, Leveling, Farming...). Picking a build in another group opens that page. */
+const ROT_GRP={raiding:"Raid",dungeons:"Dungeons",leveling:"Leveling",solo:"Solo","gold-farming":"Farming","aoe-farming":"AoE Farming",tanking:"Tanking",pvp:"PvP"};
+function rotPick(c,s,a,bid){
+ const cb=ROTI.classes.map(x=>x.has?`<a data-nav href="${rHref("rot/"+x.k)}" data-rcls="${x.k}" aria-pressed="${x.k===c}" aria-label="${esc(x.n)}" title="${esc(x.n)}" style="--cc:${rotCol(x.k)}">${cic(x.k)}<span class="rpkn">${esc(x.n)}</span></a>`:`<span class="rpkx" aria-disabled="true" title="${esc(x.n)} guides are being written">${cic(x.k)}</span>`).join("");
+ const CI=c&&ROTI.classes.find(x=>x.k===c);let sb="",bb="";
+ if(CI)sb=CI.specs.map(x=>x.acts.length?`<a data-nav href="${rHref("rot/"+c+"/"+x.k+"/"+x.acts[0].k)}" data-rspec="${x.k}" aria-pressed="${x.k===s}">${rotSpIco(c,x.n)}<span>${esc(x.n)}</span></a>`:`<span class="rpkx" aria-disabled="true">${rotSpIco(c,x.n)}<span>${esc(x.n)}</span></span>`).join("");
+ const C=c&&ROTC[c];const sp=C&&s&&C.specs.find(x=>x.k===s);
+ if(sp)bb=sp.acts.map(A=>`<div class="rpkg" role="group" aria-label="${esc(A.n)}"><span class="rpkgl">${esc(ROT_GRP[A.k]||A.n)}</span>${A.builds.map(B=>{const on=A.k===a&&B.id===bid;const h="rot/"+c+"/"+s+"/"+A.k+(B.def?"":"/"+B.id);
+  return `<a data-nav href="${rHref(h)}" data-rbp="${A.k}|${esc(B.id)}" aria-pressed="${on}"><b>${esc(rotShort(sp,B))}</b>${B.def&&A.builds.length>1?`<small>Recommended</small>`:B.for?`<small>${esc(B.for)}</small>`:""}</a>`}).join("")}</div>`).join("");
+ return `<nav class="rpk" aria-label="Choose a class, spec and build"><div class="rpkc" role="group" aria-label="Class">${cb}</div>
+ ${CI?`<div class="rpks" role="group" aria-label="Specialization">${sb}</div>`:""}
+ ${bb?`<div class="rpkb sw" role="group" aria-label="Build">${bb}</div>`:""}</nav>`}
+/* build names without the spec name in front, so the chips stay short ("Dual-Wield Fury Dungeon Build" -> "Dual-Wield Dungeon Build") */
+function rotShort(sp,B){let n=B.n.replace(new RegExp("\\b"+sp.n+"\\b ?","i"),"").replace(/\s+/g," ").trim();return n.length>2?n:B.n}
 function rotCards(){const L=typeof ROT_LIVE!=="undefined"?ROT_LIVE:{};
  return `<div class="rgcards">${Object.keys(L).map(k=>{const [ti,de,fm,sn,cn,an]=L[k];const c=k.split("/")[0];return `<a data-nav data-rgo="rot/${k}" class="card rgc" href="${rHref("rot/"+k)}" style="--cc:${rotCol(c)}">${rotSpIco(c,sn)}<span class="rgct"><b style="color:${rotCol(c)}">${esc(sn+" "+cn)}</b><span class="rgca">${esc(an)}</span><small>${esc(ROT_FMT[fm]||"Guide")}</small></span></a>`}).join("")}</div>`}
 function rotLanding(){const M=rMeta("rot",{CLASSES,CCLS,PROF,TRAIDS});
@@ -93,36 +99,95 @@ function rotClass(c,C,CI){const col=rotCol(c);
  ${s.blurb?`<p>${esc(s.blurb)}</p>`:""}
  ${s.acts.length?`<div class="rspa">${s.acts.map(a=>`<a data-nav data-rgo="rot/${c}/${s.k}/${a.k}" class="rbtnl" href="${rHref("rot/"+c+"/"+s.k+"/"+a.k)}"><b>${esc(a.n)}</b><small>${esc(ROT_FMT[a.fmt]||"Guide")} · Level ${esc(a.lv)}</small></a>`).join("")}</div>`:`<p class="rsoonp">This guide is being written and checked against the live game.</p>`}</section>`).join("")}</div>`}
 
-function rotGuide(c,C,CI,sp,A){const col=rotCol(c);const key=c+"/"+sp.k+"/"+A.k;const U=rotU(key,A);const B=A.builds.find(b=>b.id===U.b)||A.builds[0];const mode=rotMode();const quick=mode==="quick";
+/* ---------- guide page (Dec 21 overhaul: compact, rotation first) ---------- */
+/* Which rotation tab a section belongs to. Guides can set tab explicitly; older guides are mapped by section id. */
+function rotTabOf(S,fmt){if(S.tab)return S.tab;const id=S.id;
+ if(/^(prepull|opener|pull|setup|venom)$/.test(id))return "Opener";
+ if(id==="phases")return "By Level";
+ if(/^(st|st2|shock)$/.test(id))return fmt==="heal"?"Healing":fmt==="tank"?"Threat":"Single Target";
+ if(/^(heals|situations|cycle)$/.test(id))return "Healing";
+ if(id==="spells")return "Spells";
+ if(id==="rend"&&fmt==="tank")return "Threat";
+ if(/^(taunt|offtank)$/.test(id))return "Tank Swaps";
+ if(id==="cleave")return "Cleave";
+ if(/^(aoe|multi|prio)$/.test(id))return fmt==="heal"?"Group":"AoE";
+ if(id==="execute")return "Execute";
+ if(/^(cds|def)$/.test(id))return fmt==="tank"?"Defensives":"Cooldowns";
+ if(/^(mana|overheal)$/.test(id)&&fmt==="heal")return "Mana";
+ return ""}
+/* sections for one build: the page's sections, minus ones written for another build of the page, plus the build's own */
+function rotSecsFor(A,B){const other=A.builds.filter(b=>b.id!==B.id).map(b=>b.n.toLowerCase());
+ let L=A.secs.filter(S=>{if(S.for)return S.for.includes(B.id);const m=/\(([^)]+)\)\s*$/.exec(S.t||"");if(!m)return true;const k=m[1].toLowerCase();
+  if(B.n.toLowerCase().includes(k)||k.includes(B.n.toLowerCase()))return true;return !other.some(n=>n.includes(k)||k.includes(n))});
+ for(const S of B.secs||[]){const i=L.findIndex(x=>x.id===S.id);if(i>=0)L[i]=S;else L.push(S)}return L}
+const ROT_TABORDER=["Opener","By Level","Single Target","Threat","Healing","Spells","Tank","Group","Cleave","AoE","Execute","Cooldowns","Defensives","Tank Swaps","Mana"];
+function rotGuide(c,C,CI,sp,A){const col=rotCol(c);const key=c+"/"+sp.k+"/"+A.k;const U=rotU(key,A);const B=A.builds.find(b=>b.id===U.b)||A.builds[0];const quick=rotMode()==="quick";
  const M=rMeta("rot/"+key,{CLASSES,CCLS,PROF,TRAIDS});const lvlOn=!!B.seq;if(lvlOn)U.lvl=Math.max(rotFirst(),Math.min(rotMax(B),U.lvl));
  const T=rotTrees(c,C,B,lvlOn?U.lvl:null);const pts=rotPoints(B,T.ranks);if(U.ti==null)U.ti=sp.tree;
  const fullPts=rotPoints(B,rotAlloc(B,null));
- const secs=A.secs.filter(s=>!quick||s.q);
- const copy=`${sp.n} ${CI.n} talents: ${B.n} (${fullPts.join("/")})\n`+C.trees.map((Tr,ti)=>{const L=Tr.t.map((t,k)=>[t.n,+B.tal[ti][k]]).filter(x=>x[1]>0);return L.length?Tr.n+": "+L.map(([n,r])=>n+" "+r).join(", "):""}).filter(Boolean).join("\n")+"\n"+rUrl("rot/"+key);
+ const all=rotSecsFor(A,B);const tabs={};all.forEach(S=>{const t=rotTabOf(S,A.fmt);if(t)(tabs[t]=tabs[t]||[]).push(S)});
+ const tabN=ROT_TABORDER.filter(t=>tabs[t]).concat(Object.keys(tabs).filter(t=>!ROT_TABORDER.includes(t)));
+ if(!U.tab||!tabs[U.tab])U.tab=tabN.find(t=>t!=="Opener")||tabN[0];
+ const rest=all.filter(S=>!rotTabOf(S,A.fmt)&&(!quick||S.q));
+ const copy=`${sp.n} ${CI.n} talents: ${B.n} (${fullPts.join("/")})\n`+C.trees.map((Tr,ti)=>{const L=Tr.t.map((t,k)=>[t.n,+B.tal[ti][k]]).filter(x=>x[1]>0);return L.length?Tr.n+": "+L.map(([n,r])=>n+" "+r).join(", "):""}).filter(Boolean).join("\n")+"\n"+rUrl("rot/"+key+(B.def?"":"/"+B.id));
+ const others=[];C.specs.find(x=>x.k===sp.k).acts.forEach(a2=>a2.builds.forEach(b2=>{if(!(a2.k===A.k&&b2.id===B.id))others.push([a2,b2])}));
+ const roleTab={heal:"Healing Guide",tank:"Tank Guide",farm:"Farming Guide",level:"Leveling Guide"}[A.fmt]||"Rotation";
  return `${rotCrumb([["rot","Rotations & Talents"],["rot/"+c,CI.n],["rot/"+key,sp.n+" · "+A.n]])}
- <div class="chero"><h1>${esc(M.h1)}</h1><p class="chsub">${rotTxt(c,A.intro)}</p></div>
- ${rotPick(c,sp.k,A.k)}
- <section class="card rhead" style="--cc:${col}"><div class="rhm">${rotSpIco(c,sp.n)}<div class="rhmt"><span class="rhn" style="color:${col}">${esc(sp.n)} ${esc(CI.n)} · ${esc(A.n)}</span>
- <span class="rhs">${esc(sp.role)} · ${esc(ROT_FMT[A.fmt]||"Guide")} · Level ${esc(A.lv)} · ${esc(ROT_DIFF[sp.diff]||"")}</span></div>
- <div class="g-bact">${shareBtn("rot/"+key,sp.n+" "+CI.n+" "+A.n+" guide")}${dcBtn("rot",copy,"Copy talents")}</div></div>
- <p class="rver"><span class="rvb">Last checked ${rotFd(A.ver)}</span><span class="rvb">Game version ${esc(A.patch)}</span><span class="rvb">Talent data from build ${esc(C.build||ROTI.build)}</span></p>
- <div class="rmode" role="group" aria-label="Guide mode"><button type="button" data-rmode="quick" aria-pressed="${quick}"><b>Quick Reference</b><small>Only what to press</small></button><button type="button" data-rmode="full" aria-pressed="${!quick}"><b>Detailed Guide</b><small>Every choice explained</small></button></div></section>
- <section class="card rsec rbuild" id="rs-build" style="--cc:${col}"><h2 class="rsh">Talent Build</h2>
- ${A.builds.length>1?`<div class="rbsel" role="group" aria-label="Build">${A.builds.map(b=>`<button type="button" data-rbuild="${esc(b.id)}" aria-pressed="${b.id===B.id}"><b>${esc(b.n)}</b><small>${b.def?"Recommended":"Alternative"} · ${rotPoints(b,rotAlloc(b,null)).join("/")}</small></button>`).join("")}</div>`:""}
- <div class="rbh"><h3>${esc(B.n)}</h3><span class="pill rpts">${fullPts.join(" / ")}</span>${B.def?`<span class="pill rdef">Recommended</span>`:""}</div>
- <p class="rbsum">${rotTxt(c,B.sum)}</p>
- ${B.note?`<p class="rbnote">${rotTxt(c,B.note)}</p>`:""}
- ${!quick&&(B.pros.length||B.cons.length)?`<div class="rpc"><div><h4>Strengths</h4><ul>${B.pros.map(x=>`<li>${rotTxt(c,x)}</li>`).join("")}</ul></div><div><h4>Weaknesses</h4><ul>${B.cons.map(x=>`<li>${rotTxt(c,x)}</li>`).join("")}</ul></div></div>`:""}
- ${lvlOn?rotLvlBar(B,U):""}
- <div class="rttabs" role="tablist" aria-label="Talent tree">${C.trees.map((Tr,ti)=>`<button type="button" role="tab" data-rti="${ti}" aria-selected="${ti===U.ti}">${rotSpIco(c,Tr.n)}<span>${esc(Tr.n)}</span><b class="rtp" data-rtpn="${ti}">${pts[ti]}</b></button>`).join("")}</div>
- <div class="rtrees" id="rtrees" data-ti="${U.ti}">${T.html}</div>
- <div class="rleg"><span class="rlg g-core">Core</span><span class="rlg g-flex">Flexible</span><span class="rlg g-sit">Situational</span><span class="rlgt">Tap or hover a talent for every rank, why it is taken and what to take instead.</span></div>
- ${B.respec?`<p class="rbnote"><b>Respec:</b> ${rotTxt(c,B.respec)}</p>`:""}</section>
- ${!quick?rotWhy(c,C,B):""}
- ${lvlOn&&!quick?rotOrder(c,C,B,U):""}
- ${secs.map(s=>rotSec(c,s,lvlOn?U.lvl:null)).join("")}
- ${A.links.length?`<section class="card rsec rlinks"><h2 class="rsh">Related Guides</h2><div class="rlk">${A.links.map(([h,n])=>`<a data-nav data-rgo="${esc(h)}" href="${rHref(h)}">${esc(n)}</a>`).join("")}</div></section>`:""}
- <details class="card srcs"><summary>Sources <small>${A.src.length}</small></summary><p class="bsrcn">Talent ranks, spell costs, cooldowns and descriptions come from WoW Forever's own game data (client build ${esc(C.build||ROTI.build)}), read through Wowhead's Forever database. The build and the play advice were compared with the dated Forever guides below and checked against the live tooltips; where guides disagree, the guide says so. Last checked ${rotFd(A.ver)} for game version ${esc(A.patch)}.</p><div class="srcl">${A.src.map(([n,u,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}${d?` <small>(${rotFd(d)})</small>`:""}</a>`).join("")}</div></details>`}
+ <div class="rh1"><h1>${esc(M.h1)}</h1>${A.intro?`<p class="rintro" tabindex="0" title="Tap to read more">${rotTxt(c,A.intro)}</p>`:""}</div>
+ ${rotPick(c,sp.k,A.k,B.id)}
+ <section class="card rbhd" style="--cc:${col}">
+  <div class="rbhr">${rotSpIco(c,sp.n)}<div class="rbht"><h2 class="rbhn">${esc(B.n)}</h2>
+   <div class="rbhm"><span class="rchip rpts">${fullPts.join(" / ")}</span>${B.def&&A.builds.length>1?`<span class="rchip rdef">Recommended</span>`:""}${B.diff?`<span class="rchip" title="How hard it is to play well">Difficulty: ${ROT_DIFF[B.diff]}</span>`:""}<span class="rverx">Checked ${rotFd(A.ver)} · ${esc(A.patch)}</span></div></div>
+</div>
+  <p class="rbsum" tabindex="0">${B.for?`<b class="rfor2">Best for ${esc(B.for.charAt(0).toLowerCase()+B.for.slice(1))}.</b> `:""}${rotTxt(c,B.sum)}</p>
+  <div class="rbhf"><div class="rmode2" role="group" aria-label="Guide mode"><button type="button" data-rmode="quick" aria-pressed="${quick}">Quick</button><button type="button" data-rmode="full" aria-pressed="${!quick}">Advanced</button></div>
+  <span class="rverx rverp" title="Checked ${rotFd(A.ver)}, patch ${esc(A.patch)}">✓ ${rotFd(A.ver).replace(/,? \d{4}$/,"")}</span><div class="rbha">${shareBtn("rot/"+key+(B.def?"":"/"+B.id),sp.n+" "+CI.n+" "+B.n)}${dcBtn("rot",copy,"Copy talents")}</div></div>
+ </section>
+ ${tabN.length?`<section class="card rrot" id="rs-rot" style="--cc:${col}"><h2 class="rsh rsh2">${esc(roleTab)}</h2>
+  <div class="rtabs sw" role="tablist" aria-label="${esc(roleTab)}">${tabN.map(t=>`<button type="button" role="tab" data-rtab="${esc(t)}" aria-selected="${t===U.tab}">${esc(t)}</button>`).join("")}</div>
+  ${tabN.map(t=>`<div class="rtpan" role="tabpanel" data-rpan="${esc(t)}"${t===U.tab?"":" hidden"}>${tabs[t].map(S=>rotSec2(c,S,lvlOn?U.lvl:null,quick,tabs[t].length>1)).join("")}</div>`).join("")}
+ </section>`:""}
+ <section class="card rsec rbuild" id="rs-build" style="--cc:${col}"><h2 class="rsh rsh2">Talents</h2>
+  ${lvlOn?rotLvlBar(B,U):""}
+  <div class="rttabs" role="tablist" aria-label="Talent tree">${C.trees.map((Tr,ti)=>`<button type="button" role="tab" data-rti="${ti}" aria-selected="${ti===U.ti}">${rotSpIco(c,Tr.n)}<span>${esc(Tr.n)}</span><b class="rtp" data-rtpn="${ti}">${pts[ti]}</b></button>`).join("")}</div>
+  <div class="rtrees" id="rtrees" data-ti="${U.ti}">${T.html}</div>
+  <div class="rleg"><span class="rlg g-core">Core</span><span class="rlg g-flex">Flexible</span><span class="rlg g-sit">Situational</span><span class="rlgt">Tap a talent for its ranks and why it is taken.</span></div>
+  ${lvlOn?rotOrder2(c,C,B,U):""}
+  ${B.respec?`<p class="rbnote"><b>Respec:</b> ${rotTxt(c,B.respec)}</p>`:""}
+ </section>
+ ${!quick?`<section class="card rsec rdet" style="--cc:${col}"><h2 class="rsh rsh2">About This Build</h2>
+  ${B.note?`<p class="rbnote">${rotTxt(c,B.note)}</p>`:""}
+  ${(B.pros.length||B.cons.length)?`<div class="rpc"><div><h4>Strengths</h4><ul>${B.pros.map(x=>`<li>${rotTxt(c,x)}</li>`).join("")}</ul></div><div><h4>Weaknesses</h4><ul>${B.cons.map(x=>`<li>${rotTxt(c,x)}</li>`).join("")}</ul></div></div>`:""}
+  ${rotSim(A,B)}
+  ${others.length?rotCmp(c,C,sp,A,B,others,U):""}
+ </section>${rotWhy2(c,C,B)}`:""}
+ ${rest.map(S=>rotSec2(c,S,lvlOn?U.lvl:null,quick,false,true)).join("")}
+ ${A.links.length?`<nav class="rlk2" aria-label="Related guides">${A.links.map(([h,n])=>`<a data-nav data-rgo="${esc(h)}" href="${rHref(h)}">${esc(n)}</a>`).join("")}</nav>`:""}
+ <details class="card srcs"><summary>Sources <small>${A.src.length}</small></summary><p class="bsrcn">Talent ranks, spell costs, cooldowns and descriptions come from WoW Forever's own game data (client build ${esc(C.build||ROTI.build)}). Builds and play advice were compared with the dated Forever guides below and checked against the live tooltips; where guides disagree, the guide says so. Last checked ${rotFd(A.ver)} for game version ${esc(A.patch)}.</p><div class="srcl">${A.src.map(([n,u,d])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}${d?` <small>(${rotFd(d)})</small>`:""}</a>`).join("")}</div></details>`}
+/* one section, compact. inTab: several sections share a tab, so show a small title. rest: below the rotation, folded. */
+function rotSec2(c,S,lvl,quick,inTab,rest){const it=(S.items||[]).map(x=>quick&&S.type!=="cards"&&S.type!=="stats"&&S.type!=="mistakes"?Object.assign({},x,{x:""}):x);const S2=Object.assign({},S,{items:it});
+ let body=rotSec(c,S2,lvl).replace(/^<section[^>]*>/,"").replace(/<\/section>$/,"").replace(/<h2 class="rsh">[^<]*<\/h2>/,"");
+ if(rest)return `<details class="card rsec rfold r-${S.type}" id="rs-${esc(S.id)}"${S.q?" open":""}><summary><h2 class="rsh rsh2">${esc(S.t)}</h2></summary>${body}</details>`;
+ return `<div class="rtsec r-${S.type}" id="rs-${esc(S.id)}">${inTab?`<h3 class="rtst">${esc(S.t)}</h3>`:""}${body}</div>`}
+/* talent order, compact: one chip per run of points ("Cruelty 5" at levels 10-14); the full level-by-level list folds open */
+function rotOrder2(c,C,B,U){const f=rotFirst();const cnt={};const runs=[];
+ B.seq.forEach((v,i)=>{cnt[v]=(cnt[v]||0)+1;const last=runs[runs.length-1];if(last&&last.v===v)Object.assign(last,{b:f+i,r2:cnt[v]});else runs.push({v,a:f+i,b:f+i,r1:cnt[v],r2:cnt[v]})});
+ return `<div class="rord"><h3 class="rtst">Talent Order</h3><ol class="rordc" id="rordc">${runs.map(R=>{const t=C.trees[R.v>>5].t[R.v&31];return `<li class="${U.lvl>=R.a&&U.lvl<=R.b?"cur":""}${R.a>U.lvl?" later":""}" data-a="${R.a}" data-b="${R.b}"><button type="button" data-rtal="${R.v>>5}.${R.v&31}" aria-label="${esc(t.n)}, levels ${R.a} to ${R.b}">${rotIco(c,t.x)}<span class="rordn">${R.r2}</span></button><small>${R.a===R.b?R.a:R.a+"–"+R.b}</small></li>`}).join("")}</ol>
+ <details class="rordd"><summary>Level by level</summary>${rotOrder(c,C,B,U).replace(/^<details[^>]*><summary>.*?<\/summary>/,"").replace(/<\/details>$/,"")}</details></div>`}
+/* why each talent, folded (Advanced) */
+function rotWhy2(c,C,B){return rotWhy(c,C,B).replace('<section class="card rsec rwhy"><h2 class="rsh">Why Each Talent</h2>','<details class="card rsec rwhy rfold"><summary><h2 class="rsh rsh2">Why Each Talent</h2></summary>').replace(/<\/section>$/,"</details>")}
+/* compare two builds of the same spec: only the talents that differ */
+function rotCmp(c,C,sp,A,B,others,U){const pick=U.cmp&&others.find(([a,b])=>a.k+"|"+b.id===U.cmp);const [A2,B2]=pick||others[0];
+ const d=[];C.trees.forEach((Tr,ti)=>Tr.t.forEach((t,k)=>{const x=+B.tal[ti][k],y=+B2.tal[ti][k];if(x!==y)d.push([t,ti,k,x,y])}));
+ return `<div class="rcmp"><div class="rcmph"><h3 class="rtst">Compare With</h3><select data-rcmp="1" aria-label="Build to compare">${others.map(([a,b])=>`<option value="${a.k}|${esc(b.id)}"${a===A2&&b===B2?" selected":""}>${esc(ROT_GRP[a.k]||a.n)}: ${esc(b.n)}</option>`).join("")}</select></div>
+ <table class="rcmpt"><thead><tr><th>Talent</th><th>This build</th><th>${esc(rotShort(sp,B2))}</th></tr></thead><tbody>
+ <tr class="rcmps"><td>Points</td><td>${rotPoints(B,rotAlloc(B,null)).join("/")}</td><td>${rotPoints(B2,rotAlloc(B2,null)).join("/")}</td></tr>
+ ${d.map(([t,ti,k,x,y])=>`<tr><td><button type="button" class="rref" data-rtal="${ti}.${k}">${rotIco(c,t.x)}${esc(t.n)}</button></td><td class="${x>y?"up":""}">${x}/${t.m}</td><td class="${y>x?"up":""}">${y}/${t.m}</td></tr>`).join("")}</tbody></table>
+ <p class="rsx">${d.length} talent${d.length===1?"":"s"} differ.${A.sim&&A2===A&&A.sim.v[B.id]&&A.sim.v[B2.id]?" Sim results for both are in the table above.":" No sim compares these two builds under the same conditions, so no damage numbers are shown."}</p></div>`}
+/* sim results the guide ships with: tool, setup and caveat are always shown with the numbers */
+function rotSim(A,B){const S=A.sim;if(!S)return "";const ids=A.builds.filter(b=>S.v[b.id]);if(!ids.length)return "";
+ return `<div class="rsim"><h3 class="rtst">Sim Results</h3><table class="rsimt"><thead><tr><th>Build</th>${S.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${ids.map(b=>`<tr class="${b.id===B.id?"on":""}"><td>${esc(b.n)}</td>${S.v[b.id].map(x=>`<td>${x==null?"–":Number(x).toLocaleString("en-US",{maximumFractionDigits:0})}</td>`).join("")}</tr>`).join("")}</tbody></table>
+ <p class="rsx"><b>How this was run:</b> ${esc(S.tool)}. ${esc(S.setup)}</p>${S.note?`<p class="rsx"><b>Read this first:</b> ${esc(S.note)}</p>`:""}</div>`}
 function rotLvlBar(B,U){const f=rotFirst(),mx=rotMax(B),pk=rotPerk();
  return `<div class="rlvl"><div class="rlvt"><button type="button" class="rlb" data-rlv="-1" aria-label="One level down">‹</button><label for="rlvlr">Level <b id="rlvn">${U.lvl}</b></label><button type="button" class="rlb" data-rlv="1" aria-label="One level up">›</button></div>
  <input type="range" id="rlvlr" min="${f}" max="${mx}" step="1" value="${U.lvl}" aria-label="Character level">
@@ -150,7 +215,7 @@ function rotSec(c,S,lvl){const it=S.items||[];let body="";
  else if(S.type==="prio")body=`<ol class="rprio">${rotItems(c,it,"",lvl)}</ol>`;
  else if(S.type==="list")body=`<ul class="rlist">${rotItems(c,it,"",lvl)}</ul>`;
  else if(S.type==="cards")body=`<div class="rcards">${it.map(x=>`<div class="rcard"><h3>${esc(x.t)}</h3>${x.a?`<div class="rabs">${rotAbs(c,x.a)}</div>`:""}<p>${rotTxt(c,x.x||"")}</p></div>`).join("")}</div>`;
- else if(S.type==="phases")body=`<div class="rphases">${it.map(P=>{const here=lvl!=null&&lvl>=P.from&&lvl<=P.to;return `<div class="rph${here?" here":""}"><div class="rphh"><span class="rphl">Level ${P.from} to ${P.to}</span><h3>${esc(P.t)}</h3>${here?`<span class="pill rhere">Your level</span>`:""}</div>${P.x?`<p class="rx">${rotTxt(c,P.x)}</p>`:""}<ol class="rsteps">${rotItems(c,P.items||[],"",lvl)}</ol></div>`}).join("")}</div>`;
+ else if(S.type==="phases")body=`<div class="rphases">${it.map(P=>{const here=lvl!=null&&lvl>=P.from&&lvl<=P.to;return `<details class="rph${here?" here":""}"${here||lvl==null?" open":""}><summary class="rphh"><span class="rphl">Level ${P.from} to ${P.to}</span><h3>${esc(P.t)}</h3>${here?`<span class="pill rhere">Your level</span>`:""}</summary>${P.x?`<p class="rx">${rotTxt(c,P.x)}</p>`:""}<ol class="rsteps">${rotItems(c,P.items||[],"",lvl)}</ol></details>`}).join("")}</div>`;
  else if(S.type==="text")body=it.map(x=>`<p class="rtext">${rotTxt(c,x.t)}</p>`).join("");
  else if(S.type==="stats")body=`<ol class="rstats">${it.map(x=>`<li><div><b>${esc(x.t)}</b><p>${rotTxt(c,x.x||"")}</p></div></li>`).join("")}</ol>`;
  else if(S.type==="mistakes")body=`<ul class="rmist">${it.map(x=>`<li><span class="rmx" aria-hidden="true">✕</span><div><b>${rotTxt(c,x.t)}</b>${x.x?`<p>${rotTxt(c,x.x)}</p>`:""}</div></li>`).join("")}</ul>`;
@@ -158,12 +223,16 @@ function rotSec(c,S,lvl){const it=S.items||[];let body="";
 
 /* ---------- live updates while the level slider moves (no full redraw, so the slider keeps the finger) ---------- */
 let ROTW=null;
-function rotWire(c,C,sp,A){ROTW={c,C,sp,A}}
+function rotWire(c,C,sp,A){ROTW={c,C,sp,A};
+ for(const ri of document.querySelectorAll("#v-rot .rintro,#v-rot .rbsum"))ri.addEventListener("click",e=>{if(!e.target.closest("a,button"))ri.classList.add("open")});
+ /* swipe rows (builds, classes on phones): bring the chosen chip into view without moving the page */
+ for(const row of document.querySelectorAll("#v-rot .rpkb,#v-rot .rpkc")){const on=row.querySelector('[aria-pressed="true"],.on');if(!on||row.scrollWidth<=row.clientWidth+2)continue;
+  const l=on.offsetLeft-row.offsetLeft,r=l+on.offsetWidth;if(l<row.scrollLeft||r>row.scrollLeft+row.clientWidth)row.scrollLeft=Math.max(0,l-(row.clientWidth-on.offsetWidth)/2)}}
 function rotLvSet(lvl){if(!ROTW)return;const {c,C,sp,A}=ROTW;const key=c+"/"+sp.k+"/"+A.k;const U=rotU(key,A);const B=A.builds.find(b=>b.id===U.b)||A.builds[0];if(!B.seq)return;
  U.lvl=Math.max(rotFirst(),Math.min(rotMax(B),lvl));const T=rotTrees(c,C,B,U.lvl);const box=$("#rtrees");if(box)box.innerHTML=T.html;
  rotPoints(B,T.ranks).forEach((p,ti)=>{const b=document.querySelector(`[data-rtpn="${ti}"]`);if(b)b.textContent=p});
  const r=$("#rlvlr");if(r&&+r.value!==U.lvl)r.value=U.lvl;const n=$("#rlvn");if(n)n.textContent=U.lvl;const i=$("#rlvi");if(i)i.innerHTML=rotLvInfo(B,U);
- document.querySelectorAll("#rorder li").forEach(li=>{const a=+li.dataset.a,b=+li.dataset.b;li.classList.toggle("cur",U.lvl>=a&&U.lvl<=b);li.classList.toggle("later",a>U.lvl)});
+ document.querySelectorAll("#rorder li,#rordc li").forEach(li=>{const a=+li.dataset.a,b=+li.dataset.b;li.classList.toggle("cur",U.lvl>=a&&U.lvl<=b);li.classList.toggle("later",a>U.lvl)});
  const ph=A.secs.find(s=>s.type==="phases");const el=ph&&document.getElementById("rs-"+ph.id);if(el&&(rotMode()!=="quick"||ph.q))el.outerHTML=rotSec(c,ph,U.lvl)}
 
 /* ---------- tooltips: hover on desktop, tap anywhere ---------- */
@@ -201,10 +270,13 @@ document.addEventListener("click",e=>{const t=e.target.closest("button,a[data-na
  if(!t.closest("#v-rot,#rottip"))return;
  if(d.ract){rotS().a=d.ract;vRot();return}
  if(d.rtal||d.rab){rotTip(d);return}
+ if(d.rbp&&ROTW){e.preventDefault();const [ak,bid]=d.rbp.split("|");const {c,sp}=ROTW;const A2=sp.acts.find(x=>x.k===ak);if(!A2)return;rotU(c+"/"+sp.k+"/"+ak,A2).b=bid;store.set("rbuild:"+c+"/"+sp.k+"/"+ak,bid);const same=ak===ROTW.A.k;rotS().a=ak;const y=scrollY;vRot();if(typeof navSync==="function")navSync();if(same)scrollTo(0,y);return}
+ if(d.rtab&&ROTW){const {c,sp,A}=ROTW;rotU(c+"/"+sp.k+"/"+A.k,A).tab=d.rtab;document.querySelectorAll("#rs-rot [data-rtab]").forEach(x=>x.setAttribute("aria-selected",x.dataset.rtab===d.rtab));document.querySelectorAll("#rs-rot [data-rpan]").forEach(x=>x.hidden=x.dataset.rpan!==d.rtab);return}
  if(d.rmode){store.set("rmode",d.rmode);const y=scrollY;vRot();scrollTo(0,y);return}
  if(d.rbuild&&ROTW){const {c,sp,A}=ROTW;const key=c+"/"+sp.k+"/"+A.k;rotU(key,A).b=d.rbuild;store.set("rbuild:"+key,d.rbuild);const y=scrollY;vRot();scrollTo(0,y);return}
  if(d.rti!=null&&ROTW){const {c,sp,A}=ROTW;rotU(c+"/"+sp.k+"/"+A.k,A).ti=+d.rti;const b=$("#rtrees");if(b)b.dataset.ti=d.rti;document.querySelectorAll(".rttabs [data-rti]").forEach(x=>x.setAttribute("aria-selected",x.dataset.rti===d.rti));return}
  if(d.rlv&&ROTW){const {c,sp,A}=ROTW;const U=rotU(c+"/"+sp.k+"/"+A.k,A);rotLvSet(U.lvl+ +d.rlv);return}
  if(d.rperk!=null){store.set("rperk",+d.rperk);const y=scrollY;vRot();scrollTo(0,y);return}});
 document.addEventListener("input",e=>{if(e.target&&e.target.id==="rlvlr")rotLvSet(+e.target.value)});
+document.addEventListener("change",e=>{if(e.target&&e.target.dataset&&e.target.dataset.rcmp&&ROTW){const {c,sp,A}=ROTW;rotU(c+"/"+sp.k+"/"+A.k,A).cmp=e.target.value;const y=scrollY;vRot();scrollTo(0,y)}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const b=$("#rottip");if(b)b.hidden=true;rotHov(null)}});

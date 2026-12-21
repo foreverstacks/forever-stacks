@@ -78,3 +78,25 @@ module.exports = {
   ]
  }]
 };
+
+/* leveling (Method leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports, T = {"Coup de Grace": 3, "Cold Blood": 1, "Lethality": 2, "Ruthlessness": 3, "Malice": 5, "Remorseless Attacks": 2, "Adrenaline Rush": 1, "Weapon Expertise": 2, "Hack and Slash": 5, "Blade Flurry": 1, "Aggression": 3, "Riposte": 1, "Endurance": 2, "Precision": 3, "Deflection": 3, "Improved Slice and Dice": 3, "Flash of Steel": 5, "Efficient Strikes": 2, "Flawless Execution": 1, "Lightning Reflexes": 1, "Dual Wield Specialization": 2};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Combat Rogue Leveling Build and Talent Order",
+  desc: "The Combat Rogue leveling build for WoW Forever: every talent point from level 10 to 60 in order, and what to press at each level.",
+  intro: "Rogue builds combo points and spends them on finishers. Keep Slice and Dice up once you have it, use Shank off cooldown, and open from Stealth. All three specs can level; Method suggests Combat solo and Subtlety in a group.",
+  builds: [{
+   id: "combat", name: "Combat Leveling Build", def: true, levels: "10-60", diff: 2, for: "Solo leveling with swords, maces or axes",
+   summary: "35 points in Combat for Riposte, Blade Flurry, Hack and Slash and Adrenaline Rush, 16 in Assassination for Malice, Ruthlessness, Lethality and Cold Blood.",
+   pros: ["Best for solo leveling", "Blade Flurry early for two mobs", "Riposte after every parry"],
+   cons: ["Avoid daggers: Sinister Strike hits harder with other weapons"],
+   talents: T,
+   order: [["Remorseless Attacks", 2], ["Efficient Strikes", 2], ["Coup de Grace", 3], ["Deflection", 3], ["Precision", 2], ["Riposte", 1], ["Precision", 1], ["Endurance", 2], ["Lightning Reflexes", 1], ["Flawless Execution", 1], ["Aggression", 3], ["Weapon Expertise", 1], ["Blade Flurry", 1], ["Weapon Expertise", 1], ["Dual Wield Specialization", 2], ["Hack and Slash", 5], ["Flash of Steel", 1], ["Adrenaline Rush", 1], ["Malice", 3], ["Improved Slice and Dice", 3], ["Ruthlessness", 2], ["Malice", 2], ["Lethality", 2], ["Ruthlessness", 1], ["Cold Blood", 1], ["Flash of Steel", 4]],
+   why: pick(T),
+   note: "Method's recommended build for solo leveling. With daggers, it moves 1/5 Lightning Reflexes and 2/2 Endurance into 3/3 Puncturing Wounds and uses Backstab."
+  }],
+  sections: C.lvl(["Sinister Strike", 1, "Your builder."], [{a: "Riposte", t: "Whenever it lights up after a parry."}, {a: "Blade Flurry", lv: 32, t: "When two mobs are on you."}, {a: "Sinister Strike", t: "Your builder."}]),
+  links: [["rot/rogue/combat/raiding", "Combat Rogue Raid Build"], ["rot/rogue/assassination/leveling", "Assassination Leveling"], ["rot/rogue/combat/leveling", "Combat Leveling"], ["rot/rogue/subtlety/leveling", "Subtlety Leveling"], ["classes/rogue", "Rogue Gold Guides"]].filter(l => l[0] !== "rot/rogue/combat/leveling"),
+  sources: C.lvlSrc
+ });})();

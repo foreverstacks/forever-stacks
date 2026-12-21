@@ -120,3 +120,53 @@ module.exports = {
   ]
  }]
 };
+/* leveling (Method leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ const pk = (t, x) => Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n]]));
+ const T = {"Benediction":5,"Sanctified Judgement":3,"Improved Judgement":2,"Pursuit of Justice":2,"Seal of Command":1,"Conviction":3,"Sacred Arbiter":1,"Two-Handed Weapon Specialization":3,"Vengeance":3,"Repentance":1,"Unyielding Faith":1,"Champion of the Light":5,"Unsealed Wrath":1,"Divine Strength":5,"Improved Seals":5,"Holy Conduit":2,"Divine Intellect":5,"Precision":3};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Retribution Paladin Leveling Build and Talent Order",
+  desc: "The Retribution Paladin leveling build for WoW Forever: every talent point from level 10 to 60, Pursuit of Justice early, Seal of Command and Unsealed Wrath, and what to press at each level.",
+  intro: "Paladin gets almost its whole toolkit by level 20. Judgement is off the global cooldown and no longer uses up your Seal, so press it whenever it is ready. Start in Retribution for mana talents and get Pursuit of Justice (15% run speed) as soon as you can.",
+  builds: [{
+   id: "retribution", name: "Retribution Leveling Build", def: true, levels: "10-60", diff: 1, for: "Leveling from 10 to 60",
+   summary: "31 points in Retribution for Benediction, Pursuit of Justice, Seal of Command, Champion of the Light and Unsealed Wrath, 12 in Holy for Divine Strength, Improved Seals and Holy Conduit, 8 in Protection.",
+   pros: ["Very simple to play", "Pursuit of Justice by level 21", "Strong mana talents early"],
+   cons: ["Low mobility", "Self-healing feels weak without healing gear"],
+   talents: T,
+   order: [["Benediction",5],["Sanctified Judgement",3],["Improved Judgement",2],["Pursuit of Justice",2],["Seal of Command",1],["Conviction",3],["Sacred Arbiter",1],["Two-Handed Weapon Specialization",3],["Vengeance",3],["Repentance",1],["Unyielding Faith",1],["Champion of the Light",5],["Unsealed Wrath",1],["Divine Strength",5],["Improved Seals",5],["Holy Conduit",2],["Divine Intellect",5],["Precision",3]],
+   why: pk(T, {"Pursuit of Justice": ["core", "+15% run speed (the Burning Crusade version, not 8%). Huge while you travel between quests."], "Benediction": ["core", "Your spells cost less mana, so you rest less."], "Divine Intellect": ["flex", "More Intellect for a bigger mana pool."]}),
+   note: "Method's alternative: after Pursuit of Justice at 21, go into Holy for Divine Strength, Improved Seals and Holy Conduit, keep Seal of Righteousness, then finish Retribution. Both paths end the same."
+  }],
+  sections: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 19, t: "Seal, Judgement, Holy Strike", items: [
+     {a: "Seal of Righteousness", t: "Keep it up. It scales with spell power."},
+     {a: "Judgement", lv: 4, t: "Whenever it is ready. It is off the global cooldown and keeps your Seal."},
+     {a: "Holy Strike", lv: 6, t: "On cooldown."},
+     {a: "Retribution Aura", lv: 16, t: "Damage back to anything that hits you."}
+    ]},
+    {from: 20, to: 60, t: "Consecration and Seal of Command", items: [
+     {a: "Seal of Command", lv: 22, t: "Your damage Seal once you have it."},
+     {a: "Judgement", t: "Whenever it is ready."},
+     {a: "Holy Strike", t: "On cooldown."},
+     {a: "Consecration", lv: 20, t: "On 2 or more mobs. It drains mana fast, so save it for packs."},
+     {a: "Hammer of Wrath", lv: 44, t: "Finish a mob under 20% health."}
+    ]}
+   ]},
+   {id: "aoe", tab: "AoE", t: "More Than One Mob", type: "list", q: 1, items: [
+    {a: "Consecration", t: "Hits the first four mobs hard."},
+    {a: "Retribution Aura", t: "Damages every mob that hits you."},
+    {a: "Hammer of Justice", t: "Stun one mob to buy time or heal."},
+    {a: "Divine Protection", t: "Immune to damage for a few seconds when a pull goes wrong."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Consecration on one mob", x: "It costs a lot of mana. Save it for packs."},
+    {t: "Waiting to Judge", x: "Judgement is off the global cooldown and keeps your Seal: press it every time it is ready."},
+    {t: "Keeping a weak weapon", x: "A weapon with spell power and high weapon damage is your biggest upgrade, like Rhahk'Zor's Hammer or Scepter of the Abandoned."}
+   ]}
+  ],
+  links: [["rot/paladin/retribution/raiding", "Retribution Paladin Raid Build"], ["rot/paladin/protection/leveling", "Protection Paladin Leveling"], ["classes/paladin", "Paladin Gold Guides"]],
+  sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/paladin", "2026-12-21"], ["Method: Paladin leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-paladin-leveling-guide-and-talents", "2026-11-14"]]
+ });})();

@@ -240,3 +240,53 @@ module.exports = {
   ]
  }]
 };
+/* leveling (Method leveling guide, Nov 14: exact points + level order from its talent calculator) */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ const pk = (t, x) => Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n]]));
+ const T = {"Benediction":5,"Sanctified Judgement":3,"Improved Judgement":2,"Pursuit of Justice":2,"Redoubt":5,"Divine Intellect":5,"Precision":3,"Templar's Bulwark":1,"Shield Specialization":2,"Swift Judgement":1,"Improved Righteous Fury":3,"Holy Shield":1,"Reckoning":5,"Iron Creed":3,"Toughness":1,"Shieldsworn":1,"Conviction":3,"Sacred Arbiter":1,"Anticipation":4};
+ M.activities.push({
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Protection Paladin Leveling Build and Talent Order",
+  desc: "The Protection Paladin leveling build for WoW Forever: every talent point from level 10 to 60, Pursuit of Justice first, Holy Shield and Shieldsworn, and how to pull packs.",
+  intro: "Dual Specialization unlocks at level 40 for 50 gold, so many Paladins level Retribution and add a Protection spec then. This build takes the same early Retribution mana talents and Pursuit of Justice, then goes Protection for Holy Shield, Reckoning and Shieldsworn. Divine Intellect replaces endgame talents like full Anticipation for more mana.",
+  builds: [{
+   id: "protection", name: "Protection Leveling Build", def: true, levels: "10-60", diff: 2, for: "Pulling packs and tanking dungeons",
+   summary: "35 points in Protection for Redoubt, Holy Shield, Reckoning, Iron Creed and Shieldsworn, 16 in Retribution for Benediction, Pursuit of Justice and Conviction. Divine Intellect for mana while leveling.",
+   pros: ["Pulls several mobs at once", "Ready to tank dungeons", "Very hard to kill"],
+   cons: ["Slower on single mobs than Retribution", "Wants a shield with block value"],
+   talents: T,
+   order: [["Benediction",5],["Sanctified Judgement",3],["Improved Judgement",2],["Pursuit of Justice",2],["Redoubt",5],["Divine Intellect",5],["Precision",3],["Templar's Bulwark",1],["Shield Specialization",2],["Swift Judgement",1],["Improved Righteous Fury",3],["Holy Shield",1],["Reckoning",5],["Iron Creed",3],["Toughness",1],["Shieldsworn",1],["Conviction",3],["Sacred Arbiter",1],["Anticipation",4]],
+   why: pk(T, {"Divine Intellect": ["core", "More Intellect for a bigger mana pool while leveling. Swap these points to Anticipation at 60 for raids."], "Anticipation": ["flex", "+16 Defense with 4 points; the leveling build keeps a point less."], "Toughness": ["flex", "+2% armor from items with 1 point."], "Benediction": ["core", "Your spells cost less mana, so you rest less."], "Pursuit of Justice": ["core", "+15% run speed. Huge while you travel between quests."]}),
+   note: "Method's dual-spec example for leveling as Protection from level 40 (Nov 14). It skips some endgame talents for Divine Intellect; swap them back at 60."
+  }],
+  sections: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 19, t: "Seal, Judgement, Holy Strike", items: [
+     {a: "Seal of Righteousness", t: "Keep it up until you learn Seal of Fury."},
+     {a: "Judgement", lv: 4, t: "Whenever it is ready. It is off the global cooldown and keeps your Seal."},
+     {a: "Holy Strike", lv: 6, t: "On cooldown."},
+     {a: "Seal of Fury", lv: 10, t: "The tanking Seal: damage plus an absorb shield. Judging it taunts."},
+     {a: "Righteous Fury", lv: 10, t: "More threat from Holy attacks. Keep it up when you tank a group."}
+    ]},
+    {from: 20, to: 60, t: "Consecration and Holy Shield", items: [
+     {a: "Consecration", lv: 20, t: "On packs."},
+     {a: "Holy Shield", lv: 42, t: "Keep it up while mobs hit you."},
+     {a: "Judgement", t: "Whenever it is ready."},
+     {a: "Holy Strike", t: "On cooldown. With Shieldsworn it also triggers Holy Shield."},
+     {a: "Hammer of Wrath", lv: 44, t: "Finish a mob under 20% health."}
+    ]}
+   ]},
+   {id: "aoe", tab: "AoE", t: "Pulling Packs", type: "list", q: 1, items: [
+    {a: "Consecration", t: "Your pack damage and threat."},
+    {a: "Holy Shield", t: "More blocks, and each block hits back with Holy damage."},
+    {a: "Retribution Aura", t: "Damage back to every mob that hits you."},
+    {a: "Templar's Bulwark", t: "An absorb shield equal to your health when a pull goes wrong."}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Pulling one mob at a time", x: "The build is made for packs. Pull several and let Consecration and Holy Shield work."},
+    {t: "No shield upgrade", x: "Shield Specialization and Holy Shield need blocks. Keep your shield up to date."}
+   ]}
+  ],
+  links: [["rot/paladin/protection/raiding", "Protection Paladin Raid Build"], ["rot/paladin/protection/aoe-farming", "Protection Paladin AoE Farming"], ["rot/paladin/retribution/leveling", "Retribution Paladin Leveling"], ["classes/paladin", "Paladin Gold Guides"]],
+  sources: [["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/paladin", "2026-12-21"], ["Method: Paladin leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-paladin-leveling-guide-and-talents", "2026-11-14"]]
+ });})();

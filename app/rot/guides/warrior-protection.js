@@ -28,11 +28,14 @@ const why = {
  "Bastion": ["core", "+10% damage with a shield equipped, so +10% threat."],
  "Shield Slam": ["core", "Your top threat button: 421 to 439 damage plus your block value, 6 sec cooldown, and a 50% chance to dispel 1 magic effect."]
 };
+why["Improved Bloodrage"] = ["flex", "Bloodrage gives 50% more Rage. More Rage on the pull when you are not being hit yet."];
 const pick = t => Object.fromEntries(Object.keys(t).map(n => [n, why[n]]));
 const raidTal = {"Shield Specialization":5,"Anticipation":5,"Improved Revenge":3,"Master of Defense":2,"Last Stand":1,"Defiance":3,"Vanguard":1,"Concussion Blow":1,"Improved Shield Wall":2,"Focused Rage":2,"Bastion":5,"Shield Slam":1,
  "Deflection":5,"Improved Rend":3,"Deep Wounds":3,"Impale":2,"Improved Tactical Mastery":3,"Anger Management":1,"Cruelty":3};
 const dunTal = {"Cruelty":5,"Unbridled Wrath":5,"Enrage":5,"Piercing Howl":1,"Reckless Swings":1,
  "Shield Specialization":5,"Improved Revenge":3,"Improved Thunder Clap":3,"Master of Defense":2,"Defiance":3,"Last Stand":1,"Vanguard":1,"Improved Shield Bash":2,"Concussion Blow":1,"Focused Rage":3,"Improved Shield Wall":2,"Bastion":5,"Shield Slam":1,"Deflection":2};
+const altTal = {"Deflection":4,"Cruelty":5,"Unbridled Wrath":5,"Enrage":5,"Shield Specialization":5,"Anticipation":5,"Improved Revenge":3,"Last Stand":1,"Master of Defense":2,"Defiance":3,"Vanguard":1,"Improved Shield Wall":2,"Concussion Blow":1,"Focused Rage":3,"Bastion":5,"Shield Slam":1};
+const lvlTal = {"Cruelty":5,"Unbridled Wrath":5,"Enrage":5,"Deflection":5,"Shield Specialization":5,"Improved Revenge":3,"Improved Thunder Clap":3,"Master of Defense":2,"Last Stand":1,"Improved Bloodrage":2,"Vanguard":1,"Anticipation":4,"Concussion Blow":1,"Focused Rage":3,"Bastion":5,"Shield Slam":1};
 const prepull = {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
  {a: "Defensive Stance", t: "10% less damage taken and 80% more threat. You tank in it all fight."},
  {a: "Bloodrage", t: "At about 10 sec before the pull: 10 Rage now and 10 more over 10 sec."},
@@ -69,6 +72,14 @@ module.exports = {
    talents: raidTal,
    order: [["Shield Specialization",5],["Anticipation",5],["Improved Revenge",3],["Master of Defense",2],["Last Stand",1],["Defiance",3],["Vanguard",1],["Concussion Blow",1],["Improved Shield Wall",2],["Focused Rage",2],["Bastion",5],["Shield Slam",1],["Deflection",5],["Improved Rend",3],["Improved Tactical Mastery",2],["Deep Wounds",3],["Improved Tactical Mastery",1],["Anger Management",1],["Impale",2],["Cruelty",3]],
    why: pick(raidTal)
+  }, {
+   id: "fury-raid", name: "4/15/32 Raid Build", levels: "60", diff: 3, for: "Raids where you take steady hits",
+   summary: "32 points in Protection with full Anticipation, 15 in Fury for Cruelty, Unbridled Wrath and Enrage, 4 in Arms for Deflection, instead of Deep Wounds and Impale.",
+   pros: ["More Rage from Unbridled Wrath and Enrage", "Full Anticipation"],
+   cons: ["No Deep Wounds or Impale, so fewer crit-based threat bonuses"],
+   talents: altTal,
+   why: pick(altTal),
+   note: "A calculator build from a guide dated Dec 21. Method's raid build above takes Deep Wounds and Impale instead; both are used."
   }],
   sections: [
    prepull,
@@ -160,6 +171,52 @@ module.exports = {
    ["Method: Protection Warrior talents", "https://www.method.gg/wow-forever/class-guides/protection-warrior/talents", "2026-12-14"],
    ["Method: Protection Warrior rotation", "https://www.method.gg/wow-forever/class-guides/protection-warrior/rotation-and-playstyle", "2026-12-14"],
    ["Icy Veins: Protection Warrior rotation", "https://www.icy-veins.com/wow-forever/protection-warrior-tank-pve-rotation-cooldowns-abilities", "2026-11-04"]
+  ]
+ }, {
+  id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
+  title: "Protection Warrior Leveling Build and Talent Order",
+  desc: "The Protection Warrior leveling build for WoW Forever: Method's solo grinding build with every point from level 10 to 60, Shield Specialization first, and what to press while you level.",
+  intro: "Leveling as Protection is slow but very safe: a shield, Shield Block and Revenge let you pull several mobs at once and rarely die. Method recommends it for solo grinding.",
+  builds: [{
+   id: "protection", name: "Protection Leveling Build", def: true, levels: "10-60", diff: 2, for: "Solo leveling and grinding",
+   summary: "31 points in Protection for Shield Specialization, Improved Revenge, Bastion and Shield Slam, then 15 in Fury for Cruelty, Unbridled Wrath and Enrage, and 5 in Arms for Deflection.",
+   pros: ["Very safe: pull several mobs at once", "Rage from blocks and parries", "Ready to tank dungeons"],
+   cons: ["Lower damage than Fury or Arms", "Needs a good one-hander and shield"],
+   talents: lvlTal,
+   order: [["Shield Specialization",5],["Improved Revenge",3],["Improved Thunder Clap",2],["Master of Defense",2],["Last Stand",1],["Improved Thunder Clap",1],["Improved Bloodrage",1],["Vanguard",1],["Improved Bloodrage",1],["Anticipation",3],["Concussion Blow",1],["Focused Rage",3],["Anticipation",1],["Bastion",5],["Shield Slam",1],["Cruelty",5],["Unbridled Wrath",5],["Enrage",5],["Deflection",5]],
+   why: pick(lvlTal),
+   note: "Exact points and level order from Method's leveling guide calculator (\"Protection Build\", for solo leveling and grinding)."
+  }],
+  sections: [
+   {id: "phases", t: "What to Press at Your Level", type: "phases", q: 1, items: [
+    {from: 1, to: 9, t: "Before Defensive Stance", items: [
+     {a: "Charge", lv: 4, t: "Open every pull."},
+     {a: "Rend", lv: 4, t: "On mobs that live for most of its 21 sec."},
+     {a: "Heroic Strike", t: "With spare Rage."}
+    ]},
+    {from: 10, to: 39, t: "Shield and Defensive Stance", items: [
+     {a: "Defensive Stance", lv: 10, t: "Fight in it with a shield."},
+     {a: "Shield Block", lv: 16, t: "On cooldown, so Revenge is ready more often."},
+     {a: "Revenge", lv: 14, t: "Whenever it lights up."},
+     {a: "Thunder Clap", lv: 6, t: "On 2 or more mobs."},
+     {a: "Victory Rush", lv: 20, t: "After each kill, for the heal."}
+    ]},
+    {from: 40, to: 60, t: "Shield Slam", items: [
+     {a: "Shield Slam", lv: 40, t: "On cooldown. Your biggest hit."},
+     {a: "Revenge", t: "Whenever it lights up."},
+     {a: "Shield Block", t: "On cooldown."},
+     {a: "Thunder Clap", t: "On packs."}
+    ]}
+   ]},
+   {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Pulling one mob at a time", x: "Protection is at its best on 2 or 3 mobs."},
+    {t: "Forgetting Shield Block", x: "Fewer blocks means less Rage and fewer Revenges."}
+   ]}
+  ],
+  links: [["bis/warrior/protection", "Protection Warrior BiS Gear"], ["classes/warrior", "Warrior Gold Guides"]],
+  sources: [
+   ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/warrior", "2026-12-21"],
+   ["Method: Warrior leveling guide and talents", "https://www.method.gg/wow-forever/wow-forever-warrior-leveling-guide-and-talents", "2026-12-21"]
   ]
  }]
 };
