@@ -137,3 +137,24 @@ module.exports = {
   ]
  }]
 };
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ let P = null; try { P = require("../why/priest.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever priest builds", "https://www.google.com/search?q=wow+forever+priest+talent+builds", "2026-12-21"];
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "17-34-0", name: "17/34/0 Raid Build", levels: "60", diff: 2, for: "Raid healing with Prayer of Mending",
+   summary: "34 points in Holy for Divine Fury, Spiritual Guidance, Holy Binding and Prayer of Mending, 17 in Discipline for Mental Strength, Meditation and Inner Focus.",
+   pros: ["Prayer of Mending and Holy Binding", "Full Holy Specialization"], cons: ["No Improved Power Word: Shield"],
+   talents: {"Twin Disciplines": 5, "Mental Strength": 5, "Mental Agility": 3, "Inner Focus": 1, "Meditation": 3, "Twilight Focus": 2, "Improved Renew": 3, "Holy Specialization": 5, "Divine Fury": 5, "Inspiration": 3, "Improved Healing": 3, "Holy Binding": 1, "Litany of Light": 2, "Spirit of Redemption": 1, "Spiritual Guidance": 5, "Spiritual Healing": 3, "Prayer of Mending": 1},
+   why: null, note: "Healing with this build: Renew, Prayer of Mending, a downranked Greater Heal as the main tank heal, swap heals for Litany of Light, Flash Heal only in emergencies."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+ {const R = M.activities.find(x => x.id === "raiding"); const b = {id: "21-30-0", name: "Holy Priest Dungeon Build", levels: "60", diff: 2, for: "5-player dungeons",
+   summary: "30 points in Holy for Divine Fury and Spiritual Guidance, 21 in Discipline for Improved Power Word: Shield and Penance.",
+   pros: ["Penance for fast tank healing", "Stronger Power Word: Shield"], cons: ["No Prayer of Mending"],
+   talents: {"Twin Disciplines": 5, "Mental Strength": 5, "Mental Agility": 3, "Inner Focus": 1, "Improved Power Word: Shield": 3, "Meditation": 3, "Penance": 1, "Improved Renew": 3, "Holy Specialization": 5, "Divine Fury": 5, "Inspiration": 3, "Improved Healing": 3, "Holy Binding": 1, "Litany of Light": 2, "Spirit of Redemption": 1, "Spiritual Guidance": 4, "Spiritual Healing": 3},
+   why: null, note: "Healing with this build: Renew on the tank, Penance on cooldown, a downranked Greater Heal, Flash Heal in emergencies."}; b.why = pk(b.talents); b.def = true;
+ M.activities.push({id: "dungeons", name: "Dungeons", format: R.format, verified: "2026-12-21", patch: "1.60.1", level: "60",
+  title: "Holy Priest Dungeon Healing Build", desc: "The Holy Priest dungeon healing build for WoW Forever: Penance and a stronger Power Word: Shield for 5-player dungeons, and how to heal a group.", intro: "In dungeons you heal one tank and four players, so Penance and Power Word: Shield matter more than Prayer of Mending.",
+  builds: [b], sections: R.sections.filter(s => ["spells", "prepull", "situations", "mana", "utility", "cds", "mistakes"].includes(s.id)).concat([]),
+  links: R.links, sources: R.sources.concat([GS])});}
+})();

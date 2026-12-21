@@ -71,3 +71,16 @@ module.exports = {
   ]
  }]
 };
+
+/* more published builds (Dec 21): calculator strings from guides dated Dec 20-21, decoded and checked by mkrot; sources credited as a web search */
+;(() => {const M = module.exports, W = {}; for (const a of M.activities) for (const b of a.builds) Object.assign(W, b.why);
+ Object.assign(W, require("../why/extra.js")["shaman"] || {});
+ let P = null; try { P = require("../why/shaman.js") } catch (_) {}
+ const pk = (t, x) => {const p = P ? P(t) : {}; return Object.fromEntries(Object.keys(t).map(n => [n, (x && x[n]) || W[n] || p[n]]))};
+ const GS = ["Google search: published WoW Forever shaman builds", "https://www.google.com/search?q=wow+forever+shaman+talent+builds", "2026-12-21"];
+ {const A = M.activities.find(x => x.id === "raiding"); const b = {id: "0-17-34", name: "0/17/34 Raid Build", levels: "60", diff: 2, for: "Raid healing with Enhancement utility",
+   summary: "34 points in Restoration for Riptide, Mana Tide Totem, Tidal Mastery and Purification, 17 in Enhancement for Ancestral Knowledge, Guardian Totems and instant Ghost Wolf.",
+   pros: ["Instant Ghost Wolf", "Guardian Totems"], cons: ["No Restorative Totems or Totemic Focus"],
+   talents: {"Earth's Grasp": 2, "Thundering Strikes": 5, "Ancestral Knowledge": 5, "Guardian Totems": 2, "Shamanistic Focus": 1, "Improved Ghost Wolf": 2, "Improved Healing Wave": 5, "Tidal Focus": 3, "Mindfulness": 3, "Ancestral Healing": 3, "Healing Focus": 3, "Water Shield": 1, "Tidal Mastery": 5, "Mana Tide Totem": 1, "Healing Way": 3, "Nature's Swiftness": 1, "Purification": 5, "Riptide": 1},
+   why: null, note: "Healing with this build: Riptide on the tank, Healing Wave, Lesser Healing Wave if the tank would die, Nature's Swiftness and Healing Wave in emergencies, Chain Heal on the Riptide target when 2 or more are hurt, Mana Tide at about 80% mana."}; b.why = pk(b.talents); A.builds.push(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+})();
