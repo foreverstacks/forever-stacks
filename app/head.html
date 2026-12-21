@@ -741,6 +741,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ptile span:last-child{font-size:12px}
 @media(max-width:480px){.ptiles{max-width:340px;margin-left:auto;margin-right:auto}.ptile{width:auto;height:70px}.ptile .slot.wi.lg{width:30px;height:30px}.ptile span:last-child{font-size:11.5px}}
 @media(max-width:350px){.ptile span:last-child{font-size:10px}}
+/* Profession picker: tighter square chips, icon beside the name; group headings keep their size (Jared, Dec 21) */
+.ppick{padding:10px 12px 8px;gap:4px}
+.ppick .pkl.sm{margin-top:10px;margin-bottom:6px}.ppick .pgrp:first-child .pkl.sm{margin-top:2px}
+.ppick .ptiles{gap:5px;margin-top:0}
+.ppick .ptile{width:auto;min-width:68px;height:34px;flex-direction:row;gap:6px;padding:0 10px 0 4px;border-radius:7px}
+.ppick .ptile .slot.wi.lg{width:26px;height:26px;border-radius:5px}
+.ppick .ptile span:last-child{font-size:11.5px}
+@media(max-width:480px){.ppick .ptiles{display:flex;max-width:none;gap:5px}.ppick .ptile{min-width:0;height:32px;padding:0 9px 0 3px;gap:5px}.ppick .ptile .slot.wi.lg{width:24px;height:24px}.ppick .ptile span:last-child{font-size:11px}}
 /* Professions: larger section titles (Jared, Dec 5) */
 #v-prof .sech{font-size:23px;padding-bottom:10px;margin-top:22px}
 #v-prof .sech .slot.wi{width:30px;height:30px;margin-right:10px;vertical-align:-7px}
