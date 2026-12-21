@@ -3,13 +3,15 @@
    Dec 21: one line on desktop and tablet ("Balance Druid: Best in Slot Gear for WoW Forever"), wraps on phones. */
 .chero{position:relative;text-align:center;max-width:1120px;margin:4px auto 16px;padding:2px 0 0;isolation:isolate}
 .chero::before{content:"";position:absolute;z-index:-1;left:50%;top:-8px;width:min(720px,100%);height:120px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(245,197,66,.13),rgba(245,197,66,.04) 60%,transparent);pointer-events:none}
-.chero :is(h1,h2){display:block;margin:0 auto;max-width:none;font:800 clamp(16px,2.1vw,25px)/1.2 Cinzel,Georgia,serif;letter-spacing:.025em;text-wrap:balance;overflow-wrap:anywhere;
+.chero :is(h1,h2){display:block;margin:0 auto;max-width:none;font:800 clamp(16px,2.6vw,30px)/1.2 Cinzel,Georgia,serif;letter-spacing:.025em;text-wrap:balance;overflow-wrap:anywhere;
  color:#f5c542;background:linear-gradient(180deg,#fff4c2 0%,#ffdc72 26%,#f6bd45 46%,#b8700f 52%,#d9912a 70%,#f7c650 90%,#ffe08a 100%) 0 0/100% 1.2em repeat-y;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
  filter:drop-shadow(0 -1px 0 #3a1e02) drop-shadow(1px 0 0 #3a1e02) drop-shadow(-1px 0 0 #3a1e02) drop-shadow(0 1px 0 #3a1e02) drop-shadow(0 2px 0 #1c0e00) drop-shadow(0 4px 8px rgba(0,0,0,.75)) drop-shadow(0 0 14px rgba(245,180,60,.22))}
 .chero :is(h1,h2)::after{content:"";display:block;width:min(440px,86%);height:2px;margin:4px auto 0;-webkit-text-fill-color:initial;
  background:linear-gradient(90deg,transparent,#c8841c 12%,#ffe08a 50%,#c8841c 88%,transparent)}
 .chero .chsub,.chero p.chsub{margin:5px auto 0;max-width:62ch;color:#d6cfbd;font-size:16px;line-height:1.62;text-wrap:pretty}
-@media(min-width:1921px){.chero{max-width:1400px}.chero :is(h1,h2){font-size:min(1.2vw,34px)}}
+/* The two longest titles stay a step smaller so they keep to one line */
+:is(#v-flip,#v-passive) .chero h1{font-size:clamp(16px,2.1vw,25px)}
+@media(min-width:1921px){.chero{max-width:1400px}.chero :is(h1,h2){font-size:clamp(30px,1.42vw,40px)}:is(#v-flip,#v-passive) .chero h1{font-size:clamp(25px,1.2vw,32px)}}
 /* In-section heroes (e.g. Consumables "Raids opening Dec 9") */
 .chero.sec{margin-top:34px}
 /* Profit Assistant: profession badge above the same hero */
@@ -22,7 +24,8 @@
 @media(max-width:640px){
  .chero{margin:6px auto 16px;padding:2px 4px 0}
  .chero::before{height:96px}
- .chero :is(h1,h2){font-size:clamp(15.5px,4.2vw,19px);letter-spacing:.015em}
+ .chero :is(h1,h2){font-size:clamp(16.5px,4.8vw,22px);letter-spacing:.015em}
+ :is(#v-flip,#v-passive) .chero h1{font-size:clamp(15.5px,4.2vw,19px)}
  .chero :is(h1,h2)::after{width:min(300px,88%)}
  .chero .chsub,.chero p.chsub{font-size:14.5px;line-height:1.55;margin-top:5px}
  .chero.sec{margin-top:26px}

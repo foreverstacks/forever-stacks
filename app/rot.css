@@ -227,7 +227,7 @@ li.later{opacity:.55}
 @media(max-height:500px){#rottip{padding:8px}#rottip .btbox{max-height:calc(100svh - 16px)}}
 /* ===== Dec 21 overhaul: compact guide page ===== */
 .rh1{text-align:center;margin:4px auto 8px}
-#v-rot .rh1 h1{margin:0;font:700 clamp(16px,2.05vw,22px)/1.25 Cinzel,Georgia,serif;color:var(--gold);text-wrap:balance}
+#v-rot .rh1 h1{margin:0;font:700 clamp(16px,2.15vw,25px)/1.25 Cinzel,Georgia,serif;color:var(--gold);text-wrap:balance}
 /* picker */
 .rpk{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px}
 .rpkc{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:620px;width:100%;margin:0 auto}
