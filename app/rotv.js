@@ -70,10 +70,10 @@ function rotPick(c,s,a){const R=rotS();
  let sb="";const CI=c&&ROTI.classes.find(x=>x.k===c);
  if(CI)sb=CI.specs.map(x=>x.acts.length?`<a data-nav href="${rHref("rot/"+c+"/"+x.k+"/"+x.acts[0].k)}" data-rspec="${x.k}" aria-pressed="${x.k===s}">${rotSpIco(c,x.n)}<span class="spn">${esc(x.n)}<small>${esc(x.role)}</small></span></a>`:`<span class="rspx" aria-disabled="true">${rotSpIco(c,x.n)}<span class="spn">${esc(x.n)}<small>Guide coming soon</small></span></span>`).join("");
  const SI=CI&&s&&CI.specs.find(x=>x.k===s);
- const ab=SI&&SI.acts.length>0?SI.acts.map(x=>`<a data-nav href="${rHref("rot/"+c+"/"+s+"/"+x.k)}" data-ract="${x.k}" aria-pressed="${x.k===a}"><b>${esc(x.n)}</b><small>Level ${esc(x.lv)}</small></a>`).join(""):"";
+ const ab=SI&&SI.acts.length>0?SI.acts.map(x=>`<a data-nav href="${rHref("rot/"+c+"/"+s+"/"+x.k)}" data-ract="${x.k}" aria-pressed="${x.k===a}" class="live"><b>${esc(x.n)}</b><small>Level ${esc(x.lv)}</small></a>`).join(""):"";
  return `<div class="pick"><div class="pkl"><span>Class</span></div><div class="chips ctr" role="group" aria-label="Class">${cb}</div>
  ${CI?`<div class="pkl"><span>Specialization</span></div><div class="chips ctr spk" role="group" aria-label="Specialization">${sb}</div>`:""}
- ${ab?`<div class="pkl"><span>Activity</span></div><div class="chips ctr ract" role="group" aria-label="Activity">${ab}</div>`:""}</div>`}
+ ${ab?`<div class="pkl"><span>Activity</span></div><div class="bphase ract" style="--n:${Math.min(4,SI.acts.length)}" role="group" aria-label="Activity">${ab}</div>`:""}</div>`}
 function rotCards(){const L=typeof ROT_LIVE!=="undefined"?ROT_LIVE:{};
  return `<div class="rgcards">${Object.keys(L).map(k=>{const [ti,de,fm,sn,cn,an]=L[k];const c=k.split("/")[0];return `<a data-nav data-rgo="rot/${k}" class="card rgc" href="${rHref("rot/"+k)}" style="--cc:${rotCol(c)}">${rotSpIco(c,sn)}<span class="rgct"><b style="color:${rotCol(c)}">${esc(sn+" "+cn)}</b><span class="rgca">${esc(an)}</span><small>${esc(ROT_FMT[fm]||"Guide")}</small></span></a>`}).join("")}</div>`}
 function rotLanding(){const M=rMeta("rot",{CLASSES,CCLS,PROF,TRAIDS});
