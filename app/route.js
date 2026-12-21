@@ -45,7 +45,8 @@ function rotMeta(h,m,cn){const R=typeof ROT_LIVE!=="undefined"?ROT_LIVE:{};const
   return m(`WoW Forever ${n} Talent Builds and Rotations by Spec`,G.length?`${n} talent builds and rotation guides for WoW Forever: ${G.map(x=>R[x][3]+" "+R[x][5]).join(", ")}, with interactive talent trees, priorities, level-by-level talents and the mistakes to avoid.`:`${n} talent builds and rotation guides for WoW Forever, with interactive talent trees and priorities checked against the live game.`,`${n} talents and rotations`)}
  return m("WoW Forever Rotations and Talent Builds: Guides by Class, Spec and Activity","Interactive WoW Forever talent trees and rotation guides by class, spec and activity: raid DPS priorities, healer decisions, leveling talents level by level and AoE farming, checked against the live game.","Rotations and talent builds")}
 /* route key -> address */
-function hToPath(h){const [t,a,b,c]=String(h||"").split("/");const seg=RSEG[t];if(!seg)return "/";
+function hToPath(h){const [t,a,b,c,d]=String(h||"").split("/");const seg=RSEG[t];if(!seg)return "/";
+ if(t==="rot"&&d)return "/"+seg+"/"+[a,b,c].filter(Boolean).map(x=>x+"/").join("")+"?build="+encodeURIComponent(d);
  if(t==="raids")return "/raids/"+(a&&TRAIDS[a]?rslug(TRAIDS[a].n)+"/":"");
  if(t==="profit")return "/crafting-profits/"+(a?a+"/":"")+(b&&b!=="1-300"?"?skill="+b:"");
  if(t==="atlas")return "/farm-spots/"+(a?"#"+a:"");
@@ -54,6 +55,7 @@ function hToPath(h){const [t,a,b,c]=String(h||"").split("/");const seg=RSEG[t];i
 function pathToH(pathname,search,hash){const p=String(pathname||"/").split("/").filter(Boolean);const s=p[0]||"";
  const t=Object.keys(RSEG).find(k=>RSEG[k]===s);if(t==null)return null;if(t==="today")return "today";
  let a=p[1]||"",b=p[2]||"",c=t==="rot"?p[3]||"":"";
+ if(t==="rot"&&c){const m=/[?&]build=([a-z0-9-]+)/.exec(search||"");if(m)c+="/"+m[1]}
  if(t==="raids"&&a){const id=Object.keys(TRAIDS).find(k=>rslug(TRAIDS[k].n)===a);a=id||""}
  if(t==="profit"){const m=/[?&]skill=(\d+-\d+)/.exec(search||"");b=m?m[1]:""}
  if(t==="atlas"){a=String(hash||"").slice(1);if(/^google_/.test(a))a="";b=""} /* #google_vignette is the ad's, not a farm spot */
@@ -74,7 +76,7 @@ const bisH=c=>{const k=store.get("bspec:"+c,"");return "bis/"+c+"/"+(k&&k.split(
 function tabH(t){const was=state.tab;state.tab=t;let h=t;try{h=curHash()}catch(_){}state.tab=was;return h}
 /* Called after anything that may change the page (it replaces the old syncHash). A new address adds a history entry; a change of ?skill= or #spot only replaces it. */
 let rLast=null,rY=0; /* rY: scroll position when the click that leaves a page happened (handlers may scroll before navSync runs) */
-const rPage=h=>{const [t,a]=String(h||"").split("/");return t==="profit"?t+"/"+(a||""):t==="atlas"?t:String(h||"")};
+const rPage=h=>{const [t,a]=String(h||"").split("/");return t==="profit"?t+"/"+(a||""):t==="atlas"?t:t==="rot"?String(h||"").split("/").slice(0,4).join("/"):String(h||"")};
 /* Scroll rule (Dec 15, Jared): a click that opens another tab starts at the top of that tab; Back and Forward return
    to where you were on that page (rRestore). Clicks inside one tab (a class, a spec, a raid) keep the scroll, and links
    that jump to a spot on another tab (a farm card, the Farm finder) scroll there themselves. */
