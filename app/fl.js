@@ -136,9 +136,6 @@ function frow(c){const m=c.m;
 function openFlip(id){const key=fkey(),r=(FL.h[key]||[]).find(x=>x[0]==id);if(!r)return;const c=fcalc(r,key),m=c.m,rank=FL.h[key].indexOf(r)+1;
  let lb=$("#flipbox");if(!lb){lb=document.createElement("div");lb.id="flipbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");document.body.appendChild(lb);lb.addEventListener("click",e=>{if(e.target===lb||e.target.closest(".mbx-close"))lb.hidden=true})}
  const durH=c.q/Math.max(c.real,.01)*24,len=durH<1.5?"short":durH<10?"medium":"long",wh=`https://www.wowhead.com/forever/item=${id}`;
- const spark=(()=>{const v=c.hv;if(v.length<2)return `<p class="note">Our own price history for this auction house started on December 3 and fills in each day. Until there are 3 days, the fair price leans on the other auction houses.</p>`;
-  const W=280,Hh=60,lo=Math.min(...v),hi=Math.max(...v),sx=i=>i/(v.length-1)*W,sy=x=>Hh-4-(hi>lo?(x-lo)/(hi-lo)*(Hh-8):Hh/2);
-  return `<svg class="spark" viewBox="0 0 ${W} ${Hh}" width="100%" height="${Hh}" role="img" aria-label="Daily market price, last ${v.length} days"><polyline fill="none" stroke="#d4a73a" stroke-width="2" points="${v.map((x,i)=>sx(i)+","+sy(x)).join(" ")}"/></svg><p class="note">Daily market price on this auction house, last ${v.length} days: low ${fgt(lo)}, high ${fgt(hi)}.</p>`})();
  lb.innerHTML=`<div class="mbx flx"><div class="mbx-h"><div class="flxh">${ficon(m,true)}<div><b style="color:${QCOL[m.q]||"#fff"}">${esc(m.n)}</b><span>#${rank} on ${esc(hname(key))} · ${esc(m.cat==="Gear"&&m.slot?m.slot:m.cat)}${m.bind?" · "+m.bind:""}${m.stk>1?" · stacks to "+m.stk:""}</span></div></div><button class="mbx-close" aria-label="Close">✕</button></div>
  <div class="flxbtns"><button class="way" data-way="${esc(m.n)}"><code>${esc(m.n)}</code><span class="cp">${CPI}Copy name</span></button><a class="btn2" href="${wh}" target="_blank" rel="noopener">Wowhead ↗</a></div>
  <div class="flplan">
@@ -159,11 +156,12 @@ function openFlip(id){const key=fkey(),r=(FL.h[key]||[]).find(x=>x[0]==id);if(!r
   <div><h4>Price picture</h4><ul class="list">
    <li>Market price here: <b>${coin(c.M)}</b> · lowest: ${coin(c.L)}</li>
    <li>Median of the other auction houses in ${state.reg==="eu"?"Europe":"the Americas"}: ${coin(c.Med)} (${c.M<c.Med?Math.round((1-c.M/c.Med)*100)+"% cheaper here":Math.round((c.M/c.Med-1)*100)+"% dearer here"})</li>
-   ${c.arb?`<li>Sells at ${esc(c.arb.to)} for ${coin(c.arb.aM)}, ${c.arb.aS.toFixed(0)} a day.</li>`:""}</ul>${spark}</div>
+   ${c.arb?`<li>Sells at ${esc(c.arb.to)} for ${coin(c.arb.aM)}, ${c.arb.aS.toFixed(0)} a day.</li>`:""}</ul></div>
  </div>
+ <h4>Price history</h4><div id="flChart"></div>
  <h4>What to know</h4><ul class="list fnotes">${fnotes(c).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
  <p class="note">Estimates from Blizzard's auction house feed, read ${FL.at?ago(FL.at[state.reg]):""}. Prices move hourly, so check the auction house before you buy.</p></div>`;
- lb.hidden=false;lb.querySelector(".mbx-close").focus()}
+ lb.hidden=false;HC.mount($("#flChart"),{id,house:key,name:hname(key),daily:hdaily(key,id),extra:hextra(id,key)});lb.querySelector(".mbx-close").focus()}
 /* Consumable prices for every auction house come from the same feed. */
 function fcons(id){if(!FL||!FL.c)return null;flHouse(hk());const c=FL.c[hk()];const r=c&&c[String(id)];return r?{p:r[0]/1e4,low:r[1]/1e4,sold:r[2],n:r[3]}:null}
 /* One price rule for every tab (Consumables, Enchants, Profession Leveling, Prices, Spending guide): this house's market price

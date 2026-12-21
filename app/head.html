@@ -128,14 +128,11 @@ td.lo{background:rgba(74,222,128,.12)}td.hi{background:rgba(248,113,113,.12)}
 footer{padding-block:20px 40px;color:var(--muted);font-size:13px;border-top:1px solid var(--trim)}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 2px;text-align:right}.stack td::before{content:attr(data-l);color:var(--muted);text-align:left;font-weight:500}.stack td:first-child{font-weight:600;justify-content:flex-start}.stack td:first-child::before{display:none}.bars .row{grid-template-columns:minmax(0,8em) minmax(0,1fr) auto}.method{grid-template-columns:minmax(0,1fr)}.method>.slot{display:none}}
 .spark{display:block}
-.chart{width:100%;height:auto;display:block;margin:8px 0 4px;background:#0d111c;border:1px solid var(--line);border-radius:6px}
-.chart .gl{stroke:var(--line);stroke-width:1}.chart .ax{fill:var(--muted);font-size:11px;font-family:Inter,sans-serif}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin-bottom:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .spec h3{font-size:15px}.sfxs{display:grid;gap:6px;margin:8px 0}
 .sfxrow{display:flex;align-items:center;gap:8px}.rank{flex:none;width:20px;height:20px;border-radius:50%;background:#0d111c;border:1px solid var(--trim);color:var(--gold);font-size:11px;font-weight:700;display:grid;place-items:center}
 .sfx{display:flex;flex-direction:column;padding:5px 9px;border-radius:5px;border:1px solid #2b6a2b;background:linear-gradient(180deg,#132313,#0c160c);flex:1;min-width:0}
 .sfx b{color:#1eff00;font-size:13.5px}.sfx span{font-size:12px;color:var(--muted)}
-@media (max-width:700px){.chart .ax{font-size:13px}}
 .gph{font-size:13px;color:var(--muted)}.gph b{color:var(--gold);font-size:15px}
 .conf{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:3px;margin-right:4px;border:1px solid}
 .conf.high{color:#b9f5cd;background:#123a22;border-color:#2b7a46}.conf.medium{color:#ffe7a3;background:#3a2e10;border-color:#8a6d3a}.conf.low{color:#ffc1bb;background:#3a1512;border-color:#8a3a30}.conf.none{color:var(--muted);background:var(--chip);border-color:var(--line)}
@@ -724,6 +721,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(min-width:700px){.rk{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px;row-gap:8px}
 .rk .rkh{grid-column:1;grid-row:1}.rk .rkf{grid-column:1;grid-row:2/4;align-self:start}.rk .rkt{grid-column:2;grid-row:1/3;align-self:start}.rk .rko{grid-column:2;grid-row:3}
 .rk:nth-child(n){border-top-width:1px;border-left:4px solid}.rk:nth-child(1){border-left-color:#6f8f3a}.rk:nth-child(2){border-left-color:#3f7aa8}.rk:nth-child(3){border-left-color:#8a52c2}.rk:nth-child(4){border-left-color:#d29a2a}}
+/* risk pills (Flips) share the .rk name with the raid cards above: keep them small pills */
+span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 9px}
 /* Skill markers: fixed size so no browser stretches them (Safari fix, Dec 5) */
 .lmarks .lm{box-sizing:border-box;display:block;width:38px;min-width:0;max-width:38px;height:24px;padding:0;margin-left:-19px;right:auto;transform:none!important;text-align:center;line-height:22px;white-space:nowrap;-webkit-appearance:none;appearance:none}
 .lmarks .lm:first-child{margin-left:0}.lmarks .lm:last-child{margin-left:-38px}

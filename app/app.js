@@ -43,19 +43,9 @@ function price(t){const L=livePrice(t.id);if(L)return L;
 function hser(t){const H=FL&&FL.hist&&FL.hist[hk()];const h=H&&H[String(t.id)];if(!h)return[];return h[1].map((v,i)=>[h[0]+i,v/1e4]).filter(p=>p[1]>0)}
 function series(t){const h=HIST.items[String(t.id)]||{us:[],eu:[],h:{}};return h}
 function chg(t,days){const d=hser(t);if(d.length>=2){const last=d[d.length-1],first=d.find(p=>p[0]>=last[0]-days)||d[0];return first===last||!first[1]?null:(last[1]-first[1])/first[1]*100}const s=series(t)[state.reg]||[];if(s.length<2)return null;const last=s[s.length-1],cut=last[0]-days*1440;const first=s.find(p=>p[0]>=cut)||s[0];if(first===last||!first[1])return null;return(last[1]-first[1])/first[1]*100}
-function spark(t){const d=hser(t);const s=d.length>=3?d:(series(t)[state.reg]||[]).slice(-48);if(s.length<2)return '<span class="note">building</span>';const v=s.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),w=80,h=22;const pts=s.map((p,i)=>`${(i/(s.length-1)*w).toFixed(1)},${(h-2-(hi===lo?.5:(p[1]-lo)/(hi-lo))*(h-4)).toFixed(1)}`).join(" ");const up=v[v.length-1]>=v[0];return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?"var(--up)":"var(--down)"}" stroke-width="1.6"/></svg>`}
+function spark(t){const d=hser(t);const s=d.length>=3?d:(series(t)[state.reg]||[]).slice(-48);if(s.length<2)return '<span class="note">building</span>';const v=s.map(p=>p[1]),lo=Math.min(...v),hi=Math.max(...v),w=80,h=22;const pts=s.map((p,i)=>`${(i/(s.length-1)*w).toFixed(1)},${(h-2-(hi===lo?.5:(p[1]-lo)/(hi-lo))*(h-4)).toFixed(1)}`).join(" ");const up=v[v.length-1]>=v[0];return `<svg class="spark" data-hs="${s.map(p=>Math.round(d.length>=3?BASEMS+p[0]*864e5:tms(p[0]))+":"+Math.round(p[1]*1e4)).join(",")}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?"var(--up)":"var(--down)"}" stroke-width="1.6"/></svg>`}
 const gtxt=g=>g==null?"–":g>=100?Math.round(g)+"g":g>=1?g.toFixed(2).replace(/\.?0+$/,"")+"g":Math.round(g*100)+"s";
 const dshort=ms=>new Date(ms).toLocaleDateString(undefined,{month:"short",day:"numeric"});
-
-function chart(lines,opt={}){const all=lines.flatMap(l=>l.pts);if(all.length<1)return '<div class="empty">No history yet. A point is added every hour.</div>';
- const W=Math.max(300,Math.round(opt.w||640)),H=Math.round(Math.max(190,Math.min(300,W*.38))),L=56,R=12,T=14,B=28;const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs);if(x1-x0<36e5){x0-=864e5;x1+=36e5}
- let y0=Math.min(...ys),y1=Math.max(...ys);if(y1===y0){y0*=.9;y1*=1.1}const pad=(y1-y0)*.12;y0=Math.max(0,y0-pad);y1+=pad;
- const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-(v-y0)/(y1-y0))*(H-T-B);
- let g="";for(let i=0;i<=3;i++){const v=y0+(y1-y0)*i/3,y=Y(v);g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" class="gl"/><text x="${L-6}" y="${y+4}" text-anchor="end" class="ax">${gtxt(v)}</text>`}
- for(let i=0;i<=3;i++){const t=x0+(x1-x0)*i/3;g+=`<text x="${X(t)}" y="${H-8}" text-anchor="${i===0?"start":i===3?"end":"middle"}" class="ax">${x1-x0<3*864e5?new Date(t).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric"}):dshort(t)}</text>`}
- const body=lines.map(l=>{const p=l.pts.slice().sort((a,b)=>a[0]-b[0]);const path=p.map((q,i)=>(i?"L":"M")+X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join("");
-  return (p.length>1&&!l.dotsOnly?`<path d="${path}" fill="none" stroke="${l.c}" stroke-width="${l.w||2}" ${l.dash?'stroke-dasharray="4 4"':""}/>`:"")+p.map(q=>`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="${l.r||3}" fill="${l.c}"><title>${esc(l.name)}: ${gtxt(q[1])} on ${new Date(q[0]).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric"})}</title></circle>`).join("")}).join("");
- return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label||"Price history")}">${g}${body}</svg><div class="legend">${lines.filter(l=>l.pts.length).map(l=>`<span><i style="background:${l.c}"></i>${esc(l.name)}</span>`).join("")}</div>`}
 
 /* ---------- What sells (flips) ---------- */
 function vFlips(){const el=$("#v-flips");const S=sellers(),k=hk();
@@ -77,23 +67,21 @@ function vFlips(){const el=$("#v-flips");const S=sellers(),k=hk();
 /* Tracked items (prices tab) and the watchlist live in trk.js */
 
 /* ---------- item drawer with price chart ---------- */
+// The other lines on an item's chart (hchart.js): both regions' market prices and every other auction house (one price a day, off until picked)
+function hextra(id,k){const h=HIST.items[String(id)];if(!h)return[];const P=a=>(a||[]).map(p=>[tms(p[0]),p[1]*1e4]).filter(p=>p[1]>0).sort((a,b)=>a[0]-b[0]);
+ return[{k:"us",name:"US market price",c:"#5b8cff",pts:P(h.us)},{k:"eu",name:"EU market price",c:"#b9a9d9",dash:1,pts:P(h.eu)},
+  {k:"dots",name:"Every other auction house",short:"Other houses that day",c:"#7a8095",dots:1,pts:P(Object.entries(h.h||{}).filter(([x])=>x!==k).flatMap(([,v])=>v))}]}
+// One price a day on this house, shown until the hourly prices load
+function hdaily(k,id){const h=FL&&FL.hist&&FL.hist[k]&&FL.hist[k][String(id)];return h?h[1].map((v,i)=>[BASEMS+(h[0]+i)*864e5+432e5,v,1]).filter(p=>p[0]<Date.now()):[]}
 function openItem(n){const d=$("#drawer");const t=TBY[n]||(typeof CID!=="undefined"&&CID[n]?{id:CID[n],n,why:"Raid consumable from the class guides. Its price refreshes every hour.",cat:"Consumable"}:null);const k=hk();
- const hist=t?series(t):{us:[],eu:[],h:{}};const it=t?itemOf(t):{};
- const lines=[];if(t){lines.push({name:"US market price",c:"#5b8cff",pts:(hist.us||[]).map(p=>[tms(p[0]),p[1]])});lines.push({name:"EU market price",c:"#a59f8e",w:1.5,dash:1,pts:(hist.eu||[]).map(p=>[tms(p[0]),p[1]])});
-  const mine=(hist.h||{})[k];if(mine)lines.push({name:"Lowest buyout on your auction house",c:"#f5c542",r:4,pts:mine.map(p=>[tms(p[0]),p[1]])});
-  const hd=hser(t);if(hd.length)lines.push({name:"Market price on your auction house (daily)",c:"#c084fc",w:2.5,r:4,pts:hd.map(p=>[BASEMS+p[0]*864e5+432e5,p[1]])});
-  const other=Object.entries(hist.h||{}).filter(([kk])=>kk!==k).flatMap(([kk,v])=>v.map(p=>[tms(p[0]),p[1]]));if(other.length)lines.push({name:"Other auction houses (player scans)",c:"#7a8095",r:2,dotsOnly:1,pts:other})}
- const sh=((HIST.sold||{})[k]||{})[n]||[];
- const soldLine=sh.filter(p=>t&&avgOk({sold:p[1],avg:p[3]},t)).map(p=>[tms(p[0]),p[3]]);if(soldLine.length)lines.push({name:"Average sale on your auction house",c:"#4ade80",pts:soldLine});
- {const cut=Date.now()-14*864e5;lines.forEach(l=>{const f=l.pts.filter(p=>p[0]>=cut);if(f.length)l.pts=f;else l.pts=[]})}
+const it=t?itemOf(t):{};
  const s=sold(n),r=t?price(t):null,c=t?chg(t,7):null;
- const vals=lines.flatMap(l=>l.pts.map(p=>p[1]));
  d.innerHTML=`<button class="x" id="dx">Close</button><h3>${islot(n,"lg")}${esc(n)}</h3>${t?`<p class="note">${esc(t.why)} <span class="pill">${esc(t.cat)}</span></p>`:'<p class="note">Not on the tracked list, shown because it is a top seller on a house.</p>'}
- <div class="kpis" style="margin:10px 0">${r?`<div class="kpi"><div class="t"><b>${gtxt(r.p)}</b><span>${esc(r.src)}</span></div></div>`:""}${s?`<div class="kpi"><div class="t"><b>${Math.round(s.sold).toLocaleString()}</b><span>sold a day on ${esc(hname(k))}, ${s.st}% sell</span></div></div>`:""}${vals.length>1?`<div class="kpi"><div class="t"><b>${gtxt(Math.min(...vals))} to ${gtxt(Math.max(...vals))}</b><span>range in the chart</span></div></div>`:""}${c!=null?`<div class="kpi"><div class="t"><b>${pct(c)}</b><span>this week</span></div></div>`:""}</div>
+ <div class="kpis" style="margin:10px 0">${r?`<div class="kpi"><div class="t"><b>${gtxt(r.p)}</b><span>${esc(r.src)}</span></div></div>`:""}${s?`<div class="kpi"><div class="t"><b>${Math.round(s.sold).toLocaleString()}</b><span>sold a day on ${esc(hname(k))}, ${s.st}% sell</span></div></div>`:""}${t?`<div class="kpi" id="dRange" hidden><div class="t"><b></b><span></span></div></div>`:""}${c!=null?`<div class="kpi"><div class="t"><b>${pct(c)}</b><span>this week</span></div></div>`:""}</div>
  <div id="chartBox"></div>
- <p class="note">The last 14 days. The market price line gains a point every hour from Dec 3. Gold dots are player addon scans of a single auction house, which can be days apart. ${it.usList?`${Math.round(it.usList).toLocaleString()} listed across ${it.usHouses||"the"} US auction houses at the last read.`:""}</p>
+ <p class="note">Market prices from Blizzard's auction house data, read every hour since Dec 9. ${it.usList?`${Math.round(it.usList).toLocaleString()} listed across ${it.usHouses||"the"} US auction houses at the last read.`:""}</p>
  ${TBY[n]?`<button class="btn" id="dstar">${stars.includes(n)?"Remove from watchlist":"Add to watchlist"}</button>`:""}`;
- d.hidden=false;const cb=$("#chartBox");cb.innerHTML=chart(lines,{label:"Price history for "+n,w:cb.clientWidth});$("#dx").onclick=()=>d.hidden=true;const b=$("#dstar");if(b)b.onclick=()=>{toggleStar(n);openItem(n)}}
+ d.hidden=false;const cb=$("#chartBox");if(t)HC.mount(cb,{id:t.id,house:k,name:hname(k),daily:hdaily(k,t.id),extra:hextra(t.id,k),onrange:x=>{const q=$("#dRange");if(!q)return;q.hidden=!(x.hi>0);q.querySelector("b").textContent=x.lo===x.hi?gtxt(x.lo/1e4):gtxt(x.lo/1e4)+" to "+gtxt(x.hi/1e4);q.querySelector("span").textContent="low to high here, "+x.label.toLowerCase()}});$("#dx").onclick=()=>d.hidden=true;const b=$("#dstar");if(b)b.onclick=()=>{toggleStar(n);openItem(n)}}
 
 /* Class gold guides (Dec 5 redesign) + Professions tab. Spliced into app.js by build.sh (replaces old gbar/vClasses). */
 const MTYPE=[["dungeon","Solo dungeons"],["aoe","AoE farms"],["grind","Mob grinds"],["pick","Pickpocketing"],["group","Group runs"],["gather","Gathering"],["craft","Crafting"],["ah","Auction house"]];
