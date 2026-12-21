@@ -1,0 +1,12 @@
+/* Sticky slot bar on BiS Gear and Enchants (jumpbar.js, Jared picked option A, Dec 21) */
+#jbar{position:fixed;left:0;right:0;z-index:29;background:linear-gradient(180deg,#111624,#0d111c);border-bottom:1px solid rgba(245,197,66,.28);box-shadow:0 6px 14px rgba(0,0,0,.45)}
+#jbar[hidden]{display:none}
+#jbar .jbi{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1240px;margin:0 auto;padding:6px 12px;justify-content:safe center}
+#jbar .jbi::-webkit-scrollbar{display:none}
+#jbar button{flex:none;font:inherit;cursor:pointer;background:none;padding:2px;border-radius:7px;border:1.5px solid transparent;opacity:.62;transition:opacity .15s,border-color .15s,box-shadow .15s}
+#jbar button:hover{opacity:.9}
+#jbar button.on{opacity:1;border-color:#f5c542;box-shadow:0 0 10px rgba(245,197,66,.45)}
+#jbar .bico{--s:28px}#jbar img{width:28px;height:28px;display:block}
+@media print{#jbar{display:none}}
+/* The page's own slot buttons land below the header and the bar (--jbm is set by jumpbar.js) */
+body.slim [id^="bs-"],body.slim [id^="es-"]{scroll-margin-top:var(--jbm,236px)}
