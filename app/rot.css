@@ -225,3 +225,4 @@ li.later{opacity:.55}
 @supports(height:100svh){#rottip .btbox{max-height:calc(100svh - 48px)}}
 @media(max-width:600px){@supports(height:100svh){#rottip .btbox{max-height:72svh}}}
 @media(max-height:500px){#rottip{padding:8px}#rottip .btbox{max-height:calc(100svh - 16px)}}
+@media (max-width:560px){.pick:not(.ppick):not(.atl-pick) .chips.ctr.ract{justify-content:safe center!important}.pick .chips.ctr.ract a{min-width:0;padding:7px 14px!important}}
