@@ -113,3 +113,16 @@ body.slim header.top nav.tabs button,body.slim header.top nav.tabs a[role=tab]{g
 .t-h5,.g-mk h5{font-size:clamp(13.5px,calc(10.5px + .3vw),17.5px);color:#f0c95c;text-shadow:0 1px 0 #000,0 0 8px rgba(245,197,66,.22)}
 .bhl,.tgl,.covb .lbl,.topm .lbl{font-size:clamp(12px,calc(9.5px + .24vw),15px);color:#e9c766}
 @media(max-width:420px){.pkl span{letter-spacing:.13em;padding-left:.13em}.pkl{max-width:100%}}
+.pind{display:none}
+@media (max-width:560px){
+/* Phone swipe rows for the Class and Spec pickers (Dec 21, Jared), set up by app/pickrow.js */
+.pick:not(.ppick):not(.atl-pick){padding-left:0!important;padding-right:0!important;overflow:hidden}
+.pick:not(.ppick):not(.atl-pick) .pkl{padding:0 8px}
+.pick:not(.ppick):not(.atl-pick) .chips.ctr,.pick:not(.ppick):not(.atl-pick) .cgrid{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:6px;margin:8px 0 4px!important;padding:5px 12px 8px;max-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.pick:not(.ppick):not(.atl-pick) .chips.ctr::-webkit-scrollbar,.pick:not(.ppick):not(.atl-pick) .cgrid::-webkit-scrollbar{display:none}
+.pick:not(.ppick):not(.atl-pick) .chips.ctr.atE,.pick:not(.ppick):not(.atl-pick) .cgrid.atE{-webkit-mask-image:none;mask-image:none}
+.pick:not(.ppick):not(.atl-pick) .chips.ctr>*,.pick:not(.ppick):not(.atl-pick) .cgrid>*{flex:0 0 auto!important;max-width:none!important;scroll-snap-align:start;white-space:nowrap}
+.pick:not(.ppick):not(.atl-pick) .cgrid .ctile{width:76px}
+.pick:not(.ppick):not(.atl-pick) .pind{display:block;position:relative;width:96px;height:2px;margin:2px auto 12px;border-radius:2px;background:rgba(255,255,255,.12)}
+.pick:not(.ppick):not(.atl-pick) .pind i{position:absolute;left:0;top:0;height:100%;border-radius:2px;background:#f5c542;box-shadow:0 0 5px rgba(245,197,66,.6)}
+}
