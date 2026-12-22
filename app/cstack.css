@@ -1,0 +1,18 @@
+/* Consumables: what overlaps (app/cstack.js) */
+.csl{display:block;font-size:12.5px;line-height:1.4;margin-top:4px;padding-left:9px;border-left:2px solid}
+.csl.bad{color:#ffb3a3;border-color:#e2604a}.csl.bad b{color:#ff8d76}
+.csl.part{color:#f1d9a0;border-color:#e0a63a}.csl.part b{color:#ffcf6b}
+.csl.one{color:#a9c4e6;border-color:#4d78ab}
+#v-cons .csl b{font-size:inherit;font-weight:700}
+.csp{margin:18px 0 8px}
+.cspec .csp h4.cfull{text-align:center;border-bottom:0;margin:0 0 2px;padding:0}
+.cspi{text-align:center;font-size:13.5px;line-height:1.5;color:#d6cfba;margin:0 auto 12px;max-width:640px}.cspi.end{margin:12px auto 0}
+.csog{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px;align-items:start}
+.cso{border:1px solid rgba(224,166,58,.42);border-radius:9px;background:linear-gradient(180deg,rgba(60,44,16,.36),rgba(15,20,32,.7));padding:9px 11px}
+.csoh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid rgba(224,166,58,.25)}
+.csoh b{font-family:Cinzel,serif;font-size:15px;color:var(--gold)}.csoh span{font-size:12px;font-weight:600;color:#ffcf6b;text-align:right}
+.cso ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.cso li{display:flex;align-items:center;gap:8px;font-size:13.5px;line-height:1.25;color:#c9c3b0}.cso li>span:nth-child(2){flex:1;min-width:0}
+.cso li i{font-style:normal;font-weight:700;font-size:12.5px;white-space:nowrap}.cso li.top{color:#f3ecd6}.cso li.top i{color:#7fe39c}
+.cso p{margin:8px 0 1px;font-size:12px;line-height:1.45;color:#d6cfba}
+@media(max-width:600px){.csog{grid-template-columns:1fr}}
