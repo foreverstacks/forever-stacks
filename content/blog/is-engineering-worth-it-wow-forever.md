@@ -83,7 +83,7 @@ With a 1 minute cooldown, a player who throws on every boss pull can reach 31 Th
 Sappers have no substitute to compare with, so there's no saving to count. If your guild asks its melee to use them, you need the skill.
 
 > [!NOTE] Buy your grenades, don't craft them
-> On December 23 a Thorium Grenade sold for about 0.47g, while the materials for one cost about 0.58g. Many crafted explosives sell below cost because people make them for skill points. Compare before you craft: Sapper Charge now [[price:Goblin Sapper Charge]], Thorium Grenade now [[price:Thorium Grenade]], Dense Dynamite now [[price:Dense Dynamite]].
+> On December 23 a Thorium Grenade sold for about 0.47g, while the materials for one cost about 0.58g. Many crafted explosives sell below cost because people make them for skill points. Compare before you craft: a Goblin Sapper Charge sells for [[price:Goblin Sapper Charge]] today, and the [Engineering profit page](/crafting-profits/engineering/) prices the rest on your own auction house.
 
 ## Does Engineering Make Gold?
 

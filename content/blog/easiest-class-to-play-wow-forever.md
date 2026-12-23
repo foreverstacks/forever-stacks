@@ -9,7 +9,7 @@ category: beginner
 type: ranking
 tags: [easiest class, beginner, rotation, leveling, healer, tank, dps]
 classes: [druid, hunter, shaman, paladin, mage, priest, rogue, warlock, warrior]
-roles: [dps, tank, healer]
+roles: [tank, healer, melee, ranged]
 game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-23
 updated: 2026-12-23

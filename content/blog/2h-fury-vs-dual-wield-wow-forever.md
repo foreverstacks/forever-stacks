@@ -9,13 +9,13 @@ category: class-comparisons
 type: comparison
 tags: [fury warrior, two-handed, dual wield, warrior, weapons, talents, dps]
 classes: [warrior]
-roles: [dps]
+roles: [melee]
 game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-23
 updated: 2026-12-23
 reviewed: 2026-12-23
 image: 2h-fury-vs-dual-wield-wow-forever
-image_alt: Two orc Fury Warriors facing off in the Hall of Legends, one with a two-handed axe and one with a weapon in each hand
+image_alt: Two orc Fury Warriors standing in the Hall of Legends, one with a two-handed axe and one with an axe in each hand
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: draft
