@@ -53,25 +53,25 @@ There is one rule to know before you plan an evening: you can only reset and re-
 This is where the evidence is best, because players time these runs for gold.
 
 Table: Sorted from easiest dungeon to hardest. Gold is what players reported, so expect less on your first runs.
-| Dungeon | Group level | Who has soloed it at 60 | Reported gold an hour |
-|---|---|---|---|
-| [Shadowfang Keep](/farm/shadowfang-keep-solo-clears/) | 22-30 | Any class, no special gear | about 35g |
-| [The Stockade](/farm/the-stockade-aoe-runs/) | 22-30 | Any Alliance class; Prot Paladin and Feral pull most | 40-45g |
-| [Scarlet Monastery](/farm/scarlet-monastery-armory-and-cathedral-pulls/) | 32-45 | Prot Paladin, Frost Mage | No timed hour yet |
-| [Zul'Farrak](/farm/zulfarrak-boss-loop/) | 44-54 | Any geared class, all nine tested | 50-85g |
-| [Uldaman, back door](/farm/uldaman-back-door-runs/) | 42-52 | Any class; Hunter and Mage are fastest | 40-52g |
-| [Maraudon](/farm/maraudon/) | 45-57 | Paladin, Priest, Warlock, Druid, Warrior, Hunter, Shaman | 40-60g |
-| [Krol'dok Stronghold](/farm/kroldok-stronghold/) | 40-45 | Prot Paladin, Warrior, Frost Mage | 30-50g |
-| [Sunken Temple](/farm/sunken-temple/) | 50-60 | Mage | 35-50g |
-| [Alcaz Prison](/farm/alcaz-prison-full-clear/) | 48-53 | Fury Warrior | 60-80g |
-| [Blackrock Depths](/farm/blackrock-depths/) | 52-60 | Rogue, Feral Druid | 40-65g |
-| [Blackmaw Hold](/farm/blackmaw-hold/) | 55-60 | Geared Warrior, Feral, Rogue (part) | 50-55g |
-| [Shaper's Terrace](/farm/shapers-terrace/) | 58-60 | Frost Mage, Prot Paladin | 60-106g |
-| [Dire Maul East](/farm/dire-maul-east-boss-route/) | 58-60 | Warlock, Shadow Priest, Mage | 55-98g |
-| [Dire Maul North tribute](/farm/dire-maul-north-tribute-runs/) | 58-60 | Hunter, Rogue, Feral Druid | 60-92g |
-| [Stratholme](/farm/stratholme/) | 58-60 | Paladin, skeleton packs only | 20-30g |
+| Dungeon | Group level | Reported gold an hour | Who has soloed it at 60 |
+| --- | --- | --- | --- |
+| [Shadowfang Keep](/farm/shadowfang-keep-solo-clears/) | 22-30 | about 35g | Any class, no special gear |
+| [The Stockade](/farm/the-stockade-aoe-runs/) | 22-30 | 40-45g | Any Alliance class; Prot Paladin and Feral pull most |
+| [Scarlet Monastery](/farm/scarlet-monastery-armory-and-cathedral-pulls/) | 32-45 | No timed hour yet | Prot Paladin, Frost Mage |
+| [Zul'Farrak](/farm/zulfarrak-boss-loop/) | 44-54 | 50-85g | Any geared class, all nine tested |
+| [Uldaman, back door](/farm/uldaman-back-door-runs/) | 42-52 | 40-52g | Any class; Hunter and Mage are fastest |
+| [Maraudon](/farm/maraudon/) | 45-57 | 40-60g | Paladin, Priest, Warlock, Druid, Warrior, Hunter, Shaman |
+| [Krol'dok Stronghold](/farm/kroldok-stronghold/) | 40-45 | 30-50g | Prot Paladin, Warrior, Frost Mage |
+| [Sunken Temple](/farm/sunken-temple/) | 50-60 | 35-50g | Mage |
+| [Alcaz Prison](/farm/alcaz-prison-full-clear/) | 48-53 | 60-80g | Fury Warrior |
+| [Blackrock Depths](/farm/blackrock-depths/) | 52-60 | 40-65g | Rogue, Feral Druid |
+| [Blackmaw Hold](/farm/blackmaw-hold/) | 55-60 | 50-55g | Geared Warrior, Feral, Rogue (part) |
+| [Shaper's Terrace](/farm/shapers-terrace/) | 58-60 | 60-106g | Frost Mage, Prot Paladin |
+| [Dire Maul East](/farm/dire-maul-east-boss-route/) | 58-60 | 55-98g | Warlock, Shadow Priest, Mage |
+| [Dire Maul North tribute](/farm/dire-maul-north-tribute-runs/) | 58-60 | 60-92g | Hunter, Rogue, Feral Druid |
+| [Stratholme](/farm/stratholme/) | 58-60 | 20-30g | Paladin, skeleton packs only |
 
-**Read the third column first.** A dungeon at the bottom pays more only if your class is named there. A Shaman will do better in Zul'Farrak than fighting for a tribute run built around Feign Death or stealth.
+**Read the last column first.** A dungeon at the bottom pays more only if your class is named there. A Shaman will do better in Zul'Farrak than fighting for a tribute run built around Feign Death or stealth.
 
 ## Solo Dungeons While Leveling
 

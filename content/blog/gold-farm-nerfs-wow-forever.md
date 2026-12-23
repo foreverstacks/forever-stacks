@@ -50,7 +50,7 @@ The larger loss for many players isn't a hotfix at all. Raid herbs, orbs and sha
 
 ## Every Nerf That Hit a Farm
 
-Table: The six components are Golem Heart, Maker's Spark, Essence of Anarchy, Bottled Screams, Undeath Engine and Lich's Index Finger.
+Table: Oldest first. The six components cut on December 7 are Golem Heart, Maker's Spark, Essence of Anarchy, Bottled Screams, Undeath Engine and Lich's Index Finger.
 | Date | What changed | What it did to farming |
 |---|---|---|
 | Nov 10 | Vendor prices cut for Iron Grenades and some crafted armor | Craft-to-vendor loops ended |

@@ -52,12 +52,12 @@ methodology: >
 Table: Different abilities in the single-target raid priority list. Holy Priest and Restoration Druid aren't counted, because their guides choose a heal by situation (7 and 6 healing spells) rather than following a list.
 | Buttons | Damage specs | Healers and tanks |
 |---|---|---|
-| 3 | None | [Holy Paladin](/rotations/paladin/holy/raiding/), [Restoration Shaman](/rotations/shaman/restoration/raiding/) |
-| 4 | [Balance Druid](/rotations/druid/balance/raiding/), [Elemental Shaman](/rotations/shaman/elemental/raiding/) | None |
-| 5 | [Beast Mastery](/rotations/hunter/beast-mastery/raiding/) and [Marksmanship](/rotations/hunter/marksmanship/raiding/) Hunter, [Frost Mage](/rotations/mage/frost/raiding/), [Shadow Priest](/rotations/priest/shadow/raiding/), [Assassination](/rotations/rogue/assassination/raiding/) and [Combat](/rotations/rogue/combat/raiding/) Rogue | [Discipline Priest](/rotations/priest/discipline/raiding/), [Bear Druid](/rotations/druid/feral/tanking/) |
-| 6 | [Survival Hunter](/rotations/hunter/survival/raiding/), [Cat Druid](/rotations/druid/feral/raiding/), [Subtlety Rogue](/rotations/rogue/subtlety/raiding/), [Demonology Warlock](/rotations/warlock/demonology/raiding/) | [Protection Paladin](/rotations/paladin/protection/raiding/) |
-| 7 | [Arcane](/rotations/mage/arcane/raiding/) and [Fire](/rotations/mage/fire/raiding/) Mage, [Retribution Paladin](/rotations/paladin/retribution/raiding/), [Arms Warrior](/rotations/warrior/arms/raiding/), [Enhancement Shaman](/rotations/shaman/enhancement/raiding/) | None |
-| 8 | [Affliction](/rotations/warlock/affliction/raiding/) and [Destruction](/rotations/warlock/destruction/raiding/) Warlock, [Fury Warrior](/rotations/warrior/fury/raiding/) | [Protection Warrior](/rotations/warrior/protection/raiding/) |
+| 3 buttons | None | [Holy Paladin](/rotations/paladin/holy/raiding/), [Restoration Shaman](/rotations/shaman/restoration/raiding/) |
+| 4 buttons | [Balance Druid](/rotations/druid/balance/raiding/), [Elemental Shaman](/rotations/shaman/elemental/raiding/) | None |
+| 5 buttons | [Beast Mastery](/rotations/hunter/beast-mastery/raiding/) and [Marksmanship](/rotations/hunter/marksmanship/raiding/) Hunter, [Frost Mage](/rotations/mage/frost/raiding/), [Shadow Priest](/rotations/priest/shadow/raiding/), [Assassination](/rotations/rogue/assassination/raiding/) and [Combat](/rotations/rogue/combat/raiding/) Rogue | [Discipline Priest](/rotations/priest/discipline/raiding/), [Bear Druid](/rotations/druid/feral/tanking/) |
+| 6 buttons | [Survival Hunter](/rotations/hunter/survival/raiding/), [Cat Druid](/rotations/druid/feral/raiding/), [Subtlety Rogue](/rotations/rogue/subtlety/raiding/), [Demonology Warlock](/rotations/warlock/demonology/raiding/) | [Protection Paladin](/rotations/paladin/protection/raiding/) |
+| 7 buttons | [Arcane](/rotations/mage/arcane/raiding/) and [Fire](/rotations/mage/fire/raiding/) Mage, [Retribution Paladin](/rotations/paladin/retribution/raiding/), [Arms Warrior](/rotations/warrior/arms/raiding/), [Enhancement Shaman](/rotations/shaman/enhancement/raiding/) | None |
+| 8 buttons | [Affliction](/rotations/warlock/affliction/raiding/) and [Destruction](/rotations/warlock/destruction/raiding/) Warlock, [Fury Warrior](/rotations/warrior/fury/raiding/) | [Protection Warrior](/rotations/warrior/protection/raiding/) |
 
 > [!NOTE] Don't compare a healer's 3 with a caster's 4
 > A healer has few spells but has to decide who needs one, and when. Damage specs repeat a known order on one target. Compare healers with healers.
@@ -66,8 +66,8 @@ Table: Different abilities in the single-target raid priority list. Holy Priest 
 
 Many people choose a class first, so here is each class by its simplest raid spec and its simplest leveling build.
 
-Table: Ratings are for the easiest leveling build we publish for each class.
-| Class | Fewest raid buttons | Easiest leveling build, our rating (1 to 4) | What makes it harder |
+Table: The leveling rating is ours, from 1 (easy) to 4 (hard), for the easiest leveling build we publish.
+| Class | Fewest raid buttons | Leveling rating | What makes it harder |
 |---|---|---|---|
 | [[class:hunter]] | 5 | 1 | Can't shoot enemies that are too close; pet and ammo care |
 | [[class:druid]] | 4 | 2 | Several forms to learn |
