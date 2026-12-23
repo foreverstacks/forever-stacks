@@ -39,9 +39,9 @@ methodology: >
 
 > [!ANSWER] Which dungeon to farm
 > - **Any geared 60:** Zul'Farrak boss loop. Easiest to learn, mobs are level 45-50, and Enchanting adds about 30g an hour by disenchanting the drops.
-> - **Protection Paladin:** the Stockade (Alliance), Scarlet Monastery or Krol'dok Stronghold for big AoE pulls.
+> - **Protection Paladin:** the Stockade (Alliance), Scarlet Monastery or Krol'dok Stronghold for big AoE pulls, with the [AoE farming build](/rotations/paladin/protection/aoe-farming/).
 > - **Mage:** Shaper's Terrace or Sunken Temple.
-> - **Warrior:** Blackmaw Hold or Maraudon.
+> - **Warrior:** Blackmaw Hold or Maraudon, with the [Fury gold farming build](/rotations/warrior/fury/gold-farming/).
 > - **Rogue:** Blackrock Depths pickpocket and coffer laps.
 
 ## The Dungeon Farms Ranked
@@ -53,6 +53,7 @@ methodology: >
 
 Ranking criteria: reported gold per hour, how many classes can run it solo, and how much of the income is raw gold or steady sellers rather than rare drops.
 
+Table: Player-reported ranges from our Gold Farms pages. Each farm page shows today's estimate from live prices.
 | Dungeon | Level | Who can solo it | Reported gold/hr | Income type |
 |---|---|---|---|---|
 | [Zul'Farrak boss loop](/farm/zulfarrak-boss-loop/) | 55-60 | Any geared 60 | 50-75g (more with Enchanting) | Greens, blues, disenchant shards |
@@ -67,8 +68,6 @@ Ranking criteria: reported gold per hour, how many classes can run it solo, and 
 | [Shadowfang Keep](/farm/shadowfang-keep-solo-clears/) | 60 | Any 60 | about 35g | Vendor gold, blues |
 | [Krol'dok Stronghold](/farm/kroldok-stronghold/) | 60 | Prot Paladin, Warrior, Frost Mage | 30-50g | Vendor gold |
 | [Stratholme](/farm/stratholme/) | 58-60 | Paladins; groups | 20-30g solo | Righteous Orbs, Dark Runes, BoE blues |
-
-Table: Player-reported ranges from our Gold Farms pages. Each farm page shows today's estimate from live prices.
 
 > [!WARNING] These are player reports, not guarantees
 > A timed session from one player is a data point. Your gear, your class and your auction house's prices change the result, and shard and blue prices move. Check today's estimate on each farm page.

@@ -18,7 +18,6 @@ image: gold-farm-nerfs-wow-forever
 image_alt: A troll hunter and an undead mage looking over the autumn forest of Azshara, near Blackmaw Hold
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-phone_tables: cards
 status: published
 featured: 0
 evergreen: false
@@ -114,7 +113,7 @@ Table: Some ranges were timed before the latest price drops. Each farm page reca
 
 - **Hunters** lost Volley pulls, but a tribute run doesn't use them. One Hunter still timed 95g in a Zul'Farrak hour on December 16, with Enchanting.
 - **Mages** lost mixed Krol'dok pulls and some mana, and may lose ledge spots. Single-group pulls are the safe plan until someone retests.
-- **Protection Paladins** lost the least. They fight at melee range, so line of sight and Volley don't matter to them.
+- **Protection Paladins** lost the least, so the [AoE farming build](/rotations/paladin/protection/aoe-farming/) still works. They fight at melee range, so line of sight and Volley don't matter to them.
 - **Rogues and Warlocks** farm bosses and pockets, and none of the December changes hit those directly.
 
 ## How to Tell if Your Farm Is Next

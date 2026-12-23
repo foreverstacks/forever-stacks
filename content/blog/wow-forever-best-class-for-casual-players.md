@@ -105,7 +105,7 @@ Any class works. Raids reset weekly, and the 10-player Barrow Deeps needs the fe
 
 ### What is the easiest class in WoW Forever?
 
-Hunter, for most players. The pet tanks, the main rotation needs few buttons, and you rarely sit down between fights.
+Hunter, for most players. The pet tanks, the [main rotation](/rotations/hunter/beast-mastery/leveling/) needs few buttons, and you rarely sit down between fights.
 
 ### Is Warrior bad for casual players?
 

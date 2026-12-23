@@ -53,14 +53,13 @@ Ranking criteria: toolkit, December tuning, proven content and community adoptio
 
 ## The Four Tanks Side by Side
 
+Table: Toolkit summary from Forever class guides and Blizzard's tuning notes.
 | Tank | Threat | Damage reduction | Big cooldowns | Utility | Best at |
 |---|---|---|---|---|---|
 | [[class:warrior|Protection Warrior]] | Strong single target; AoE takes work | Shield block, armor, Defense | Shield Wall, Last Stand | Intervene, shouts | Raid main tank |
 | [[class:paladin|Protection Paladin]] | Strong AoE; Righteous Fury now 80% threat | Holy Shield, Seal of Fury absorbs | Divine Protection, Lay on Hands | Blessings, Cleanse | Dungeons, solo farming |
 | [[class:druid|Feral Druid]] | Good; threat multipliers lowered Dec 4-7 | Bear armor, doubled dodge talent | Frenzied Regeneration, Barkskin | Battle resurrection, cat DPS | Flexible tank or off-tank |
 | [[class:shaman|Enhancement Shaman]] | Rockbiter Weapon raises threat 30% | Shield and parry via Spirit Weapons | Fewer tank cooldowns | Totems, Purge | Dungeons, niche raid roles |
-
-Table: Toolkit summary from Forever class guides and Blizzard's tuning notes.
 
 ## Protection Warrior
 
@@ -92,7 +91,7 @@ This is Forever's new tank. **Spirit Weapons lets shamans parry, and Rockbiter W
 
 ## What Every Tank Needs
 
-- **Defense:** 440 Defense (300 base plus 140 from gear) makes you immune to critical strikes from raid bosses. Our [BiS lists](/bis/warrior/protection/) show it for each tank.
+- **Defense:** 440 Defense (300 base plus 140 from gear) makes you immune to critical strikes from raid bosses. Our [BiS lists](/bis/warrior/protection/) show it for each tank. For talents and threat rotations, see [Protection Warrior](/rotations/warrior/protection/raiding/), [Protection Paladin](/rotations/paladin/protection/raiding/) and [Feral Druid](/rotations/druid/feral/tanking/).
 - **Stamina:** since the December 1 hotfix, each point of Stamina above 20 gives 15 health (was 10), so Stamina is worth more than in Classic.
 - **Consumables:** see [Raid Consumables Cost](/blog/wow-forever-raid-consumables-cost/) for what a night of flasks and elixirs runs.
 

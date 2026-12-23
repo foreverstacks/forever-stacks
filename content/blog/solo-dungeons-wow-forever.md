@@ -18,7 +18,6 @@ image: solo-dungeons-wow-forever
 image_alt: A lone human paladin with sword and shield in the courtyard of Shadowfang Keep
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-phone_tables: cards
 status: published
 featured: 0
 evergreen: true

@@ -61,6 +61,7 @@ On Forever this matters more than in Classic, because **every crafted tier set b
 
 These are the crafted items that our pre-raid lists rank Best in slot (BiS), Close second or Great **and** that bind on pickup.
 
+Table: Bind on Pickup crafts ranked BiS, Close second or Great on our pre-raid lists, December 18, 2026.
 | Class and spec | Profession | BoP craft | Rank on our list |
 |---|---|---|---|
 | [[class:paladin|Protection Paladin]] | Blacksmithing | [[item:Warder's Waistguard]] | BiS |
@@ -80,8 +81,6 @@ These are the crafted items that our pre-raid lists rank Best in slot (BiS), Clo
 | [[class:warlock|Affliction Warlock]] | Tailoring | [[item:Netherpearl Cuffs]], [[item:Black Sandals]] | BiS |
 | [[class:warlock|Demonology and Destruction Warlock]] | Tailoring | Netherpearl or Netherflame Cuffs | Great |
 | [[class:warlock|All Warlock specs]] | Enchanting | [[item:Brilliant Wand]] | Great |
-
-Table: Bind on Pickup crafts ranked BiS, Close second or Great on our pre-raid lists, December 18, 2026.
 
 Warriors, rogues, retribution and holy paladins, survival hunters, shadow priests, enhancement shamans and balance druids have **no** BoP craft at those ranks. Their crafted options all bind when equipped.
 

@@ -68,7 +68,7 @@ Blizzard advises fire resistance for the fight, and on December 16 cut Onyxia's 
 
 Forever has two new level 60 dungeons, **Blackmaw Hold** (55-60) and **Shaper's Terrace** (58-60), plus every original endgame dungeon. Since December 15, Shaper's Terrace bosses also drop Tarnished Undermine Reals, a currency for items such as Magician's Cord.
 
-Our [BiS Gear](/bis/warrior/fury/) tab lists best in slot and pre-raid alternatives for all 27 specs, with where each piece drops.
+Our [BiS Gear](/bis/warrior/fury/) tab lists best in slot and pre-raid alternatives for all 27 specs, with where each piece drops. [Rotations & Talents](/rotations/) has the matching raid builds and button order.
 
 > [!WARNING] The instance cap
 > You can enter 5 instances per hour. The sixth locks you out until your oldest entry is an hour old. Plan dungeon nights around it.

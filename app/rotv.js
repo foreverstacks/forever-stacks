@@ -57,7 +57,12 @@ function rotTrees(c,C,B,lvl){const ranks=rotAlloc(B,lvl);const n=B.seq?Math.max(
 function rotPoints(B,ranks){return ranks.map(r=>r.reduce((a,b)=>a+b,0))}
 
 /* ---------- pages ---------- */
-function vRot(){const el=$("#v-rot");const R=rotS();if(!ROTI){rotLoad(R.c);if(!el.innerHTML||!ROTCL[R.c])el.innerHTML=`<div class="loading">Loading the guides…</div>`;return}
+// The page arrives with its content already in the HTML (mkroutes.js). Keep that on screen until the guide data is in:
+// swapping it for "Loading" emptied the page for a moment and made everything below jump up and back.
+const ROTP0=typeof location!=="undefined"?location.pathname:"";let ROTDRAWN=false;
+const rotReady=el=>!ROTDRAWN&&!!window.FS_PATHS&&location.pathname===ROTP0&&el.innerHTML.length>200&&!el.querySelector(".loading");
+function vRot(){const el=$("#v-rot");const R=rotS();if(!(ROTI&&(!R.c||ROTC[R.c]))&&rotReady(el)){rotLoad(R.c);return}ROTDRAWN=true;
+ if(!ROTI){rotLoad(R.c);if(!el.innerHTML||!ROTCL[R.c])el.innerHTML=`<div class="loading">Loading the guides…</div>`;return}
  if(R.c&&!ROTC[R.c]){rotLoad(R.c);el.innerHTML=`<div class="loading">Loading the ${esc(R.c)} guides…</div>`;return}
  if(!R.c){el.innerHTML=rotLanding();return}
  const CI=ROTI.classes.find(x=>x.k===R.c);const C=ROTC[R.c];

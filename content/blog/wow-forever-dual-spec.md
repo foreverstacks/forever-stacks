@@ -48,7 +48,7 @@ Dual spec is one of the bigger differences from [Classic Era](/blog/wow-forever-
 
 1. Reach **level 40**.
 2. Visit your **class trainer** and pay **50 gold** to unlock the second spec.
-3. Spend your talent points in the second spec.
+3. Spend your talent points in the second spec. [Rotations & Talents](/rotations/) has point-by-point builds to copy.
 4. Swap whenever you're **out of combat and outside battlegrounds**.
 
 The two specs are separate. Swapping doesn't cost anything; **rebuilding** one of them does, at that spec's own respec fee. Because the fees fall back toward 1 gold over time, a player who settles on two builds and stops changing them ends up paying almost nothing after the first 50 gold.

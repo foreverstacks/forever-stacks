@@ -18,7 +18,6 @@ image: 2h-fury-vs-dual-wield-wow-forever
 image_alt: Two orc Fury Warriors standing in the Hall of Legends, one with a two-handed axe and one with an axe in each hand
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-phone_tables: cards
 status: published
 featured: 0
 evergreen: false

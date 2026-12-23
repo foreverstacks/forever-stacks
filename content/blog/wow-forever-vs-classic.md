@@ -82,7 +82,7 @@ Instead of a realm list, each ruleset (Normal, PvP, RP and RP-PvP, with Hardcore
 
 ## Every Class Plays Differently
 
-All nine classes kept their three specs, but each got new abilities and reworked talents. A few examples show how far it goes:
+All nine classes kept their three specs, but each got new abilities and [reworked talents](/rotations/). A few examples show how far it goes:
 
 - [[class:hunter]] Aimed Shot is baseline at level 20, traps work in combat on a 30-second cooldown, and pets scale with your gear.
 - [[class:druid]] Most potions work in forms, Omen of Clarity is baseline, and Druids get an out-of-combat Revive at level 12.

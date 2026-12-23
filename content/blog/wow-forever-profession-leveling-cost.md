@@ -52,6 +52,7 @@ methodology: >
 
 These numbers price the exact routes on our [Profession Leveling](/professions/blacksmithing/) pages. That page recalculates the shopping list every hour, so check it before you buy. This article explains the shape of the bill and how to cut it.
 
+Table: Material cost by skill range, median of 16 faction auction houses on December 18, 2026. Rounded. Trainer fees and vendor recipes not included.
 | Profession | 1-150 | 150-225 | 225-300 | Total | Biggest single cost |
 |---|---|---|---|---|---|
 | [Alchemy](/professions/alchemy/) | 2g | 5g | 27g | **~35g** | Plaguebloom, Arthas' Tears, Blindweed |
@@ -62,8 +63,6 @@ These numbers price the exact routes on our [Profession Leveling](/professions/b
 | [Blacksmithing](/professions/blacksmithing/) | 24g | 59g | 514g | **~600g** | 1,770 Thorium Bars (~435g) |
 | [Cooking](/professions/cooking/) | 1g | 1g | 8g | **~10g** | Large Raw Mightfish |
 | [First Aid](/professions/firstaid/) | 3g | 4g | 5g | **~12g** | Mageweave and Runecloth |
-
-Table: Material cost by skill range, median of 16 faction auction houses on December 18, 2026. Rounded. Trainer fees and vendor recipes not included.
 
 > [!NOTE] What "cost" means here
 > This is the gold you'd spend if you bought every material on the auction house. It is **not** a loss. Many leveling crafts sell to other players or disenchant, and a gatherer pays nothing for the materials they gather themselves. The real cost is somewhere between zero and this number.

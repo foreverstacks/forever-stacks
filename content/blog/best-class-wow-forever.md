@@ -71,7 +71,7 @@ Blizzard said the December 4 and 7 tuning came from "data and feedback" that sho
 
 ## Tanks
 
-Forever has four tank specs: Protection Warrior, Protection Paladin, Feral Druid and, new to Forever, Enhancement Shaman.
+Forever has four tank specs: [Protection Warrior](/rotations/warrior/protection/raiding/), [Protection Paladin](/rotations/paladin/protection/raiding/), [Feral Druid](/rotations/druid/feral/tanking/) and, new to Forever, Enhancement Shaman.
 
 - **[[class:warrior|Warrior]]** is the traditional main tank. Protection's Iron Will talent was reworked on December 15.
 - **[[class:paladin|Paladin]]** got a large threat increase on December 7 and their Seal of Fury now turns its damage into an absorb shield.
@@ -90,7 +90,7 @@ Before December 15, Holy Paladin, Discipline Priest and Restoration Shaman were 
 - **[[class:shaman|Shaman]] (Enhancement):** nerfed in November, then buffed through Maelstrom Weapon in December.
 - **[[class:druid|Druid]] (Feral cat)** and **Survival [[class:hunter|Hunter]]** (which can fight in melee or at range) round out the melee options.
 
-Our [melee DPS comparison](/blog/best-melee-dps-wow-forever/) covers each melee spec in detail, and [Rogue vs Warrior](/blog/rogue-vs-warrior-wow-forever/) settles the most common choice. If you only have short sessions, see the [best class for casual players](/blog/wow-forever-best-class-for-casual-players/).
+To see how a spec plays before you commit, open its build and button order on [Rotations & Talents](/rotations/). Our [melee DPS comparison](/blog/best-melee-dps-wow-forever/) covers each melee spec in detail, and [Rogue vs Warrior](/blog/rogue-vs-warrior-wow-forever/) settles the most common choice. If you only have short sessions, see the [best class for casual players](/blog/wow-forever-best-class-for-casual-players/).
 
 ## Ranged Damage
 

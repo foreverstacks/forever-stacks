@@ -51,22 +51,22 @@ methodology: >
 {{tier A | Holy Priest, Restoration Druid, Holy Paladin, Restoration Shaman | Full raid toolkits. The December 15 buffs brought Holy Paladin and Restoration Shaman level with the priests and druids.}}
 {{tier B | Discipline Priest | Penance and Soul Warding made it much stronger on December 15, but it plays as a shield and support healer more than a main raid healer.}}
 
-Ranking criteria: toolkit, recent tuning and flexibility. Not based on logs. Every spec here can heal Forever's raids.
+Ranking criteria: toolkit, recent tuning and flexibility. Not based on logs. Every spec here can heal Forever's raids. Builds and spell priorities: [Holy Paladin](/rotations/paladin/holy/raiding/), [Holy Priest](/rotations/priest/holy/raiding/), [Discipline Priest](/rotations/priest/discipline/raiding/), [Restoration Shaman](/rotations/shaman/restoration/raiding/) and [Restoration Druid](/rotations/druid/restoration/raiding/).
 
 ## The December 15 Healer Buffs
 
+Table: From Blizzard's December 15, 2026 class adjustments.
 | Spec | What changed on December 15 |
 |---|---|
 | [[class:paladin|Holy Paladin]] | Holy Shock base healing +100%. Oath of Light bonus to Holy Shock +74%, to Flash of Light +100%, and Oath of Light now costs no mana. Infusion of Light cuts Holy Light's cast by 1 second for its full 15 seconds. Illumination refunds 70% (was 50%). Light's Vigil costs 20% less mana. |
 | [[class:priest|Discipline Priest]] | Soul Warding cuts Power Word: Shield's mana cost by 60% (was 15%). Penance base healing +100%. Power Infusion always applies to both you and the target, and boosts Power Word: Shield. |
 | [[class:shaman|Restoration Shaman]] | Riptide cooldown 8 seconds (was 12), with an initial tick and doubled spell-power scaling. Riptide's Chain Heal bonus 50% (was 25%). Purification shortens Healing Wave and Chain Heal. Tidal Focus doubled. Mana Tide Totem +25%. |
 
-Table: From Blizzard's December 15, 2026 class adjustments.
-
 Earlier, on **December 4-7**, Holy Shock had already gained 20% healing and Oath of Light about 50%. On **November 13**, Restoration Druid's Wild Growth coefficient was doubled (from 3.3% to 6.6%), but it can no longer be cast while moving.
 
 ## The Five Healers Side by Side
 
+Table: Toolkit summary from Forever class guides and Blizzard's tuning notes.
 | Healer | Single target | Group healing | Mana | Utility | Plays like |
 |---|---|---|---|---|---|
 | [[class:priest|Holy Priest]] | Strong | Strongest raw group heals | Good | Fear Ward, Power Infusion (Disc) | Reactive, big heals |
@@ -74,8 +74,6 @@ Earlier, on **December 4-7**, Holy Shock had already gained 20% healing and Oath
 | [[class:paladin|Holy Paladin]] | Best | Limited | Good with Illumination | Blessings, Cleanse | Tank healer, fast heals |
 | [[class:shaman|Restoration Shaman]] | Good with Riptide | Chain Heal | Mana Tide | Totems for the group | Chain Heal around Riptide |
 | [[class:priest|Discipline Priest]] | Shields, Penance | Moderate | Cheap shields | Power Infusion | Prevent damage, buff allies |
-
-Table: Toolkit summary from Forever class guides and Blizzard's tuning notes.
 
 ## Which Healer Should You Play?
 

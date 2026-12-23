@@ -134,7 +134,7 @@ At every level, a gathering profession adds gold to the same farm. Skinning roug
 
 ### What is the best gold farm at level 60 in WoW Forever?
 
-For Protection Paladins, Scarlet Crusade at Hearthglen (90-100g an hour reported). For other classes, Zul'Farrak boss runs (about 50-75g an hour) and Blackmaw Hold (50-55g) are among the best players report.
+For Protection Paladins, Scarlet Crusade at Hearthglen (90-100g an hour reported) with the [AoE farming build](/rotations/paladin/protection/aoe-farming/). For other classes, Zul'Farrak boss runs (about 50-75g an hour) and Blackmaw Hold (50-55g) are among the best players report.
 
 ### Should I farm or level first?
 

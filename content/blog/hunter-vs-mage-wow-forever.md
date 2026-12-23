@@ -46,6 +46,7 @@ methodology: >
 
 ## Side by Side
 
+Table: Relative between these two classes. "Better" means clearly ahead; "Even" means close. Based on Forever mechanics and tuning notes, not logs.
 | Category | Hunter | Mage |
 |---|---|---|
 | Solo leveling | **Better**: pet tanks, Aimed Shot baseline at 20 | Good: kiting, but drinks often |
@@ -59,13 +60,11 @@ methodology: >
 | Gear dependence | Pet uses your gear stats | High: spell power and hit |
 | PvP | Strong burst (lowered Dec 4) | Strong control |
 
-Table: Relative between these two classes. "Better" means clearly ahead; "Even" means close. Based on Forever mechanics and tuning notes, not logs.
-
 ## Forever Changes That Matter
 
 ### Hunter
 
-- **Aimed Shot is baseline at 20**, so every spec has it while leveling.
+- **Aimed Shot is baseline at 20**, so every spec has it while leveling. The full rotations are on our [Hunter](/rotations/hunter/) and [Mage](/rotations/mage/) pages.
 - **Traps work in combat** on a 30-second cooldown.
 - **Pets take stats from your gear** and no longer get player buffs.
 - **December 4 nerfs:** Arcane Shot about −30%, Hunter's Mark and Trueshot Aura to 90 ranged attack power, Lone Wolf to 15%, Volley gets a 30-second cooldown, Summon Hawk about −25%.

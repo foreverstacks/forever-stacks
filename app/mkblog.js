@@ -75,7 +75,7 @@ for(const f of files){let A;
   if(!A.image_alt)bad("image_alt is required with image");
   if(A.image_focus!=null&&!(A.image_focus>=0&&A.image_focus<=100))bad("image_focus is a number 0-100 (where the subject sits, left to right)");}
  for(const s of A.sources){const p=String(s).split("|").map(x=>x.trim());if(p.length<2||!md.safeUrl(p[1]))bad("source must be 'Title | https://... | YYYY-MM-DD (checked)': "+s)}
- try{const r=md.render(A.body,Object.assign({stack:A.phone_tables==="cards"},opts));A.html=r.html;A.toc=r.toc;A.links=r.links;A.words=r.words;A.usedPrice=r.usedPrice;for(const n of r.missing)console.log(`blog WARNING: ${A.slug}: no live price for "${n}" (shown as "price unavailable")`)}catch(e){bad(e.message)}}
+ try{const r=md.render(A.body,Object.assign({stack:A.phone_tables!=="scroll"},opts));A.html=r.html;A.toc=r.toc;A.links=r.links;A.words=r.words;A.usedPrice=r.usedPrice;for(const n of r.missing)console.log(`blog WARNING: ${A.slug}: no live price for "${n}" (shown as "price unavailable")`)}catch(e){bad(e.message)}}
 const live=all.filter(A=>A.status==="published"&&A.published<=TODAY&&A.html!=null);
 const drafts=DRAFTS?all.filter(A=>A.status!=="published"&&A.html!=null):[];
 const known=new Set(live.map(A=>A.slug));
@@ -141,7 +141,7 @@ ${rel.length?`<section class="bp-rel" aria-labelledby="rel-h"><h2 id="rel-h" cla
   author:Object.assign({},ORG,{"@type":"Organization",name:"Forever Stacks Editorial",url:SITE+"/about/"}),publisher:ORG,image:{"@type":"ImageObject",url:`${SITE}/og/blog-${A.slug}.jpg`,width:1200,height:630},
   articleSection:A.cat.name,keywords:A.tags.join(", "),wordCount:A.words,inLanguage:"en",about:GAME,isPartOf:{"@type":"Blog","@id":SITE+"/blog/",name:"Forever Stacks Blog"}})];
  const extra=`<meta property="article:published_time" content="${A.published}T12:00:00Z"><meta property="article:modified_time" content="${A.updated}T12:00:00Z"><meta property="article:section" content="${esc(A.cat.name)}">${draft?'<meta name="robots" content="noindex,nofollow">':""}`;
- let h=page({rel:"blog/"+A.slug,title:A.seo_title||A.title+" – Forever Stacks",desc:A.description,h1:A.title,kick:A.cat.name,crumbs:crumbsFor([A.cat.name,catHref(A.category)],[A.title,A.url]),body:html,head:head+extra,og:"blog-"+A.slug,schema});
+ let h=page({rel:"blog/"+A.slug,title:A.seo_title||A.title+" – Forever Stacks",desc:A.description,h1:A.title,kick:A.cat.name,crumbs:crumbsFor(...(catCounts[A.category]>=MINCAT?[[A.cat.name,catHref(A.category)]]:[]),[A.title,A.url]),body:html,head:head+extra,og:"blog-"+A.slug,schema});
  if(A.canonical&&md.safeUrl(A.canonical))h=h.replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="${esc(A.canonical)}">`);
  h=h.replace('<main class="wrap">','<main class="wrap bp">');
  out("blog/"+A.slug,h);if(!draft)sitemap.push([url,A.updated])}

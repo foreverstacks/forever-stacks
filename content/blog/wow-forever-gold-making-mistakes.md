@@ -75,14 +75,13 @@ Rare BoE gear sits on very few houses. On December 18, The Lion Horn of Stormwin
 
 Blizzard tunes Forever's economy often. The **December 17 hotfix doubled herbs per node** and added bonus Black Lotus from herbing. Within a day:
 
+Table: Median of 16 faction auction houses, December 17 06:00 UTC and December 18, 2026.
 | Item | Dec 17 | Dec 18 | Change |
 |---|---|---|---|
 | [[item:Black Lotus]] | 12.70g | 7.12g | -44% |
 | [[item:Flask of Supreme Power]] | 33.45g | 21.20g | -37% |
 | [[item:Flask of the Titans]] | 31.63g | 20.20g | -36% |
 | [[item:Dreamfoil]] | 0.73g | 0.41g | -44% |
-
-Table: Median of 16 faction auction houses, December 17 06:00 UTC and December 18, 2026.
 
 **Do instead:** don't stockpile consumables to sell later unless you're comfortable losing a third of their value overnight. Buy what you'll use this week. Read the [hotfix tracker](/blog/wow-forever-hotfixes/) before buying in bulk.
 

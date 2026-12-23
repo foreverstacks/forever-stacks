@@ -45,12 +45,11 @@ methodology: >
 
 ## Where the Two Camps Are
 
+Table: Camp coordinates from the Warcraft Wiki; vendor names from our Profession Leveling pages.
 | Faction | Camp | Location | Notable vendors |
 |---|---|---|---|
 | Alliance | Azeroth Commerce Authority | Three Corners, Redridge Mountains (10, 73) | Nina Surefire (alchemy), Daniel Stitchsong (tailoring), leatherworking patterns |
 | Horde | Durotar Supply and Logistics | West of the Crossroads, the Barrens (42, 34) | Apothecary Durelle (alchemy), Pawani (tailoring) |
-
-Table: Camp coordinates from the Warcraft Wiki; vendor names from our Profession Leveling pages.
 
 ## How You Earn It
 
@@ -65,6 +64,7 @@ Waylaid Crates drop in the open world. Each one asks for a set of trade goods, s
 
 Crates ask for materials you'd otherwise sell, so a filled crate always has a price. These are common crate materials and their December 18 prices:
 
+Table: Median of 16 faction auction houses, December 18, 2026. Check [Prices](/prices/) for your own house before you fill a crate.
 | Material | Price (median, Dec 18) |
 |---|---|
 | [[item:Thorium Bar]] | ~25s |
@@ -74,14 +74,13 @@ Crates ask for materials you'd otherwise sell, so a filled crate always has a pr
 | [[item:Thick Leather]] | ~5s |
 | [[item:Runecloth]] | ~5s |
 
-Table: Median of 16 faction auction houses, December 18, 2026. Check [Prices](/prices/) for your own house before you fill a crate.
-
 **Rule of thumb:** multiply what the crate asks for by these prices. If that's more than you'd pay for the reward you're saving toward, sell the materials instead.
 
 ### The December 8 Changes
 
 Blizzard reworked Favor income on December 8:
 
+Table: From Blizzard's December 8, 2026 hotfix notes.
 | Change | Before | After |
 |---|---|---|
 | Craftsman's Writs | Repeatable | One-time per writ |
@@ -91,13 +90,12 @@ Blizzard reworked Favor income on December 8:
 | "You're Hired!" | New | 3 more stocked Waylaid Crates: 3,000 reputation, 25 Favor, a Sealed Journeyman Writ |
 | "Special Deliveries" | New | 3 writs: 4,000 reputation, 30 Favor, a choice of sealed writ |
 
-Table: From Blizzard's December 8, 2026 hotfix notes.
-
 > [!TIP] Do the two new quests first
 > "You're Hired!" and "Special Deliveries" are the biggest single Favor rewards we know of, and both use crates and writs you'd find anyway.
 
 ## What to Buy
 
+Table: Reward costs from the Warcraft Wiki; recipe vendors from our Profession Leveling pages.
 | Reward | Cost | Worth it? |
 |---|---|---|
 | Durotar Supply and Logistics or Azeroth Commerce Authority Tabard | 200 Favor | Cosmetic |
@@ -108,8 +106,6 @@ Table: From Blizzard's December 8, 2026 hotfix notes.
 | Pattern: Mageweave or Runecloth Reagent Bag | 60 Favor at Friendly | **Best first buy for tailors** |
 | Favor alchemy recipes (Mageblood, Cleric's, Frenzy, Spellblasting and more) | Favor, some need reputation | **Best first buy for alchemists** |
 | Leatherworking patterns (Forceful Thick and Mystic Rugged Armor Kits, BoE sets) | Favor | Good for leatherworkers |
-
-Table: Reward costs from the Warcraft Wiki; recipe vendors from our Profession Leveling pages.
 
 ### Buy recipes you can sell from first
 
