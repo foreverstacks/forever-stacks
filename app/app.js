@@ -262,19 +262,58 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
  const MK=Array.from({length:13},(_,i)=>i*25);
  const ladder=`<div class="ladder" aria-hidden="true">${PRK.map(([n,a,b])=>`<span class="lseg" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"><i>${n}</i></span>`).join("")}</div><div class="lmarks" role="group" aria-label="Jump to a skill level">${MK.map(v=>`<button class="lm${v%75===0?" lmr":""}${v%50?" odd":""}" data-jump="ps-${p.id}-${stepAt(Math.max(1,v))}" style="left:${pct(v)}%" title="Jump to skill ${Math.max(1,v)}: ${esc(p.steps[stepAt(Math.max(1,v))].title)}">${Math.max(1,v)}</button>`).join("")}</div>`;
  const zones=s=>{const z=s.zones||{};const a=[...(z[fac]||[]),...(z.both||[])];return a.length?`<div class="pz"><span class="fac ${fac}">${F}</span>${a.map(x=>`<span class="zn">${esc(x)}</span>`).join("")}</div>`:""};
- const trList=s=>{const t=s.tr;if(!t)return "";const L=t[fac==="horde"?"H":"A"]||[];if(!L.length)return "";const lab=t.kind==="book"?"Sold by":t.kind==="quest"?"Quest from":t.rank+" trainers";
-  return `<div class="ptr"><div class="ptl"><span class="fac ${fac}">${F}</span>${esc(lab)}</div><ul>${L.map(wayLi).join("")}</ul></div>`};
  const wayLi=([n,z,pl,x,y])=>{const w=x!=null?`/way ${z} ${x.toFixed(1)} ${y.toFixed(1)} ${n.replace(/ \(.*\)$/,"")}`:"";return `<li><div class="ptn"><b>${esc(n)}</b><span>${esc(pl?pl+", "+z:z)}</span></div>${w?`<button class="way" data-way="${esc(w)}" title="Copy this /way command for TomTom"><code>${esc(w)}</code><span class="cp">${CPI}Copy</span></button>`:`<span class="nway">${/inside/i.test(pl||"")?"Inside the dungeon":"No map pin yet"}</span>`}</li>`};
- const srcBox=s=>{const r=s.src;if(!r)return "";if(r.k==="known")return `<div class="precp known">${kimg("_r_recipe","sm")}<div class="ptb"><span><b>Recipe.</b> ${esc(r.t)}</span></div></div>`;
-  const L=r[fac==="horde"?"H":"A"]||[];const lab=r.k==="trainer"?r.rank+" trainers":r.k==="quest"?"Quest from":"Sold by";
-  const list=L.length?`<div class="ptr"><div class="ptl"><span class="fac ${fac}">${F}</span>${esc(lab)}</div><ul>${L.map(wayLi).join("")}</ul></div>`:"";
-  const body=r.k==="trainer"&&L.length>2?`<details class="psd"><summary>Show the ${L.length} ${esc(r.rank)} trainers</summary>${list}</details>`:list;
-  return `<div class="precp ${r.k}">${kimg("_r_recipe","sm")}<div class="ptb"><span><b>${r.k==="trainer"?"Learn the recipe.":"Get the recipe first."}</b> ${esc(r.t)}${r.cost?` <span class="pcost">${esc(r.cost)}</span>`:""}</span>${body}</div></div>`};
- const vmats=s=>{const v=(s.mats||[]).map(m=>m[0]).filter(n=>PVEND[n]);if(!v.length)return "";const g={};v.forEach(n=>{(g[PVEND[n]]=g[PVEND[n]]||[]).push(n)});return `<p class="pvend"><b>Buy from a vendor:</b> ${Object.entries(g).map(([w,a])=>`${esc(a.join(", "))} (${esc(w)})`).join("; ")}.</p>`};
- const steps=p.steps.map((s,i)=>`<li class="pst" id="ps-${p.id}-${i}"><div class="psk"><b>${s.from}</b><span>to</span><b>${s.to}</b></div>
-  <div class="psb card"><div class="psh">${INAME[s.item]?kimg(s.item,"lg"):pico(p.id,"lg")}<div><h4>${esc(s.title)}</h4><div class="psm">${s.qty?`<span class="pill">Make about ${s.qty}</span>`:""}${s.char_level?`<span class="pill">Character level ${esc(s.char_level)}</span>`:""}</div></div></div>
-  <p class="pw">${esc(s.what)}</p>${zones(s)}${srcBox(s)}${s.mats&&s.mats.length?`<div class="pmats">${s.mats.map(m=>matChip(m)).join("")}</div>`:""}${vmats(s)}
-  ${s.train?`<div class="ptrain">${kimg("_r_train","sm")}<div class="ptb"><span><b>Train.</b> ${esc(s.train)}</span>${trList(s)}</div></div>`:""}</div></li>`).join("");
+ /* Each step is a short numbered list: get the recipe, get the materials, craft, train. */
+ const FK=fac==="horde"?"H":"A",ats=s=>`${s.from} to ${s.to}`;
+ const npcs=L=>`${L.length>1?`<p class="pgn">Go to any one of these:</p>`:""}<ul class="pgw">${L.map(wayLi).join("")}</ul>`;
+ const npcFold=(L,l)=>L.length>2?`<details class="psd"><summary>Show ${L.length} ${esc(l)}</summary>${npcs(L)}</details>`:npcs(L);
+ const stg=(t,b)=>`<li><b class="pgt">${t}</b>${b}</li>`,ln=t=>t?`<p>${t}</p>`:"",key=(k,t)=>`<p class="pgn"><b>${k}</b> ${t}</p>`;
+ const PGO={"Moonglade":"Fly there if you have the flight path. First visit: take the Timbermaw Hold tunnel in northern Felwood and use the Moonglade exit. The furbolgs inside attack you while you are Hostile with Timbermaw Hold. Druids can cast Teleport: Moonglade.",
+  "Winterspring":"Fly to Everlook if you have the flight path. First visit: take the Timbermaw Hold tunnel in northern Felwood and use the Winterspring exit. The furbolgs inside attack you while you are Hostile with Timbermaw Hold.",
+  "Mount Hyjal":"This is a level 60 zone. From Everlook in Winterspring, go south through Darkwhisper Gorge.",
+  "Blackrock Depths":"The vendor is inside the dungeon, so bring a group."};
+ const TUN=z=>z==="Moonglade"||z==="Winterspring"?`<ul class="pgw">${wayLi(["Timbermaw Hold tunnel entrance","Felwood","",65.1,8.2])}</ul>`:"";
+ const same=(a,b)=>a&&b&&a.k!=="trainer"&&b.k!=="trainer"&&(a[FK]||[]).some(x=>(b[FK]||[]).some(y=>y[0]===x[0]));
+ const getRecipe=(s,i)=>{const r=s.src;if(!r)return "";const T="Get the Recipe";
+  const had=p.steps.slice(0,i).find(x=>x.item===s.item&&x.src);
+  if(had)return stg(T,ln(`You already have it from the ${ats(had)} step.`));
+  if(r.k==="known")return stg(T,ln(`Nothing to buy. You learn it with Apprentice ${esc(p.name)}.`));
+  const L=r[FK]||[];
+  if(r.k==="trainer"){const any=r.rank==="Journeyman";
+   return stg("Learn the Recipe",ln(`Pay ${r.by?esc(r.by):`${any||L.length>1?"any":"the"} ${any?"":esc(r.rank)+" "}${esc(p.name)} trainer`} to teach you <b>${esc(s.item)}</b>. You do not learn it automatically.`)+npcFold(L,(any?"":r.rank+" ")+p.name+" trainers"))}
+  const q=r.k==="quest",prev=p.steps.slice(0,i).filter(x=>same(x.src,r)),next=p.steps.slice(i+1).filter(x=>same(x.src,r));
+  const zone=(L.find(x=>PGO[x[1]])||[])[1];
+  return stg(q?"Get the Recipe From a Quest":"Buy the Recipe",
+   `<p class="pgr">${kimg("_r_recipe","sm")}<b>${esc(r.it)}</b>${r.cost?`<span class="pcost">${esc(r.cost)}</span>`:""}</p>`
+   +(prev.length?key("Already got it?",`It comes from the same place as the ${ats(prev[prev.length-1])} recipe. If you picked it up then, skip to the next number.`):"")
+   +(r.nt?ln(esc(r.nt[FK])):"")+npcs(L)
+   +(r.sk||r.needs?key("You need:",esc([r.sk?`${p.name} ${r.sk}`:"",r.needs||""].filter(Boolean).join(", "))+"."):"")
+   +(r.stock?key("Limited stock:",r.bop?"if it is sold out, wait for the restock.":"if it is sold out, wait for the restock or check the Auction House."):"")
+   +(r.bop?key("Not on the Auction House:","this recipe is Bind on Pickup."):"")
+   +(next.length?key(q?"Also get here:":"Also buy here:",`${next.map(x=>`${esc(x.src.it)} (for ${ats(x)}${x.src.needs&&x.src.needs!==r.needs?", needs "+esc(x.src.needs):""})`).join(", ")}. It saves you a second trip.`):"")
+   +(zone&&!prev.length?`<details class="psd"><summary>First time going to ${esc(zone)}? Show the way</summary><div class="pgh">${ln(esc(PGO[zone]))}${TUN(zone)}</div></details>`:""))};
+ const mats=(s,i)=>{const M=s.mats||[],z=zones(s);if(!M.length&&!z)return "";
+  const g={};M.forEach(([n])=>{if(PVEND[n])(g[PVEND[n]]=g[PVEND[n]]||[]).push(n)});
+  const made=M.map(([n])=>{const x=p.steps.slice(0,i).filter(x=>x.src&&x.item===n).pop();return x?`${esc(n)} (${ats(x)} step)`:""}).filter(Boolean);
+  return stg("Get the Materials",(M.length?`<div class="pmats">${M.map(m=>matChip(m)).join("")}</div>`:"")
+   +Object.entries(g).map(([w,a])=>key("From a vendor:",`${esc(a.join(", "))}, sold by ${esc(w)}.`)).join("")
+   +(made.length?key("You make this yourself:",made.join(", ")+"."):"")
+   +(s.matn?ln(esc(s.matn)):"")+(z?`<p class="pgn"><b>${p.id==="cooking"?"Where to fish:":"Where to go:"}</b></p>${z}`:""))};
+ const craft=s=>{const N=`<b>${esc(s.item)}</b>`,to=`${esc(p.name)} reaches <b>${s.to}</b>`;const k=s.keep?ln(esc(s.keep)):"";
+  if(p.id==="cooking")return stg("Cook It",ln(`Cook ${N} until ${to}.`)+k);
+  if(s.on)return stg("Cast It",ln(`Cast ${N} on ${esc(s.on)} about <b>${s.qty}</b> times, until ${to}.`)+k);
+  return stg("Craft It",ln(s.qty===1?`Make <b>1</b> ${N}.`:`Make ${s.qty?`about <b>${s.qty}</b> `:""}${N}${s.qty?", ":" "}until ${to}.`)+k)};
+ const train=s=>{const t=s.tr;if(!t)return "";const L=t[FK]||[],r=(p.ranks||[]).find(x=>x.rank===t.rank)||{},cap=(PRK.find(x=>x[0]===t.rank)||[])[1];
+  const pr=/^\d+[gsc]$/.test(String(r.cost||"").replace(/\s*\(.*\)/,""))?String(r.cost).replace(/\s*\(.*\)/,""):"";
+  return stg(t.kind==="quest"?`Unlock ${esc(t.rank)} ${esc(p.name)}`:`At Skill ${r.skill_needed}: Train ${esc(t.rank)}`,
+   ln(s.trt?esc(s.trt):`See ${L.length>1?"any":"this"} trainer once you reach ${r.skill_needed}${r.char_level>1?` (character level ${r.char_level})`:""}. Do it before ${cap}, or you stop gaining points.`)
+   +(pr?key("Cost:",esc(pr)+"."):"")+(t.kind==="train"?npcFold(L,t.rank+" trainers"):npcs(L)))};
+ const how=s=>(s.how||[]).map(t=>`<li>${ln(esc(t))}</li>`).join("");
+ const steps=p.steps.map((s,i)=>{const g=!!s.how;const m=g&&s.mats&&s.mats.length?`<div class="pmats">${s.mats.map(x=>matChip(x)).join("")}</div>`:"",z=g?zones(s):"";
+  return `<li class="pst" id="ps-${p.id}-${i}"><div class="psk"><b>${s.from}</b><span>to</span><b>${s.to}</b></div>
+  <div class="psb card"><div class="psh">${INAME[s.item]?kimg(s.item,"lg"):pico(p.id,"lg")}<div><h4>${esc(s.title)}</h4>${s.char_level?`<div class="psm"><span class="pill">Character level ${esc(s.char_level)}</span></div>`:""}</div></div>
+  ${z?`<div class="pgz"><b>Where to go</b>${z}</div>`:""}<ol class="pgo">${g?how(s):getRecipe(s,i)+mats(s,i)+craft(s)}${train(s)}</ol>${m?`<div class="pgz"><b>About what you need</b>${m}</div>`:""}
+  ${s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(t=>ln(esc(t))).join("")}</div>`:""}</div></li>`}).join("");
  const recs=(p.recipes||[]).filter(r=>r.faction==="both"||r.faction===(fac==="horde"?"H":"A"));
  el.innerHTML=`<div class="chero"><h1>WoW Forever ${esc(p.name)} guide: <span class="nw">1–300</span></h1><p class="chsub">Step-by-step routes for every profession on WoW Forever: what to make or gather at each skill level, where to go, and where to train next. Trainers and zones follow the faction you pick at the top.</p></div>
  <div class="pick ppick">${tiles}</div>
