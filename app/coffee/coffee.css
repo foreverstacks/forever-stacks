@@ -1,4 +1,4 @@
-/* Buy us a coffee (Dec 23). Built by scripts/sitecoffee.js into /assets/coffee.css.
+/* Buy me a coffee (Dec 23). Built by scripts/sitecoffee.js into /assets/coffee.css.
    Corner pill: bottom left on every page, on the same line and at the same size as Follow / Share / To the top.
    Card: one line above the follow banner. No pop-ups, nothing moves on its own. */
 .cfp{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:15;display:inline-flex;align-items:center;gap:7px;min-height:34px;box-sizing:border-box;padding:6px 13px 6px 10px;border-radius:999px;border:1px solid #ffe08a;background:linear-gradient(180deg,#ffd970,#e0a92e);color:#1a1305;font:700 12.5px Cinzel,Georgia,serif;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px #000,0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45);transition:filter .15s,transform .15s}
@@ -18,10 +18,8 @@
  .cfc p{flex:1 1 200px;font-size:14px}
  .cfc a{width:100%;justify-content:center}
 }
-/* Phones under 430px: "Coffee" instead of the full words, so it never touches Follow / Share / To the top */
-.cfp .cf-s{display:none}
-@media(max-width:429px){.cfp .cf-l{display:none}.cfp .cf-s{display:inline}}
-@media(max-width:345px){.cfp .cf-s{display:none}}
+/* Phones: the floating Follow button makes room for the full words (Follow is also in the header and the banner) */
+@media(max-width:600px){.fabs .fzf{display:none}}
 /* iPhone and iPad: same bottom edge as the floating row (app/follow/follow.css), never below 0 */
 @supports (-webkit-touch-callout:none){@media(max-width:600px){.cfp{bottom:env(safe-area-inset-bottom,0px)}}}
 @media print{.cfp,.cfc{display:none}}

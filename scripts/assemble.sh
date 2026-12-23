@@ -46,7 +46,7 @@ node scripts/statichead.js "$OUT"
 node scripts/sitefooter.js "$OUT"
 # Follow Forever Stacks: header Follow, floating Follow button and the banner above the footer (app/follow/)
 node scripts/sitefollow.js "$OUT"
-# Buy us a coffee: the corner pill and the card above the follow banner (app/coffee/; off while the link is empty)
+# Buy me a coffee: the corner pill and the card above the follow banner (app/coffee/; off while the link is empty)
 node scripts/sitecoffee.js "$OUT"
 # Headings in Title Case (small words like "in" and "for" stay lowercase), on every page (app/tcase.js)
 node scripts/titlecase.js "$OUT"
