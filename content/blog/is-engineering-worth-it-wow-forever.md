@@ -18,7 +18,6 @@ image: is-engineering-worth-it-wow-forever
 image_alt: A gnome engineer in green goggles in front of the Deeprun Tram machinery in Ironforge's Tinker Town, with explosive icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-phone_tables: cards
 status: published
 featured: 0
 evergreen: true

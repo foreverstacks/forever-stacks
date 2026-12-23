@@ -71,13 +71,13 @@ Before raids opened, players on the official forums and Reddit called Hunters ov
 
 Forever Mages have spells Classic Mages never had: **Arcane Blast**, **Frostfire Bolt**, **Heating Up** and **Fingers of Frost**. December 1 made Frigid Power a dispellable Magic effect. On December 15, the chance to apply **Winter's Chill** started scaling with Frostbolt's cast time, so stacking it takes about the same time whichever rank you use.
 
-The November tier list we found rated Fire and Arcane among the strongest damage specs, and no December hotfix has cut Mage damage.
+The November tier list we found rated Fire and Arcane among the strongest damage specs, and no December hotfix has cut Mage damage. Our [Fire](/rotations/mage/fire/raiding/) and [Arcane](/rotations/mage/arcane/raiding/) pages have the raid builds and rotations.
 
 **Choose it if** you want a dependable caster with three different play styles and no pet to manage.
 
 ## Warlock
 
-Warlocks were redesigned for Forever. Curse of Agony and Curse of Doom became **Banes**, and you can have only one Bane on a target. **Curse of Shadows is gone.** Firestone and Spellstone are now weapon imbues. **Pets scale with your stats**, and **Life Tap scales with Spirit**. New talents include **Wrack** (Affliction), **Bane of Havoc** and **Incinerate** (Destruction).
+Warlocks were redesigned for Forever. Curse of Agony and Curse of Doom became **Banes**, and you can have only one Bane on a target. **Curse of Shadows is gone.** Firestone and Spellstone are now weapon imbues. **Pets scale with your stats**, and **Life Tap scales with Spirit**. New talents include **Wrack** ([Affliction](/rotations/warlock/affliction/raiding/)), **Bane of Havoc** and **Incinerate** ([Destruction](/rotations/warlock/destruction/raiding/)).
 
 Wrack was cut by 30% and reworked on November 10. On December 8, pets got more health and less auto-attack damage after Blizzard found a bug that made them hit too hard.
 
@@ -93,7 +93,7 @@ Shadow got two December buffs: **Shadow Weaving now adds 3% per stack** instead 
 
 Elemental was a weak spec in November, and the one tier list we found noted that players disliked its changes. Blizzard's December 4/7 tuning halved the mana cost of **Lightning Bolt and Chain Lightning** through Call of Thunder and put Lightning Mastery on a 2-minute cooldown. Shamans are on both factions on Forever.
 
-**Choose it if** you want a Shaman and like the caster side. It's the ranged spec with the most to prove in raids.
+**Choose it if** you want a Shaman and like the caster side. It's the ranged spec with the most to prove in raids. Start with our [Elemental raid build](/rotations/shaman/elemental/raiding/).
 
 ## Balance Druid
 

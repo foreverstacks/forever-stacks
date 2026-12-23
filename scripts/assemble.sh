@@ -52,6 +52,8 @@ node scripts/titlecase.js "$OUT"
 node scripts/integrations.js "$OUT"
 # 8. Content hash on /assets/*.js and *.css links so a changed file is never served from an old cache
 node scripts/assetver.js "$OUT"
+# Sitemap dates: a page gets a new <lastmod> only when its words change, not when prices move
+node scripts/lastmod.js "$OUT"
 # 9. Fail on broken links in blog articles (other pages: warnings)
 node scripts/checklinks.js "$OUT"
 echo "assembled $(find "$OUT" -type f | wc -l) files into $OUT"

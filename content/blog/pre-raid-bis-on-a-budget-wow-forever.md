@@ -46,6 +46,7 @@ methodology: >
 
 These are the Bind on Equip items on our pre-raid lists that cost 150 gold or more. "Houses" is how many of our 16 faction auction houses had one listed.
 
+Table: Median price across the auction houses with a listing, December 18, 2026. Few houses means a thin market and a price that can jump.
 | Item | Price (Dec 18) | Houses | Specs that list it first |
 |---|---|---|---|
 | [[item:The Lion Horn of Stormwind]] | ~660g | 4 | Protection Paladin |
@@ -61,8 +62,6 @@ These are the Bind on Equip items on our pre-raid lists that cost 150 gold or mo
 | [[item:Living Crown]] | ~250g | 16 | Holy Paladin, Restoration Shaman and Druid |
 | [[item:Timbermaw Tunic]] | ~215g | 15 | Physical DPS of most classes |
 | [[item:Dawn Armor]] | ~200g | 15 | Hunters, Rogues |
-
-Table: Median price across the auction houses with a listing, December 18, 2026. Few houses means a thin market and a price that can jump.
 
 > [!WARNING] Thin markets swing hard
 > The Lion Horn of Stormwind was listed on only 4 houses. One sale can move its price by a hundred gold. Check [Prices](/prices/) on your own house before you save up for a specific number.
@@ -137,7 +136,7 @@ If you have gold for one BoE, put it where the jump is biggest and the item last
 Our lists rank items by their stats for each spec. To judge a specific swap:
 
 1. Open your spec on [BiS Gear](/bis/paladin/holy/) and find the slot.
-2. Hover both items and compare the stats your spec values most. The list's stat priority is at the top of the page.
+2. Hover both items and compare the stats your spec values most. The list's stat priority is at the top of the page. Your talents decide which stats matter, so check your build on [Rotations & Talents](/rotations/) too.
 3. Check the hit chance box. If the BoE gives hit and you're below the cap, the BoE matters more than its letter suggests.
 4. Check the price on your house. If the BoE is more than about twice the cost of your next upgrade elsewhere, upgrade elsewhere first.
 

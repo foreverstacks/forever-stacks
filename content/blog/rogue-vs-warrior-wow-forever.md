@@ -46,6 +46,7 @@ methodology: >
 
 ## Side by Side
 
+Table: Relative between these two classes. Based on Forever mechanics and tuning notes, not logs.
 | Category | Rogue | Warrior |
 |---|---|---|
 | Solo leveling | **Better**: stealth, pick your fights | Slowest solo: no self-healing, downtime |
@@ -58,8 +59,6 @@ methodology: >
 | Difficulty | Medium: energy and combo points | Medium-high: rage management, gear |
 | Gear dependence | Medium | **High** |
 | PvP | **Better**: stealth openers, control | Strong with a healer |
-
-Table: Relative between these two classes. Based on Forever mechanics and tuning notes, not logs.
 
 ## Forever Changes That Matter
 
@@ -87,7 +86,7 @@ Rogues have a specialist farm: pickpocket and coffer laps in [Blackrock Depths](
 
 ## Raiding
 
-Warriors have two jobs: tank or DPS. That makes them easier to fit into a raid. Rogues only DPS, but got the bigger damage buffs in December. Neither class has a Bind on Pickup craft in its pre-raid lists, so professions are free for gold. Both want hit: 8% to never miss a raid boss with abilities, more for dual-wield white swings, per our [BiS lists](/bis/warrior/fury/).
+Warriors have two jobs: tank or DPS. That makes them easier to fit into a raid. Rogues only DPS, but got the bigger damage buffs in December. Neither class has a Bind on Pickup craft in its pre-raid lists, so professions are free for gold. Both want hit: 8% to never miss a raid boss with abilities, more for dual-wield white swings, per our [BiS lists](/bis/warrior/fury/). To compare how they play, see the [Combat Rogue](/rotations/rogue/combat/raiding/) and [Fury Warrior](/rotations/warrior/fury/raiding/) rotations.
 
 ## Who Should Play Which
 

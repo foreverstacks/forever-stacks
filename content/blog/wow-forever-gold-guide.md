@@ -94,7 +94,7 @@ Table: Which gold method fits you
 | Short on time | One focused farm or a daily craft | Leave long listings to sell while you're offline |
 | Playing Hardcore Self-Found | Vendor farms only (no auction house) | Professions for your own use |
 
-For class-specific advice, [Best Class for Gold Farming](/blog/best-class-gold-farming-wow-forever/) ranks every class by the farms it can do, and the [Class Gold Guides](/classes/) have a page for every spec.
+For class-specific advice, [Best Class for Gold Farming](/blog/best-class-gold-farming-wow-forever/) ranks every class by the farms it can do, and the [Class Gold Guides](/classes/) have a page for every spec. Two farming builds are worth copying point by point: [Protection Paladin AoE](/rotations/paladin/protection/aoe-farming/) and [Fury Warrior](/rotations/warrior/fury/gold-farming/).
 
 ## Gold Making by Level
 

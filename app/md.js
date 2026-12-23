@@ -4,7 +4,7 @@
 //   ## Heading / ### Subheading      (get ids for the table of contents; "# " is not allowed, the page title is the only H1)
 //   paragraphs, **bold**, *italic*, `code`, [text](/path/ or https://...), line break with two trailing spaces
 //   - bullet lists, 1. numbered lists (one level), > quotes, --- rule
-//   | pipe | tables |              (scroll sideways on phones; a line "Table: caption" right above names the table)
+//   | pipe | tables |              (3+ columns turn into cards on phones; a line "Table: caption" right above names the table)
 //   > [!TIP] Title                   callouts: NOTE, TIP, WARNING, IMPORTANT, UNVERIFIED, ANSWER (quick answer box), PROS and CONS
 //                                    (a PROS box directly followed by a CONS box is shown side by side)
 //   [[class:hunter]]                 class chip with its icon and color;  [[class:hunter|Marksmanship Hunter]] with own label
@@ -80,8 +80,8 @@ function render(src,o={}){
   if(rows.length<2||!rows[1].every(c=>/^:?-{2,}:?$/.test(c)))throw new Error("table needs a header and a --- line: "+rows[0].join("|"));
   const al=rows[1].map(c=>/^:-+:$/.test(c)?"c":/-:$/.test(c)?"r":"");const hd=rows[0],bd=rows.slice(2);
   bd.forEach(r=>r.forEach(c=>words+=c.split(/\s+/).length));
-  // phone cards (front matter phone_tables: cards): each cell carries its column name, long cells take the full width, empty ones hide
-  const stack=o.stack&&hd.length>2,plain=c=>c.replace(/\[\[[a-z]+:([^\]|]*)(\|[^\]]*)?\]\]/g,"$1").replace(/\]\([^)]*\)|[\[*]/g,"");
+  // phone cards (off with front matter phone_tables: scroll): each cell carries its column name, long cells take the full width, empty ones hide
+  const stack=o.stack&&hd.length>2,plain=c=>c.replace(/\[\[([a-z]+):([^\]|]*)(?:\|([^\]]*))?\]\]/g,(m,k,n,l)=>l||(k==="class"?n.charAt(0).toUpperCase()+n.slice(1):n)).replace(/\]\([^)]*\)|[\[*]/g,"");
   const cls=(c,j,th)=>[al[j]&&"a-"+al[j],stack&&!th&&j&&(plain(c).length>22?"w":!c&&"e")].filter(Boolean).join(" ");
   const cell=(t,c,j,th)=>`<${th?'th scope="col"':j===0?'th scope="row"':"td"}${cls(c,j,th)?` class="${cls(c,j,th)}"`:""}${stack&&!th&&j?` data-l="${esc(plain(hd[j]))}"`:""}>${inline(c,o,links)}</${th?"th":j===0?"th":"td"}>`;
   return`<div class="bc-tbl${stack?" bc-stack":""}" tabindex="0" role="region" aria-label="${esc(cap||hd.join(", "))}"><table>${cap?`<caption>${inline(cap,o,links)}</caption>`:""}<thead><tr>${hd.map((c,j)=>cell("",c,j,true)).join("")}</tr></thead><tbody>${bd.map(r=>`<tr>${r.map((c,j)=>cell("",c,j,false)).join("")}</tr>`).join("")}</tbody></table></div>`}

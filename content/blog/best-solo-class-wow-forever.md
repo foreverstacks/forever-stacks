@@ -81,7 +81,7 @@ We judged each class on six things: self-healing, a pet or tank, ranged kiting, 
 
 ### Hunter
 
-Forever's Hunter is built for playing alone. Blizzard's deep dive lists Aimed Shot as baseline at 20, traps usable in combat on a 30-second cooldown, and pets that take stats from your gear. Players called Hunters overpowered before raids, and Blizzard nerfed every spec on December 4 (Arcane Shot about −30%, Hunter's Mark and Trueshot Aura to 90 ranged attack power). On December 8, pets got more health but less auto-attack damage. Hunters kill a little slower now; they're still the safest class alone.
+Forever's Hunter is built for playing alone, and [Beast Mastery](/rotations/hunter/beast-mastery/leveling/) is the build to level with. Blizzard's deep dive lists Aimed Shot as baseline at 20, traps usable in combat on a 30-second cooldown, and pets that take stats from your gear. Players called Hunters overpowered before raids, and Blizzard nerfed every spec on December 4 (Arcane Shot about −30%, Hunter's Mark and Trueshot Aura to 90 ranged attack power). On December 8, pets got more health but less auto-attack damage. Hunters kill a little slower now; they're still the safest class alone.
 
 ### Warlock
 

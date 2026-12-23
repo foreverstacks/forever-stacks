@@ -62,7 +62,7 @@ Forever has no realm list. Each **ruleset** (Normal, PvP, RP or RP-PvP) is one l
 
 ## Pick a Race and Class
 
-All nine original classes are here, every one with reworked talents and new abilities. Forever adds:
+All nine original classes are here, every one with [reworked talents](/rotations/) and new abilities. Forever adds:
 
 - **Skyborne**, a new race for both factions, starting on **Zephras Isle**. Horde Skyborne can be Shamans; Alliance Skyborne can be Mages. Blizzard sold the Skyborne race in pre-purchase packs, and it isn't clear whether every player can use it, so check your character screen.
 - **Six new race and class combinations:** Orc Mage, Troll Warlock, Undead Paladin, Human Hunter, Gnome Priest and Dwarf Shaman. Paladins and Shamans are on both factions.

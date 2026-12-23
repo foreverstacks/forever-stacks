@@ -98,7 +98,7 @@ If your class sits lower in the ranking, these are the farms our data lists for 
 
 ## Which Class Should You Roll for Gold?
 
-1. **Want the most gold, and happy to tank?** Paladin, played as Protection for farming.
+1. **Want the most gold, and happy to tank?** Paladin, played as Protection for farming. Use the [Protection AoE farming build](/rotations/paladin/protection/aoe-farming/).
 2. **Want gold and a strong raid spot?** Mage. It farms almost as well and is a safe raid pick. See [Hunter vs Mage](/blog/hunter-vs-mage-wow-forever/).
 3. **Want the easiest, lowest-stress farming?** Hunter. It's also the easiest class to level, as our [Best Solo Class](/blog/best-solo-class-wow-forever/) explains.
 4. **Already have a main?** Don't reroll for gold. A profession pair and the any-class farms above close most of the gap.

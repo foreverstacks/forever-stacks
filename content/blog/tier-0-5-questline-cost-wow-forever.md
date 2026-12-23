@@ -18,7 +18,6 @@ image: tier-0-5-questline-cost-wow-forever
 image_alt: A human warrior in Battlegear of Heroism on the walls of Stratholme, with Mooncloth, flask and gold icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-phone_tables: cards
 status: published
 featured: 0
 evergreen: true
@@ -51,10 +50,10 @@ You don't have to pay it all at once, or at all. The upgrades come in four stage
 Table: Materials bought on the auction house, December 23, 2026. Rounded to the nearest gold.
 | Stage | Pieces | NPC gold | Materials | Total | Per piece |
 |---|---|---|---|---|---|
-| 1 | Bracers | 20g | 0g | 20g | 20g |
-| 2 | Belt, gloves | 80g | 41g | 121g | 60g |
-| 3 | Boots, legs, shoulders | 0g | 214g | 214g | 71g |
-| 4 | Helm, chest | 120g | 16g | 136g | 68g |
+| Stage 1 | Bracers | 20g | 0g | 20g | 20g |
+| Stage 2 | Belt, gloves | 80g | 41g | 121g | 60g |
+| Stage 3 | Boots, legs, shoulders | 0g | 214g | 214g | 71g |
+| Stage 4 | Helm, chest | 120g | 16g | 136g | 68g |
 | **All** | **8 pieces** | **220g** | **272g** | **492g** | **61g** |
 
 **The bracers are the bargain.** Twenty gold buys an upgrade, and you can start at level 58 with nothing but the Tier 0 bracers. **Stage 3 is the wall:** it has the largest bill, and it includes the timed Stratholme run and the Ring of Law fight.

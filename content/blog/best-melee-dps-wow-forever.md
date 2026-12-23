@@ -65,7 +65,7 @@ Table: Melee DPS specs in WoW Forever (as of the December 17 hotfixes)
 
 Rogues had the best December of any melee class. On December 4 and 7, Blizzard raised **Eviscerate by 11%**, **Deadly Poison by 35%**, **Instant Poison by 20%**, and **Garrote and Rupture by 18%**. **Mutilate** was changed to 100% weapon damage with a 50% bonus against poisoned targets, **Aggression** went to 10/20/30%, and **Hemorrhage** to 145% weapon damage (210% with a dagger).
 
-Forever also changed how Rogues play: poisons have more charges and stack with temporary weapon enchants, Sap no longer breaks Stealth, Rogues can use one-handed axes, and the new talents are **Mutilate** (21 points) and **Venom** (31 points).
+Forever also changed how Rogues play: poisons have more charges and stack with temporary weapon enchants, Sap no longer breaks Stealth, Rogues can use one-handed axes, and the new talents are **Mutilate** (21 points) and **Venom** (31 points). See the raid builds and rotations for [Combat](/rotations/rogue/combat/raiding/) and [Assassination](/rotations/rogue/assassination/raiding/).
 
 **Choose it if** you want a pure damage dealer with strong PvP, stealth and a solo farm in [Blackrock Depths](/farm/blackrock-depths/).
 
@@ -73,7 +73,7 @@ Forever also changed how Rogues play: poisons have more charges and stack with t
 
 On December 15, Blizzard reworked Arms: **Spearing Strike** now generates 15 Rage on a 15-second cooldown instead of costing Rage, and **Mortal Strike** deals 150% weapon damage (was 100%). Fury's **Enrage** was reworked the same day, and a bug with Fury's Enrage and critical strikes was fixed on December 16.
 
-Warriors are also one of Forever's three main raid tanks, so a Warrior with [dual spec](/blog/wow-forever-dual-spec/) can deal damage and tank. Our [Rogue vs Warrior](/blog/rogue-vs-warrior-wow-forever/) comparison goes deeper.
+Warriors are also one of Forever's three main raid tanks, so a Warrior with [dual spec](/blog/wow-forever-dual-spec/) can deal damage and tank. The talents and button order are on our [Fury](/rotations/warrior/fury/raiding/) and [Arms](/rotations/warrior/arms/raiding/) pages. Our [Rogue vs Warrior](/blog/rogue-vs-warrior-wow-forever/) comparison goes deeper.
 
 **Choose it if** you want a raid spot that can change roles, and you're happy to spend on consumables and gear.
 

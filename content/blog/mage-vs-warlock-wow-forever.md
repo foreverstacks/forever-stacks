@@ -122,7 +122,7 @@ Raids opened on December 9. With no reliable logs, the honest comparison is tool
 - **Mages** bring Arcane Intellect, conjured food and water for the whole raid, portals, and decursing. Winter's Chill is now fair to stack whatever rank you use.
 - **Warlocks** bring Healthstones, a Soulstone, summons to the raid entrance, and pets that scale with gear. With Curse of Shadows gone and only one Bane each, raids need fewer Warlocks on curse duty.
 
-Either class will find a raid spot. Check your spec's [pre-raid gear list](/bis/warlock/destruction/) and the [consumables](/consumables/warlock/) it uses before your first night.
+Either class will find a raid spot. Learn the button order first on our [Mage](/rotations/mage/) and [Warlock](/rotations/warlock/) rotation pages. Check your spec's [pre-raid gear list](/bis/warlock/destruction/) and the [consumables](/consumables/warlock/) it uses before your first night.
 
 ## PvP
 

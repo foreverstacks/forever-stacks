@@ -18,7 +18,6 @@ image: easiest-class-to-play-wow-forever
 image_alt: A dwarf hunter, a night elf druid and a human paladin standing together on the road into Goldshire
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-phone_tables: cards
 status: published
 featured: 0
 evergreen: true
