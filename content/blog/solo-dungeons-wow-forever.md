@@ -19,7 +19,7 @@ image_alt: A lone human paladin with sword and shield in the courtyard of Shadow
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 phone_tables: cards
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-dungeon-gold-farming, best-solo-class-wow-forever, best-class-gold-farming-wow-forever, quest-vs-dungeon-leveling-wow-forever]

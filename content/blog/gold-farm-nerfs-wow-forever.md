@@ -19,7 +19,7 @@ image_alt: A troll hunter and an undead mage looking over the autumn forest of A
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 phone_tables: cards
-status: draft
+status: published
 featured: 0
 evergreen: false
 related: [wow-forever-hotfixes, wow-forever-dungeon-gold-farming, best-class-gold-farming-wow-forever, black-lotus-price-wow-forever]

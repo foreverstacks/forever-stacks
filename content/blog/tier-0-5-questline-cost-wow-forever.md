@@ -19,7 +19,7 @@ image_alt: A human warrior in Battlegear of Heroism on the walls of Stratholme, 
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 phone_tables: cards
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [pre-raid-bis-on-a-budget-wow-forever, fresh-level-60-checklist-wow-forever, onyxia-attunement-wow-forever, wow-forever-gold-guide]

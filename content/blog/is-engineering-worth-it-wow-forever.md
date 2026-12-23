@@ -19,7 +19,7 @@ image_alt: A gnome engineer in green goggles in front of the Deeprun Tram machin
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 phone_tables: cards
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [best-professions-for-every-class-wow-forever, best-professions-for-gold-wow-forever, wow-forever-profession-leveling-cost, wow-forever-raid-consumables-cost]

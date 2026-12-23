@@ -19,7 +19,7 @@ image_alt: A dwarf hunter, a night elf druid and a human paladin standing togeth
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 phone_tables: cards
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-best-class-for-casual-players, best-solo-class-wow-forever, best-class-wow-forever, wow-forever-beginner-guide]

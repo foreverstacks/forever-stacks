@@ -19,7 +19,7 @@ image_alt: Two orc Fury Warriors standing in the Hall of Legends, one with a two
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 phone_tables: cards
-status: draft
+status: published
 featured: 0
 evergreen: false
 related: [rogue-vs-warrior-wow-forever, best-melee-dps-wow-forever, pre-raid-bis-on-a-budget-wow-forever, wow-forever-raid-consumables-cost]
