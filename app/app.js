@@ -292,13 +292,22 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
    +(r.bop?key("Not on the Auction House:","this recipe is Bind on Pickup."):"")
    +(next.length?key(q?"Also get here:":"Also buy here:",`${next.map(x=>`${esc(x.src.it)} (for ${ats(x)}${x.src.needs&&x.src.needs!==r.needs?", needs "+esc(x.src.needs):""})`).join(", ")}. It saves you a second trip.`):"")
    +(zone&&!prev.length?`<details class="psd"><summary>First time going to ${esc(zone)}? Show the way</summary><div class="pgh">${ln(esc(PGO[zone]))}${TUN(zone)}</div></details>`:""))};
+ /* What the step costs at the same live prices as the material chips (matP): all crafts, and one craft. */
+ const stepCost=(s,i)=>{const M=s.mats||[];if(!M.length||!(typeof FL!=="undefined"&&FL&&FL.c&&FL.c[hk()]))return "";const T=shopTot(M);if(!T.t)return "";
+  const no=M.filter(([n])=>{const r=matP(n);return !(r&&r.p)}).map(m=>nm(m[0])),pre=no.length?"over ":"about ";
+  const own=M.filter(([n])=>p.steps.slice(0,i).some(x=>x.src&&x.item===n)),rest=M.filter(m=>!own.includes(m)),R=own.length&&rest.length?shopTot(rest):null;
+  return `<div class="pcst"><div class="pcr"><span>Total for this step${s.qty>1?` <i>(${s.qty} ${s.on?"casts":"crafts"})</i>`:""}</span><b>${pre}${coin(T.t)}</b></div>`
+   +(s.qty>1?`<div class="pcr one"><span>Cost of one ${s.on?"cast":"craft"}</span><b>${pre}${coin(T.t/s.qty)}</b></div>`:"")
+   +(R&&R.t?`<p>Already have the ${esc(own.map(m=>nm(m[0])).join(" and "))}? The rest is ${R.miss?"over ":"about "}${coin(R.t)}</p>`:"")
+   +(no.length?`<p>No price right now for ${esc(no.join(", "))}, so the real total is higher.</p>`:"")
+   +(s.src&&s.src.cost?`<p>Materials only. The recipe is a one-time cost on top (${esc(s.src.cost)}).</p>`:"")+`</div>`};
  const mats=(s,i)=>{const M=s.mats||[],z=zones(s);if(!M.length&&!z)return "";
   const g={};M.forEach(([n])=>{if(PVEND[n])(g[PVEND[n]]=g[PVEND[n]]||[]).push(n)});
   const made=M.map(([n])=>{const x=p.steps.slice(0,i).filter(x=>x.src&&x.item===n).pop();return x?`${esc(n)} (${ats(x)} step)`:""}).filter(Boolean);
   return stg("Get the Materials",(M.length?`<div class="pmats">${M.map(m=>matChip(m)).join("")}</div>`:"")
    +Object.entries(g).map(([w,a])=>key("From a vendor:",`${esc(a.join(", "))}, sold by ${esc(w)}.`)).join("")
    +(made.length?key("You make this yourself:",made.join(", ")+"."):"")
-   +(s.matn?ln(esc(s.matn)):"")+(z?`<p class="pgn"><b>${p.id==="cooking"?"Where to fish:":"Where to go:"}</b></p>${z}`:""))};
+   +(s.matn?ln(esc(s.matn)):"")+(z?`<p class="pgn"><b>${p.id==="cooking"?"Where to fish:":"Where to go:"}</b></p>${z}`:"")+stepCost(s,i))};
  const craft=s=>{const N=`<b>${esc(s.item)}</b>`,to=`${esc(p.name)} reaches <b>${s.to}</b>`;const k=s.keep?ln(esc(s.keep)):"";
   if(p.id==="cooking")return stg("Cook It",ln(`Cook ${N} until ${to}.`)+k);
   if(s.on)return stg("Cast It",ln(`Cast ${N} on ${esc(s.on)} about <b>${s.qty}</b> times, until ${to}.`)+k);
@@ -312,7 +321,7 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
  const steps=p.steps.map((s,i)=>{const g=!!s.how;const m=g&&s.mats&&s.mats.length?`<div class="pmats">${s.mats.map(x=>matChip(x)).join("")}</div>`:"",z=g?zones(s):"";
   return `<li class="pst" id="ps-${p.id}-${i}"><div class="psk"><b>${s.from}</b><span>to</span><b>${s.to}</b></div>
   <div class="psb card"><div class="psh">${INAME[s.item]?kimg(s.item,"lg"):pico(p.id,"lg")}<div><h4>${esc(s.title)}</h4>${s.char_level?`<div class="psm"><span class="pill">Character level ${esc(s.char_level)}</span></div>`:""}</div></div>
-  ${z?`<div class="pgz"><b>Where to go</b>${z}</div>`:""}<ol class="pgo">${g?how(s):getRecipe(s,i)+mats(s,i)+craft(s)}${train(s)}</ol>${m?`<div class="pgz"><b>About what you need</b>${m}</div>`:""}
+  ${z?`<div class="pgz"><b>Where to go</b>${z}</div>`:""}<ol class="pgo">${g?how(s):getRecipe(s,i)+mats(s,i)+craft(s)}${train(s)}</ol>${m?`<div class="pgz"><b>About what you need</b>${m}${p.kind==="gathering"?"":stepCost(s,i)}</div>`:""}
   ${s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(t=>ln(esc(t))).join("")}</div>`:""}</div></li>`}).join("");
  const recs=(p.recipes||[]).filter(r=>r.faction==="both"||r.faction===(fac==="horde"?"H":"A"));
  el.innerHTML=`<div class="chero"><h1>WoW Forever ${esc(p.name)} guide: <span class="nw">1–300</span></h1><p class="chsub">Step-by-step routes for every profession on WoW Forever: what to make or gather at each skill level, where to go, and where to train next. Trainers and zones follow the faction you pick at the top.</p></div>
@@ -325,7 +334,7 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
  ${p.specs&&p.specs.length?`<h3 class="sech out">Specializations</h3><div class="chow">${p.specs.map(s=>`<div class="chc"><h4>${esc(s.name)}</h4><p>${esc(s.how)}</p></div>`).join("")}</div>`:""}
  ${(p.tools&&p.tools.length)||(p.shopping&&p.shopping.length)?`<div class="pkit">${p.tools&&p.tools.length?`<div class="card"><h4>Tools to carry</h4>${toolsHtml(p.tools)}</div>`:""}
  ${p.shopping&&p.shopping.length?(()=>{const T=shopTot(p.shopping);return `<div class="card"><h4>Shopping list for 1–300 <small>about</small></h4><div class="pmats">${p.shopping.map(m=>matChip(m,1)).join("")}</div>${T.t?`<p class="ptot"><span>Buying all of it on ${esc(hname(hk()))} now</span><b>${T.miss?"over ":"about "}${coin(T.t)}</b></p><p class="note">Hourly auction house prices, or the vendor price where a vendor sells it for less. Gather your own to spend less.</p>`:""}</div>`})():""}</div>`:""}
- <h3 class="sech out">${pico(p.id,"sm")}Walkthrough, 1 to 300</h3>
+ <h3 class="sech out">${pico(p.id,"sm")}Walkthrough, 1 to 300</h3>${p.steps.some(s=>s.mats&&s.mats.length&&!s.how)?`<p class="pcn">Step totals use live prices on ${esc(hname(hk()))}, or the vendor price where a vendor sells it for less. They update every hour.</p>`:""}
  <ol class="psteps">${steps}</ol>
  ${recs.length?`<h3 class="sech out" id="prc-${p.id}">Recipes you buy along the way</h3><div class="card prt"><table><thead><tr><th>Recipe</th><th>Where to get it</th><th>Cost</th></tr></thead><tbody>${recs.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.from)}</td><td>${esc(r.cost||"")}</td></tr>`).join("")}</tbody></table></div>`:""}
  <div class="chow two pend"><div class="chc" id="pg-${p.id}"><h4>Making gold with ${esc(p.name)}</h4><ul class="chl dots">${(p.gold||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>

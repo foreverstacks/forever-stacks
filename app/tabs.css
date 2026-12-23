@@ -31,3 +31,9 @@ a[data-nav],a[data-nav] img{-webkit-user-drag:none;user-drag:none}
 .mat .mpr{font-style:normal;font-size:12px;font-weight:600;color:#f1e3b0;margin-left:2px;padding-left:7px;border-left:1px solid rgba(255,255,255,.12);white-space:nowrap}
 .ptot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 2px;padding-top:10px;border-top:1px solid rgba(44,50,71,.9);font-size:13.5px}
 .ptot b{font-size:17px;color:var(--gold)}
+/* profession steps: live cost of the whole step and of one craft */
+.pcst{display:grid;gap:5px;padding:10px 12px;border-radius:7px;background:rgba(245,197,66,.08);border:1px solid rgba(245,197,66,.38);max-width:520px}
+.pcr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;font-size:14px;font-weight:600;color:#f3e3b5}.pcr i{font-style:normal;font-weight:500;color:#d9c9a0}.pcr b{font-size:17px;color:var(--gold);white-space:nowrap}
+.pcr.one{font-weight:500;color:#e4e6ee}.pcr.one b{font-size:14.5px;color:#f1e3b0}
+.pgo .pcst p,.pcst p{margin:0;font-size:13px;line-height:1.5;color:#d5d9e6}
+.pcn{margin:-4px 0 12px;font-size:13.5px;line-height:1.5;color:#d5d9e6}
