@@ -1,0 +1,27 @@
+/* Buy us a coffee (Dec 23). Built by scripts/sitecoffee.js into /assets/coffee.css.
+   Corner pill: bottom left on every page, on the same line and at the same size as Follow / Share / To the top.
+   Card: one line above the follow banner. No pop-ups, nothing moves on its own. */
+.cfp{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:15;display:inline-flex;align-items:center;gap:7px;min-height:34px;box-sizing:border-box;padding:6px 13px 6px 10px;border-radius:999px;border:1px solid #ffe08a;background:linear-gradient(180deg,#ffd970,#e0a92e);color:#1a1305;font:700 12.5px Cinzel,Georgia,serif;text-decoration:none;white-space:nowrap;box-shadow:0 0 0 1px #000,0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45);transition:filter .15s,transform .15s}
+.cfp svg{width:18px;height:18px;flex:none}
+.cfp:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.cfp:focus-visible,.cfc a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.cfc{box-sizing:border-box;width:min(1124px,calc(100% - 48px));margin:44px auto -20px;padding:18px 24px;display:flex;align-items:center;gap:18px;border-radius:16px;border:1px solid #4a3f22;background:linear-gradient(180deg,#1a1a22,#10121c)}
+.cfc>svg{width:38px;height:38px;flex:none;color:#f5c542}
+.cfc p{flex:1;margin:0;font:400 15px/1.5 Inter,system-ui,sans-serif;color:#d6d2c6}
+.cfc a{flex:none;display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 20px;border-radius:999px;background:linear-gradient(180deg,#ffd970,#e0a92e);color:#1a1305;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.cfc a:hover{filter:brightness(1.07)}
+@media(max-width:600px){
+ .cfp{left:max(8px,env(safe-area-inset-left,0px));bottom:calc(4px + env(safe-area-inset-bottom,0px));min-height:30px;padding:4px 9px 4px 7px;gap:4px;font-size:11px}
+ .cfp svg{width:15px;height:15px}
+ .cfc{width:calc(100% - 24px);margin:30px auto -8px;padding:16px;flex-wrap:wrap;gap:12px}
+ .cfc>svg{width:32px;height:32px}
+ .cfc p{flex:1 1 200px;font-size:14px}
+ .cfc a{width:100%;justify-content:center}
+}
+/* Phones under 430px: "Coffee" instead of the full words, so it never touches Follow / Share / To the top */
+.cfp .cf-s{display:none}
+@media(max-width:429px){.cfp .cf-l{display:none}.cfp .cf-s{display:inline}}
+@media(max-width:345px){.cfp .cf-s{display:none}}
+/* iPhone and iPad: same bottom edge as the floating row (app/follow/follow.css), never below 0 */
+@supports (-webkit-touch-callout:none){@media(max-width:600px){.cfp{bottom:env(safe-area-inset-bottom,0px)}}}
+@media print{.cfp,.cfc{display:none}}
