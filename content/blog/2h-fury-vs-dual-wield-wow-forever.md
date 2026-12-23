@@ -18,6 +18,7 @@ image: 2h-fury-vs-dual-wield-wow-forever
 image_alt: Two orc Fury Warriors standing in the Hall of Legends, one with a two-handed axe and one with an axe in each hand
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
+phone_tables: cards
 status: draft
 featured: 0
 evergreen: false
@@ -48,13 +49,12 @@ So the better build depends less on the talents than on two things: which weapon
 
 ## The Numbers
 
+Table: Damage per second on one target. Compare across a row, not down a column, because the gear and assumptions differ.
 | Simulation | Dual wield | Two-handed | Gap |
 |---|---|---|---|
 | Ours, with Windfury Totem | 961 | 920 | 4% |
 | Ours, no Windfury Totem | 798 | 668 | 16% |
 | Swing Timer, best race for each | 1,082 | 1,058 | 2% |
-
-Table: Damage per second on one target. Compare across a row, not down a column, because the gear and assumptions differ.
 
 Two things stand out. Losing Windfury costs the dual-wield build 163 DPS and the two-handed build 252, because an extra swing with a slow, heavy weapon is worth more. And both tests assume very good weapons on both sides.
 
@@ -67,14 +67,13 @@ Real players are split too. Swing Timer matched **266 of 654** logged Fury dunge
 
 The core is the same in both builds: Bloodthirst, Death Wish, Flurry, Improved Whirlwind, Deep Wounds and Impale. You move seven to eight points.
 
+Table: Both full trees, point by point, are on our [Fury raid page](/rotations/warrior/fury/raiding/).
 | | Dual wield (17/34) | Two-handed (20/31) |
 |---|---|---|
 | Weapon talent | Dual Wield Specialization: +25% off-hand damage, +50% off-hand Rage | Two-Handed Weapon Specialization: +6% damage |
 | Hit | Furious Precision: +10% off-hand hit | None needed |
 | Enrage | 4 points | 5 points |
 | Survival | None | Blood Craze and Gore Drinker, which heal you |
-
-Table: Both full trees, point by point, are on our [Fury raid page](/rotations/warrior/fury/raiding/).
 
 The two-handed build heals you as you fight. In a raid that helps a little. When you [farm Zul'Farrak alone](/rotations/warrior/fury/gold-farming/), self-healing decides how long you can keep pulling.
 
@@ -88,6 +87,7 @@ Missed swings also give no Rage. That's why a new level 60 with two green weapon
 
 This is the step to do before you pay for a respec. Wowhead's Fury guide says two-handed is viable **mainly because of Destiny**, and calls the other pre-raid two-handers significantly lower than dual wield.
 
+Table: Stats from Forever item tooltips. This is a shortlist, not a ranking we simulated weapon by weapon.
 | Two-hander | Where from | DPS on the weapon | Why it fits |
 |---|---|---|---|
 | Destiny | World drop, tradable | 53.9 | Proc gives 200 Strength for 12 sec |
@@ -97,8 +97,6 @@ This is the step to do before you pay for a respec. Wowhead's Fury guide says tw
 | Flameslash Crescent | Impaan, Blackmaw Hold | 50.6 | 19 Strength, 1.5% hit, 1% crit |
 | Drazhuul, Harvester of Empires | Umbrinoth, Barrow Deeps | 67.1 | 25 Strength, 1.6% hit, 3.80 speed |
 | Temerabor, Greatsword of Reckoning | Valdrus Blackthorne, Hyjal Summit | 67.0 | 31 Strength |
-
-Table: Stats from Forever item tooltips. This is a shortlist, not a ranking we simulated weapon by weapon.
 
 The jump from about 54 to 67 weapon DPS is large, and you only need **one** drop to get it. A dual wielder needs two. If a raid two-hander drops early and nobody else wants it, that is the best argument for switching.
 

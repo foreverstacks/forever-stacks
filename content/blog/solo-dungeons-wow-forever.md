@@ -18,6 +18,7 @@ image: solo-dungeons-wow-forever
 image_alt: A lone human paladin with sword and shield in the courtyard of Shadowfang Keep
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
+phone_tables: cards
 status: draft
 featured: 0
 evergreen: true
@@ -38,7 +39,7 @@ methodology: >
 ---
 **At level 60, any class can solo Shadowfang Keep, and any geared class can solo the Zul'Farrak boss route.** While you're still leveling, solo runs are mostly a few bosses or one wing, and Paladins, Hunters and Warlocks have the best record.
 
-There is one rule to know before you plan an evening: you can enter each dungeon only **five times an hour**. Blizzard halved the old limit on November 20.
+There is one rule to know before you plan an evening: you can only reset and re-enter a dungeon **five times an hour**. Blizzard halved the old limit on November 20.
 
 > [!ANSWER] Where to start
 > - **Any class at 60, little gear:** Shadowfang Keep
@@ -51,6 +52,7 @@ There is one rule to know before you plan an evening: you can enter each dungeon
 
 This is where the evidence is best, because players time these runs for gold.
 
+Table: Sorted from easiest dungeon to hardest. Gold is what players reported, so expect less on your first runs.
 | Dungeon | Group level | Who has soloed it at 60 | Reported gold an hour |
 |---|---|---|---|
 | [Shadowfang Keep](/farm/shadowfang-keep-solo-clears/) | 22-30 | Any class, no special gear | about 35g |
@@ -69,14 +71,13 @@ This is where the evidence is best, because players time these runs for gold.
 | [Dire Maul North tribute](/farm/dire-maul-north-tribute-runs/) | 58-60 | Hunter, Rogue, Feral Druid | 60-92g |
 | [Stratholme](/farm/stratholme/) | 58-60 | Paladin, skeleton packs only | 20-30g |
 
-Table: Sorted from easiest dungeon to hardest. Gold is what players reported, so expect less on your first runs.
-
 **Read the third column first.** A dungeon at the bottom pays more only if your class is named there. A Shaman will do better in Zul'Farrak than fighting for a tribute run built around Feign Death or stealth.
 
 ## Solo Dungeons While Leveling
 
 Fewer people test this. These runs were reported for Forever, some of them during the beta.
 
+Table: Reported level ranges. Treat the low end as "possible with good gear", not "comfortable".
 | Your level | Dungeon | Class | What they cleared |
 |---|---|---|---|
 | 18-24 | Wailing Caverns | Hunter, Rogue | First boss (Hunter), selected bosses (Rogue) |
@@ -88,8 +89,6 @@ Fewer people test this. These runs were reported for Forever, some of them durin
 | 30-40 | Scarlet Monastery, Graveyard | Hunter, Warlock, Rogue | Rare spawns and chests |
 | 43 and up | Uldaman, back door | Any class | First boss |
 
-Table: Reported level ranges. Treat the low end as "possible with good gear", not "comfortable".
-
 > [!UNVERIFIED] Deadmines and other missing dungeons
 > We found no dated report of a solo Deadmines or Gnomeregan clear at the dungeon's own level in Forever, so they aren't in the table. At 60 you far outlevel both, but we have no timed gold figures to give you.
 
@@ -97,6 +96,7 @@ A solo run is rarely the fastest way to level. You need a full clear to match a 
 
 ## The Best Solo Dungeon for Your Class
 
+Table: "Start here" favors forgiving pulls. "Then try" pays more but needs gear or practice.
 | Class | Start here | Then try |
 |---|---|---|
 | [[class:paladin]] | Stockade or Scarlet Monastery | Shaper's Terrace |
@@ -108,8 +108,6 @@ A solo run is rarely the fastest way to level. You need a full clear to match a 
 | [[class:priest]] | Maraudon (Shadow) | Dire Maul East |
 | [[class:mage]] | Sunken Temple | Shaper's Terrace |
 | [[class:shaman]] | Shadowfang Keep | Maraudon, Zul'Farrak |
-
-Table: "Start here" favors forgiving pulls. "Then try" pays more but needs gear or practice.
 
 The right talents change what you can pull. See the [Paladin AoE farming build](/rotations/paladin/protection/aoe-farming/) and the [Fury Zul'Farrak build](/rotations/warrior/fury/gold-farming/).
 

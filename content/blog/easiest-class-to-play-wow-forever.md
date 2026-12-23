@@ -18,6 +18,7 @@ image: easiest-class-to-play-wow-forever
 image_alt: A dwarf hunter, a night elf druid and a human paladin standing together on the road into Goldshire
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
+phone_tables: cards
 status: draft
 featured: 0
 evergreen: true
@@ -48,6 +49,7 @@ methodology: >
 
 ## Every Spec by Button Count
 
+Table: Different abilities in the single-target raid priority list. Holy Priest and Restoration Druid aren't counted, because their guides choose a heal by situation (7 and 6 healing spells) rather than following a list.
 | Buttons | Damage specs | Healers and tanks |
 |---|---|---|
 | 3 | None | [Holy Paladin](/rotations/paladin/holy/raiding/), [Restoration Shaman](/rotations/shaman/restoration/raiding/) |
@@ -57,8 +59,6 @@ methodology: >
 | 7 | [Arcane](/rotations/mage/arcane/raiding/) and [Fire](/rotations/mage/fire/raiding/) Mage, [Retribution Paladin](/rotations/paladin/retribution/raiding/), [Arms Warrior](/rotations/warrior/arms/raiding/), [Enhancement Shaman](/rotations/shaman/enhancement/raiding/) | None |
 | 8 | [Affliction](/rotations/warlock/affliction/raiding/) and [Destruction](/rotations/warlock/destruction/raiding/) Warlock, [Fury Warrior](/rotations/warrior/fury/raiding/) | [Protection Warrior](/rotations/warrior/protection/raiding/) |
 
-Table: Different abilities in the single-target raid priority list. Holy Priest and Restoration Druid aren't counted, because their guides choose a heal by situation (7 and 6 healing spells) rather than following a list.
-
 > [!NOTE] Don't compare a healer's 3 with a caster's 4
 > A healer has few spells but has to decide who needs one, and when. Damage specs repeat a known order on one target. Compare healers with healers.
 
@@ -66,6 +66,7 @@ Table: Different abilities in the single-target raid priority list. Holy Priest 
 
 Many people choose a class first, so here is each class by its simplest raid spec and its simplest leveling build.
 
+Table: Ratings are for the easiest leveling build we publish for each class.
 | Class | Fewest raid buttons | Easiest leveling build, our rating (1 to 4) | What makes it harder |
 |---|---|---|---|
 | [[class:hunter]] | 5 | 1 | Can't shoot enemies that are too close; pet and ammo care |
@@ -77,8 +78,6 @@ Many people choose a class first, so here is each class by its simplest raid spe
 | [[class:rogue]] | 5 | 2 | Positioning and energy timing |
 | [[class:warlock]] | 6 | 2 | Several debuffs to keep up, demon to manage |
 | [[class:warrior]] | 7 | 2 | Stances, Rage, and heavy need for gear |
-
-Table: Ratings are for the easiest leveling build we publish for each class.
 
 ## Why the Short Lists Are Short
 

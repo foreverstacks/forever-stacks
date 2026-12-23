@@ -4,7 +4,7 @@ title: Is Engineering Worth It in WoW Forever?
 slug: is-engineering-worth-it-wow-forever
 seo_title: Is Engineering Worth It in WoW Forever? Costs and Payoff
 description: Engineering costs about 110g to max in WoW Forever. See which bombs and gadgets still need the skill, what everyone can buy, and when it pays you back.
-excerpt: Forever sells grenades anyone can throw, so Engineering is no longer the only way to use them. It is now mostly a discount on explosives plus a short list of gadgets. Here's when that is worth 110 gold.
+excerpt: Forever has grenades anyone can throw, so Engineering is no longer the only way to use them. It is now mostly a discount on explosives plus a short list of gadgets. Here's when that is worth 110 gold.
 category: professions
 type: explainer
 tags: [engineering, professions, sapper charge, grenades, gnomish, goblin, raiding, pvp]
@@ -18,6 +18,7 @@ image: is-engineering-worth-it-wow-forever
 image_alt: A gnome engineer in green goggles in front of the Deeprun Tram machinery in Ironforge's Tinker Town, with explosive icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
+phone_tables: cards
 status: draft
 featured: 0
 evergreen: true
@@ -50,7 +51,8 @@ That second benefit is the part older advice misses. In Classic you needed the s
 
 This is the check that matters most, so we read the tooltip of each item. "Anyone" means the Forever tooltip lists no Engineering requirement.
 
-| Effect | Engineer's item | Price | Version anyone can use | Price |
+Table: Skill needed is in brackets. Prices are for one item, December 23, 2026. All the thrown explosives have a 1 minute cooldown.
+| Effect | Engineer's item | Engineer pays | Version anyone can use | Everyone else pays |
 |---|---|---|---|---|
 | 340 to 460 Fire damage | Dense Dynamite (250) | 0.29g | SAF-T Clever Dynamite | 2.00g |
 | 300 to 500 Fire damage, 3 sec stun | Thorium Grenade (260) | 0.47g | EZ-Thro Thorium Grenade | 4.04g |
@@ -58,8 +60,6 @@ This is the check that matters most, so we read the tooltip of each item. "Anyon
 | 450 to 750 Fire damage around you | Goblin Sapper Charge (205) | 0.70g | None found | |
 | Trip to Everlook | Dimensional Ripper (Goblin, 260) | Self-made | SAF-T Emergency Ripper, 3 charges | 27.15g |
 | Trip to Gadgetzan | Ultrasafe Transporter (Gnomish, 260) | Self-made | EZ-Thro Field Transporter, 3 charges | 29.99g |
-
-Table: Skill needed is in brackets. Prices are for one item, December 23, 2026. All the thrown explosives have a 1 minute cooldown.
 
 The **Goblin Sapper Charge** is the real exclusive. It hits everything near you, it has its own 5 minute cooldown listed, and we found no SAF-T or EZ-Thro copy in the Forever recipe list. It also deals 375 to 625 damage to you, so tell your healer.
 
@@ -70,13 +70,12 @@ The **Goblin Sapper Charge** is the real exclusive. It hits everything near you,
 
 Treat the skill as a discount card. Each throw saves you the gap between the two prices.
 
+Table: 110g divided by the December 23 price gap. The result moves with your auction house.
 | If you mostly throw | You save per throw | Throws to earn back 110g |
 |---|---|---|
 | Dense Dynamite | 1.71g | about 64 |
 | Thorium Grenade | 3.57g | about 31 |
 | Dark Iron Bomb | 6.06g | about 18 |
-
-Table: 110g divided by the December 23 price gap. The result moves with your auction house.
 
 With a 1 minute cooldown, a player who throws on every boss pull can reach 31 Thorium Grenades within a few raid nights. A player who throws two a week needs about four months. That gap is the whole decision for most people.
 
@@ -89,14 +88,13 @@ Sappers have no substitute to compare with, so there's no saving to count. If yo
 
 A little, and only on a few crafts. These had the best mix of margin and demand on December 23:
 
+Table: Medians across the 16 faction auction houses. Reflector trinkets show bigger margins but only sell a handful a day.
 | Craft | Skill | Sells for | Materials | Left after the 5% cut |
 |---|---|---|---|---|
 | Delicate Arcanite Converter | 285 | 27.63g | 24.32g | about 1.90g |
 | Dark Iron Bomb (makes 3) | 285 | 7.32g | 5.68g | about 1.30g |
 | Masterwork Target Dummy | 275 | 4.71g | 3.40g | about 1.10g |
 | Truesilver Transformer | 260 | 5.25g | 4.08g | about 0.90g |
-
-Table: Medians across the 16 faction auction houses. Reflector trinkets show bigger margins but only sell a handful a day.
 
 Set that against [solo dungeon farms](/blog/wow-forever-dungeon-gold-farming/), where players report 50g an hour and up. Selling widgets is something to do while you wait for a group.
 

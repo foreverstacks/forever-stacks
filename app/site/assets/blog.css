@@ -82,6 +82,11 @@
 .bc-tbl:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bc-tbl table{font-size:14.5px;line-height:1.5;min-width:520px}.bc-tbl caption{caption-side:top;text-align:left;padding:10px 14px 0;font-weight:700;color:#ffe7a6}
 .bc-tbl th,.bc-tbl td{padding:10px 14px}.bc-tbl tbody th{font-size:14.5px;text-transform:none;letter-spacing:0;color:#ffe7a6;background:none;font-weight:700;white-space:nowrap}
+/* phone_tables: cards. Each row becomes a card, so nothing scrolls sideways */
+@media(max-width:640px){.bc-stack{overflow:visible}.bc-stack table{min-width:0;display:block}.bc-stack caption{display:block}.bc-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.bc-stack tbody{display:block}.bc-stack tbody tr{display:flex;flex-wrap:wrap;gap:6px 12px;padding:11px 14px;border-top:1px solid var(--line)}.bc-stack tbody th,.bc-stack tbody td{display:block;padding:0;border:0;text-align:left}
+.bc-stack tbody th{flex:0 0 100%;white-space:normal;font-size:15.5px}.bc-stack tbody td{flex:1 1 40%;min-width:0;overflow-wrap:anywhere}.bc-stack tbody td.w{flex-basis:100%}.bc-stack tbody td.e{display:none}
+.bc-stack tbody td::before{content:attr(data-l);display:block;font-size:11.5px;line-height:1.4;font-weight:700;letter-spacing:.03em;color:var(--gold)}}
 .bc-tbl .a-c{text-align:center}.bc-tbl .a-r{text-align:right}
 .bc-tbl tbody tr:nth-child(even){background:rgba(255,255,255,.018)}
 /* callouts */

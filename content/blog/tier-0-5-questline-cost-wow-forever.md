@@ -18,12 +18,13 @@ image: tier-0-5-questline-cost-wow-forever
 image_alt: A human warrior in Battlegear of Heroism on the walls of Stratholme, with Mooncloth, flask and gold icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
+phone_tables: cards
 status: draft
 featured: 0
 evergreen: true
 related: [pre-raid-bis-on-a-budget-wow-forever, fresh-level-60-checklist-wow-forever, onyxia-attunement-wow-forever, wow-forever-gold-guide]
 tools:
-  - /bis/ | BiS Gear | See which Tier 0.5 pieces make your spec's list
+  - /bis/paladin/holy/ | BiS Gear | Pick your spec and see which Tier 0.5 pieces make the list
   - /prices/ | Prices | Check Mooncloth and leather on your auction house
   - /farms/ | Gold Farms | Ways to earn the 490 gold
 sources:
@@ -47,6 +48,7 @@ You don't have to pay it all at once, or at all. The upgrades come in four stage
 
 ## What Each Stage Gets You
 
+Table: Materials bought on the auction house, December 23, 2026. Rounded to the nearest gold.
 | Stage | Pieces | NPC gold | Materials | Total | Per piece |
 |---|---|---|---|---|---|
 | 1 | Bracers | 20g | 0g | 20g | 20g |
@@ -55,12 +57,11 @@ You don't have to pay it all at once, or at all. The upgrades come in four stage
 | 4 | Helm, chest | 120g | 16g | 136g | 68g |
 | **All** | **8 pieces** | **220g** | **272g** | **492g** | **61g** |
 
-Table: Materials bought on the auction house, December 23, 2026. Rounded to the nearest gold.
-
 **The bracers are the bargain.** Twenty gold buys an upgrade, and you can start at level 58 with nothing but the Tier 0 bracers. **Stage 3 is the wall:** it has the largest bill, and it includes the timed Stratholme run and the Ring of Law fight.
 
 ## The Shopping List
 
+Table: Sorted by cost. **Mooncloth alone is 44% of the material bill.**
 | Material | Amount | Cost Dec 23 | Each, live | Used in |
 |---|---|---|---|---|
 | Mooncloth | 3 | 119g | [[price:Mooncloth]] | Stage 3 |
@@ -73,8 +74,6 @@ Table: Materials bought on the auction house, December 23, 2026. Rounded to the 
 | Dark Iron Bar | 3 | 12g | [[price:Dark Iron Bar]] | Stage 3 |
 | Dark Rune | 4 | 6g | [[price:Dark Rune]] | Stage 3 |
 | Stonescale Oil | 10 | under 1g | | Stage 2 |
-
-Table: Sorted by cost. **Mooncloth alone is 44% of the material bill.**
 
 > [!TIP] Why older estimates are higher
 > Guides from late November put this chain at 500 to 700 gold. Material prices have moved since. The flask alone cost about 33g on December 17 and about 17g by December 22, after Blizzard doubled the herbs in each node. Check the live column before you believe any total, including ours.
@@ -122,7 +121,7 @@ Don't buy the Mooncloth until step 1 is done. If your group can't make the 45 mi
 
 ## How to Cut the Bill
 
-- **Ask a tailor for the Mooncloth.** It has the largest markup in time, since tailors are limited by a cooldown. A guildmate with spare cloth is the biggest saving here.
+- **Ask a tailor for the Mooncloth.** A tailor can make one about every four days, so ask before you need it. This is the biggest single saving on the list.
 - **Skinners** can supply the hides and leather. Together they cost 62g.
 - **Enchanters** can disenchant their own shards and essences and make the Enchanted Leather.
 - **Run Lower Blackrock Spire early.** Its orcs drop the 40 bracers, and its ogres drop the warbeads. Keep every one you see.
@@ -133,7 +132,7 @@ Don't buy the Mooncloth until step 1 is done. If your group can't make the 45 mi
 It depends on where you are. The gold works out to about **61g a piece**. The bigger cost is evenings, because several steps need a group.
 
 - **Do stages 1 and 2** if your bracers, belt or gloves are weak. Three pieces for about 141g is good value.
-- **Finish the chain** if you enjoy it, or if your [spec's BiS list](/bis/) names the later pieces.
+- **Finish the chain** if you enjoy it, or if your [spec's BiS list](/bis/paladin/holy/) names the later pieces.
 - **Stop after stage 2** if you are already raiding. Raid drops may replace the later pieces before you finish.
 
 Need the gold first? Players report 50 gold an hour and up in [solo dungeon farms](/blog/wow-forever-dungeon-gold-farming/), so the whole chain is roughly ten hours of farming.

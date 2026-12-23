@@ -18,6 +18,7 @@ image: gold-farm-nerfs-wow-forever
 image_alt: A troll hunter and an undead mage looking over the autumn forest of Azshara, near Blackmaw Hold
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
+phone_tables: cards
 status: draft
 featured: 0
 evergreen: false
@@ -49,6 +50,7 @@ The larger loss for many players isn't a hotfix at all. Raid herbs, orbs and sha
 
 ## Every Nerf That Hit a Farm
 
+Table: The six components are Golem Heart, Maker's Spark, Essence of Anarchy, Bottled Screams, Undeath Engine and Lich's Index Finger.
 | Date | What changed | What it did to farming |
 |---|---|---|
 | Nov 10 | Vendor prices cut for Iron Grenades and some crafted armor | Craft-to-vendor loops ended |
@@ -64,8 +66,6 @@ The larger loss for many players isn't a hotfix at all. Raid herbs, orbs and sha
 | Dec 17 | Darkmoon Card: Heroism lost its bonus in strongholds | Alcaz Prison and Krol'dok runs heal less |
 | Dec 22 | Volley and Blizzard need line of sight (found in the game files) | Not retested; see the warning below |
 
-Table: The six components are Golem Heart, Maker's Spark, Essence of Anarchy, Bottled Screams, Undeath Engine and Lich's Index Finger.
-
 > [!UNVERIFIED] The December 22 line of sight change
 > ForeverChanges read this from the December 22 client. Blizzard hasn't posted notes for it. If it works as written, ledge and corner spots, where the mage can't see every enemy, are the ones to test first. We haven't seen a timed run since.
 
@@ -73,6 +73,7 @@ Table: The six components are Golem Heart, Maker's Spark, Essence of Anarchy, Bo
 
 Your farm can be untouched and still pay half. This is what happened to common farm goods between December 9 and December 22.
 
+Table: Median across 16 faction auction houses. December 9 was raid opening day, so some starting prices were unusually high.
 | Item | Dec 9 | Dec 22 | Change | Now |
 |---|---|---|---|---|
 | Elemental Fire | 0.61g | 0.20g | -67% | [[price:Elemental Fire]] |
@@ -87,14 +88,13 @@ Your farm can be untouched and still pay half. This is what happened to common f
 | Powerful Mojo | 0.37g | 0.71g | +92% | [[price:Powerful Mojo]] |
 | Black Dragonscale | 0.20g | 0.50g | +150% | |
 
-Table: Median across 16 faction auction houses. December 9 was raid opening day, so some starting prices were unusually high.
-
 **Herbs need a second look.** Dreamfoil was 0.74g on December 17, the day of the herb change, and 0.38g five days later. That is a 49% fall, but each node now gives about twice as many herbs. A herbalist's income per node is therefore roughly where it was. What hurts is anyone buying time with [Black Lotus](/blog/black-lotus-price-wow-forever/), which fell from 12.68g to 6.36g over the same days.
 
 **Shards changed how you play Zul'Farrak.** At about 1g for a Large Radiant Shard, many blues are worth more to a vendor. Check the vendor price before you disenchant.
 
 ## Farm by Farm: What to Do Now
 
+Table: Some ranges were timed before the latest price drops. Each farm page recalculates today's estimate.
 | Farm | Status | Reported gold an hour | What to change |
 |---|---|---|---|
 | [Zul'Farrak boss loop](/farm/zulfarrak-boss-loop/) | Working | 50-85g | Vendor the blues worth over 1g; Rogue and Warlock timed 70-80g on Dec 18-19 |
@@ -109,8 +109,6 @@ Table: Median across 16 faction auction houses. December 9 was raid opening day,
 | [Uldaman back door](/farm/uldaman-back-door-runs/) | Weaker | 40-52g | Hunter times predate the Volley change |
 | [Stratholme](/farm/stratholme/) | Weaker | 20-30g | Righteous Orbs are worth less than half |
 | [Barrow Deeps elementals](/farm/barrow-deeps-frost-elementals/) | Working, at risk | about 100g | Tested Dec 20; it's raid trash, so expect a fix |
-
-Table: Some ranges were timed before the latest price drops. Each farm page recalculates today's estimate.
 
 ## Which Classes Lost the Most
 
