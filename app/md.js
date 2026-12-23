@@ -80,8 +80,11 @@ function render(src,o={}){
   if(rows.length<2||!rows[1].every(c=>/^:?-{2,}:?$/.test(c)))throw new Error("table needs a header and a --- line: "+rows[0].join("|"));
   const al=rows[1].map(c=>/^:-+:$/.test(c)?"c":/-:$/.test(c)?"r":"");const hd=rows[0],bd=rows.slice(2);
   bd.forEach(r=>r.forEach(c=>words+=c.split(/\s+/).length));
-  const cell=(t,c,j,th)=>`<${th?'th scope="col"':j===0?'th scope="row"':"td"}${al[j]?` class="a-${al[j]}"`:""}>${inline(c,o,links)}</${th?"th":j===0?"th":"td"}>`;
-  return`<div class="bc-tbl" tabindex="0" role="region" aria-label="${esc(cap||hd.join(", "))}"><table>${cap?`<caption>${inline(cap,o,links)}</caption>`:""}<thead><tr>${hd.map((c,j)=>cell("",c,j,true)).join("")}</tr></thead><tbody>${bd.map(r=>`<tr>${r.map((c,j)=>cell("",c,j,false)).join("")}</tr>`).join("")}</tbody></table></div>`}
+  // phone cards (front matter phone_tables: cards): each cell carries its column name, long cells take the full width, empty ones hide
+  const stack=o.stack&&hd.length>2,plain=c=>c.replace(/\[\[[a-z]+:([^\]|]*)(\|[^\]]*)?\]\]/g,"$1").replace(/\]\([^)]*\)|[\[*]/g,"");
+  const cls=(c,j,th)=>[al[j]&&"a-"+al[j],stack&&!th&&j&&(plain(c).length>22?"w":!c&&"e")].filter(Boolean).join(" ");
+  const cell=(t,c,j,th)=>`<${th?'th scope="col"':j===0?'th scope="row"':"td"}${cls(c,j,th)?` class="${cls(c,j,th)}"`:""}${stack&&!th&&j?` data-l="${esc(plain(hd[j]))}"`:""}>${inline(c,o,links)}</${th?"th":j===0?"th":"td"}>`;
+  return`<div class="bc-tbl${stack?" bc-stack":""}" tabindex="0" role="region" aria-label="${esc(cap||hd.join(", "))}"><table>${cap?`<caption>${inline(cap,o,links)}</caption>`:""}<thead><tr>${hd.map((c,j)=>cell("",c,j,true)).join("")}</tr></thead><tbody>${bd.map(r=>`<tr>${r.map((c,j)=>cell("",c,j,false)).join("")}</tr>`).join("")}</tbody></table></div>`}
  flush();
  return{html:out.join("\n"),toc,links,words,usedPrice:!!o.usedPrice,missing:o.missing||[]}}
 

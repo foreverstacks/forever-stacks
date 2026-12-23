@@ -79,7 +79,8 @@ Normal Markdown (`##`, `###`, lists, tables, links, **bold**), plus:
 - `[[price:Name]]` only works for the top 500 items the collector prices; anything else shows "price unavailable" and warns at build time, so link to [Prices](/prices/) instead
 - `{{tier S | [[class:mage|Frost Mage]] | Why}}` tier list rows
 - `{{tool /farm-spots/ | Farm Spots | What it does}}` link cards to site tools
-- `Table: caption` on the line above a table names it
+- `Table: caption` on the line above a table names it (below the table it would print as plain text)
+- `phone_tables: cards` in the front matter turns tables of 3 or more columns into cards on phones, so nothing scrolls sideways
 
 Raw HTML is never rendered. Links must be site paths (`/classes/`) or `https://`.
 
