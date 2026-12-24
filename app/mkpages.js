@@ -20,16 +20,17 @@ const WZ={"Hinterlands":"The Hinterlands"};
 const way=(z,x,y,n)=>`/way ${WZ[z]||z} ${(+x).toFixed(1)} ${(+y).toFixed(1)} ${n}`;
 const farmWays=f=>(f.pins||[]).length?f.pins.map(p=>way(f.zone,p[0],p[1],p[2]||f.n)):(f.area||[]).map(a=>way(f.zone,a[0],a[1],f.n));
 const urls=[],ogs=[];
-function write(rel,html){const p=path.join(OUT,rel,"index.html");fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,html);urls.push(SITE+"/"+rel+(rel?"/":""))}
+function write(rel,html){const hide=/<meta name="robots" content="noindex/.test(html); // hidden from Google = not in the sitemap either
+ const p=path.join(OUT,rel,"index.html");fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,html);if(!hide)urls.push(SITE+"/"+rel+(rel?"/":""))}
 const zmap=(map,zone,pins,area,big)=>`<div class="zmap${big?" big":""}" role="img" aria-label="${esc(zone)} map"><img src="/maps/${esc(map)}.webp" alt="${esc(zone)} zone map" width="750" height="500" loading="lazy">${(area||[]).map(a=>`<span class="zarea" style="left:${a[0]}%;top:${a[1]}%;width:${a[2]*2}%"></span>`).join("")}${(pins||[]).map((p,i)=>`<span class="zpin" style="left:${p[0]}%;top:${p[1]}%"><i>${pins.length>1?i+1:""}</i></span>`).join("")}<span class="zname">${esc(zone)}</span></div>`;
 const wayBtns=ws=>ws.length?`<div class="ways">${ws.map(w=>`<button class="way" data-copy="${esc(w)}"><code>${esc(w)}</code><span>Copy</span></button>`).join("")}${ws.length>1?`<button class="way all" data-copy="${esc(ws.join("\n"))}"><span>Copy all ${ws.length}</span></button>`:""}</div>`:"";
 const NAV=[["Item prices","/items/"],["Farm spots","/farms/"],["Class gold guides","/classes/"],["Professions","/professions/mining/"],["BiS lists","/bis/paladin/holy/"],["Raids","/raids/barrow-deeps/"]];
-function page({rel,title,desc,h1,kick,crumbs,body,app,og,schema,head}){
+function page({rel,title,desc,h1,kick,crumbs,body,app,og,schema,head,noindex}){
  const canon=SITE+"/"+rel+(rel?"/":"");const ogi=SITE+"/og/"+(og||"home")+".jpg";
  const own=[].concat(schema||[]);const hasPage=own.some(x=>/Page$/.test(x["@type"]||""));
  const ld=[{"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[["Forever Stacks",SITE+"/"],...crumbs].map(([n,u],i)=>({"@type":"ListItem",position:i+1,name:n,item:u.startsWith("http")?u:SITE+u}))}].concat(hasPage||/^(contact|privacy|about)(\/|$)/.test(rel)?own:[webPage(title,desc,canon),...own]);
  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
+<title>${esc(title)}</title>${noindex?'<meta name="robots" content="noindex,follow">':""}<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Forever Stacks"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${ogi}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${ogi}"><meta name="theme-color" content="#0b0d14">
 <link rel="icon" href="/brand/fs.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="/brand/fs-icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="/brand/fs-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/brand/fs-16.png"><link rel="apple-touch-icon" sizes="180x180" href="/brand/fs-touch-180.png"><link rel="manifest" href="/brand/fs.webmanifest"><link rel="stylesheet" href="/assets/page.css"><link rel="stylesheet" href="/assets/search.css"><script src="/assets/search.js" defer></script>${head||""}
 <script type="application/ld+json">${JSON.stringify(ld).replace(/</g,"\\u003c")}</script></head><body>

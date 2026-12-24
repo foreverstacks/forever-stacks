@@ -22,6 +22,7 @@ Never edit files on Hostinger directly; the next deploy overwrites them.
 | Path | What |
 | --- | --- |
 | `app/` | App source pieces, `build.sh`, `mkpages.js` (search pages), `mkog.js` (share images, needs Chrome; images are committed in `app/site/og/`) |
+| `app/item-pages.json` | Every item price page that has ever been published: `"id": [slug, name, level]`. Never delete a row (the page would become a 404). Level 0 = visitors only (noindex, not in the sitemap), 1 = in Google, 2 = in Google with the "Worth knowing" section, which needs an entry in `app/item-notes.js` |
 | `app/site/` | Generated search pages, maps, share images, `sitemap.xml`, `robots.txt` |
 | `data/` | Price data the app reads: `data.json`, `history.json`, `meta.json`, `flips.json`, `fl/<house>.json`, `fp.json`, `flipmeta.json`, `fsprite.webp` |
 | `static/` | `.htaccess` (https, no www, caching) and `404.html` |

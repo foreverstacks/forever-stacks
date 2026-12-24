@@ -21,7 +21,24 @@ function chart(x,end,lab){const pts=x?x.map((v,i)=>[i,v]).filter(p=>p[1]>0):[];
  return`<div class="ichh"><span>${lab||`Last ${x.length} days`}</span><b class="${ch>=0?"up":"dn"}">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(Math.abs(ch)<10?1:0)}%</b><span>High ${money(hi0)} · Low ${money(lo0)}</span></div><div class="ichbox"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="ich" role="img" aria-label="Daily price over ${x.length} days, from ${money(first[1])} to ${money(last[1])}">
 <defs><linearGradient id="ichg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5c542" stop-opacity=".3"/><stop offset="1" stop-color="#f5c542" stop-opacity="0"/></linearGradient></defs>
 <path d="${d}L${X(last[0]).toFixed(1)} ${H}L${X(first[0]).toFixed(1)} ${H}Z" fill="url(#ichg)"/><path d="${d}" fill="none" stroke="#f5c542" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div>${days}`}
-const api={money,num,chart};
+// "Worth knowing" (item-pages.json level 2): today's price against the item's own week. ip = ip.json, h = index of the auction house.
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hname=h=>{const [r,f,g]=h.split("-");return`${{normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"}[r]} ${f[0].toUpperCase()+f.slice(1)} ${g.toUpperCase()}`};
+// The long-term archive (/ph/<id>.json: {s: first day, e: last day, h: {house: [one price a day]}}) knows more days than ip.json,
+// so the week on improved pages comes from it when it is there: the 7 days up to today.
+function week(ip,id,ph){if(!ph||!ph.h)return ip;const d=ip.houses.map((h,i)=>{const a=ph.h[h];if(!a)return(ip.d[id]||[])[i]||0;const o=[];for(let k=ip.day-ip.days+1;k<=ip.day;k++)o.push(a[k-ph.s]>0?a[k-ph.s]:0);return o});return Object.assign({},ip,{d:Object.assign({},ip.d,{[id]:d})})}
+function today(ip,id,h,n){const r=ip.p[id]&&ip.p[id][h],nm=hname(ip.houses[h]);if(!r||!(r[0]>0))return`Nobody is selling ${esc(n)} on ${nm} right now.`;
+ const d=((ip.d[id]&&ip.d[id][h])||[]).slice(0,-1).filter(v=>v>0).sort((a,b)=>a-b);
+ let s;if(d.length<3)s=`${esc(n)} sells for about <b>${money(r[0])}</b> on ${nm}. There aren't enough days of prices yet to say if that is high or low.`;
+ else{const k=d.length>>1,mid=d.length%2?d[k]:(d[k-1]+d[k])/2,p=Math.round((r[0]-mid)/mid*100);
+  s=`${esc(n)} sells for about <b>${money(r[0])}</b> on ${nm}. `+(Math.abs(p)<5?`That is close to its usual price this week, ${money(mid)}.`:p<0?`That is <b class="up">${-p}% below</b> its usual price this week, ${money(mid)}, so it is a better day to buy than to sell.`:`That is <b class="dn">${p}% above</b> its usual price this week, ${money(mid)}, so it is a better day to sell than to buy.`)}
+ return s+` About ${num(r[2])} sell a day and ${num(r[3])} ${r[3]===1?"is":"are"} listed now.`}
+// What one craft costs and pays. cr = {q: how many it makes, re: [[id, count, vendor price or 0, name]]}
+function craft(ip,id,h,cr,n){let sum=0;const miss=[];const rows=cr.re.map(([rid,q,v,rn])=>{const p=ip.p[rid]&&ip.p[rid][h],ah=p&&p[0]>0?p[0]:0,u=v&&(!ah||v<=ah)?v:ah;if(!u)miss.push(rn);sum+=u*q;return`<tr><td>${q}× ${esc(rn)}</td><td>${u?money(u)+(u===v?" <small>vendor</small>":""):"Not listed"}</td><td>${u?money(u*q):"–"}</td></tr>`});
+ const r=ip.p[id]&&ip.p[id][h],sell=r&&r[0]>0?r[0]*cr.q:0,net=sell*.95,gain=net-sum;
+ const say=miss.length?`We can't price this craft on ${hname(ip.houses[h])} right now, because nobody is selling ${esc(miss.join(" or "))}.`:!sell?`The materials cost <b>${money(sum)}</b>, but nobody is selling ${esc(n)} there right now, so there is no price to compare.`:`The materials cost <b>${money(sum)}</b> and the finished item brings <b>${money(net)}</b> after the 5% auction cut. That is a <b class="${gain>=0?"up":"dn"}">${gain>=0?"profit":"loss"} of ${money(Math.abs(gain))}</b> if you already know the recipe.`;
+ return`<p class="iw-t">${say}</p><div class="tbl"><table class="iwc"><thead><tr><th>Material</th><th>Each</th><th>Total</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`}
+const api={money,num,chart,today,craft,week};
 if(typeof module!=="undefined"){module.exports=api;return}
 const live=document.querySelector(".ilive");if(!live)return;
 const RUL={normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"},FAC={alliance:"Alliance",horde:"Horde",blackwater:"Blackwater"};
@@ -29,7 +46,7 @@ const get=k=>{try{const v=localStorage.getItem("fgl:"+k);return v==null?null:JSO
 const set=(k,v)=>{try{localStorage.setItem("fgl:"+k,JSON.stringify(v))}catch(e){}};
 const sel={r:RUL[get("rule")]?get("rule"):"normal",f:get("ipbw")?"blackwater":get("fac")==="horde"?"horde":"alliance",g:get("reg")==="eu"?"eu":"us"};
 const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)];
-let IP=null;
+let IP=null,PH=null;
 function cell(el,r){if(el)el.textContent=r}
 function draw(){if(!IP)return;const h=`${sel.r}-${sel.f}-${sel.g}`,hi=IP.houses.indexOf(h);
  const name=`${RUL[sel.r]} ${FAC[sel.f]} ${sel.g.toUpperCase()}`;
@@ -41,6 +58,7 @@ function draw(){if(!IP)return;const h=`${sel.r}-${sel.f}-${sel.g}`,hi=IP.houses.
   const all=IP.p[id].filter(r=>r&&r[0]>0).map(r=>r[0]),lo=Math.min(...all),mx=Math.max(...all);
   $$("td[data-h]").forEach(td=>{const r=IP.p[id][IP.houses.indexOf(td.dataset.h)];td.className=(r&&r[0]===lo?"lo":r&&r[0]===mx&&mx>lo?"hi":"")+(td.dataset.h===h?" me":"");
    td.innerHTML=r&&r[0]>0?`<b>${money(r[0])}</b><small>${num(r[2])} sold a day</small>`:`<span class="na">Not listed</span>`})}
+ const w2=$(".iworth");if(w2&&id&&IP.p[id]){const x=JSON.parse(w2.dataset.x);$(".iw-t",w2).innerHTML=today(week(IP,id,PH),id,hi,x.n);if(x.cr)$(".iw-c",w2).innerHTML=craft(IP,id,hi,x.cr,x.n)}
  $$(".irel a[data-id]").forEach(a=>{const r=IP.p[a.dataset.id]&&IP.p[a.dataset.id][hi];cell($(".rp",a),r?money(r[0]):"–")});
  $$("tr[data-id]").forEach(tr=>{const r=IP.p[tr.dataset.id]&&IP.p[tr.dataset.id][hi];cell($(".c-m",tr),r?money(r[0]):"–");cell($(".c-s",tr),r?num(r[2]):"–");cell($(".c-u",tr),r?num(r[3]):"–")});
  const u=$(".iupd");if(u&&IP.made){const m=Math.max(0,Math.round((Date.now()/1e3-IP.made)/60));u.textContent=`Prices from Blizzard's auction house data, updated ${m<2?"just now":m<90?m+" minutes ago":Math.round(m/60)+" hours ago"}.`}}
@@ -49,5 +67,6 @@ if(pick){pick.hidden=false;const R=$(".ip-r",pick),F=$(".ip-f",pick),G=$(".ip-g"
  pick.addEventListener("change",()=>{sel.r=R.value;sel.f=F.value;sel.g=G.value;set("rule",sel.r);set("reg",sel.g);if(sel.f==="blackwater")set("ipbw",true);else{set("ipbw",false);set("fac",sel.f)}draw()})}
 const find=$(".ifind");
 if(find)find.addEventListener("input",()=>{const q=find.value.trim().toLowerCase();$$("tr[data-id]").forEach(tr=>tr.hidden=q&&!tr.dataset.n.includes(q));$$(".tbl",live).forEach(t=>{const any=$$("tr[data-id]",t).some(tr=>!tr.hidden);t.hidden=!any;const h=t.previousElementSibling;if(h&&h.tagName==="H2")h.hidden=!any})});
+if($(".iworth"))fetch(`/ph/${live.dataset.id}.json?h=${Math.floor(Date.now()/36e5)}`).then(r=>r.ok?r.json():null).then(d=>{PH=d;draw()}).catch(()=>{});
 fetch("/ip.json?h="+Math.floor(Date.now()/36e5)).then(r=>r.json()).then(d=>{IP=d;draw()}).catch(()=>{});
 })();
