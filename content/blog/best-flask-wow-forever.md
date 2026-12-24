@@ -18,7 +18,7 @@ image: best-flask-wow-forever
 image_alt: A troll shaman and an undead mage in the Apothecarium in Undercity with flask icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-raid-consumables-cost, wow-forever-alchemy-guide, stat-priority-wow-forever, black-lotus-price-wow-forever]

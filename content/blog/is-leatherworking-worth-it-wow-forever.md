@@ -18,7 +18,7 @@ image: is-leatherworking-worth-it-wow-forever
 image_alt: A tauren leatherworker in leather gear in Thunder Bluff, with leather, hide and salt icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [is-engineering-worth-it-wow-forever, best-professions-for-every-class-wow-forever, best-professions-for-gold-wow-forever, wow-forever-profession-leveling-cost]

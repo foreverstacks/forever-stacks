@@ -18,7 +18,7 @@ image: paladin-epic-mount-quest-wow-forever
 image_alt: An armored Paladin beside the Charger epic mount inside Scholomance
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-epic-mount-gold-plan, wow-forever-mount-cost, solo-dungeons-wow-forever, weekly-quests-wow-forever]

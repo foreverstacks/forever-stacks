@@ -18,7 +18,7 @@ image: fishing-gold-wow-forever
 image_alt: A troll fishing at the edge of a lake with fish icons beside him
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-gold-farming-by-level, herbalism-vs-mining-vs-skinning-wow-forever, what-sells-on-the-ah-wow-forever, weekly-quests-wow-forever]

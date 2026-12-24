@@ -18,7 +18,7 @@ image: tier-token-turn-in-wow-forever
 image_alt: A paladin, a warrior and a hunter in Forever gear in front of the World Tree at Mount Hyjal
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [onyxia-attunement-wow-forever, weekly-quests-wow-forever, pre-raid-bis-on-a-budget-wow-forever, tier-0-5-questline-cost-wow-forever]

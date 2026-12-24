@@ -18,7 +18,7 @@ image: level-40-mount-gold-farm-wow-forever
 image_alt: A night elf hunter with a riding mount on a dirt road in Arathi Highlands with gold coin icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-mount-cost, wow-forever-first-100-gold, wow-forever-gold-farming-by-level, fishing-gold-wow-forever]

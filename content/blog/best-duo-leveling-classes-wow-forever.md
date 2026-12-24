@@ -18,7 +18,7 @@ image: best-duo-leveling-classes-wow-forever
 image_alt: A dwarf paladin and a human priest traveling together through Elwynn Forest
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [best-solo-class-wow-forever, easiest-class-to-play-wow-forever, quest-vs-dungeon-leveling-wow-forever, solo-dungeons-wow-forever]

@@ -18,7 +18,7 @@ image: stat-priority-wow-forever
 image_alt: A hunter, a mage and a warrior studying their gear in Ironforge, with stat icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [pre-raid-bis-on-a-budget-wow-forever, pvp-gear-vs-pre-raid-bis-wow-forever, best-flask-wow-forever, 2h-fury-vs-dual-wield-wow-forever]

@@ -18,7 +18,7 @@ image: weekly-quests-wow-forever
 image_alt: A human mage and a goblin on the docks of Booty Bay with quest, chest and coin icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [fresh-level-60-checklist-wow-forever, tier-token-turn-in-wow-forever, pvp-gear-vs-pre-raid-bis-wow-forever, fishing-gold-wow-forever]

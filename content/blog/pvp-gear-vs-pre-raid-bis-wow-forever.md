@@ -18,7 +18,7 @@ image: pvp-gear-vs-pre-raid-bis-wow-forever
 image_alt: An orc warrior in PvP armor facing a human paladin in dungeon gear in Alterac Valley
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [pre-raid-bis-on-a-budget-wow-forever, fresh-level-60-checklist-wow-forever, weekly-quests-wow-forever, tier-0-5-questline-cost-wow-forever]
