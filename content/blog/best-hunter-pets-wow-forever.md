@@ -43,7 +43,7 @@ Table: Best hunter pet for each activity
 | Activity | First pick | Also good |
 |---|---|---|
 | Leveling | Cat | Boar, if yours keeps dying |
-| Dungeons | Wolf with melee, cat without | Cat |
+| Dungeons | Wolf with melee, cat without | Boar for rough pulls |
 | Raids | Cat | Wolf, if nobody brings Battle Shout |
 | Solo farming | Boar | Wolf |
 | PvP against casters | Bat | A fast-attacking cat |
@@ -58,7 +58,7 @@ If you only want one pet for everything, stop here and tame a cat.
 
 ## When the Wolf Beats It
 
-**Furious Howl gives attack power to party and raid members within 15 yards.** The wolf and you both benefit, and so does every melee player next to it. It lasts a minute, so it stays up.
+**Furious Howl gives attack power to party and raid members within 15 yards.** It's a melee buff, so your group's Rogues and Warriors gain the most. It lasts a minute and is ready again after 30 seconds, so it never has to drop.
 
 There's one catch. **It doesn't stack with Battle Shout.** With a Warrior who shouts, the wolf loses its reason to be there and the cat is better.
 
