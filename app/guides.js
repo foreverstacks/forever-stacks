@@ -140,25 +140,26 @@ const CLASSES=[
 "sum": "One long clear with a shield. Plate drops sell to tanks."
 },
 {
-"n": "Zul'Farrak big pulls",
+"n": "Zul'Farrak boss route",
 "t": "dungeon",
 "spec": [
 "Fury"
 ],
-"where": "Zul'Farrak",
+"where": "Zul'Farrak, Tanaris",
 "lvl": "55-60",
 "g": [
 50,
 85
 ],
-"req": "Good dungeon gear, a Fury build with Improved Whirlwind and Gore Drinker, healing potions.",
-"how": "At 55 to 60 the trolls (level 45-50) are low enough to gather several packs and Whirlwind and Cleave them down, or to skip most trash and kill only the bosses. With Enchanting, disenchant any drop that sells for less than a Large Radiant Shard, then reset; you get 5 entries an hour. Only attempt it in solid gear, because deaths and repairs eat the profit. Stun Theka the Martyr and push him below 30% during the stun to stop his immunity. Target macros for the rares Sandarr Dunereaver and Dustwraith are worth having.",
+"req": "Good dungeon gear, a Fury build with Improved Whirlwind and Gore Drinker, healing potions, and the Mallet of Zul'Farrak for Gahz'rilla (made from Qiaga the Keeper's Sacred Mallet in the Hinterlands).",
+"how": "Skip most of the trash and kill the bosses. 1) Antu'sul: save Death Wish for him and kill his healing totems. He's one of the two hardest fights, so leave him out until your gear is good. 2) Theka the Martyr: Hamstring him, step away, then Intercept and push him below 30% during the stun, or he turns immune. 3) Witch Doctor Zum'rah: use Whirlwind and Cleave on his zombies, then loot his chest. 4) Ruuzlu, then Chief Ukorz Sandscalp: players jump the wall to reach them early. Can't land it? Skip them. 5) Hydromancer Velratha is quick. 6) Ring the gong with the Mallet and fight Gahz'rilla in the water, so his knock-up does no fall damage. Run out and reset, up to five entries an hour. Keep the pyramid stairs event for your last run, with Retaliation ready. With Enchanting, disenchant any drop that sells for less than a Large Radiant Shard.",
 "drops": "Large Radiant Shards from disenchanted boss drops, Mageweave and Silk Cloth, greens and blues, Troll Sweat, coin.",
 "src": "https://www.google.com/search?q=WoW+Forever+warrior+gold+farm",
 "nopj": "Boss route with disenchanting, not modeled yet",
 "farm": "z7",
 "gn": "A Fury Warrior with level-1 Enchanting (disenchanting boss drops into Large Radiant Shards) made a steady 85g an hour over 8 hours. Boss-only runs selling the loot made 50g+. Another Warrior made about 75g an hour just vendoring (Dec 7) and hit the 5-entry limit with 10-15 minutes to spare. That 85g was at shard prices near 1.7g; they sell for [[11178]] today, so vendor any drop worth more than a shard.",
-"sum": "Fast boss runs at 60. Best with Enchanting."
+"sum": "The same bosses Paladins farm, killed as Fury. The first dungeon to run at 60.",
+"gk": []
 },
 {
 "n": "Tank level 60 five-mans",

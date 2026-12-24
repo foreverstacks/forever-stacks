@@ -1,13 +1,13 @@
 /* Warrior gold guide sections. Format: see cguide.js. */
 CGUIDE.warrior={
  checked:"December 24, 2026",
- answer:"<b>In pre-raid gear, Alcaz Prison is the farm to learn as a Warrior, at {m:Alcaz Prison full clear} an hour.</b> Fury can clear almost the whole dungeon alone, and nearly every pack can drop a blue you can sell. If you have Mining 275, the Winterspring giants pay {m:Frostmaul giants and Rich Thorium} with less risk. In weaker gear, run Zul'Farrak first.",
+ answer:"<b>In pre-raid gear, Alcaz Prison is the farm to learn as a Warrior, at {m:Alcaz Prison full clear} an hour.</b> Fury can clear almost the whole dungeon alone, and nearly every pack can drop a blue you can sell. If you have Mining 275, the Winterspring giants pay {m:Frostmaul giants and Rich Thorium} with less risk. Just hit 60? Start with the Zul'Farrak bosses, at {m:Zul'Farrak boss route}.",
  picks:[
   ["You're Fury in pre-raid gear","Alcaz Prison full clear","Grenades, bleed removal, anti-venom and elixirs"],
   ["You have Mining 275","Frostmaul giants and Rich Thorium","A shield. The giants are level 57 to 59 elites"],
   ["You have a shield and block gear","Blackmaw Hold furbolg clear","Elixirs and a full hour without breaks"],
   ["You like one long run","Krol'dok Stronghold full clear","About an hour. A shield with 150 block value"],
-  ["You just hit 60","Zul'Farrak big pulls","Dungeon gear, and Enchanting at any skill"],
+  ["You just hit 60","Zul'Farrak boss route","Dungeon gear and the Mallet. Enchanting helps"],
   ["You're 37 to 45","Arathi exile elementals","You'll be there for the Whirlwind Axe quest anyway"],
   ["You'd rather not play alone","Tank level 60 five-mans","A tank set. Groups come to you"]
  ],
