@@ -109,7 +109,7 @@ module.exports = {
     {a: "Execute", w: "Target below 20%", t: "Top priority in the execute phase.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage."},
     {a: "Bloodthirst", w: "Ready", t: "On cooldown.", x: "When Bloodthirst and Whirlwind are both ready, sources split: the open-source sim rotation presses Bloodthirst first, Icy Veins and others Whirlwind first. The difference is small. Never delay either."},
     {a: "Whirlwind", w: "Ready", t: "On cooldown, even on one target, thanks to Improved Whirlwind."},
-    {a: "Overpower", w: "25 Rage or less", t: "Dip into Battle Stance for Overpower (or Spearing Strike, if your build takes it), keep Rend up while there, then go back.", x: "Only dip while Bloodthirst and Whirlwind are on cooldown. Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less."},
+    {a: "Overpower", w: "45 Rage or less", t: "Dip into Battle Stance for Overpower (or Spearing Strike), keep Rend up while there, then go back.", x: "Only dip while Bloodthirst and Whirlwind are on cooldown. Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less."},
     {a: "Heroic Strike", w: "Spare Rage", t: "Dump extra Rage. Pre-raid: about 60 Rage. Raid gear: from about 40.", x: "The sim rotation queues it at 40 Rage and cancels it when Rage drops below 35 with Bloodthirst or Whirlwind ready within 1.5 sec. The swing it replaces gives no Rage, so in weak gear wait longer."},
     {a: "Reckless Swings", w: "Low on Rage", t: "4 swings with 5 extra Rage each."},
     {a: "Hamstring", w: "Extra Rage, nothing ready", t: "Filler only when Bloodthirst and Whirlwind are more than 1 sec away.", x: "From the sim rotation. Skip it if you are short on Rage."},
