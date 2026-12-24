@@ -29,6 +29,7 @@ sources:
   - Warcraft Tavern: hunter pets | https://www.warcrafttavern.com/forever/guides/hunter-pets/ | checked Dec 24, 2026
   - Icy Veins: hunter pets | https://www.icy-veins.com/wow-forever/hunter-pets-guide | checked Dec 24, 2026
   - Forever pet training calculator: rules | https://forever-petcalc.com/rules/ | checked Dec 24, 2026
+  - Warcraft Tavern: best hunter pets | https://www.warcrafttavern.com/forever/guides/best-hunter-pets/ | checked Dec 24, 2026
   - Warcraft Tavern: hunter pet abilities | https://www.warcrafttavern.com/forever/guides/hunter-pet-abilities/ | checked Dec 24, 2026
 methodology: >
   Rules were compared across three Forever pet guides and a Forever training calculator. We checked our example sums against the calculator's published formula. We have not measured pet damage ourselves.
@@ -109,7 +110,7 @@ Icy Veins suggests **cats, raptors and bears**, because each has two good abilit
 
 Pets gain 25% of the experience you get from a kill and nothing from quests. If you swap to a much lower pet at 45, expect it to stay behind for a while.
 
-Attack speed matters less than people think for questing. It matters more against casters, where a fast pet interrupts more often. Broken Tooth and Ta'shkal are the rare cats with a 1.0 speed.
+Attack speed matters less than people think for questing. It matters more against casters, where a fast pet interrupts more often. Broken Tooth, a rare cat in the Badlands, attacks once a second. Ta'shkal is listed at 1.0 in one guide and 0.85 in another.
 
 ## Do Your Stats Help the Pet?
 
