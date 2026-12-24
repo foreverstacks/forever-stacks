@@ -36,12 +36,12 @@ methodology: >
 **Mages learn their first teleports at level 20 and their first portals at level 40.** A teleport moves only you. A portal moves your whole group. Learning all six for your faction costs **5g 10s**.
 
 Table: Every Mage teleport and portal by level
-| Level | Alliance | Horde | Training |
+| When | Alliance | Horde | Training |
 |---|---|---|---|
-| 20 | Teleport: Stormwind, Ironforge | Teleport: Orgrimmar, Undercity | 20s each |
-| 30 | Teleport: Darnassus | Teleport: Thunder Bluff | 20s |
-| 40 | Portal: Stormwind, Ironforge | Portal: Orgrimmar, Undercity | 1g 50s each |
-| 50 | Portal: Darnassus | Portal: Thunder Bluff | 1g 50s |
+| Level 20 | Teleport: Stormwind, Ironforge | Teleport: Orgrimmar, Undercity | 20s each |
+| Level 30 | Teleport: Darnassus | Teleport: Thunder Bluff | 20s |
+| Level 40 | Portal: Stormwind, Ironforge | Portal: Orgrimmar, Undercity | 1g 50s each |
+| Level 50 | Portal: Darnassus | Portal: Thunder Bluff | 1g 50s |
 
 Your normal class trainer won't teach these. You need a **portal trainer.**
 

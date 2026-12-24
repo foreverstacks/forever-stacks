@@ -25,7 +25,7 @@ related: [wow-forever-tank-tier-list, heal-dungeons-in-dps-spec-wow-forever, wow
 tools:
   - /rotations/warrior/protection/leveling/ | Protection Warrior | Leveling talents and rotation
   - /rotations/paladin/protection/dungeons/ | Protection Paladin | Dungeon talents and rotation
-  - /bis/druid/feral-tank/ | Feral Druid Gear | Tank gear lists
+  - /bis/druid/feral/ | Feral Druid Gear | Tank gear lists
 sources:
   - Wowhead: WoW Forever tooltips for stances and abilities | https://www.wowhead.com/forever/items | checked Dec 24, 2026
   - Blizzard forums: How is tanking? (player posts, Oct 30-31) | https://us.forums.blizzard.com/en/wow/t/how-is-tanking/2396793 | checked Dec 24, 2026

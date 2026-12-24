@@ -69,7 +69,7 @@ You'll also want a plan. Our [leveling zones guide](/blog/leveling-zones-wow-for
 
 ## Your Gear Lasts Longer
 
-Retail replaces your gear every season. Forever has no expansions coming to wipe it out, and progress is meant to stay useful.
+Retail replaces your gear every season. Forever has no expansions coming to wipe it out.
 
 The trade is that there's less to chase each week. When you've finished your raids in Forever, there's no endless ladder of harder dungeons waiting.
 
