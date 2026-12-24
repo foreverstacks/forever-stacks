@@ -1862,42 +1862,43 @@ const CLASSES=[
 "id": "priest",
 "name": "Priest",
 "color": "#FFFFFF",
-"blurb": "Shadow Priests solo the last Maraudon bosses for about 45 gold an hour with almost no gear, while Holy and Discipline Priests earn through fast healer invites to 5-man farms. Tailoring with Enchanting is the class's best profession pair, with Mooncloth and disenchanted shards as the main income.",
+"blurb": "Shadow Priests can kill dungeon bosses alone by walking while their DoTs work, even in cheap gear. Holy and Discipline earn more from healing groups and from professions. This guide covers what to farm at each level, a low-gear Maraudon route step by step, and today's gold an hour for every method.",
 "specs": [
 {
 "name": "Discipline",
-"line": "Discipline grinds humanoid and demon camps with Penance and Power Word: Shield (Soul Warding cuts its cooldown), and heals 5-man farms when groups are easy to find."
+"line": "Cheap, frequent shields and Penance. Heals dungeons, and can farm demon camps slowly but safely."
 },
 {
 "name": "Holy",
-"line": "Holy earns through healing Stratholme, Scholomance and Dire Maul runs, where healers are invited first and the Priest-only Holy Bologna sells for about 72g."
+"line": "Earns by healing dungeon groups. Gather or switch to Shadow when you're alone."
 },
 {
 "name": "Shadow",
-"line": "Shadow is the solo farmer: Maraudon's last bosses at about 45 gold an hour, plus elemental and demon camps, helped by Shadowform halving Shadow spell mana costs in Forever."
+"line": "The solo spec. Kills the Dire Maul East and Maraudon bosses with DoTs, Mind Flay and shields."
 }
 ],
 "methods": [
 {
-"n": "Zul'Farrak boss route",
+"n": "Dire Maul East as Shadow",
+"farm": "v3",
 "t": "dungeon",
 "spec": [
 "Shadow"
 ],
-"where": "Zul'Farrak, Tanaris",
+"where": "Dire Maul East",
 "lvl": "60",
 "g": [
-50,
-65
+60,
+90
 ],
-"gk": [],
-"farm": "z7",
-"gn": "One player puts the floor at about 50g an hour, the average at 65g and a lucky hour at 100g (Dec 15).",
-"req": "Smite or a non-Shadow wand, because Theka turns immune to Shadow. Major Healing Potions, the Mallet of Zul'Farrak, food and water. A 100% mount makes the wall jump much easier.",
-"how": "Use a target macro for the three rares by the entrance. Antu'sul: Inner Fire and shield up, Devouring Plague on the broodlings, and wand his healing totems down. Theka: DoT him, then finish with Smite or the wand once he goes immune at about 30%. Zum'rah: pull without the pack at the side and interrupt or outdamage his healing. Make the wall jump, kill Ruuzlu and Ukorz, then Velratha and Gahz'rilla at the pool.",
-"drops": "Boss blues and weapons for the vendor, coin, Mageweave.",
-"src": "https://www.google.com/search?q=WoW+Forever+shadow+priest+zul'farrak+solo+farm",
-"nopj": "Boss route, not modeled yet"
+"req": "Shadow with Vampiric Embrace and Power Word: Shield, pre-raid dungeon gear, Enchant Boots - Speed, 5-10 Swiftness Potions, Strong Anti-Venom and mana food.",
+"how": "Slip the two entrance patrols and wait out the third. Use Mind Vision on a Death Lash to check whether the second book spawn is up. Kill the Wildspawn Shadowstalkers, then kite Hydrospawn around the pool pillar (kill the two Hydrolings at 50% first) and Zevrim Thornhoof around the same pillar from max range, breaking line of sight on his Sacrifice. Kill Lethtendris's imp Pimgib before her, so he can't pull the Hellcaller pack. Skip Pusillin and Alzzin. Disenchant gear worth under about 3g, vendor the rest and reset. About 15-20 minutes a run. Check three chest spots too: beside Hydrospawn's pool, on the left past Zevrim, and by the ramp near Lethtendris. Clear the guards first. If you mine, there are Rich Thorium Veins past Alzzin the Wildshaper: float down to them with Levitate and an Invisibility Potion. It adds nearly 10 minutes, so it's only worth it when your runs are too fast for the entry limit.",
+"drops": "Runecloth ([[14047]] each today), Felcloth ([[14256]]), coin, greys, Essence of Water ([[7080]], about 1 in 7 from Hydrospawn) and shards. Rare: the Ace of Elementals (about 4% from Hydrospawn) and class books, with Nostro's Compendium ([[18401]]) the best of them.",
+"gn": "Long sessions report 70-90g an hour; a run with no rare drop works out to about 60g an hour. Hours with a book or an Ace reach 100g+. Saving the greens and disenchanting them together with an Arcane Salvager by a campfire at least doubled their value for one player (Dec 8).",
+"src": "https://www.google.com/search?q=WoW+Forever+priest+gold+farm",
+"forever": "Dec 7: Shadow Weaving gives 3% Shadow damage a stack (was 2%) and Improved Mind Flay adds 18/25% a tick. Dec 11 buffed Power Word: Shield at its lower ranks only.",
+"nopj": "Boss route, not modeled yet",
+"sum": "The best solo route for Shadow, with a small chance at a very valuable book."
 },
 {
 "n": "Maraudon last bosses",
@@ -1913,165 +1914,12 @@ const CLASSES=[
 ],
 "req": "Shadow spec, Scepter of Celebras chain, an 8% boots speed enchant, about 4,500-5,000 health buffed and 350+ spell power for the lazy route.",
 "how": "Use the Scepter of Celebras to start at the waterfall and kill the last three bosses with DoTs, Mind Flay and Power Word: Shield, kiting with Psychic Scream when needed. Runs take 9 to 11 minutes. Gather the herbs inside for the top of the range. A no-alt route goes Landslide, Princess, Rotgrip, Tinkerer and Celebras, then walks out, which lands each run at about 12 minutes so you never wait on the entry limit. A faster five-boss route under 12 minutes uses the Mirage Mirror and Nifty Stopwatch from Badlands quests; DoT the treants late so fewer spawn.",
-"drops": "About 9g of vendor items a run. Maraudon blues are item level 54 and worth more to a vendor than as Small Brilliant Shards (about 50s). Star Ruby about 55s.",
+"drops": "About 9g of vendor items a run. Maraudon blues are item level 54 and worth more to a vendor than as Small Brilliant Shards. Star Ruby ([[7910]] each today).",
 "src": "https://www.google.com/search?q=WoW+Forever+maraudon+solo+farm",
 "farm": "d1",
 "pj": "r_maralast",
-"gn": "Princess runs take 11-12 minutes. Any ranged class with the boot speed enchant made about 60g an hour from vendor loot alone."
-},
-{
-"n": "Dire Maul East as Shadow",
-"farm": "v3",
-"t": "dungeon",
-"spec": [
-"Shadow"
-],
-"where": "Dire Maul East",
-"lvl": "60",
-"g": [
-60,
-90
-],
-"req": "Shadow with Vampiric Embrace and Power Word: Shield, pre-raid dungeon gear, Enchant Boots - Speed, 5-10 Swiftness Potions, Strong Anti-Venom and mana food.",
-"how": "Slip the two entrance patrols and wait out the third. Use Mind Vision on a Death Lash to check whether the second book spawn is up. Kill the Wildspawn Shadowstalkers, then kite Hydrospawn around the pool pillar (kill the two Hydrolings at 50% first) and Zevrim Thornhoof around the same pillar from max range, breaking line of sight on his Sacrifice. Kill Lethtendris's imp Pimgib before her, so he can't pull the Hellcaller pack. Skip Pusillin and Alzzin. Disenchant gear worth under about 3g, vendor the rest and reset. About 15-20 minutes a run. Reset spots: jump onto a broken column once you're well clear of the mobs (a Swiftness Potion or a grenade buys the distance) and they walk home. Check three chest spots too: beside Hydrospawn's pool, on the left past Zevrim, and by the ramp near Lethtendris. Pull the guards, reset them on the column, then loot. If you mine, there are Rich Thorium Veins past Alzzin the Wildshaper: float down to them with Levitate and an Invisibility Potion. It adds nearly 10 minutes, so it's only worth it when your runs are too fast for the entry limit.",
-"drops": "About 20g a run without a rare: Runecloth, Felcloth (about 1g), coin, greys, Essence of Water (14% from Hydrospawn, about 6g) and Large Brilliant Shards. Rare: the Ace of Elementals (about 4% from Hydrospawn) and class books (Nostro's Compendium about 290g, others 2-75g).",
-"gn": "Long sessions report 70-90g an hour; a run with no rare drop works out to about 60g an hour. Hours with a book or an Ace reach 100g+. Saving the greens and disenchanting them together with an Arcane Salvager by a campfire at least doubled their value for one player (Dec 8).",
-"src": "https://www.google.com/search?q=WoW+Forever+priest+gold+farm",
-"forever": "Dec 7: Shadow Weaving gives 3% Shadow damage a stack (was 2%) and Improved Mind Flay adds 18/25% a tick. Dec 11 buffed Power Word: Shield at its lower ranks only.",
-"nopj": "Boss route, not modeled yet"
-},
-{
-"n": "Water elementals",
-"kh": 90,
-"t": "grind",
-"spec": [
-"Shadow"
-],
-"where": "Eastern Plaguelands (Infectis Scar, Pestilent Scar, Lake Mereldar)",
-"lvl": "56-60",
-"g": [
-25,
-60
-],
-"req": "Shadowform, Vampiric Embrace for sustain.",
-"how": "DoT and Mind Flay the water elementals one or two at a time. Vampiric Embrace and Shadowform's 15% physical damage reduction keep downtime low.",
-"drops": "Essence of Water about 6g 40s to 6g 75s (1,600 to 1,800 sold a day), Globe of Water.",
-"src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": [
-"y26",
-"s31"
-]
-},
-{
-"n": "Felguard Sentries",
-"t": "grind",
-"spec": [
-"Discipline",
-"Shadow"
-],
-"where": "Blasted Lands",
-"lvl": "54-55",
-"g": [
-20,
-33
-],
-"req": "Any spec. Penance and Power Word: Shield (Soul Warding) for Discipline.",
-"how": "The Sentries are non-elite demons and the easiest Felcloth spot. Kill them one at a time with Penance, Smite or Mind Blast, shielding through their hits.",
-"drops": "Felcloth about 1g 8s to 1g 30s, Runecloth about 5s.",
-"src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": "s27"
-},
-{
-"n": "Felwood satyr camps",
-"t": "grind",
-"spec": [
-"Shadow"
-],
-"where": "Felwood (Jadefire Glen, Jadefire Run, Irontree Woods)",
-"lvl": "54-60",
-"g": null,
-"req": "Shadow with Devouring Contagion (Devouring Plague jumps to two enemies when its target dies).",
-"how": "Pull satyrs in pairs, put Devouring Plague and Shadow Word: Pain on the first and let Devouring Contagion carry the Plague to the next. Gather Gromsblood and Plaguebloom between camps.",
-"drops": "Felcloth, Runecloth, Gromsblood (about 50s).",
-"src": "https://ahledger.com/guides/gold/priest",
-"forever": "Devouring Contagion is new: half-cost Devouring Plague that spreads on kill, with a 24-second cooldown.",
-"farm": "y27"
-},
-{
-"n": "Twilight cultists in Silithus",
-"t": "grind",
-"spec": [
-"Shadow"
-],
-"where": "Silithus (Twilight camps around Cenarion Hold)",
-"lvl": "58-60",
-"g": [
-10,
-30
-],
-"farm": "y23",
-"req": "Shadow spec with Mind Flay and a wand.",
-"how": "Clear the quietest camp (far south-west) in a loop, looting every cultist. Sell the Encrypted Twilight Texts to players who need about 30 each for quests.",
-"drops": "About 10 gold an hour in coin, 120 Runecloth and up to 50 Encrypted Twilight Texts (40s to 1g each).",
-"forever": "Encrypted Twilight Texts were hotfixed back into the loot tables in December.",
-"src": "https://www.google.com/search?q=WoW+Forever+gold+farm"
-},
-{
-"n": "Wand and Mind Flay cloth grind",
-"t": "grind",
-"spec": [
-"Shadow",
-"Discipline"
-],
-"where": "Humanoid camps in Duskwood, Arathi Highlands, Stranglethorn Vale",
-"lvl": "10-45",
-"g": null,
-"req": "Wand Specialization (2 ranks in Forever), Power Word: Shield.",
-"how": "Shield, Shadow Word: Pain, then wand humanoids one at a time. Dark Sacrifice (20) turns health into mana, which cuts drinking. Keep all the cloth for Tailoring or sell it in stacks.",
-"drops": "Wool, Silk and Mageweave Cloth, greens to disenchant.",
-"src": "https://ahledger.com/guides/gold/priest",
-"farm": [
-"y6",
-"s10"
-]
-},
-{
-"n": "Heal level 60 five-mans",
-"loc": [
-"d5",
-"m_scholo",
-"m_lbrs",
-"d4"
-],
-"t": "group",
-"spec": [
-"Holy",
-"Discipline"
-],
-"where": "Stratholme, Scholomance, Blackrock Spire, Dire Maul",
-"lvl": "58-60",
-"g": null,
-"req": "Holy or Discipline, healing gear.",
-"how": "Priests are invited first, so you run more clears and roll on more loot. Whole-group boss loot is worth about 134g a clear in Blackrock Spire and 118g in Stratholme. Disenchant the blues you win.",
-"drops": "BoE blues, Righteous Orbs (about 7g 80s), Runecloth. Holy Bologna: What the Light Won't Tell You, the Priest class book from Dire Maul, sells for about 72g (23 a day).",
-"src": "https://ahledger.com/guides/gold/priest"
-},
-{
-"n": "Dire Maul tribute groups",
-"loc": [
-"d4"
-],
-"t": "group",
-"spec": [
-"Holy"
-],
-"where": "Dire Maul North",
-"lvl": "58-60",
-"g": null,
-"req": "Holy spec. A group that knows the tribute route.",
-"how": "Heal a five-player tribute run, where the group leaves the guards alive and every player loots the tribute chest. Healers are always short for these groups.",
-"drops": "Tribute chest items, Dire Maul books, BoE blues. Whole-group boss loot in Dire Maul is about 106g a clear.",
-"src": "https://ahledger.com/guides/gold/priest"
+"gn": "Princess runs take 11-12 minutes. Any ranged class with the boot speed enchant made about 60g an hour from vendor loot alone.",
+"sum": "The easiest solo dungeon for a Priest. Start here at 60."
 },
 {
 "n": "Herbalism loop",
@@ -2091,10 +1939,192 @@ const CLASSES=[
 ],
 "req": "Herbalism 300. Levitate (34) crosses water to reach shoreline nodes.",
 "how": "In Eastern Plaguelands, loop the north half between Plaguewood and the Noxious Glade for Plaguebloom, Dreamfoil, Arthas' Tears and Black Lotus. Kill maggots for Larval Acid and the lake elementals for Elemental Water and Essence of Water on the way. Pick herbs between dungeon runs. Shadow and Discipline can clear node guards; Holy should avoid elite camps.",
-"drops": "Black Lotus about 10g (US) or 7g (EU), Dreamfoil about 40s, Gromsblood about 35s, Plaguebloom about 14s. Nodes give twice the herbs since Dec 17.",
+"drops": "Dreamfoil ([[13463]] each today), Gromsblood ([[8846]]), Plaguebloom ([[13466]]) and, rarely, a Black Lotus ([[13468]]). Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/priest",
 "gm": "herb60",
-"gn": "A Shadow Priest made about 100g in 1 hour 15 minutes on the north half of Eastern Plaguelands (Dec 7), when herbs sold for about twice today's prices."
+"gn": "A Shadow Priest made about 100g in 1 hour 15 minutes on the north half of Eastern Plaguelands (Dec 7), when herbs sold for about twice today's prices.",
+"sum": "The best farm that needs no fighting."
+},
+{
+"n": "Warpwood Shredders",
+"t": "grind",
+"spec": [
+"Shadow"
+],
+"where": "Irontree Cavern, Felwood",
+"lvl": "53-60",
+"g": null,
+"farm": "w3",
+"ff": 1,
+"gn": "No Priest has timed this. The best report is a Hunter who kept it up for three hours (Dec 11).",
+"req": "Any gear. Mining adds the ore in the cave.",
+"how": "Pull two or three. Put Devouring Plague on the first and Shadow Word: Pain on all of them. When the first dies, Devouring Contagion moves the Plague to two more. Shield before each pull so Mind Flay isn't pushed back.",
+"drops": "Living Essence (about 1 in 20 kills, [[12803]] each today), herbs, potions, greens and coin.",
+"src": "https://www.google.com/search?q=WoW+Forever+warpwood+shredder+farm",
+"nopj": "Uses the farm card's estimate",
+"sum": "Easy trees for Living Essence. A good fit for spreading DoTs."
+},
+{
+"n": "Zul'Farrak boss route",
+"t": "dungeon",
+"spec": [
+"Shadow"
+],
+"where": "Zul'Farrak, Tanaris",
+"lvl": "60",
+"g": [
+50,
+65
+],
+"gk": [],
+"farm": "z7",
+"gn": "One player puts the floor at about 50g an hour, the average at 65g and a lucky hour at 100g (Dec 15).",
+"req": "Smite or a non-Shadow wand, because Theka turns immune to Shadow. Major Healing Potions, the Mallet of Zul'Farrak, food and water. A 100% mount makes the wall jump much easier.",
+"how": "Use a target macro to check for the three rares by the entrance. Antu'sul: Inner Fire and shield up, Devouring Plague on the broodlings, and wand his healing totems down. Theka: DoT him, then finish with Smite or a wand when he turns immune at about 30%. Zum'rah: pull him without the pack at the side, and silence or outdamage his healing. Players jump the wall to reach Ruuzlu and Ukorz; if you can't land it, skip them. Finish with Velratha and Gahz'rilla at the pool.",
+"drops": "Boss blues and weapons for the vendor, coin, Mageweave.",
+"src": "https://www.google.com/search?q=WoW+Forever+shadow+priest+zul'farrak+solo+farm",
+"nopj": "Boss route, not modeled yet",
+"sum": "Five or six bosses. Bring something that isn't Shadow for Theka."
+},
+{
+"n": "Water elementals",
+"kh": 90,
+"t": "grind",
+"spec": [
+"Shadow"
+],
+"where": "Eastern Plaguelands (Infectis Scar, Pestilent Scar, Lake Mereldar)",
+"lvl": "56-60",
+"g": [
+25,
+60
+],
+"req": "Shadowform, Vampiric Embrace for sustain.",
+"how": "DoT and Mind Flay the water elementals one or two at a time. Vampiric Embrace and Shadowform's 15% physical damage reduction keep downtime low.",
+"drops": "Essence of Water ([[7080]] each today), Elemental Water ([[7070]]) and Globes of Water.",
+"src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
+"farm": [
+"y26",
+"s31"
+],
+"sum": "Quiet lakes and one drop that matters."
+},
+{
+"n": "Felguard Sentries",
+"t": "grind",
+"spec": [
+"Discipline",
+"Shadow"
+],
+"where": "Blasted Lands",
+"lvl": "54-55",
+"g": [
+20,
+33
+],
+"req": "Any spec. Penance and Power Word: Shield (Soul Warding) for Discipline.",
+"how": "The Sentries are non-elite demons and the easiest Felcloth spot. Kill them one at a time with Penance, Smite or Mind Blast, shielding through their hits.",
+"drops": "Felcloth ([[14256]] each today), Runecloth ([[14047]]).",
+"src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
+"farm": "s27",
+"sum": "Non-elite demons for Felcloth. Safe in any spec."
+},
+{
+"n": "Felwood satyr camps",
+"t": "grind",
+"spec": [
+"Shadow"
+],
+"where": "Felwood (Jadefire Glen, Jadefire Run, Irontree Woods)",
+"lvl": "54-60",
+"g": null,
+"req": "Shadow with Devouring Contagion (Devouring Plague jumps to two enemies when its target dies).",
+"how": "Pull satyrs in pairs, put Devouring Plague and Shadow Word: Pain on the first and let Devouring Contagion carry the Plague to the next. Gather Gromsblood and Plaguebloom between camps.",
+"drops": "Felcloth ([[14256]] each today), Runecloth ([[14047]]), Gromsblood ([[8846]]).",
+"src": "https://ahledger.com/guides/gold/priest",
+"forever": "Devouring Contagion is new: half-cost Devouring Plague that spreads on kill, with a 24-second cooldown.",
+"farm": "y27",
+"sum": "Pull pairs and let the Plague jump between them."
+},
+{
+"n": "Twilight cultists in Silithus",
+"t": "grind",
+"spec": [
+"Shadow"
+],
+"where": "Silithus (Twilight camps around Cenarion Hold)",
+"lvl": "58-60",
+"g": [
+10,
+30
+],
+"farm": "y23",
+"req": "Shadow spec with Mind Flay and a wand.",
+"how": "Clear the quietest camp (far south-west) in a loop, looting every cultist. Sell the Encrypted Twilight Texts to players who need about 30 each for quests.",
+"drops": "About 10 gold an hour in coin, 120 Runecloth and up to 50 Encrypted Twilight Texts (40s to 1g each).",
+"forever": "Encrypted Twilight Texts were hotfixed back into the loot tables in December.",
+"src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
+"sum": "Coin, Runecloth and quest texts that other players buy."
+},
+{
+"n": "Wand and Mind Flay cloth grind",
+"t": "grind",
+"spec": [
+"Shadow",
+"Discipline"
+],
+"where": "Humanoid camps in Duskwood, Arathi Highlands, Stranglethorn Vale",
+"lvl": "10-45",
+"g": null,
+"req": "Wand Specialization (2 ranks in Forever), Power Word: Shield.",
+"how": "Shield, Shadow Word: Pain, then wand humanoids one at a time. Dark Sacrifice (20) turns health into mana, which cuts drinking. Keep all the cloth for Tailoring or sell it in stacks.",
+"drops": "Wool, Silk and Mageweave Cloth, greens to disenchant.",
+"src": "https://ahledger.com/guides/gold/priest",
+"farm": [
+"y6",
+"s10"
+],
+"sum": "Collect cloth while you level. Feeds Tailoring."
+},
+{
+"n": "Heal level 60 five-mans",
+"loc": [
+"d5",
+"m_scholo",
+"m_lbrs",
+"d4"
+],
+"t": "group",
+"spec": [
+"Holy",
+"Discipline"
+],
+"where": "Stratholme, Scholomance, Blackrock Spire, Dire Maul",
+"lvl": "58-60",
+"g": null,
+"req": "Holy or Discipline, healing gear.",
+"how": "Priests are invited first, so you run more dungeons and roll on more loot. Disenchant the blues you win if nobody buys them.",
+"drops": "BoE blues, Righteous Orbs, Runecloth. Holy Bologna: What the Light Won't Tell You, the Priest class book from Dire Maul, sells for [[18362]] today.",
+"src": "https://ahledger.com/guides/gold/priest",
+"sum": "Fast invites for Holy and Discipline."
+},
+{
+"n": "Dire Maul tribute groups",
+"loc": [
+"d4"
+],
+"t": "group",
+"spec": [
+"Holy"
+],
+"where": "Dire Maul North",
+"lvl": "58-60",
+"g": null,
+"req": "Holy spec. A group that knows the tribute route.",
+"how": "Heal a five-player tribute run, where the group leaves the guards alive and every player loots the tribute chest. Healers are always short for these groups.",
+"drops": "Tribute chest items, Dire Maul books, BoE blues.",
+"src": "https://ahledger.com/guides/gold/priest",
+"sum": "Healers are always short for these groups."
 },
 {
 "n": "Thorium mining",
@@ -2111,9 +2141,10 @@ const CLASSES=[
 "g": null,
 "req": "Mining 245+. Psychic Scream and Fade for escapes.",
 "how": "Mine a Thorium loop and smelt the ore. Fade's threat reduction is doubled in Forever, which helps drop aggro at contested nodes.",
-"drops": "Thorium Ore about 15s, Thorium Bar about 17s, Arcane Crystal about 14g.",
+"drops": "Thorium Ore ([[10620]] each today) and Arcane Crystals ([[12363]]).",
 "src": "https://ahledger.com/guides/gold/priest",
-"gm": "mine60"
+"gm": "mine60",
+"sum": "Simple loops. Arcane Crystals make the good hours."
 },
 {
 "n": "Tailoring + Enchanting",
@@ -2129,8 +2160,9 @@ const CLASSES=[
 "g": null,
 "req": "Tailoring 250+, Enchanting 265+.",
 "how": "Make Mooncloth every time the cooldown is up, turn farmed Runecloth into cuffs and shoulders to disenchant, and sell dust, essences and shards in stacks.",
-"drops": "Mooncloth about 52 to 65g (58 to 65g margin, about 300 a day), Wisdom of the Timbermaw about 7g margin, Felcloth Gloves about 56g, Greater Eternal Essence about 3g 60s to 4g 30s, Large Brilliant Shard about 3g, Enchanted Leather about 1g 65s (6,900 a day).",
-"src": "https://ahledger.com/guides/gold/priest"
+"drops": "Mooncloth has had the best margin, then cuffs and shoulders to disenchant. The Crafting Profits page has today's numbers.",
+"src": "https://ahledger.com/guides/gold/priest",
+"sum": "Turn cloth into Mooncloth, dust and shards."
 },
 {
 "n": "Herbalism + Alchemy",
@@ -2146,14 +2178,15 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300, Alchemy 275+. Natural flasks need Alchemy 300+.",
 "how": "Brew the mana potions and caster elixirs every healer burns in raids, and transmute Arcanite on cooldown. Raiders restock before each weekly reset, so list early in the week.",
-"drops": "Major Mana Potion about 1g, Greater Arcane Elixir about 1g, Transmute: Arcanite about 12g margin.",
-"src": "https://ahledger.com/guides/gold/priest"
+"drops": "Major Mana Potions ([[13444]] each today), caster elixirs and Arcanite transmutes. The Crafting Profits page has today's margins.",
+"src": "https://ahledger.com/guides/gold/priest",
+"sum": "Mana potions and elixirs for raid night."
 }
 ],
 "tips": [
 "Dec 15 changes: Penance heals twice as much at base, Soul Warding makes Power Word: Shield cost 60% less mana, and Power Infusion now always buffs both you and your target.",
 "Prayer of Fortitude and Divine Spirit last an hour in Forever. Buy Holy and Sacred Candles from the vendor, which is cheaper than the auction house.",
-"Shadow Word: Death costs you 10% of your health if it does not kill, so save it for execute range when farming.",
+"Shadow Word: Death costs you 30% of your maximum health if it doesn't kill the target. Use it only to finish something off.",
 "Meditation keeps 50% of mana regeneration while casting in Forever (15% in Classic), which shortens drinking breaks for every spec."
 ]
 },
@@ -2161,22 +2194,87 @@ const CLASSES=[
 "id": "shaman",
 "name": "Shaman",
 "color": "#0070DD",
-"blurb": "Shamans earn most by healing 5-mans, by Herbalism with Alchemy, and by grinding elementals one or two at a time: water elementals in Eastern Plaguelands, Stone Guardians in Un'Goro and rock elementals in the Badlands. Nobody has shown Fire Nova AoE to be a working gold farm in Forever yet, so this guide sticks to proven single-target farms.",
+"blurb": "Shamans farm best outdoors with Skinning, or in Maraudon once their gear is good. Totems last 5 minutes in Forever, so you set up a camp once and fight inside it. This guide covers what to farm at each level, the Maraudon bosses step by step, and today's gold an hour for every method.",
 "specs": [
 {
 "name": "Elemental",
-"line": "Elemental grinds elementals with Lightning Bolt and Earth Shock from range, and Lava Burst gives burst on Un'Goro's Stone Guardians."
+"line": "Kills single targets from range with Lightning Bolt and shocks. Suits the Stone Guardians and other elementals."
 },
 {
 "name": "Enhancement",
-"line": "Enhancement melees water elementals and beasts with long-lasting totems and pairs well with Skinning; Stormstrike was cut to 100% weapon damage on Nov 10, so expect slower kills than at launch."
+"line": "The solo spec. Totems, a weapon imbue and Skinning on beasts, dragonkin and the Maraudon bosses."
 },
 {
 "name": "Restoration",
-"line": "Restoration earns most by healing Stratholme, Scholomance and Dire Maul runs, where healers get invited first and share 60 to 135 gold of boss loot per clear."
+"line": "Heals dungeon groups. Quick invites and an equal share of the loot, but slow on its own."
 }
 ],
 "methods": [
+{
+"n": "Elite black dragonkin with Skinning",
+"farm": "z3",
+"t": "skin",
+"spec": [
+"Elemental",
+"Enhancement"
+],
+"where": "Burning Steppes (Morgan's Vigil)",
+"lvl": "60",
+"g": [
+40,
+45
+],
+"req": "Skinning; Legacy talents Bountiful Harvest and Thrill of Adventure.",
+"how": "Alternate the two elite camps and kill the drakes and broodlings in between.",
+"drops": "Black Dragonscale ([[15416]] each today), Rugged Leather ([[8170]]), Heavy Leather, BoE greens.",
+"gn": "Averaged about 45g an hour (40-45 for most; 55 with a good green).",
+"nopj": "No loot model for this spot yet",
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm",
+"sum": "The best tested outdoor farm for a Shaman who skins."
+},
+{
+"n": "Maraudon multi-boss runs",
+"farm": "d1",
+"t": "dungeon",
+"spec": [
+"Elemental",
+"Enhancement"
+],
+"where": "Maraudon",
+"lvl": "60",
+"g": [
+50,
+55
+],
+"req": "A 14/26/11 hybrid: Mental Dexterity and Mental Quickness (Intellect into attack and spell power), Call of Flame, Reverberation, Improved Healing Wave, Mindfulness, Water Shield and one point in Maelstrom Weapon. Flametongue on a one-hander, the Scepter of Celebras, a Luffa for Rotgrip's bleeds, and Major Healing Potions. The mobs hit hard, so finish your Tier 0.5 first.",
+"how": "From the Scepter landing go up the ramp to Tinkerer Gizlock (Fire Resistance and Tremor Totems, stay in melee, sidestep his fire cone), then Princess Theradras (she is Nature-immune: melee and Flame Shock, Tremor Totem against fear), then jump the waterfall to the lake at 90%+ health for Rotgrip and fight him in the water, using the Luffa at 5-6 bleed stacks. Add Landslide only when the run is under 10 minutes. About 8 minutes a run. Log out after leaving the lake, not in it.",
+"drops": "About 9g a run in vendor items and boss blues, 2g more with Landslide.",
+"gn": "Five runs in about 50 minutes made 45-60g an hour (Dec 9); a hybrid build doing 8-minute runs made 45-60g per 45-minute session (Nov 29). Mining and Herbalism add a lot.",
+"pj": "r_maralast",
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm",
+"forever": "Dec 7: Call of Thunder halves the mana cost of Lightning Bolt and Chain Lightning, and Maelstrom Weapon now adds spell hit. Thrill of Adventure does not work in dungeons.",
+"sum": "Three bosses in about 8 minutes, once you have Tier 0.5."
+},
+{
+"n": "Warpwood Shredders",
+"t": "grind",
+"spec": [
+"Elemental",
+"Enhancement"
+],
+"where": "Irontree Cavern, Felwood",
+"lvl": "53-60",
+"g": null,
+"farm": "w3",
+"ff": 1,
+"gn": "No Shaman has timed this. The best report is a Hunter who kept it up for three hours (Dec 11).",
+"req": "Any gear. Mining adds the ore in the cave.",
+"how": "Set your totems where two spawns meet and fight there. Chain Lightning hits up to three shredders if they bunch up. They come back fast, so you won't need to move far. If the cave is busy, change layer.",
+"drops": "Living Essence (about 1 in 20 kills, [[12803]] each today), herbs, potions, greens and coin.",
+"src": "https://www.google.com/search?q=WoW+Forever+warpwood+shredder+farm",
+"nopj": "Uses the farm card's estimate",
+"sum": "Easy trees that drop Living Essence. Good from 53."
+},
 {
 "n": "Zul'Farrak boss route",
 "t": "dungeon",
@@ -2193,10 +2291,11 @@ const CLASSES=[
 "farm": "z7",
 "gn": "One filmed run made 14g in 11.5 minutes, about 65-70g an hour at five runs. Another Shaman made 45g an hour while learning it and 91-94g in lucky hours (Dec 14). Deaths are the main cost.",
 "req": "Near pre-raid Enhancement gear and world buffs, which are close to mandatory. Mongoose, Fortitude, Major Healing Potions, the Mallet of Zul'Farrak and a mount for the wall jump.",
-"how": "1) Drop your totems before Antu'sul, burst him, and kill his healing and Earthgrab totems. He is the one that kills you; Ghost Wolf away once he's looted. 2) Theka goes immune to physical damage low, so save Lightning Bolt and shocks. Don't use AoE near his scarabs. 3) Zum'rah: kill the totem that raises the zombies and loot the chest beside him. 4) Wall jump: back into the box corner, ride at the mark on the hill, jump, dismount, then hop backwards up the slope. 5) Kill one of the two guards and drag the other across the bosses so they respawn attackable. Kill Ruuzlu first, then Ukorz, with Grounding Totem for the Hex. Run from the adds he calls at 30%. 6) Velratha, then Gahz'rilla in the water with a Frost Resistance Totem.",
+"how": "1) Antu'sul: set your totems before you pull, burst him, and kill his healing and Earthgrab totems. He's the hardest fight, so skip him until your gear is good. 2) Theka turns immune to physical damage when he's low, so save Lightning Bolt and shocks. Don't use AoE near his scarabs. 3) Zum'rah: kill the totem that raises the zombies, then loot the chest beside him. 4) Players jump the wall to reach Ruuzlu and Ukorz. Can't land it? Skip them. Kill Ruuzlu first and use Grounding Totem for the Hex. 5) Velratha, then Gahz'rilla in the water with a Frost Resistance Totem.",
 "drops": "About nine blues a run (weapons are worth the most), greens, coin.",
 "src": "https://www.google.com/search?q=WoW+Forever+enhancement+shaman+zul'farrak+farm",
-"nopj": "Boss route, not modeled yet"
+"nopj": "Boss route, not modeled yet",
+"sum": "Big hours with world buffs, and expensive deaths without them."
 },
 {
 "n": "Heal level 60 five-mans",
@@ -2214,9 +2313,10 @@ const CLASSES=[
 "lvl": "58-60",
 "g": null,
 "req": "Restoration, healing gear. Riptide and Water Shield are new talents.",
-"how": "Healers are invited first, so a Shaman runs more paying dungeons and rolls on more loot. Whole-group boss loot is worth about 134g a clear in Blackrock Spire, 118g in Stratholme and 106g in Dire Maul.",
-"drops": "BoE blues, Righteous Orbs, Runecloth. Frost Shock and You, the Shaman class book from Dire Maul, sells for about 23g (25 a day).",
-"src": "https://ahledger.com/guides/gold/shaman"
+"how": "Groups look for healers first, so you run more dungeons and roll on more loot. Agree on who gets the Righteous Orbs before the first pull in Stratholme.",
+"drops": "BoE blues, Righteous Orbs, Runecloth, and sometimes Frost Shock and You, the Shaman class book from Dire Maul.",
+"src": "https://ahledger.com/guides/gold/shaman",
+"sum": "Fast invites for Restoration, with a normal roll on loot."
 },
 {
 "n": "Dire Maul tribute groups",
@@ -2233,7 +2333,8 @@ const CLASSES=[
 "req": "Restoration. A group that knows the tribute route.",
 "how": "Heal tribute runs where the group leaves the guards alive and loots the Gordok Tribute chest. Resistance totems now cover the whole raid, and Mana Spring lasts 5 minutes, which suits long runs.",
 "drops": "Tribute chest items, Dire Maul class books, BoE blues.",
-"src": "https://ahledger.com/guides/gold/shaman"
+"src": "https://ahledger.com/guides/gold/shaman",
+"sum": "Heal a guild or friends' group to the tribute chest."
 },
 {
 "n": "Stone Guardians in Un'Goro",
@@ -2244,11 +2345,12 @@ const CLASSES=[
 "where": "Un'Goro Crater (along the river)",
 "lvl": "55-60",
 "g": null,
-"req": "Elemental with Lava Burst (new) and Lightning Bolt.",
-"how": "Kill the seven Stone Guardians along the Un'Goro river, a quiet farm with little competition. Loot the stones and essences.",
-"drops": "Guardian Stone about 2g 90s, Essence of Earth about 4g 75s.",
+"req": "Elemental with good gear. They're level 60 to 61 elites.",
+"how": "Walk the river and kill the seven Stone Guardians that patrol it. Lead with Lightning Bolt from range and kill them one at a time. If another player is already on the loop, go somewhere else.",
+"drops": "Guardian Stone ([[12809]] each today, about 1 in 3 kills), Essence of Earth (about 1 in 10).",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": "s37"
+"farm": "s37",
+"sum": "Seven elites on a river. Quiet, until someone else shows up."
 },
 {
 "n": "Badlands rock elementals",
@@ -2262,9 +2364,10 @@ const CLASSES=[
 "g": null,
 "req": "Any spec. Ghost Wolf between spawns.",
 "how": "Lesser Rock Elementals spawn more often since the Nov 13 hotfix. Kill them and the Greater Rock Elementals (42-44) further on.",
-"drops": "Elemental Earth (about 24s), greys.",
+"drops": "Elemental Earth ([[7067]] each today), Solid Stone ([[7912]]), greys.",
 "src": "https://www.gameleap.com/articles/wow-forever-hotfixes-patch-notes-all-changes",
-"farm": "s16"
+"farm": "s16",
+"sum": "Elemental Earth from 37. They spawn faster since November."
 },
 {
 "n": "Lethlor Ravine whelps",
@@ -2282,30 +2385,10 @@ const CLASSES=[
 "farm": "y15",
 "req": "Skinning.",
 "how": "Work the small whelp area in Lethlor Ravine, skinning everything and mining the Mithril veins on the way.",
-"drops": "About 16 gold an hour from leather and Small Flame Sacs, with a tiny chance at the Dark Whelpling pet (about 18 to 21 gold).",
+"drops": "Leather and Small Flame Sacs, with a tiny chance at the Dark Whelpling pet.",
 "forever": "",
-"src": "https://www.google.com/search?q=WoW+Forever+gold+farm"
-},
-{
-"n": "Elite black dragonkin with Skinning",
-"farm": "z3",
-"t": "skin",
-"spec": [
-"Elemental",
-"Enhancement"
-],
-"where": "Burning Steppes (Morgan's Vigil)",
-"lvl": "60",
-"g": [
-40,
-45
-],
-"req": "Skinning; Legacy talents Bountiful Harvest and Thrill of Adventure.",
-"how": "Alternate the two elite camps and kill the drakes and broodlings in between.",
-"drops": "Black Dragonscale, Rugged and Heavy Leather, BoE greens.",
-"gn": "Averaged about 45g an hour (40-45 for most; 55 with a good green).",
-"nopj": "No loot model for this spot yet",
-"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
+"sum": "Small, packed area for skinners. Very easy."
 },
 {
 "n": "Silithus scorpids with Skinning",
@@ -2323,10 +2406,11 @@ const CLASSES=[
 ],
 "req": "Skinning.",
 "how": "Travel the zone killing Stonelash scorpids; a fixed route is faster.",
-"drops": "Heavy Scorpid Scale, Rugged Leather.",
+"drops": "Heavy Scorpid Scale ([[15408]] each today), Rugged Leather ([[8170]]).",
 "gn": "Timed at about 45g an hour, 50g on a route.",
 "pj": "y24",
-"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm",
+"sum": "Leather on a wide loop. Better once you know the route."
 },
 {
 "n": "Hyjal stags with Skinning",
@@ -2354,29 +2438,8 @@ const CLASSES=[
 "drops": "Rugged and Fel Leather, Felhide (about 3.5% of skins).",
 "gn": "Timed with Skinning: 33g an hour on turtles and stags, about 40g on stags alone. A lucky hour with 7 Felhide made 68g.",
 "nopj": "New Forever zone, no loot data yet",
-"src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm"
-},
-{
-"n": "Maraudon multi-boss runs",
-"farm": "d1",
-"t": "dungeon",
-"spec": [
-"Elemental",
-"Enhancement"
-],
-"where": "Maraudon",
-"lvl": "60",
-"g": [
-50,
-55
-],
-"req": "A 14/26/11 hybrid: Mental Dexterity and Mental Quickness (Intellect into attack and spell power), Call of Flame, Reverberation, Improved Healing Wave, Mindfulness, Water Shield and one point in Maelstrom Weapon. Flametongue on a one-hander, the Scepter of Celebras, a Luffa for Rotgrip's bleeds, and Major Healing Potions. The mobs hit hard, so finish your Tier 0.5 first.",
-"how": "From the Scepter landing go up the ramp to Tinkerer Gizlock (Fire Resistance and Tremor Totems, stay in melee, sidestep his fire cone), then Princess Theradras (she is Nature-immune: melee and Flame Shock, Tremor Totem against fear), then jump the waterfall to the lake at 90%+ health for Rotgrip and fight him in the water, using the Luffa at 5-6 bleed stacks. Add Landslide only when the run is under 10 minutes. About 8 minutes a run. Log out after leaving the lake, not in it.",
-"drops": "About 9g a run in vendor items and boss blues, 2g more with Landslide.",
-"gn": "Five runs in about 50 minutes made 45-60g an hour (Dec 9); a hybrid build doing 8-minute runs made 45-60g per 45-minute session (Nov 29). Mining and Herbalism add a lot.",
-"pj": "r_princess",
 "src": "https://www.google.com/search?q=WoW+Forever+shaman+gold+farm",
-"forever": "Dec 7: Call of Thunder halves the mana cost of Lightning Bolt and Chain Lightning, and Maelstrom Weapon now adds spell hit. Thrill of Adventure does not work in dungeons."
+"sum": "Fast respawns and a small chance at Felhide."
 },
 {
 "n": "Water elementals",
@@ -2393,13 +2456,14 @@ const CLASSES=[
 ],
 "req": "Enhancement with Windfury Totem (now a party buff) and a weapon imbue. Healing Stream Totem lasts 5 minutes.",
 "how": "Melee the water elementals one or two at a time with your totems down, and heal between pulls. Avoid Frost Shock; use Earth or Flame Shock.",
-"drops": "Essence of Water about 6g 40s to 6g 75s (1,600 to 1,800 a day).",
+"drops": "Essence of Water ([[7080]] each today) and Elemental Water ([[7070]]).",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
 "forever": "Weapon imbues and weapon totems can now be used at the same time (Nov 10).",
 "farm": [
 "y26",
 "s31"
-]
+],
+"sum": "One Essence of Water makes the hour. Expect dry spells."
 },
 {
 "n": "Scorpok Stingers with Skinning",
@@ -2416,9 +2480,10 @@ const CLASSES=[
 "gn": "No timed test of this camp on its own yet. A week-long player test across the Blasted Lands averaged 39g an hour from the zone's buff items, skins and rares (Nov). Older guide claims of 43 to 65g were not timed.",
 "req": "Skinning. Any spec.",
 "how": "Kill and skin the Scorpok Stingers. The pincers feed the Blasted Lands buff turn-ins, and Skinning adds Heavy Scorpid Scale.",
-"drops": "Scorpok Pincer, Heavy Scorpid Scale (about 14s).",
+"drops": "Scorpok Pincer, Scorpid Scale and leather.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": "s20"
+"farm": "s20",
+"sum": "Pincers for the buff quests, plus skins."
 },
 {
 "n": "Stranglethorn cats and raptors",
@@ -2436,7 +2501,8 @@ const CLASSES=[
 "farm": [
 "y8",
 "y9"
-]
+],
+"sum": "Skin while you quest. A bonus, not a farm."
 },
 {
 "n": "Herbalism with Ghost Wolf",
@@ -2452,10 +2518,11 @@ const CLASSES=[
 "lvl": "40-60",
 "g": null,
 "req": "Herbalism 300. Ghost Wolf (20), Astral Recall (30). Improved Ghost Wolf now works indoors.",
-"how": "Loop the herb zones in Ghost Wolf and hearth or Astral Recall back to sell. Keep Dreamfoil and Mountain Silversage for your own flasks.",
-"drops": "Black Lotus about 10g (US) or 7g (EU), Dreamfoil about 40s, Gromsblood about 35s, Mountain Silversage about 5s. Nodes give twice the herbs since Dec 17.",
+"how": "Loop the herb zones on your mount, or in Ghost Wolf if you don't have one. Use Astral Recall or your hearthstone to go back and sell. Keep some herbs if you make your own flasks.",
+"drops": "Dreamfoil ([[13463]] each today), Gromsblood ([[8846]]), Mountain Silversage ([[13465]]) and, rarely, a Black Lotus ([[13468]]). Nodes give twice the herbs since Dec 17.",
 "src": "https://ahledger.com/guides/gold/shaman",
-"gm": "herb60"
+"gm": "herb60",
+"sum": "Pick herbs with no need to win fights."
 },
 {
 "n": "Mining while levelling",
@@ -2471,9 +2538,10 @@ const CLASSES=[
 "g": null,
 "req": "Mining. Pairs with Herbalism while levelling, since neither needs reagents.",
 "how": "Mine every vein on your questing route and sell the bars that levelling Blacksmiths and Engineers buy.",
-"drops": "Mithril Bar about 10s (18,000 a day), Thorium Bar about 17s, Dark Iron Ore about 26s.",
+"drops": "Copper to Thorium ore as you level. Thorium Ore sells for [[10620]] and Dark Iron Ore for [[11370]] each today.",
 "src": "https://ahledger.com/guides/gold/shaman",
-"gm": "mineLvl"
+"gm": "mineLvl",
+"sum": "Extra silver on the way to 60."
 },
 {
 "n": "Herbalism + Alchemy",
@@ -2489,8 +2557,9 @@ const CLASSES=[
 "g": null,
 "req": "Herbalism 300, Alchemy 275+. Natural flasks need Alchemy 300+ and Death Lotus, Marefoil and Dreamfoil.",
 "how": "Transmute Arcanite and Undeath to Water on cooldown, and brew the mana potions and elixirs healers and casters buy in stacks of five.",
-"drops": "Transmute: Arcanite about 22g margin (600 a day), Undeath to Water about 6g margin, Major Mana Potion about 1g 75s, Greater Arcane Elixir about 1g 60s, Elixir of the Sages about 90s.",
-"src": "https://ahledger.com/guides/gold/shaman"
+"drops": "Arcanite transmutes, Undeath to Water, Major Mana Potions ([[13444]] each today) and caster elixirs. The Crafting Profits page has today's margins.",
+"src": "https://ahledger.com/guides/gold/shaman",
+"sum": "Turn your own herbs into potions and transmutes."
 },
 {
 "n": "Skinning + Leatherworking (mail)",
@@ -2506,14 +2575,15 @@ const CLASSES=[
 "g": null,
 "req": "Leatherworking 300 with dragonscale or scorpid patterns.",
 "how": "Shamans wear mail from 40, so dragonscale and scorpid pieces are both upgrades and stock for the auction house.",
-"drops": "Black Dragonscale Helm about 175g, Blue Dragonscale Helm about 229g (129g margin, 3.7 a day), Pristine Scorpid Leggings about 149g (58g margin), Blue Dragonscale Breastplate about 43g margin.",
-"src": "https://ahledger.com/guides/gold/shaman"
+"drops": "Black and Blue Dragonscale pieces and Pristine Scorpid Leggings have had the biggest margins, but few sell each day. The Crafting Profits page has today's numbers.",
+"src": "https://ahledger.com/guides/gold/shaman",
+"sum": "High margins on pieces that take a while to sell."
 }
 ],
 "tips": [
 "Dec 15 Restoration changes: Riptide has an 8-second cooldown (was 12), ticks right away and gets more from spell power, its Chain Heal bonus is 50%, Tidal Focus saves up to 10% mana and Mana Tide Totem gives 25% more mana.",
 "Totems that buff for a long time now last 5 minutes, and Call of the Elements drops four at once, so totem upkeep costs much less mana on farms.",
-"Buy Ankhs from the vendor (20s), not the auction house (about 32s).",
+"Buy Ankhs from a vendor for 20s each. They usually cost more on the auction house.",
 "Shamans are available to both factions in Forever, so Alliance Shamans compete for the same healer spots as Paladins."
 ]
 },
@@ -2884,22 +2954,45 @@ const CLASSES=[
 "id": "warlock",
 "name": "Warlock",
 "color": "#8788EE",
-"blurb": "Warlocks solo the last Maraudon bosses for about 45 gold an hour and farm Felcloth and undead drops with the Voidwalker tanking and Drain Life healing. Tailoring is the best profession: Mooncloth needs the Felcloth Warlocks farm anyway, and summoning tips add gold without the auction house cut.",
+"blurb": "Warlocks win solo fights by staying away: DoTs do the killing, a sacrificed Felhunter heals you, and a Voidwalker takes the hits outdoors. This guide covers what to farm at each level, Dire Maul East step by step, and today's gold an hour for every method.",
 "specs": [
 {
 "name": "Affliction",
-"line": "Affliction, with a Wrack and Felhunter-sacrifice build, runs Maraudon's last bosses in about 11 minutes and fear-kites undead camps in the Plaguelands for Dark Runes."
+"line": "The dungeon spec. DoTs, Wrack and a sacrificed Felhunter for Dire Maul East, Zul'Farrak and Maraudon."
 },
 {
 "name": "Demonology",
-"line": "Demonology lets the Voidwalker hold packs (Demonic Brand adds threat, Demonic Energies heals it from your spells), which suits Felwood satyr camps and Dire Maul East satyrs."
+"line": "A tough Voidwalker holds three or four enemies at once. Best at outdoor camps."
 },
 {
 "name": "Destruction",
-"line": "Destruction kills single demons and elementals fastest, with Bane of Havoc spreading 15% of damage to a second target, so non-elite camps like the Felguard Sentries suit it."
+"line": "Fast kills on one or two demons at a time, with Bane of Havoc on the second."
 }
 ],
 "methods": [
+{
+"n": "Dire Maul East three-boss route",
+"t": "dungeon",
+"spec": [
+"Demonology",
+"Affliction"
+],
+"where": "Dire Maul East",
+"lvl": "60",
+"g": [
+55,
+98
+],
+"req": "Affliction with Demonic Sacrifice, Subjugate Demon, Rain of Fire, high Stamina. Herbalism pays well here. Detect Invisibility for the stealthed satyrs. Elixir of Shadow Power, Wizard Oil and world buffs for the fast version.",
+"how": "1) Sacrifice the Felhunter for health regeneration and drop in beside the tree stump. Wait out the Warpwood patrols. 2) Scout the Dusty Tome spots, using the Eye of Kilrogg for the far one. 3) Hydrospawn: DoT him and kite around the pool pillar; kill the two Hydrolings at half health. 4) Subjugate a Wildspawn Hellcaller. It does huge damage for the rest of the run. Clear the imps with Rain of Fire. 5) Zevrim Thornhoof: DoT him, jump down the side, and when Sacrifice ports you up, walk away from the fire and jump again. 6) Lethtendris: DoT her and her imp Pimgib, drop down and break line of sight. 7) Pick herbs, then leave and reset. 12 minutes a run when buffed, about 20 while learning.",
+"drops": "Runecloth ([[14047]] each today), Felcloth ([[14256]]), boss blues, herbs, Essence of Water ([[7080]]), Demonic Runes, class books and the Ace of Elementals.",
+"src": "https://www.google.com/search?q=WoW+Forever+dungeon+farming+gold",
+"gn": "The longest log of any farm here: 3,198g in 33 hours over 8 days, or 97.6g an hour, with Herbalism bringing in 385g of it. Without professions another Warlock made 54-59g an hour (Dec 12).",
+"farm": "v3",
+"forever": "A Warlock can hold a subjugated Hellcaller for the whole run. Since Dec 16 the Hungering Felhounds in the raids can't be subjugated.",
+"nopj": "Boss route, not modeled yet",
+"sum": "The longest-tested Warlock farm. Books and herbs make the big days."
+},
 {
 "n": "Zul'Farrak boss route",
 "t": "dungeon",
@@ -2917,10 +3010,31 @@ const CLASSES=[
 "farm": "z7",
 "gn": "70-80g an hour with 8-minute runs and world buffs (Dec 18). A slower route that skips Antu'sul makes 60-70g.",
 "req": "Demonic Sacrifice, high-Stamina gear, a Major Healthstone, a Spellstone and the Mallet of Zul'Farrak. World buffs help a lot; fresh 60s should add Elixir of Shadow Power and Wizard Oil.",
-"how": "Sacrifice the Felhunter for its health regeneration. Jump the rock on the left to skip the first two mobs and check the rare spawn. Antu'sul is optional: DoT the basilisks and kill his healing totems fast. Theka turns immune to Shadow at about 20-30% health, so Death Coil him just before or finish with Searing Pain. Fight Zum'rah from the bone pile beside him, where the zombies can't reach. After the wall jump, drag the two archers across Ukorz and Ruuzlu so the bosses respawn attackable, then kite both around the big pillar with full DoTs and burn the lower one first. Finish with Velratha and Gahz'rilla from the water.",
-"drops": "Boss weapons (about 3g each at a vendor), blues, greens, coin and Mageweave.",
+"how": "Sacrifice the Felhunter for its health regeneration. Jump the rock on the left to skip the first two mobs and check the rare spawn. Antu'sul is optional: DoT the basilisks and kill his healing totems fast. Theka turns immune to Shadow at about 20-30% health, so Death Coil him just before or finish with Searing Pain. Fight Zum'rah from the bone pile beside him, where the zombies can't reach. Players jump the wall to reach Ukorz and Ruuzlu; if you can't land it, skip them. Kite both around the big pillar with full DoTs and kill the weaker one first. Finish with Velratha and Gahz'rilla from the water.",
+"drops": "Boss weapons, blues, greens, coin and Mageweave.",
 "src": "https://www.google.com/search?q=WoW+Forever+warlock+zul'farrak+solo+farm",
-"nopj": "Boss route, not modeled yet"
+"nopj": "Boss route, not modeled yet",
+"sum": "Short boss runs. Quicker to learn than Dire Maul East."
+},
+{
+"n": "Warpwood Shredders",
+"t": "grind",
+"spec": [
+"Demonology",
+"Affliction"
+],
+"where": "Irontree Cavern, Felwood",
+"lvl": "53-60",
+"g": null,
+"farm": "w3",
+"ff": 1,
+"gn": "No Warlock has timed this. The best report is a Hunter with a pet who kept it up for three hours (Dec 11).",
+"req": "Any gear. Mining adds the ore in the cave.",
+"how": "Send the Voidwalker at one shredder and put Corruption and Bane of Agony on two or three more. Drain Life when you're hurt, and use Health Funnel between pulls. If the cave is busy, change layer.",
+"drops": "Living Essence (about 1 in 20 kills, [[12803]] each today), herbs, potions, greens and coin.",
+"src": "https://www.google.com/search?q=WoW+Forever+warpwood+shredder+farm",
+"nopj": "Uses the farm card's estimate",
+"sum": "The Voidwalker holds one, your DoTs kill the rest. Good from 53."
 },
 {
 "n": "Maraudon last bosses",
@@ -2936,33 +3050,31 @@ const CLASSES=[
 ],
 "req": "Affliction with Wrack and a sacrificed Felhunter (Demonic Sacrifice lasts 2 hours in Forever). Scepter of Celebras chain.",
 "how": "Use the Scepter of Celebras to start at the waterfall. Kill Rotgrip first on the way down, then Tinkerer Gizlock and Princess Theradras, kiting Rotgrip and the Princess with DoTs and Drain Life (an epic mount helps). Keep runs near 12 minutes for five an hour. Reset alone by logging out, switching to a level 1 alt in your group, waiting 2 minutes for lead and resetting all instances. Herbalism picks up Ghost Mushrooms on the way.",
-"drops": "About 9g of vendor items a run, Star Ruby (about 55s), herbs and ore.",
+"drops": "About 9g of vendor items a run, Star Ruby ([[7910]] each today), herbs and ore.",
 "src": "https://www.google.com/search?q=WoW+Forever+maraudon+solo+farm",
 "farm": "d1",
 "pj": "r_maralast",
-"gn": "Warlocks timed 50-70g an hour on three-boss runs (Nov 25 and Dec 4), 10-12 minutes each."
+"gn": "Warlocks timed 50-70g an hour on three-boss runs (Nov 25 and Dec 4), 10-12 minutes each.",
+"sum": "Three bosses, killed on the move. No herbs or luck needed."
 },
 {
-"n": "Dire Maul East three-boss route",
-"t": "dungeon",
+"n": "Felwood herb loop",
+"loc": [
+"m_herb_fel"
+],
+"t": "gather",
 "spec": [
-"Demonology",
-"Affliction"
+"Any"
 ],
-"where": "Dire Maul East",
-"lvl": "60",
-"g": [
-55,
-98
-],
-"req": "Affliction with Demonic Sacrifice, Subjugate Demon, Rain of Fire, high Stamina. Herbalism pays well here. Detect Invisibility for the stealthed satyrs. Elixir of Shadow Power, Wizard Oil and world buffs for the fast version.",
-"how": "1) Sacrifice the Felhunter for health regeneration and drop in beside the tree stump. Wait out the Warpwood patrols. 2) Scout the Dusty Tome spots, using the Eye of Kilrogg for the far one. 3) Hydrospawn: DoT him and kite around the pool pillar; kill the two Hydrolings at half health. 4) Subjugate a Wildspawn Hellcaller. It does huge damage for the rest of the run. Clear the imps with Rain of Fire. 5) Zevrim Thornhoof: DoT him, jump down the side, and when Sacrifice ports you up, walk away from the fire and jump again. 6) Lethtendris: DoT her and her imp Pimgib, drop down and break line of sight. 7) Pick herbs, then leave and reset. 12 minutes a run when buffed, about 20 while learning.",
-"drops": "Runecloth and Felcloth, boss blues, herbs, Essence of Water, Demonic Runes, class books and the Ace of Elementals.",
-"src": "https://www.google.com/search?q=WoW+Forever+dungeon+farming+gold",
-"gn": "The longest log of any farm here: 3,198g in 33 hours over 8 days, or 97.6g an hour, with Herbalism bringing in 385g of it. Without professions another Warlock made 54-59g an hour (Dec 12).",
-"farm": "v3",
-"forever": "A Warlock can hold a subjugated Hellcaller for the whole run. Since Dec 16 the Hungering Felhounds in the raids can't be subjugated.",
-"nopj": "Boss route, not modeled yet"
+"where": "Felwood, Winterspring",
+"lvl": "54-60",
+"g": null,
+"req": "Herbalism 300.",
+"how": "Pick Gromsblood, Dreamfoil and Plaguebloom on the way between Felwood demon camps.",
+"drops": "Gromsblood ([[8846]] each today), Dreamfoil ([[13463]]), Plaguebloom ([[13466]]) and, rarely, a Black Lotus ([[13468]]). Nodes give twice the herbs since Dec 17.",
+"src": "https://ahledger.com/guides/gold/warlock",
+"gm": "herbFel",
+"sum": "Herbs between demon camps."
 },
 {
 "n": "Felwood satyrs and demons",
@@ -2975,9 +3087,10 @@ const CLASSES=[
 "g": null,
 "req": "Voidwalker with Demonic Brand. Any spec works.",
 "how": "Let the Voidwalker hold 3 or 4 mobs while your DoTs tick, and Drain Life to heal. Gather Gromsblood between camps.",
-"drops": "Felcloth (about 1g 10s to 1g 30s, it swings a lot week to week), Runecloth, Mageweave, Gromsblood.",
+"drops": "Felcloth ([[14256]] each today), Runecloth ([[14047]]), Mageweave ([[4338]]), Gromsblood ([[8846]]). Felcloth swings a lot from week to week.",
 "src": "https://ahledger.com/guides/gold/warlock",
-"farm": "y27"
+"farm": "y27",
+"sum": "Felcloth with the Voidwalker in front."
 },
 {
 "n": "Legashi satyrs in Azshara",
@@ -2994,10 +3107,11 @@ const CLASSES=[
 "farm": "y28",
 "req": "Affliction with Drain Life sustain.",
 "how": "Run between the two eastern Legashi camps, killing the satyrs and Hellcallers. Turn Severed Legashi Horns in for Timbermaw Hold reputation.",
-"drops": "Over 10 gold an hour in coin and grays, plus about 6 Felcloth and 2 stacks of Runecloth an hour. Legashi Rogues can drop the Mongoose recipe (about 40 gold).",
+"drops": "Coin and greys, plus about 6 Felcloth ([[14256]] each today) and 2 stacks of Runecloth an hour. Legashi Rogues can drop the Mongoose recipe.",
 "forever": "Forever joined the Legashi camps and added a Timbermaw Hold quest hub.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
-"gn": "A Warlock pulling several at a time reported about 50g an hour plus 2,000-2,500 Timbermaw reputation. A timed solo hour with no professions made just over 60g; contested hours fall to 35-40g."
+"gn": "A Warlock pulling several at a time reported about 50g an hour plus 2,000-2,500 Timbermaw reputation. A timed solo hour with no professions made just over 60g; contested hours fall to 35-40g.",
+"sum": "The best Felcloth camps, and everyone knows it."
 },
 {
 "n": "Plaguelands undead",
@@ -3010,12 +3124,13 @@ const CLASSES=[
 "g": null,
 "req": "Affliction, Fear, Drain Life.",
 "how": "Fear-kite and DoT undead packs, letting Corruption and Bane of Agony do most of the damage. Drain Soul on the last mob for shards.",
-"drops": "Dark Rune about 2g 50s to 2g 70s, Essence of Undeath about 48 to 65s, Runecloth.",
+"drops": "Dark Runes, Essence of Undeath ([[12808]] each today), Runecloth ([[14047]]).",
 "src": "https://ahledger.com/guides/gold/warlock",
 "farm": [
 "s30",
 "y34"
-]
+],
+"sum": "Fear and DoT Scourge for essences and Runecloth."
 },
 {
 "n": "Felguard Sentries",
@@ -3031,9 +3146,10 @@ const CLASSES=[
 ],
 "req": "Destruction with Shadowburn and Searing Pain. Bane of Havoc for pairs.",
 "how": "Kill the non-elite Sentries one or two at a time. Bane of Havoc splits damage to a second Sentry, and Shadowburn returns shards.",
-"drops": "Felcloth about 1g 10s to 1g 30s, Runecloth about 5s.",
+"drops": "Felcloth ([[14256]] each today), Runecloth ([[14047]]).",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": "s27"
+"farm": "s27",
+"sum": "Quiet Felcloth from non-elite demons."
 },
 {
 "n": "Water elementals",
@@ -3050,12 +3166,13 @@ const CLASSES=[
 ],
 "req": "Destruction or any spec with the Voidwalker.",
 "how": "Send the Voidwalker in, then Immolate and Shadow Bolt the elementals one or two at a time.",
-"drops": "Essence of Water about 6g 40s to 6g 75s (1,600 to 1,800 a day).",
+"drops": "Essence of Water ([[7080]] each today) and Elemental Water ([[7070]]).",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
 "farm": [
 "y26",
 "s31"
-]
+],
+"sum": "Slow, safe kills for Essence of Water."
 },
 {
 "n": "Devilsaur skinning",
@@ -3072,9 +3189,10 @@ const CLASSES=[
 ],
 "req": "Skinning 300. Curse of Exhaustion or Bane of Agony and DoTs for kiting.",
 "how": "Kite the elite Devilsaurs while DoTs tick. Devilsaurs are elite and the spot is contested, so the rate only holds when it is quiet.",
-"drops": "Devilsaur Leather about 77 to 85s, about two per kill.",
+"drops": "Devilsaur Leather ([[15417]] each today), about two per kill.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": "x3"
+"farm": "x3",
+"sum": "Kite big elites for leather. Only when nobody else is there."
 },
 {
 "n": "Scarlet Monastery Graveyard",
@@ -3094,9 +3212,10 @@ const CLASSES=[
 ],
 "req": "Voidwalker, Corruption, Fear.",
 "how": "Clear the Graveyard with the Voidwalker tanking and check for the rares (Fallen Champion, Azshir the Sleepless, Ironspine). Reset up to 5 times an hour.",
-"drops": "About 8 gold an hour plus rare loot. Silk Cloth about 30% a kill.",
+"drops": "Silk Cloth ([[4306]] each today, about 3 in 10 kills), coin, greens, and blues from the rare bosses.",
 "src": "https://www.google.com/search?q=WoW+Forever+solo+farming",
-"pj": "r_smgy"
+"pj": "r_smgy",
+"sum": "A first solo dungeon around level 30."
 },
 {
 "n": "Summoning service",
@@ -3114,7 +3233,8 @@ const CLASSES=[
 "how": "Summon players to dungeons and raids for tips, which skip the auction house cut.",
 "drops": "Tips. Raid groups pay most in the first weeks of new content.",
 "src": "https://ahledger.com/guides/gold/warlock",
-"nopj": "Paid by players, not loot"
+"nopj": "Paid by players, not loot",
+"sum": "Tips for summons. No auction house cut."
 },
 {
 "n": "Dire Maul runs for class books",
@@ -3130,27 +3250,10 @@ const CLASSES=[
 "g": null,
 "req": "A group or a solo Dire Maul route.",
 "how": "Dire Maul drops the class books used for the Dire Maul class quests. Harnessing Shadows, the Warlock book, is one of the most valuable.",
-"drops": "Harnessing Shadows about 92g (18 a day). Whole-group boss loot in Dire Maul is about 107g a clear.",
+"drops": "Harnessing Shadows, the Warlock book, sells for [[18360]] today. Books are rare, so treat one as a bonus.",
 "src": "https://ahledger.com/guides/gold/warlock",
-"nopj": "Book drops are too rare to rate per hour"
-},
-{
-"n": "Felwood herb loop",
-"loc": [
-"m_herb_fel"
-],
-"t": "gather",
-"spec": [
-"Any"
-],
-"where": "Felwood, Winterspring",
-"lvl": "54-60",
-"g": null,
-"req": "Herbalism 300.",
-"how": "Pick Gromsblood, Dreamfoil and Plaguebloom on the way between Felwood demon camps.",
-"drops": "Gromsblood about 35s, Dreamfoil about 40s, Black Lotus about 10g (US) or 7g (EU). Nodes give twice the herbs since Dec 17.",
-"src": "https://ahledger.com/guides/gold/warlock",
-"gm": "herbFel"
+"nopj": "Book drops are too rare to rate per hour",
+"sum": "A long shot at one expensive book."
 },
 {
 "n": "Tailoring cooldowns and bags",
@@ -3166,8 +3269,9 @@ const CLASSES=[
 "g": null,
 "req": "Tailoring 250+, Felcloth from your own farm.",
 "how": "Make Mooncloth every time the cooldown is up, and sell Mooncloth Bags, Robes of Winter Night and Felcloth Bags (Warlock soul bags).",
-"drops": "Mooncloth about 59 to 65g margin (290 a day), Mooncloth Bag about 9g 50s margin (33 a day), Robe of Winter Night about 8g 60s margin, Felcloth Bag about 36 to 41g.",
-"src": "https://ahledger.com/guides/gold/warlock"
+"drops": "Mooncloth has had the best margin, followed by Mooncloth Bags and Robes of Winter Night. The Crafting Profits page has today's numbers.",
+"src": "https://ahledger.com/guides/gold/warlock",
+"sum": "Use up your own Felcloth."
 },
 {
 "n": "Enchanting",
@@ -3183,8 +3287,9 @@ const CLASSES=[
 "g": null,
 "req": "Enchanting 265+. Pairs with Tailoring.",
 "how": "Disenchant the Runecloth gear you make and the greens you farm, and make the wands and oils that sell steadily.",
-"drops": "Dreambough Wand about 80 to 88s margin (100 a day), Lesser Wizard Oil about 27s margin (220 a day), Greater Eternal Essence about 3g 60s, Large Brilliant Shard about 3g.",
-"src": "https://ahledger.com/guides/gold/warlock"
+"drops": "Dreambough Wands and Lesser Wizard Oil have sold steadily. The Crafting Profits page has today's margins.",
+"src": "https://ahledger.com/guides/gold/warlock",
+"sum": "Wands, oils and disenchanted greens."
 }
 ],
 "tips": [

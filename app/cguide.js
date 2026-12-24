@@ -92,7 +92,7 @@ function cgTop(sel,spec){const G=CGUIDE[sel.id];if(!G)return "";
  <table class="cgt"><thead><tr><th>Your ${esc(sel.name)}</th><th>Run this</th><th>Gold an hour</th><th>What it takes</th></tr></thead><tbody>${G.picks.map(row).join("")}</tbody></table>
  <p class="cgs">Estimates for ${esc(hname(hk()))}, updated every hour. Methods checked ${esc(G.checked)}. <a href="/how-we-calculate/">How we calculate</a></p></div>
  ${cgH("level",sel.name+" Gold by Level")}
- <div class="card cgc cgl">${G.levels.map(([l,t,fs])=>`<div class="cglv"><b class="cgln">${esc(l)}</b><div><p>${cgT(t)}</p><p class="cgf">${fs.map(([n,i])=>`<span>${esc(n)} ${cgT(`{f:${i}}`)}</span>`).join("")}</p></div></div>`).join("")}</div>
+ <div class="card cgc cgl">${G.levels.map(([l,t,fs])=>`<div class="cglv"><b class="cgln">${esc(l)}</b><div><p>${cgT(t)}</p>${fs.length?`<p class="cgf">${fs.map(([n,i])=>`<span>${esc(n)} ${cgT(`{f:${i}}`)}</span>`).join("")}</p>`:""}</div></div>`).join("")}</div>
  ${cgH(R.id,R.t)}
  <div class="card cgc"><p>${cgT(R.intro)}</p>
  <h3>What to Bring</h3><dl class="cgd">${R.need.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${cgT(b)}</dd></div>`).join("")}</dl>
