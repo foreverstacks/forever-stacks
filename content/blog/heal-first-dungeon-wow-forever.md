@@ -4,7 +4,7 @@ title: "How to Heal Your First Dungeon in WoW Forever"
 slug: heal-first-dungeon-wow-forever
 seo_title: "How to Heal Your First Dungeon in WoW Forever"
 description: "New to healing in WoW Forever? Set up your screen, know which spell to press, save mana with the five-second rule, and handle a tank who pulls too much."
-excerpt: "What to set up, what to press and when to say \"wait for mana\". You don't need to be perfect to clear your first dungeon."
+excerpt: "What to set up, what to press and when to stop for mana. You don't need to be perfect to clear your first dungeon."
 category: healing
 type: guide
 tags: [healing, beginner, dungeons, mana, healer]
