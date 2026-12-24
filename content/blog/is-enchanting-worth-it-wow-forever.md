@@ -108,6 +108,8 @@ A few off-pieces bind to the crafter. The **Polished Driftwood Icon** ranks best
 
 Pair it with Tailoring, which makes endless greens from cloth you loot. Disenchant quest rewards you don't need. Then buy only what's missing, and leave the Arcanite Rod for last. The [1 to 300 guide](/professions/enchanting/) has each step.
 
+Two trainers stop people on the way up. See [how to get past 150 Enchanting](/blog/enchanting-150-to-300-wow-forever/) for where to find them, including Annora inside Uldaman.
+
 ## Frequently Asked Questions
 
 ### Can an enchanter enchant their own rings?

@@ -112,6 +112,8 @@ These don't follow the weekly reset, but they belong on the same list:
 
 If you just hit 60, start with our [fresh level 60 checklist](/blog/fresh-level-60-checklist-wow-forever/) instead. It covers your first week, and this page takes over from the second.
 
+Planning to fish on Sunday? Here's [how to win the fishing tournament](/blog/fishing-tournament-wow-forever/), and what to do with your fish if you're late.
+
 ## Frequently Asked Questions
 
 ### When is the weekly reset in WoW Forever?

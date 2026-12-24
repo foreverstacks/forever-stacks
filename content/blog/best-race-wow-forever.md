@@ -96,6 +96,8 @@ One better piece of gear is worth more than any row in that table.
 > [!WARNING] Older lists are out of date
 > Blizzard changed racials on October 26, just before launch. Human crit dropped from 2% to 1%, Orcs lost their 1% crit, Dwarves got 1% hit, and Skyborne haste went from 3% to 2%. If a list mentions the old numbers, it was written for the beta.
 
+Thinking about buying the race? We went through [what each Skyborne pack is worth](/blog/is-skyborne-worth-it-wow-forever/).
+
 ## Best Race for Leveling
 
 Speed and survival count more than damage here.

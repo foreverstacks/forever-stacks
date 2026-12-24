@@ -111,6 +111,8 @@ For a Paladin, yes. You save about **580 to 700 gold** against the normal route 
 
 Scholomance and Stratholme are also this week's targets for the [weekly gold quest](/blog/weekly-quests-wow-forever/) when Plague Records is active, so you can do both at once.
 
+Want another one after this? Here's [every mount you can get](/blog/all-mounts-wow-forever/) and what it takes.
+
 ## Frequently Asked Questions
 
 ### How much does the Paladin epic mount cost in WoW Forever?

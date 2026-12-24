@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-21
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-vs-classic
 image_alt: Three of WoW Forever's new race and class pairs, an orc mage, a troll warlock and an undead paladin, at the Crossroads in the Barrens
@@ -148,6 +148,8 @@ Our [auction house guide](/blog/wow-forever-auction-house-guide/) covers fees, d
 - **Legacy** replaces achievements. Challenges award account-wide Legacy Points that you spend in perk trees for leveling and professions.
 - **Collections** are account-wide: mounts, pets, toys and appearances.
 - Optional high-definition models, a "Classic" or "Enhanced" preset at first login, first and last names, gamepad support and Discord linking.
+
+Appearances can be worn as well as collected. The [transmog guide](/blog/transmog-guide-wow-forever/) covers where to go and what it costs. If you play the current expansion, compare [WoW Forever with retail](/blog/wow-forever-vs-retail/) too.
 
 ## PvP
 

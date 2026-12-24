@@ -51,6 +51,8 @@ Table: Shaman weapons in WoW Forever
 
 In Classic, two-handed axes and maces cost a talent point. In Forever you learn them from a **weapon master**, one type at a time. The price early on is reported as 10 silver each. Not every weapon master teaches both, so ask a guard which one you need.
 
+The full list of [weapon trainers and what they teach](/blog/weapon-types-by-class-wow-forever/) shows which city to visit.
+
 ## Why a Slow Two-Hander Wins
 
 - **Stormstrike** hits for 100% of weapon damage every 6 seconds. A bigger weapon means a bigger hit.

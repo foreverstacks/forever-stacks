@@ -12,7 +12,7 @@ classes: [paladin, warlock]
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-mount-cost
 image_alt: A paladin between a pinto horse and an armored epic warhorse in Stormwind's Valley of Heroes
@@ -75,6 +75,8 @@ Paladins and Warlocks skip the riding trainer: their class quests give them ridi
 
 - **Reins of the Pack Kodo** cost 6,000 Merchant's Favor from the merchant reputation vendors, and no gold.
 - **The Black Market Auction House** in Powderfuse Port sells rare old mounts by bidding, with beta starting bids around 3,000g. Only worth it if you already have the gold.
+
+For every vendor, reputation mount and rare drop, see [every mount in WoW Forever](/blog/all-mounts-wow-forever/).
 
 ## How to Have the Gold Ready
 

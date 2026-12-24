@@ -97,6 +97,8 @@ This is Forever's new tank. **Spirit Weapons lets shamans parry, and Rockbiter W
 
 Building the rest of the group around your tank? See [raid composition for 10, 20 and 40 players](/blog/raid-composition-wow-forever/).
 
+Not ready to respec? You can often [tank a leveling dungeon without a tank spec](/blog/tank-dungeons-without-tank-spec-wow-forever/).
+
 ## Frequently Asked Questions
 
 ### What is the best tank in WoW Forever?

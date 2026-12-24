@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-rulesets-explained
 image_alt: An orc warrior, a tauren druid and an undead rogue standing together at the Crossroads
@@ -103,7 +103,7 @@ Our [Hardcore guide](/blog/wow-forever-hardcore-guide/) covers which classes and
 
 ### Can I play with friends on a different ruleset?
 
-Not on the same character. Each ruleset is its own world with its own economy, so pick the one your friends or guild are on.
+Not on the same character. Each ruleset is its own world with its own economy, so pick the one your friends or guild are on. On the same ruleset but can't see each other? [Change layers](/blog/change-layers-wow-forever/).
 
 ### Which ruleset has the best economy for gold making?
 

@@ -112,6 +112,8 @@ Table: Raw against cooked, December 23, 2026. Spices from a vendor.
 
 Fishing is a secondary skill, so it doesn't take one of your two profession slots. You can keep [two gathering professions](/blog/herbalism-vs-mining-vs-skinning-wow-forever/) and still fish.
 
+Free on Sundays? The [Booty Bay fishing tournament](/blog/fishing-tournament-wow-forever/) hands out a +35 fishing pole, and it has far more winners than it did in Classic.
+
 ## Frequently Asked Questions
 
 ### What fish sells for the most in WoW Forever?

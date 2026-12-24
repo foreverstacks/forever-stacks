@@ -85,6 +85,8 @@ Never healed at all before? Read [how to heal your first dungeon](/blog/heal-fir
 - The tank is also off-spec and undergeared. One weak spot is fine, two is a long evening.
 - It's a level 55 to 60 dungeon and you have no healing gear at all.
 
+The same question comes up for tanks. We answered it in [Can You Tank Without a Tank Spec](/blog/tank-dungeons-without-tank-spec-wow-forever/).
+
 ## Should You Just Level as a Healer?
 
 You can, and some players do, but they describe it as slow. One in the low 40s reported more than six hours a level. Questing as damage and healing dungeons when asked is easier on your patience, and groups are always looking for healers. Our [leveling spec picks](/blog/best-leveling-spec-wow-forever/) assume you'll do exactly that.

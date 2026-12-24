@@ -111,6 +111,8 @@ From the mid 50s, every class can turn in a book that drops in Dire Maul. Hand i
 - **Hunter level 60 quest:** tied to Molten Core, which isn't open.
 - **Priest level 60, A Warning:** the start of the Benediction staff, also waiting for Molten Core.
 
+Got a weapon your class can't use yet? Check [which weapons each class can learn](/blog/weapon-types-by-class-wow-forever/).
+
 ## Frequently Asked Questions
 
 ### What Level Do Class Quests Start?

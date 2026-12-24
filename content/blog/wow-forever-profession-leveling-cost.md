@@ -94,6 +94,8 @@ Every crafting profession on Forever follows the same curve. Skill 1 to 225 uses
 > [!WARNING] Don't level a crafting profession to make gold quickly
 > Crafting professions pay back slowly. If your goal is gold, start with two gathering professions and [switch one](/blog/unlearn-profession-wow-forever/) to crafting later. Our [best professions for gold](/blog/best-professions-for-gold-wow-forever/) guide explains why.
 
+Leveling Enchanting? The last trainer is inside a dungeon, so read [how to get past 150](/blog/enchanting-150-to-300-wow-forever/) before you start.
+
 ## Cheapest and Most Expensive Professions
 
 {{tier S | Alchemy, Cooking, First Aid | Under 40 gold each from 1 to 300 at today's prices. Alchemy is the cheapest crafting profession by far and the herbs got cheaper again after the December 17 herb change.}}

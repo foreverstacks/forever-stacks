@@ -64,7 +64,7 @@ Forever has no realm list. Each **ruleset** (Normal, PvP, RP or RP-PvP) is one l
 
 All nine original classes are here, every one with [reworked talents](/rotations/) and new abilities. Forever adds:
 
-- **Skyborne**, a new race for both factions, starting on **Zephras Isle**. Horde Skyborne can be Shamans; Alliance Skyborne can be Mages. Blizzard sold the Skyborne race in pre-purchase packs, and it isn't clear whether every player can use it, so check your character screen.
+- **Skyborne**, a new race for both factions, starting on **Zephras Isle**. Horde Skyborne can be Shamans; Alliance Skyborne can be Mages. You need a paid pack to play one, from $29.99, and we looked at [whether it's worth it](/blog/is-skyborne-worth-it-wow-forever/).
 - **Six new race and class combinations:** Orc Mage, Troll Warlock, Undead Paladin, Human Hunter, Gnome Priest and Dwarf Shaman. Paladins and Shamans are on both factions.
 - **Enhancement Shamans can tank**, alongside Warriors, Paladins and Druids.
 - **Dual spec at level 40**, so you can keep a leveling or farming spec and a dungeon spec. See [dual spec](/blog/wow-forever-dual-spec/) for the best pairs.
@@ -125,6 +125,8 @@ Forever replaces achievements with the **Legacy** system: account-wide points fr
 - **Spending everything before 40.** Keep 90g for riding.
 - **Reading Classic guides for Forever.** Talents, recipes, dungeons and costs are different. Our [Forever vs Classic guide](/blog/wow-forever-vs-classic/) lists the changes.
 - **Resetting a dungeon over and over.** The 5-per-hour cap will lock you out.
+
+Can't see a friend who's standing in the same place? You're on [different layers](/blog/change-layers-wow-forever/). Coming from the current expansion? Read [WoW Forever vs retail](/blog/wow-forever-vs-retail/). And if you only want to hide your helm, the [transmog guide](/blog/transmog-guide-wow-forever/) shows how.
 
 ## Frequently Asked Questions
 

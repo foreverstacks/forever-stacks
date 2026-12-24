@@ -68,6 +68,10 @@ In Stormwind, climb the mage tower and take the portal to Dalaran. Go to the sec
 > [!UNVERIFIED] Horde route to Dalaran
 > The walkthrough we checked only covers Stormwind. We haven't confirmed the quickest Horde way to that dock.
 
+### Mage teleports and portals
+
+Mages can teleport themselves from level 20 and open portals for a group from level 40. The [Mage portal guide](/blog/mage-portals-wow-forever/) lists every city, level and trainer.
+
 ## Boats
 
 Table: Boat routes
