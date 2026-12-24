@@ -56,7 +56,7 @@ Table: Raw fish, December 23, 2026
 | Raw Winter Squid | 1.7s | 1.60g | 5,530 | Coasts of Azshara, Tanaris, Feralas |
 | Raw Nightfin Snapper | 1.4s | 1.30g | 3,480 | Inland high-level waters, at night |
 
-**Live now:** Mightfish [[price:Large Raw Mightfish]], Lobster [[price:Darkclaw Lobster]], Whitescale Salmon [[price:Raw Whitescale Salmon]], Stonescale Eel [[price:Stonescale Eel]].
+These are one day of prices, and fish move fast, so check your own auction house before a long session.
 
 Leave these in the water unless you need them for Cooking: Raw Redgill, Rockscale Cod, Longjaw Mud Snapper and Bristle Whisker Catfish all sell for under half a silver.
 

@@ -37,7 +37,7 @@ methodology: >
   Fees, amounts and objectives come from the Forever quest tooltips. NPCs and order were compared across three guides. Prices are the median of the 16 Alliance and Horde auction houses at 23:22 UTC on December 23, 2026.
   The Scholomance waves and the seal for each come from published guides. We haven't run the fight ourselves, and one guide warns that seal changes in Forever may affect it.
 ---
-**The Paladin epic mount costs about 500 gold in WoW Forever: 350g in quest fees and roughly 147g in materials, plus one Pristine Black Diamond.** The last quest teaches Journeyman Riding as well, so you skip the 1,000g trainer. Any other class pays 1,200g, or 1,080g at Honored.
+**The Paladin epic mount costs about 500 gold in WoW Forever: 350g in quest fees and roughly 147g in materials, plus one Pristine Black Diamond.** The last quest teaches Journeyman Riding as well, so you skip the 1,000g trainer. Most other classes pay 1,200g, or 1,080g at Honored.
 
 It takes time instead of gold. You need groups for **Dire Maul West** and **Scholomance**, and some solo Stratholme or a friendly group for the holy water.
 

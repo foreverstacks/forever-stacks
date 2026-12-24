@@ -72,7 +72,7 @@ Table: Flask of Distilled Wisdom, priced today
 | Part | Amount | Live price each |
 | --- | ---: | ---: |
 | Dreamfoil | 20 | [[price:Dreamfoil]] |
-| Icecap | 6 | [[price:Icecap]] |
+| Icecap | 6 | about 10s (December 24) |
 | Black Lotus | 1 | [[price:Black Lotus]] |
 | Flask of Distilled Wisdom (sells for) | 1 | [[price:Flask of Distilled Wisdom]] |
 

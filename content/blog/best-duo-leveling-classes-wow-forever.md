@@ -6,7 +6,7 @@ seo_title: "Best Duo Leveling Classes in WoW Forever, by Goal"
 description: "The best WoW Forever class pairs for leveling together, chosen by what you want: fewest deaths, fastest pulls or easy dungeon groups, with the XP rules for two."
 excerpt: "A good duo fixes what each class does badly alone. Here are eight pairs worth rolling, how experience splits between two players, and what to do when one of you logs in without the other."
 category: class-comparisons
-type: tier-list
+type: ranking
 tags: [duo leveling, leveling, class combos, group xp, couples]
 classes: []
 roles: []

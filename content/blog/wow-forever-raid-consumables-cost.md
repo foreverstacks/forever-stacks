@@ -101,7 +101,7 @@ Table: Example weekly consumable cost on December 18, 2026 prices
 
 1. **Save flasks for bosses that need them.** Flasks are the bill. Elixirs, potions and food cover most of what you need on bosses your group already kills.
 2. **Make your elixirs count.** Since December 11, stat elixirs last an hour. Drink them just before the first pull and plan a long night around one refresh an hour, not two.
-3. **Use the cheaper tier on farm bosses.** Elixir of Greater Agility costs [[price:Elixir of Greater Agility]] against [[price:Elixir of the Mongoose]] for Mongoose. The Consumables tab lists a budget pick for every slot.
+3. **Use the cheaper tier on farm bosses.** Elixir of Greater Agility costs about 16 silver (December 24) against [[price:Elixir of the Mongoose]] for Mongoose. The Consumables tab lists a budget pick for every slot.
 4. **Craft if you have Alchemy.** A flask takes 20 herbs and a few secondary ones since the hotfix. With Dreamfoil at [[price:Dreamfoil]] and Gromsblood at [[price:Gromsblood]], the herbs for a flask cost far less than the flask sells for. See [the best professions for gold](/blog/best-professions-for-gold-wow-forever/).
 5. **Check the price history before you stock up.** Prices move through the week. Every item page shows its recent history on your auction house, so you can buy a week's supply when it is low.
 
