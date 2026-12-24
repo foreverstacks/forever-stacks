@@ -261,3 +261,10 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
  .fzh-btn{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(245,197,66,.32),inset 0 0 10px rgba(245,197,66,.07)}
  .fzh-btn:hover,.fzh-btn[aria-expanded="true"]{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),inset 0 0 10px rgba(245,197,66,.12)}
 }
+
+/* Dec 24 (Jared): the floating Follow, Share and Top buttons get the header's ring: bright gold, a whole 2px on
+   normal screens (1.5px on Retina), a dark hairline outside it and the same soft gold glow. The negative margin
+   takes back the pixel the thicker ring adds, so the row keeps its size. */
+.fabs .shfab,.fabs .totop,.fabs .fzf-btn{border:2px solid #f5c542;background-clip:padding-box;margin:0 -1px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(245,197,66,.32),0 6px 18px rgba(0,0,0,.5),inset 0 0 10px rgba(245,197,66,.07)}
+.fabs .shfab:hover,.fabs .shfab[aria-expanded="true"],.fabs .totop:hover,.fabs .fzf-btn:hover,.fabs .fzf-btn[aria-expanded="true"]{border-color:#f5c542;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),0 6px 18px rgba(0,0,0,.5),inset 0 0 10px rgba(245,197,66,.12)}
+@media(min-resolution:2dppx),(-webkit-min-device-pixel-ratio:2){.fabs .shfab,.fabs .totop,.fabs .fzf-btn{border-width:1.5px;margin:0 -.5px}}
