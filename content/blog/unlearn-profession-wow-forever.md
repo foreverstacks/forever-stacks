@@ -18,7 +18,7 @@ image: unlearn-profession-wow-forever
 image_alt: A dwarf swinging a hammer in Ironforge, with blacksmithing, mining and leather icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [best-professions-for-every-class-wow-forever, wow-forever-profession-leveling-cost, best-professions-for-gold-wow-forever, is-engineering-worth-it-wow-forever]

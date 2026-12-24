@@ -18,7 +18,7 @@ image: raid-entrances-wow-forever
 image_alt: A human paladin and a dwarf hunter beside a frozen pool inside the Barrow Deeps
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [onyxia-attunement-wow-forever, how-to-get-to-zones-wow-forever, wow-forever-raid-consumables-cost, weekly-quests-wow-forever]

@@ -18,7 +18,7 @@ image: camping-guide-wow-forever
 image_alt: Orcs and a troll resting by a campfire and tent outside Orgrimmar
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-beginner-guide, best-professions-for-every-class-wow-forever, wow-forever-world-buffs, reset-legacy-points-wow-forever]

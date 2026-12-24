@@ -18,7 +18,7 @@ image: pvp-ranks-wow-forever
 image_alt: An orc warrior with a two-handed sword in the forest of Warsong Gulch
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [pvp-gear-vs-pre-raid-bis-wow-forever, weekly-quests-wow-forever, wow-forever-rulesets-explained, is-engineering-worth-it-wow-forever]

@@ -18,7 +18,7 @@ image: reset-legacy-points-wow-forever
 image_alt: A gnome mage reading in the halls of Ironforge, with book, coin and rune icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-dual-spec, fresh-level-60-checklist-wow-forever, weekly-quests-wow-forever, wow-forever-mount-cost]

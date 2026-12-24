@@ -18,7 +18,7 @@ image: best-leveling-spec-wow-forever
 image_alt: An undead mage, a night elf hunter and a human warrior in the hills of Arathi Highlands
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [quest-vs-dungeon-leveling-wow-forever, leveling-zones-wow-forever, wow-forever-dual-spec, best-duo-leveling-classes-wow-forever]

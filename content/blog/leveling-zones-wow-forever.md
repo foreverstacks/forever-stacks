@@ -18,7 +18,7 @@ image: leveling-zones-wow-forever
 image_alt: A night elf hunter in a town square in the Riverglades
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [how-to-get-to-zones-wow-forever, best-leveling-spec-wow-forever, quest-vs-dungeon-leveling-wow-forever, dungeon-list-wow-forever]

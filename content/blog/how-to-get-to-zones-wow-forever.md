@@ -18,7 +18,7 @@ image: how-to-get-to-zones-wow-forever
 image_alt: A tauren in leather walking away from the zeppelin tower in Durotar at sunset
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [leveling-zones-wow-forever, raid-entrances-wow-forever, dungeon-list-wow-forever, wow-forever-beginner-guide]

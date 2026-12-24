@@ -18,7 +18,7 @@ image: hunter-pet-training-wow-forever
 image_alt: An orc hunter with a tan cat on a snowy path in Winterspring
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [hunter-vs-mage-wow-forever, best-leveling-spec-wow-forever, best-solo-class-wow-forever, best-ranged-dps-classes-wow-forever]
