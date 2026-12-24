@@ -47,7 +47,7 @@ CGUIDE.druid={
   ["Herbalism","Made for this class. You teleport to the best loop, move 40% faster than walkers from 30, and Prowl past guards. Black Lotus sells for [[13468]] and Dreamfoil for [[13463]] each today."],
   ["Skinning","The better choice for Feral while leveling. Devilsaur Leather sells for [[15417]] each at 60."],
   ["Enchanting","Adds gold to every boss route here, above all Blackrock Depths and Zul'Farrak. Shards have dropped a lot, so check before you disenchant."],
-  ["Alchemy","Pairs with Herbalism. See today's margins on <a href=\"/crafting-profits/\">Crafting Profits</a> before you brew a stack."]
+  ["Alchemy","Pairs with Herbalism. See today's margins on <a href=\"/crafting-profits/alchemy/\">Crafting Profits</a> before you brew a stack."]
  ],
  changes:[
   ["Nov 20","Five dungeon entries an hour, down from ten","LBRS and Zul'Farrak both just fit."],

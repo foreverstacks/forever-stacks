@@ -49,7 +49,7 @@ CGUIDE.warrior={
   ["Mining","Take this first. It opens the Winterspring giants and the Crushridge cave. Thorium Ore sells for [[10620]] and Dark Iron Ore for [[11370]] each today."],
   ["Engineering","Makes the grenades you need in Alcaz Prison, from ore you mined yourself."],
   ["Enchanting","Turns cheap Zul'Farrak drops into Large Radiant Shards, [[11178]] each today. One Warrior did this at skill 1."],
-  ["Blacksmithing","Every melee player buys sharpening stones. Look at <a href=\"/crafting-profits/\">Crafting Profits</a> before you craft plate."]
+  ["Blacksmithing","Every melee player buys sharpening stones. Look at <a href=\"/crafting-profits/blacksmithing/\">Crafting Profits</a> before you craft plate."]
  ],
  changes:[
   ["Nov 10","Sweeping Strikes no longer wastes charges on a single enemy","Better for pairs while you level."],

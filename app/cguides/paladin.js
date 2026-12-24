@@ -44,7 +44,7 @@ CGUIDE.paladin={
  profs:[
   ["Mining","The best pick for a Paladin. Shaper's Terrace and Hearthglen both have ore inside the pull, and an Arcane Crystal sells for [[12363]] today."],
   ["Enchanting","Needed to get full value from Barrow Deeps, where the epics are bound to you. Players report that skill 1 is enough to disenchant."],
-  ["Blacksmithing","Plate is worn only by Warriors and Paladins. Check <a href=\"/crafting-profits/\">Crafting Profits</a> before you buy a plan, because many pieces sell slowly."],
+  ["Blacksmithing","Plate is worn only by Warriors and Paladins. Check <a href=\"/crafting-profits/blacksmithing/\">Crafting Profits</a> before you buy a plan, because many pieces sell slowly."],
   ["Herbalism","The quiet choice for Holy. Herb nodes give about twice as many herbs since December 17, and prices fell with it."]
  ],
  changes:[
