@@ -80,7 +80,7 @@ The two-handed build heals you as you fight. In a raid that helps a little. When
 
 A two-handed weapon needs **8% hit** from gear against a raid boss, and then your swings stop missing. With two weapons, your abilities still need only 8%, but white swings keep missing until about **27 to 29%**. Nobody reaches that in early gear.
 
-Missed swings also give no Rage. That's why a new level 60 with two green weapons can feel worse than the simulations suggest: the build is starved of Rage. Reaching 8% with a two-hander is a realistic first goal, and it frees gear slots for Strength and critical strike.
+Missed swings also give no Rage. That's why a new level 60 with two green weapons can feel worse than the simulations suggest: the build is starved of Rage. Reaching 8% with a two-hander is a realistic first goal, and it frees gear slots for Strength and critical strike. [Stat Priority for Every Spec](/blog/stat-priority-wow-forever/) has the same targets for other specs.
 
 ## The Weapon Check
 

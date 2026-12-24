@@ -94,7 +94,7 @@ Once you have the amulet:
 - **Fire resistance:** Blizzard advises building some for the fight. A [[item:Greater Fire Protection Potion]] costs [[price:Greater Fire Protection Potion]] on the auction house right now.
 - **The fight got easier:** on December 16, Blizzard cut Onyxia's health by **33%** in the third raid tuning pass.
 - **World buffs won't help inside:** world buffs have no effect inside raid instances on Forever. See [world buffs](/blog/wow-forever-world-buffs/).
-- **Budget the night:** our [raid consumables cost](/blog/wow-forever-raid-consumables-cost/) guide prices a raid night for every class, and the [Raids](/raids/barrow-deeps/) tab lists what Onyxia drops.
+- **Budget the night:** our [raid consumables cost](/blog/wow-forever-raid-consumables-cost/) guide prices a raid night for every class, and the [Raids](/raids/barrow-deeps/) tab lists what Onyxia drops. If you win a tier token, [Tier Token Turn-In](/blog/tier-token-turn-in-wow-forever/) shows where it goes.
 
 ## FAQ
 

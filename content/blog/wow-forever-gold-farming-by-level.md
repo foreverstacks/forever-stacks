@@ -96,6 +96,8 @@ Table: Best farms for levels 40-49
 | [Scorpok Stingers in the Blasted Lands](/farm/scorpok-stingers-in-the-blasted-lands/) | 45-47 | Scorpid stingers and scales | 25-40g an hour |
 | [Floating wreckage along the Tanaris coast](/farm/floating-wreckage-along-the-tanaris-coast/) | Fishing 225+ | Mithril Bound Trunk contents | 12-25g an hour |
 
+If you like fishing, [Fishing Gold in WoW Forever](/blog/fishing-gold-wow-forever/) ranks the catches by price.
+
 **What to sell:** the Blasted Lands beast parts are buff turn-ins that leveling add-ons tell players to buy, so they sell well, and they're the jump in gold most players notice in their 40s. [Uldaman back door runs](/farm/uldaman-back-door-runs/) also open up from level 43 for classes that can AoE.
 
 ## Levels 50-59

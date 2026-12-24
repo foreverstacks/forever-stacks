@@ -68,7 +68,7 @@ Table: Median price across the auction houses with a listing, December 18, 2026.
 
 ## Free Swaps by Role
 
-These alternatives come from the same BiS list as the BoE, ranked by our lists as **Great** (one step below Best in slot) or **Good**. They cost time, not gold.
+These alternatives come from the same BiS list as the BoE, ranked by our lists as **Great** (one step below Best in slot) or **Good**. They cost time, not gold. Honor gear is another free route: [PvP Gear vs Pre-Raid BiS](/blog/pvp-gear-vs-pre-raid-bis-wow-forever/) shows which pieces earn a place.
 
 ### Tanks
 

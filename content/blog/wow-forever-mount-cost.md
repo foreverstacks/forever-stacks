@@ -69,7 +69,7 @@ Journeyman Riding costs 1,000g (900g at Honored) and an epic mount 200g (180g). 
 
 ## Paladins and Warlocks
 
-Paladins and Warlocks skip the riding trainer: their class quests give them riding and their class mounts at 40 and 60. Since the November 25 hotfix, the level 60 class quests also teach Journeyman Riding. That saves these two classes around 1,000g at 60.
+Paladins and Warlocks skip the riding trainer: their class quests give them riding and their class mounts at 40 and 60. Since the November 25 hotfix, the level 60 class quests also teach Journeyman Riding. That saves these two classes around 1,000g at 60. The Paladin quest still has its own bill: see [Paladin Epic Mount Quest](/blog/paladin-epic-mount-quest-wow-forever/) for every step and cost.
 
 ## Mounts You Don't Buy With Gold
 
@@ -78,7 +78,7 @@ Paladins and Warlocks skip the riding trainer: their class quests give them ridi
 
 ## How to Have the Gold Ready
 
-**For level 40:** 90g is reachable by questing and selling what you loot. Don't spend on gear upgrades you will replace in a few levels, and train only the class spells you use. A gathering profession (Herbalism, Mining or Skinning) pays for itself here.
+**For level 40:** 90g is reachable by questing and selling what you loot. Don't spend on gear upgrades you will replace in a few levels, and train only the class spells you use. A gathering profession (Herbalism, Mining or Skinning) pays for itself here. [Level 40 Mount Gold](/blog/level-40-mount-gold-farm-wow-forever/) has the farms that get you there.
 
 **For level 60:** 1,000g is a project. What works on Forever:
 

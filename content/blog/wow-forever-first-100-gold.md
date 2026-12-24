@@ -90,7 +90,7 @@ Table: Low-level farms from Farm Spots (player-reported, priced when recorded)
 Open a farm's page for today's estimate: they're repriced from live data, and some have moved since players recorded them.
 
 > [!TIP] The cheapest 100 gold is the gold you don't spend
-> Most players short of their riding gold at 40 bought gear upgrades on the auction house on the way. Quest rewards replace leveling gear within a few levels. Save it for riding.
+> Most players short of their riding gold at 40 bought gear upgrades on the auction house on the way. Quest rewards replace leveling gear within a few levels. Save it for riding, and see [Level 40 Mount Gold](/blog/level-40-mount-gold-farm-wow-forever/) for farms in your 30s.
 
 ## After 40: Gold Gets Easier
 

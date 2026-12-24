@@ -75,7 +75,7 @@ The catch: on December 1, **outdoor enemies started dealing 20% more damage**. C
 ## When Dungeons Win
 
 - **You have the dungeon's quests.** A run with three or four quests in your log is one of the best XP sessions in the game.
-- **You have a steady group** of similar level. Five players at the same level get full kill XP and share the clear.
+- **You have a steady group** of similar level. Five players at the same level get full kill XP and share the clear. Playing with one friend? See [Best Duo Leveling Classes](/blog/best-duo-leveling-classes-wow-forever/).
 - **You're a tank or healer.** You'll find groups fast, and the gear upgrades help your questing too.
 - **You want the new dungeons.** Forever added nine new dungeons for levels 13 to 60, each with its own quests.
 

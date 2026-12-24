@@ -80,6 +80,8 @@ Our [BiS Gear](/bis/warrior/fury/) tab lists best in slot and pre-raid alternati
 - **Stranglethorn Fishing Extravaganza:** every Sunday at 2 p.m. server time. Forever has multiple winners per realm, where Classic had one.
 - **PvP season tasks:** each PvP season has a journey of weekly tasks that give Honor and Rank Points; three tasks per season also give a Legacy Point.
 
+[Weekly Quests in WoW Forever](/blog/weekly-quests-wow-forever/) lists every weekly in order of what it pays, and [PvP Gear vs Pre-Raid BiS](/blog/pvp-gear-vs-pre-raid-bis-wow-forever/) covers whether Honor is a good way to gear up.
+
 ## Merchant's Favor and Recipes
 
 Many of Forever's 600+ new recipes come from two merchant factions: the **Azeroth Commerce Authority** (Alliance, at Three Corners in Redridge) and **Durotar Supply and Logistics** (Horde, west of the Crossroads in the Barrens). You earn reputation and **Merchant's Favor** by filling crates found in the world and turning them in. Favor buys high-end recipes, a tabard, the Reins of the Pack Kodo (6,000 Favor) and profession titles.
