@@ -67,3 +67,15 @@
 .card.hflash,.ipick.hflash{animation:hflash 1.4s ease}@keyframes hflash{0%,40%{box-shadow:0 0 0 2px var(--gold),0 0 24px rgba(245,197,66,.35)}100%{box-shadow:none}}
 .fl-how{margin:4px 0 10px;font-size:13.5px;color:#b9ad8c;line-height:1.5}.fl-how b{color:#e7d6a3}
 .ichd.abs{position:relative;height:18px;display:block}.ichd.abs span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.ichd.abs .a0{transform:none}.ichd.abs .a1{transform:translateX(-100%)}
+
+/* "Worth knowing" on improved item pages (item-pages.json level 2) */
+.iworth{margin:18px 0}.iworth h2{margin:0 0 8px}.iworth h3{margin:18px 0 6px;font-size:16px}
+.iw-t{margin:0;line-height:1.6}.iw-t b{color:#ffe7a6}.iw-t b.up{color:var(--up)}.iw-t b.dn{color:#f87171}
+.iwc,.iwho{width:100%;border-collapse:collapse;font-size:14px}.iwc{margin-top:10px}
+.iwc th,.iwc td,.iwho th,.iwho td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.iwc thead th,.iwho thead th{font-size:12.5px;color:var(--gold);font-weight:600;letter-spacing:0;text-transform:none}
+.iwc th:nth-child(n+2),.iwc td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.iwho tbody th{font-weight:600;font-size:14px;color:var(--ink);background:none;text-transform:none;letter-spacing:0}.iwho small{color:var(--muted);font-weight:500}.iwho td.b{color:var(--gold);font-weight:700}
+.iwc tr:last-child td,.iwho tbody tr:last-child>*{border-bottom:0}
+.iw-l,.iw-s{margin:0;padding-left:20px}.iw-l li{margin:6px 0;line-height:1.55}.iw-s{list-style:none;padding:0}.iw-s li{margin:4px 0}
+@media(max-width:600px){.iwc th,.iwc td,.iwho th,.iwho td{padding:7px 6px;font-size:13px}.iwho small{display:block}}
