@@ -180,7 +180,7 @@ const gxMid=x=>x?(x[0]+x[x.length-1])/2:null;
 const withGx=(v,gx)=>gx==null?v:v==null?gx:(v+gx)/2;
 const fGold=f=>{const P=pjFor([f.id],false);return withGx(blendG(fRep(f,P),P,f.gph?(repLo(f.gph)+gHi(f.gph))/2*fDrift(f):null),gxMid(f.gx))};
 const mGx=m=>{if(m.gx)return gxMid(m.gx);if(["aoe","dungeon","pick","craft","group","ah"].includes(m.t))return null;const id=m.farm&&!Array.isArray(m.farm)?m.farm:null;const f=id&&FARMS.find(x=>x.id===id);return f?gxMid(f.gx):null};
-const mGold=m=>{const P=pjFor(mPids(m),m.t==="skin",m.kh);return withGx(blendG(m.g?m.g[0]*mDrift(m):null,P,m.g?(m.g[0]+m.g[1])/2*mDrift(m):null),mGx(m))}
+const mGold=m=>{if(m.ff){const f=FARMS.find(x=>x.id===m.farm);return f?fGold(f):null}const P=pjFor(mPids(m),m.t==="skin",m.kh);return withGx(blendG(m.g?m.g[0]*mDrift(m):null,P,m.g?(m.g[0]+m.g[1])/2*mDrift(m):null),mGx(m))}
 const sGold=(s,P)=>{const d=gDrift(s.gk);return withGx(blendG(s.g?s.g[0]*d:null,P,s.g?(s.g[0]+s.g[1])/2*d:null),gxMid(s.gx))};;
 /* A player claim more than twice everything the loot tables can explain (drops, rare drops and skins at today's prices) gets a warning. */
 const hiClaim=(lo,P)=>lo!=null&&P&&lo>=20&&lo>2*(P.hi+pjLuck(P)+(P.withSkin?0:pjSkin(P)));
@@ -219,21 +219,23 @@ function vClasses(){const el=$("#v-classes");
  const list=pool.filter(m=>T==="all"||tkey(m)===T);
  const EV=new Map(pool.map(m=>[m,mGold(m)||0]));const byG=(a,b)=>EV.get(b)-EV.get(a);
  const top=pool.filter(m=>EV.get(m)>0&&!m.unv&&tkey(m)!=="group").sort(byG)[0];
- const card=m=>`<article class="card mc2"><header class="mh2">${kimg(mIco(m,sel.id),"lg")}<div class="mt2"><h4>${esc(m.n)}</h4><div class="mm2"><span class="pill">${MTN[tkey(m)]||m.t}</span>${m.spec.map(s=>s==="Any"?`<span class="stag any">Any spec</span>`:`<span class="stag">${spIco(sel.id,s)}${esc(s)}</span>`).join("")}${m.unv?'<span class="badge-unv">unconfirmed</span>':""}</div></div></header>${(()=>{const P=pjFor(mPids(m),m.t==="skin",m.kh);return expectBox({v:mGold(m),t:m.g?[m.g[0],m.g[1],gtx(m.g),mDrift(m),null]:null,P,sk:false,gx:m.gx||(mGx(m)!=null?(()=>{const f=FARMS.find(x=>x.id===m.farm);return f&&f.gx})():null),why:noPj(m)},"mx")})()}
+ const card=m=>`<article class="card mc2" id="${cgId(m)}"><header class="mh2">${kimg(mIco(m,sel.id),"lg")}<div class="mt2"><h4>${esc(m.n)}</h4><div class="mm2"><span class="pill">${MTN[tkey(m)]||m.t}</span>${m.spec.map(s=>s==="Any"?`<span class="stag any">Any spec</span>`:`<span class="stag">${spIco(sel.id,s)}${esc(s)}</span>`).join("")}${m.unv?'<span class="badge-unv">unconfirmed</span>':""}</div></div></header>${(()=>{const P=pjFor(mPids(m),m.t==="skin",m.kh);return expectBox({v:mGold(m),t:m.g?[m.g[0],m.g[1],gtx(m.g),mDrift(m),null]:null,P,sk:false,gx:m.gx||(mGx(m)!=null?(()=>{const f=FARMS.find(x=>x.id===m.farm);return f&&f.gx})():null),why:noPj(m)},"mx")})()}
   <div class="mwhere"><div><span class="k">Where</span><span class="v">${esc(m.where)}</span></div><div><span class="k">Level</span><span class="v">${esc(m.lvl)}</span></div></div>
-  ${mLoc(m)}
-  <dl class="mcf2"><dt>What you need</dt><dd>${esc(m.req)}</dd><dt>How to run it</dt><dd>${esc(m.how)}</dd><dt>What it earns</dt><dd>${esc(m.drops)}</dd></dl>
+  ${cgWrap(sel,m,m.sum,`${mLoc(m)}
+  <dl class="mcf2"><dt>What you need</dt><dd>${esc(m.req)}</dd><dt>How to run it</dt><dd>${esc(m.how)}</dd><dt>What it earns</dt><dd>${cgT(esc(m.drops))}</dd></dl>
   ${m.gn?`<p class="gnote"><span class="fv rp">Player tests</span>${esc(m.gn)}</p>`:""}
   ${(()=>{const P=pjFor(mPids(m),m.t==="skin",m.kh);return P?`<p class="pjx"><span class="fv pj">Drop-rate math</span>${pjText(P)}</p>`:""})()}
-  ${m.forever?`<p class="fvn"><span class="fv">Forever</span>${esc(m.forever)}</p>`:""}</article>`;
+  ${m.forever?`<p class="fvn"><span class="fv">Forever</span>${esc(m.forever)}</p>`:""}`)}</article>`;
  const groups=T==="all"?typesHere.map(([k,n])=>[k,n,pool.filter(m=>tkey(m)===k).sort(byG)]):[[T,MTN[T],list.slice().sort(byG)]];
  el.innerHTML=head+`<section class="card chero2" style="--cc:${ccol(sel)}"><div class="ch2top">${cic(sel.id,"xl")}<div class="ch2t"><h3 style="color:${ccol(sel)}">${esc(sel.name)}</h3><p>${esc(sel.blurb)}</p>${shareBtn(curHash(),sel.name+(spec!=="all"?" ("+spec+")":"")+" gold guide")}</div>${top?`<div class="topm"><span class="lbl">Best solo farm</span><b>${esc(top.n)}</b><span class="gp">Estimated <b>≈ ${pjg(EV.get(top))}</b> an hour</span></div>`:""}</div>
   <div class="pkl sm"><span>Specialization</span></div>
   <div class="specc" role="group" aria-label="Specialization"><a data-nav href="${rHref("classes/"+sel.id)}" class="spc${spec==="all"?" on":""}" data-cspec="all" aria-pressed="${spec==="all"}"><span class="spn"><b>All specs</b><small>Every ${esc(sel.name)} method, ${sel.methods.length} in all.</small></span></a>${sel.specs.map(s=>`<a data-nav href="${rHref("classes/"+sel.id+"/"+slug(s.name))}" class="spc${spec===s.name?" on":""}" data-cspec="${esc(s.name)}" aria-pressed="${spec===s.name}">${spIco(sel.id,s.name)}<span class="spn"><b>${esc(s.name)}</b><small>${esc(s.line)}</small></span></a>`).join("")}</div>
   </section>
- <div class="pkl"><span>Method type</span></div>
+ ${cgTop(sel,spec)}
+ ${CGUIDE[sel.id]?cgH("all",spec==="all"?`All ${sel.methods.length} ${sel.name} Gold Methods`:`${spec} Gold Methods`):`<div class="pkl"><span>Method type</span></div>`}
  <div class="chips ctr mtyp" role="group" aria-label="Method type"><button data-type="all" aria-pressed="${T==="all"}">All methods <small>${pool.length}</small></button>${typesHere.map(([k,n])=>`<button data-type="${k}" aria-pressed="${T===k}">${kimg(tIco(k,sel.id),"sm")}${n} <small>${pool.filter(m=>tkey(m)===k).length}</small></button>`).join("")}</div>
  ${groups.map(([k,n,ms])=>`<h3 class="sech out">${kimg(tIco(k,sel.id),"sm")}${esc(n)} <small>${ms.length}</small></h3><div class="mlist">${ms.map(card).join("")}</div>`).join("")}
+ ${cgEnd(sel,spec)}
  ${srcCard(sel.methods.map(m=>m.src),"Where these figures come from")}
  <p class="note gnote"><b>Estimated</b> is the gold an hour most players should make today on ${esc(hname(hk()))}, not the best hour anyone posted. It combines three checks. The <b>best player test</b> is what one skilled player timed, repriced to today's auction prices where we know what made up the hour, because many farm items sell for far less than in the launch weeks. The <b>drop-rate math</b> is kills or herb and ore nodes an hour, times each drop's chance in the Classic loot tables, times its live market price after the auction house cut (or its vendor price when that is higher)${FPD&&pjPrices()[1]?`, last read ${esc(pjPrices()[1].slice(0,16).replace("T"," "))} UTC`:""}. The estimate averages the two but never goes above the middle of the test, or above 1.25 times what the loot explains; with only a test, it takes off a quarter for selling, travel and competition. The <b>players' average</b>, where many players' real sessions were measured, is averaged in as a third check. Crafting, group runs, pickpocketing and brand-new Forever content have no loot table to work from. Luck swings any single hour a lot, so time one hour yourself before you commit.</p>`;
 }
