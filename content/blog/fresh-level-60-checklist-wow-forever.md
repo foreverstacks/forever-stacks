@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: fresh-level-60-checklist-wow-forever
 image_alt: A dwarf paladin, a human warrior and a night elf priest, all level 60, at the gates of Blackrock Mountain
@@ -52,7 +52,7 @@ Hitting 60 on Forever opens three new raids, epic riding, weekly dungeon rewards
 5. **Start your profession cooldowns** if you're an Alchemist, Tailor or Leatherworker.
 6. **Save for Journeyman Riding** (1,000g, or 900g at Honored), unless you're a Paladin or Warlock.
 7. **Get your raid consumables** ready before your first raid night.
-8. **Join a raid:** Barrow Deeps needs only 10 players, so it is the quickest group to put together.
+8. **Join a raid:** Barrow Deeps needs only 10 players, so it is the quickest group to put together. Check the [raid entrances](/blog/raid-entrances-wow-forever/) first.
 
 ## Onyxia Attunement
 

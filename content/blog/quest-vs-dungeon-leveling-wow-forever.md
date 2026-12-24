@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: quest-vs-dungeon-leveling-wow-forever
 image_alt: An orc hunter pointing the way and an undead priest standing ready in the Redridge Mountains
@@ -65,7 +65,7 @@ The net effect: dungeon kills are worth more than they were at launch, but **pow
 
 ## Why Questing Wins for Most Players
 
-- **More quests than ever.** Forever added more than 1,000 quests, more than 150 of them in the Riverglades alone, plus new zones like Mount Hyjal and the Riverglades.
+- **More quests than ever.** Forever added more than 1,000 quests, more than 150 of them in the Riverglades alone, plus new zones like Mount Hyjal and the Riverglades. Our [zone list by level](/blog/leveling-zones-wow-forever/) shows where to go next.
 - **Quest gold from 48.** Since November 10, most quests from level 48 up also reward gold, so questing pays for your riding and training on the way.
 - **No waiting.** You don't need a tank or healer to make progress.
 - **Professions level alongside.** Gathering as you quest is free gold, and the [Profession Leveling](/professions/herbalism/) tab plans the crafting side.
@@ -76,7 +76,7 @@ The catch: on December 1, **outdoor enemies started dealing 20% more damage**. C
 
 - **You have the dungeon's quests.** A run with three or four quests in your log is one of the best XP sessions in the game.
 - **You have a steady group** of similar level. Five players at the same level get full kill XP and share the clear. Playing with one friend? See [Best Duo Leveling Classes](/blog/best-duo-leveling-classes-wow-forever/).
-- **You're a tank or healer.** You'll find groups fast, and the gear upgrades help your questing too.
+- **You're a tank or healer.** You'll find groups fast, and the gear upgrades help your questing too. You can also [heal in a damage spec](/blog/heal-dungeons-in-dps-spec-wow-forever/) for most of the way.
 - **You want the new dungeons.** Forever added nine new dungeons for levels 13 to 60, each with its own quests.
 
 Table: Forever's new dungeons by level (community wiki)

@@ -51,7 +51,7 @@ function render(src,o={}){
   if(/^# /.test(L))throw new Error('"# " heading in an article body: the title is the only H1, use "## "');
   let m;
   if((m=/^(#{2,3}) +(.+?)\s*(?:\{#([a-z0-9-]+)\})?$/.exec(L))){flush();const lvl=m[1].length,txt=m[2];const id=m[3]&&!ids[m[3]]?(ids[m[3]]=1,m[3]):uid(txt);const h=inline(txt,o,links);
-   toc.push({lvl,id,text:h.replace(/<[^>]+>/g,"")});out.push(`<h${lvl} id="${id}">${h}<a class="bc-anchor" href="#${id}" aria-label="Link to this section">#</a></h${lvl}>`);words+=txt.split(/\s+/).length;i++;continue}
+   toc.push({lvl,id,text:h.replace(/<[^>]+>/g,"").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&")});out.push(`<h${lvl} id="${id}">${h}<a class="bc-anchor" href="#${id}" aria-label="Link to this section">#</a></h${lvl}>`);words+=txt.split(/\s+/).length;i++;continue}
   if(/^---\s*$/.test(L)){flush();out.push("<hr>");i++;continue}
   if((m=/^\{\{tool +([^|}]+)\|([^|}]+)\|([^}]+)\}\}\s*$/.exec(L))){flush();const u=safeUrl(m[1]);if(!u||!u.startsWith("/"))throw new Error("tool link must be a site path: "+m[1]);links.push(u);
    const cards=[`<a class="bc-tool" href="${esc(u)}"><img src="/assets/bi/blog.webp" alt="" width="40" height="40" loading="lazy" data-tool="${esc(u)}"><span><b>${inline(m[2].trim(),o,links)}</b><small>${inline(m[3].trim(),o,links)}</small></span><i aria-hidden="true">→</i></a>`];

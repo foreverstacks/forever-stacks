@@ -87,11 +87,11 @@ Table: Field of Honor steps, opening dates for the Americas
 | 9 | Alterac Valley task, details not published | Not known | Dec 29 |
 | 10 | Gadgetzan task, details not published | Includes a Legacy Point | Jan 5 |
 
-Every known step also pays 300 Honor. Raiders with no interest in PvP should still consider steps 1 to 4 and 7 for the **Legacy Points**. If you're wondering whether the Honor is worth spending on raid gear, we compared [PvP gear with pre-raid BiS](/blog/pvp-gear-vs-pre-raid-bis-wow-forever/).
+Every known step also pays 300 Honor. See [what each PvP rank costs and unlocks](/blog/pvp-ranks-wow-forever/). Raiders with no interest in PvP should still consider steps 1 to 4 and 7 for the **Legacy Points**. If you're wondering whether the Honor is worth spending on raid gear, we compared [PvP gear with pre-raid BiS](/blog/pvp-gear-vs-pre-raid-bis-wow-forever/).
 
 ## Raid Lockouts
 
-The [Barrow Deeps](/raids/barrow-deeps/), [Hyjal Summit](/raids/hyjal-summit/) and [Onyxia's Lair](/raids/onyxias-lair/) all reset once a week at the times above. You're only saved to a raid when your group kills a boss, so walking in to look costs nothing.
+The [Barrow Deeps](/raids/barrow-deeps/), [Hyjal Summit](/raids/hyjal-summit/) and [Onyxia's Lair](/raids/onyxias-lair/) all reset once a week at the times above. Here are [all the raid entrances](/blog/raid-entrances-wow-forever/). You're only saved to a raid when your group kills a boss, so walking in to look costs nothing.
 
 ## An Order That Saves You a Run
 

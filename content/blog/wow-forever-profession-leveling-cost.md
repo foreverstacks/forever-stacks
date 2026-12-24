@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-profession-leveling-cost
 image_alt: A dwarf blacksmith working at an anvil in Ironforge's Great Forge with stacks of bars beside him
@@ -34,7 +34,7 @@ sources:
   - Warcraft Wiki: WoW Forever professions and camping | https://warcraft.wiki.gg/wiki/WoW_Forever | checked Dec 18, 2026
 methodology: >
   We took every material in the 1-300 route on our Profession Leveling pages, multiplied the amounts by the median market price across our 16 faction auction houses on December 18, 2026 (Blizzard's API), and used the vendor price instead where a vendor sells the item for less. Totals do not include trainer fees for individual recipes, plans bought from vendors, or what you get back by selling the crafts.
-  The routes assume average luck on skill-ups. The account-wide Working Overtime perk and good luck both lower the real number; bad luck raises it.
+  The routes assume average luck on skill-ups. The Working Overtime Legacy perk and good luck both lower the real number; bad luck raises it.
 ---
 **Buying every material at today's prices, leveling a crafting profession from 1 to 300 in WoW Forever costs from about 35 gold (Alchemy) to about 600 gold (Blacksmithing).** Gathering professions cost almost nothing beyond the trainer fees and a tool. Two things decide your bill more than anything else: **most of the cost sits in the last 75 points**, and **one or two materials make up most of that**, Thorium Bars for Blacksmithing and Rugged Leather for Leatherworking. If you gather those yourself, the bill shrinks to a fraction.
 
@@ -85,14 +85,14 @@ Every crafting profession on Forever follows the same curve. Skill 1 to 225 uses
 
 **2. Buy cheap materials early, expensive ones last.** Low-level cloth, ore and herbs sell for copper on Forever, so buy all you need for 1-225 in one go. Thorium, Rugged Leather and Runecloth move with raid demand; watch the 30-day chart on [Prices](/prices/) and buy on a dip.
 
-**3. Use the Working Overtime perk.** This account-wide Legacy perk raises your skill-up chance, so you need fewer crafts in the yellow and green part of each step. Our route quantities assume average luck, so the perk and a good streak both save gold.
+**3. Use the Working Overtime perk.** This Legacy perk raises your skill-up chance, so you need fewer crafts in the yellow and green part of each step. Our route quantities assume average luck, so the perk and a good streak both save gold.
 
 **4. Sell what you make.** Leveling crafts don't vendor for much on Forever. The November 10 hotfix cut vendor prices for some crafted Blacksmithing, Leatherworking and Tailoring armor. Some leveling items still sell to players, though: bags, armor kits, sharpening stones, bandages and many potions. [What Sells on the AH](/blog/what-sells-on-the-ah-wow-forever/) shows which.
 
 **5. Do Craftsman's Writs.** These tradable world drops give reputation and a Coin Pouch. Since the December 8 hotfix each writ can only be turned in once per character, so they're a small bonus rather than a farm, but they're free.
 
 > [!WARNING] Don't level a crafting profession to make gold quickly
-> Crafting professions pay back slowly. If your goal is gold, start with two gathering professions and switch one to crafting later. Our [best professions for gold](/blog/best-professions-for-gold-wow-forever/) guide explains why.
+> Crafting professions pay back slowly. If your goal is gold, start with two gathering professions and [switch one](/blog/unlearn-profession-wow-forever/) to crafting later. Our [best professions for gold](/blog/best-professions-for-gold-wow-forever/) guide explains why.
 
 ## Cheapest and Most Expensive Professions
 

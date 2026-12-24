@@ -12,7 +12,7 @@ classes: [hunter, warlock, paladin, druid, shaman, mage, priest, rogue, warrior]
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-best-class-for-casual-players
 image_alt: A human hunter and a dwarf paladin chatting and laughing by the lake at Lakeshire
@@ -98,7 +98,7 @@ Any class works. Raids reset weekly, and the 10-player Barrow Deeps needs the fe
 ## Things That Help Every Casual Player
 
 - **Pick one gold farm and stick with it.** Learning one farm well beats trying a new one each night. Our [farms by level](/blog/wow-forever-gold-farming-by-level/) guide lists the best ones at each level.
-- **Use the Legacy rested-XP perk.** Forever's Legacy tree includes Well Rested, which improves rested experience for players who log out often.
+- **Use the Legacy rested-XP perk.** Forever's Legacy tree includes Well Rested, which improves rested experience for players who log out often. You can [reset it at 60](/blog/reset-legacy-points-wow-forever/).
 - **Don't buy every upgrade.** Our [Spending guide](/spending-guide/) shows what a raid week and riding really cost.
 
 ## FAQ

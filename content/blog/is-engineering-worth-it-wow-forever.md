@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 reviewed: 2026-12-23
 image: is-engineering-worth-it-wow-forever
 image_alt: A gnome engineer in green goggles in front of the Deeprun Tram machinery in Ironforge's Tinker Town, with explosive icons
@@ -112,7 +112,7 @@ You choose at skill 200 and level 30. The choice decides what you can **craft**.
 **Pick Goblin** if you raid, because you can make your own Sappers. **Pick Gnomish** if you want the Death Ray or Battle Chicken, or if Tanaris is where you farm. If you can't decide, look at which town you visit more often. The teleport is the part you can't buy back cheaply.
 
 > [!WARNING] Changing your mind is expensive
-> Guides report that you can't switch sides without leveling Engineering again. Decide before you hand in the final quest.
+> Guides report that you can't switch sides without [unlearning Engineering](/blog/unlearn-profession-wow-forever/) and leveling it again. Decide before you hand in the final quest.
 
 ## Who Gets the Most From It
 
