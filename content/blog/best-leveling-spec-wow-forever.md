@@ -88,6 +88,8 @@ If you never want to pay for a respec, Shadow from level 10 works too. You just 
 
 Players report 1 gold for the first talent reset, then 5 and 10. That's a lot at level 25 and little at 45. **Level 40 is the natural point.** Dual spec opens for 50 gold, and many 31-point talents arrive together. If you're choosing between dual spec and your mount, buy the [mount](/blog/wow-forever-mount-cost/) first unless you heal or tank often.
 
+Your class also has [quests worth doing](/blog/class-quests-wow-forever/) at 10, 20, 30, 40 and 50, and some reward abilities you can't train.
+
 ## Frequently Asked Questions
 
 ### What is the fastest leveling class?

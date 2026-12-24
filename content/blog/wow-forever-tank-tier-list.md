@@ -95,6 +95,8 @@ This is Forever's new tank. **Spirit Weapons lets shamans parry, and Rockbiter W
 - **Stamina:** since the December 1 hotfix, each point of Stamina above 20 gives 15 health (was 10), so Stamina is worth more than in Classic.
 - **Consumables:** see [Raid Consumables Cost](/blog/wow-forever-raid-consumables-cost/) for what a night of flasks and elixirs runs.
 
+Building the rest of the group around your tank? See [raid composition for 10, 20 and 40 players](/blog/raid-composition-wow-forever/).
+
 ## Frequently Asked Questions
 
 ### What is the best tank in WoW Forever?

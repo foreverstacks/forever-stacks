@@ -12,7 +12,7 @@ classes: []
 roles: [tank, healer, melee, ranged]
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-raid-consumables-cost
 image_alt: A night elf priest and an undead warlock in Molten Core, with Flask of the Titans, Flask of Supreme Power, Major Mana Potion and Elixir of the Mongoose icons
@@ -107,6 +107,8 @@ Table: Example weekly consumable cost on December 18, 2026 prices
 
 > [!TIP] Stacking rules that save gold
 > Elixirs stack, but only one per stat. Elixir of the Mongoose and Elixir of the Owl both add 2% crit, so drinking both gives 2%, not 4%. Only one food buff counts, and combat potions share one 2-minute cooldown. Don't pay for buffs that overwrite each other.
+
+Food is the cheapest line on the bill, so use the right one. [Best food buffs by role](/blog/best-food-buffs-wow-forever/) has today's prices.
 
 ## Common Mistakes
 

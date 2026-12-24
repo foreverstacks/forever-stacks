@@ -77,6 +77,8 @@ Both form rules are written on the tooltips. They only matter from 40, when you 
 
 **Wait for mana.** Drink whenever you're under half. A tank who can't see your mana will keep going.
 
+Never healed at all before? Read [how to heal your first dungeon](/blog/heal-first-dungeon-wow-forever/).
+
 ## When You Should Say No
 
 - The group is two or more levels under the dungeon's range.

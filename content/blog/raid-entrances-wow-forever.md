@@ -86,6 +86,8 @@ Every raider must have the **Drakefire Amulet in their bags**. One person can't 
 4. **Check your lockout.** All three raids [reset weekly](/blog/weekly-quests-wow-forever/), and you're saved after your group's first boss kill.
 5. **Bring what your spec uses.** We keep a priced list of [raid consumables](/blog/wow-forever-raid-consumables-cost/).
 
+Still short a few players? Our [raid composition guide](/blog/raid-composition-wow-forever/) shows how many tanks and healers each raid needs.
+
 ## Frequently Asked Questions
 
 ### Which raid should a new group try first?

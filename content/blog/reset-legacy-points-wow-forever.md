@@ -95,3 +95,5 @@ Do the sum first. Journeyman Riding is [1,000 gold, plus 200 for the mount](/blo
 Most challenges give one point. They cover leveling a class to 25, 45 and 60, reaching profession milestones, dungeons, raids and PvP ranks. The easiest ones at 60 are in the [weekly PvP steps](/blog/weekly-quests-wow-forever/), and leveling a second class is steady progress for the whole account.
 
 Points past 16 aren't wasted. They still count toward the account's Legacy rewards.
+
+Short on points? Start with [the easiest ones](/blog/easiest-legacy-points-wow-forever/).
