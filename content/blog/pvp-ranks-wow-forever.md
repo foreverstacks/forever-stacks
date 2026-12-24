@@ -50,20 +50,20 @@ Killing players in the open world gives Honor and no Rank Points. If you want ra
 Table: Rank Points and rewards by rank
 | Rank | Total points | Unlocks |
 |---|---|---|
-| 1 | 750 | Tabard |
-| 2 | 1,650 | Insignia trinket |
-| 3 | 2,700 | Cloak |
-| 4 | 3,900 | Necklace |
-| 5 | 5,250 | Combat potions |
-| 6 | 6,750 | Elite tabard |
-| 7 | 8,400 | Battle standard |
-| 8 | 10,200 | Epic wrist and waist |
-| 9 | 12,150 | Epic boots |
-| 10 | 14,250 | Epic gloves |
-| 11 | 16,600 | Black war mount |
-| 12 | 19,100 | Epic legs and shoulders |
-| 13 | 21,750 | Epic chest and helm |
-| 14 | 24,750 | Epic weapons |
+| Rank 1 | 750 | Tabard |
+| Rank 2 | 1,650 | Insignia trinket |
+| Rank 3 | 2,700 | Cloak |
+| Rank 4 | 3,900 | Necklace |
+| Rank 5 | 5,250 | Combat potions |
+| Rank 6 | 6,750 | Elite tabard |
+| Rank 7 | 8,400 | Battle standard |
+| Rank 8 | 10,200 | Epic wrist and waist |
+| Rank 9 | 12,150 | Epic boots |
+| Rank 10 | 14,250 | Epic gloves |
+| Rank 11 | 16,600 | Black war mount |
+| Rank 12 | 19,100 | Epic legs and shoulders |
+| Rank 13 | 21,750 | Epic chest and helm |
+| Rank 14 | 24,750 | Epic weapons |
 
 Rank only opens the shop. For each epic armor piece you also buy the blue version first, then a seal that costs 1,200 to 2,650 Honor.
 
@@ -74,16 +74,16 @@ The blue PvP set is separate. It only needs Honor and level 55, so you can start
 Table: Highest rank by season week
 | Week | Highest rank | Starts, Americas |
 |---|---|---|
-| 1 | 3 | Nov 4 |
-| 2 | 5 | Nov 10 |
-| 3 | 6 | Nov 17 |
-| 4 | 7 | Nov 24 |
-| 5 | 8 | Dec 1 |
-| 6 | 9 | Dec 8 |
-| 7 | 11 | Dec 15 |
-| 8 | 12 | Dec 22 |
-| 9 | 13 | Dec 29 |
-| 10 and later | 14 | Jan 5 |
+| Week 1 | 3 | Nov 4 |
+| Week 2 | 5 | Nov 10 |
+| Week 3 | 6 | Nov 17 |
+| Week 4 | 7 | Nov 24 |
+| Week 5 | 8 | Dec 1 |
+| Week 6 | 9 | Dec 8 |
+| Week 7 | 11 | Dec 15 |
+| Week 8 | 12 | Dec 22 |
+| Week 9 | 13 | Dec 29 |
+| Week 10 and later | 14 | Jan 5 |
 
 The cap is a ceiling on your total, not an amount you earn each week. So if you start late, you aren't behind the rule. You're only behind on games, and you can climb as fast as you can play.
 
