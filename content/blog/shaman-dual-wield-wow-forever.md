@@ -18,7 +18,7 @@ image: shaman-dual-wield-wow-forever
 image_alt: A tauren shaman with a two-handed axe in Mulgore, with axe, mace and Windfury icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [2h-fury-vs-dual-wield-wow-forever, best-melee-dps-wow-forever, shaman-tank-guide-wow-forever, stat-priority-wow-forever]

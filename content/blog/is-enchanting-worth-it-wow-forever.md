@@ -18,7 +18,7 @@ image: is-enchanting-worth-it-wow-forever
 image_alt: A human enchanter outside Northshire Abbey, with shard, dust and essence icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [is-blacksmithing-worth-it-wow-forever, best-professions-for-gold-wow-forever, best-professions-for-every-class-wow-forever, wow-forever-dungeon-gold-farming]

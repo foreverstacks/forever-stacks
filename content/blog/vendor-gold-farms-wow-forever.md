@@ -18,7 +18,7 @@ image: vendor-gold-farms-wow-forever
 image_alt: A night elf druid outside Gadgetzan in Tanaris, with coin, pelt and bag icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-gold-farming-by-level, wow-forever-dungeon-gold-farming, level-40-mount-gold-farm-wow-forever, what-sells-on-the-ah-wow-forever]

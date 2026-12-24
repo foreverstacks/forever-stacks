@@ -18,7 +18,7 @@ image: best-bags-wow-forever
 image_alt: Two goblin traders on the docks of Booty Bay, with three bag icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-first-100-gold, wow-forever-beginner-guide, wow-forever-gold-making-mistakes, vendor-gold-farms-wow-forever]

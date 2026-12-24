@@ -18,7 +18,7 @@ image: is-blacksmithing-worth-it-wow-forever
 image_alt: A dwarf blacksmith with a hammer at the Great Forge in Ironforge, with helm, plate and rod icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [is-leatherworking-worth-it-wow-forever, is-enchanting-worth-it-wow-forever, best-professions-for-every-class-wow-forever, wow-forever-profession-leveling-cost]

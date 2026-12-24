@@ -18,7 +18,7 @@ image: cooking-gold-wow-forever
 image_alt: A tauren cook on the plains of Mulgore, with cooked food, raw meat and kettle icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [fishing-gold-wow-forever, best-professions-for-gold-wow-forever, what-sells-on-the-ah-wow-forever, vendor-gold-farms-wow-forever]

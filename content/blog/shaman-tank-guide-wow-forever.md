@@ -18,7 +18,7 @@ image: shaman-tank-guide-wow-forever
 image_alt: An orc shaman with mace and shield inside Blackrock Mountain, with Rockbiter, totem and shield icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-tank-tier-list, shaman-dual-wield-wow-forever, solo-dungeons-wow-forever, dungeon-list-wow-forever]

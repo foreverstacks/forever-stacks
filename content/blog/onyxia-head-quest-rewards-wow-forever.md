@@ -18,7 +18,7 @@ image: onyxia-head-quest-rewards-wow-forever
 image_alt: An orc warrior facing Onyxia in her lair, with pendant, signet and talisman icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [onyxia-attunement-wow-forever, wow-forever-world-buffs, tier-token-turn-in-wow-forever, stat-priority-wow-forever]

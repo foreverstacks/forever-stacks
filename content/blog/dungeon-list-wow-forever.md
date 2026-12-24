@@ -18,7 +18,7 @@ image: dungeon-list-wow-forever
 image_alt: A mage, a hunter and a warrior outside Shadowfang Keep, with key, map and quest icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [quest-vs-dungeon-leveling-wow-forever, solo-dungeons-wow-forever, wow-forever-dungeon-gold-farming, wow-forever-beginner-guide]

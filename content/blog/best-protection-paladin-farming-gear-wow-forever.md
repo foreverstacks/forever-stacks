@@ -18,7 +18,7 @@ image: best-protection-paladin-farming-gear-wow-forever
 image_alt: A dwarf Protection Paladin holding a shield in Stratholme, with shield, mace and spike icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [best-class-gold-farming-wow-forever, wow-forever-dungeon-gold-farming, solo-dungeons-wow-forever, is-blacksmithing-worth-it-wow-forever]
