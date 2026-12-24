@@ -3,8 +3,8 @@ id: 78
 title: "Best Food Buffs in WoW Forever for Every Role"
 slug: best-food-buffs-wow-forever
 seo_title: "Best Food Buffs in WoW Forever for Every Class and Role"
-description: "The best food buff for tanks, healers, melee and casters in WoW Forever, with exact bonuses from the game, live auction prices and cheaper swaps."
-excerpt: "One table for what to eat at 60 and on the way there, with live prices and the cheap version of each."
+description: "The best food buff for tanks, healers, melee and casters in WoW Forever, with exact bonuses from the game, auction prices and cheaper swaps."
+excerpt: "What to eat at 60 and on the way there, with prices and the cheap version of each."
 category: mechanics
 type: ranking
 tags: [food, cooking, well fed, consumables, raiding]
@@ -24,31 +24,32 @@ evergreen: true
 related: [cooking-gold-wow-forever, wow-forever-raid-consumables-cost, best-flask-wow-forever, fishing-gold-wow-forever]
 tools:
   - /consumables/warrior/ | Raid Consumables | Full list by class with prices
+  - /crafting-profits/cooking/ | Cooking Profits | Current prices for dishes and ingredients
   - /professions/cooking/ | Cooking 1 to 300 | What to cook at each skill level
 sources:
   - Wowhead: WoW Forever item database (tooltips) | https://www.wowhead.com/forever/items | checked Dec 24, 2026
   - Forever Stacks: hourly auction data from Blizzard's API | https://foreverstacks.com/prices/ | checked Dec 24, 2026
   - Method: all cooking recipes and best food | https://www.method.gg/wow-forever/all-cooking-recipes-and-best-food-in-wow-forever | checked Dec 24, 2026
 methodology: >
-  We read every bonus, level requirement and duration below from the item tooltips in Forever's own data. Prices are the current median from our hourly auction data.
+  We read every bonus, level requirement and duration below from the item tooltips in Forever's own data. Prices are the median across 16 faction auction houses in our hourly data on December 24, rounded to the silver. They move, so check before you buy a stack.
   The picks by role follow from the stats. We have not simulated food choices, and the difference between two foods for the same role is small.
 ---
-**Eat Strength or attack power as melee, Agility or crit as a Hunter or Rogue, spell damage as a caster, healing power as a healer, and Stamina as a tank.** The strongest crafted versions need level 45, last 15 minutes and usually cost well under a gold.
+**Eat Strength or attack power as melee, Agility or crit as a Hunter or Rogue, spell damage as a caster, healing power as a healer, and Stamina as a tank.** The strongest crafted versions need level 45, last 15 minutes and mostly cost less than 30 silver each.
 
 Every one of them also adds **5% experience from kills**, so stat food is worth eating long before 60.
 
 Table: Best food by role at level 60
-| Role | Food | Bonus | Price each |
+| Role | Food | Bonus | Price, Dec 24 |
 |---|---|---|---|
-| Tank | Savory Turtle Stew | +20 Stamina | [[price:Savory Turtle Stew]] |
-| Warrior, Paladin, Feral | Steaming Stag Steak | +20 Strength | [[price:Steaming Stag Steak]] |
-| Same, second option | Smoked Desert Dumplings | +20 Strength | [[price:Smoked Desert Dumplings]] |
-| Rogue, Hunter | Swiftstrike Steak | +20 Agility | [[price:Swiftstrike Steak]] |
-| Any physical damage | Grilled Squid | +1% critical strike | [[price:Grilled Squid]] |
-| Any physical damage | Poached Sunscale Salmon | +40 attack power | [[price:Poached Sunscale Salmon]] |
-| Caster | Lobster Stew | +28 spell damage | [[price:Lobster Stew]] |
-| Caster, same bonus | Baked Salmon | +28 spell damage | [[price:Baked Salmon]] |
-| Healer | Sage's Tea | +44 healing | [[price:Sage's Tea]] |
+| Tank | Savory Turtle Stew | +20 Stamina | 16s |
+| Warrior, Paladin, Feral | Steaming Stag Steak | +20 Strength | 19s |
+| Same, second option | Smoked Desert Dumplings | +20 Strength | 29s |
+| Rogue, Hunter | Swiftstrike Steak | +20 Agility | 30s |
+| Any physical damage | Grilled Squid | +1% critical strike | 4s |
+| Any physical damage | Poached Sunscale Salmon | +40 attack power | 4s |
+| Caster | Lobster Stew | +28 spell damage | 8s |
+| Caster, same bonus | Baked Salmon | +28 spell damage | 10s |
+| Healer | Sage's Tea | +44 healing | 15s |
 
 Sage's Tea is a drink, so it restores 3,525 mana while it buffs you. That makes it the easiest choice on the list for healers.
 
@@ -74,7 +75,7 @@ Table: Foods with the same or nearly the same bonus
 | +20 Strength | Steaming Stag Steak, Bear Bruscitti, Smoked Desert Dumplings | 45 |
 | +33 healing | Sunny Tea | 35 |
 
-**Mightfish Steak and Poached Sunscale Salmon give the same 40 attack power.** Today they cost [[price:Mightfish Steak]] and [[price:Poached Sunscale Salmon]]. Buy whichever is cheaper.
+**Mightfish Steak and Poached Sunscale Salmon give the same 40 attack power.** On December 24 they cost about 15s and 4s, so the salmon was the better buy.
 
 Spotted Yellowtail is six spell damage behind the best caster food and is one of the cheapest cooked fish on the auction house. For a normal dungeon run, that's plenty.
 

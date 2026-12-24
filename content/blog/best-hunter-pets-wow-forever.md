@@ -23,7 +23,7 @@ featured: 0
 evergreen: true
 related: [hunter-pet-training-wow-forever, hunter-vs-mage-wow-forever, best-ranged-dps-classes-wow-forever, solo-dungeons-wow-forever]
 tools:
-  - /rotations/hunter/beast-mastery/ | Beast Mastery Hunter | Builds and rotation
+  - /rotations/hunter/beast-mastery/raiding/ | Beast Mastery Hunter | Builds and rotation
   - /bis/hunter/beast-mastery/ | Hunter BiS Gear | Gear by slot
 sources:
   - Warcraft Tavern: best hunter pets | https://www.warcrafttavern.com/forever/guides/best-hunter-pets/ | checked Dec 24, 2026

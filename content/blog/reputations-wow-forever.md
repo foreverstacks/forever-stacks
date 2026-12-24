@@ -24,7 +24,7 @@ evergreen: true
 related: [fresh-level-60-checklist-wow-forever, best-bags-wow-forever, tier-token-turn-in-wow-forever, merchants-favor-guide-wow-forever]
 tools:
   - /raids/hyjal-summit/ | Hyjal Summit | Loot and what to bring
-  - /enchants/warrior/ | Enchants | Which enchants each class wants
+  - /enchants/warrior/fury/ | Enchants | Which enchants each class wants
 sources:
   - Icy Veins: all reputations | https://www.icy-veins.com/wow-forever/reputations-overview | checked Dec 24, 2026
   - Icy Veins: Barkskin Burrow | https://www.icy-veins.com/wow-forever/barkskin-burrow-reputation-guide | checked Dec 24, 2026

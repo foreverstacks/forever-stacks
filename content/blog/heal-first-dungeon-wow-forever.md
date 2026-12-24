@@ -23,8 +23,8 @@ featured: 0
 evergreen: true
 related: [heal-dungeons-in-dps-spec-wow-forever, wow-forever-healer-tier-list, dungeon-list-wow-forever, best-food-buffs-wow-forever]
 tools:
-  - /rotations/priest/holy/ | Holy Priest | Healing build and spells
-  - /rotations/druid/restoration/ | Restoration Druid | Healing build and spells
+  - /rotations/priest/holy/dungeons/ | Holy Priest | Healing build and spells
+  - /rotations/druid/restoration/raiding/ | Restoration Druid | Healing build and spells
 sources:
   - Mobalytics: healing for beginners | https://mobalytics.gg/wow-forever/guides/healing-for-beginners | checked Dec 24, 2026
   - Wowhead: Holy Priest leveling and dungeon tips | https://www.wowhead.com/forever/guide/classes/priest/holy/healer-leveling-tips | checked Dec 24, 2026

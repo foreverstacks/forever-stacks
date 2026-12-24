@@ -108,7 +108,7 @@ Table: Example weekly consumable cost on December 18, 2026 prices
 > [!TIP] Stacking rules that save gold
 > Elixirs stack, but only one per stat. Elixir of the Mongoose and Elixir of the Owl both add 2% crit, so drinking both gives 2%, not 4%. Only one food buff counts, and combat potions share one 2-minute cooldown. Don't pay for buffs that overwrite each other.
 
-Food is the cheapest line on the bill, so use the right one. [Best food buffs by role](/blog/best-food-buffs-wow-forever/) has today's prices.
+Food is the cheapest line on the bill, so use the right one. [Best food buffs by role](/blog/best-food-buffs-wow-forever/) has prices for each.
 
 ## Common Mistakes
 
