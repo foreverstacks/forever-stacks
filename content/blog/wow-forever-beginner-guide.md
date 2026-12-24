@@ -77,7 +77,7 @@ Blizzard says the experience curve is the same as the original game, with no lev
 
 - **Over 1,000 new quests** and new zones: Mount Hyjal, Shen'dralas, the Riverglades and Zephras Isle. Here's [how to get to every zone](/blog/how-to-get-to-zones-wow-forever/).
 - **Nine new dungeons** from level 13 to 60. Blizzard made dungeon quests much more rewarding than dungeon kills, then raised kill experience by 50% on November 8.
-- **An instance cap of 5 per hour.** You can't reset a dungeon endlessly; the sixth entry within an hour locks you out.
+- **A limit on dungeon resets.** You can reset and enter each dungeon [5 times an hour](/blog/reset-dungeons-wow-forever/).
 - **Gold from quests.** Since November 10, most quests of level 48 and up pay extra gold.
 - **Crafted food gives a small experience bonus**, and the Legacy perk "Well Rested" improves rested experience.
 

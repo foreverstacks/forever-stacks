@@ -105,6 +105,8 @@ You'll meet plague bats and frostsabers on normal gold farms: [plaguebats in Eas
 
 Yes, for your own food. A stat meal before a dungeon or raid costs you a few silver, and our [raid consumables guide](/blog/wow-forever-raid-consumables-cost/) shows how the rest adds up. The [1 to 300 guide](/professions/cooking/) uses vendor recipes and common meat for most of the way.
 
+Cooking for yourself? Here's [which food buff to use for each role](/blog/best-food-buffs-wow-forever/).
+
 ## Frequently Asked Questions
 
 ### What is the best cooking recipe for gold?

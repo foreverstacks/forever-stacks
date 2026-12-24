@@ -114,6 +114,8 @@ Table: Zones for levels 24 to 60
 
 If you need gold for your first mount, some of these are better than others. Stranglethorn cats, Swamp Jaguars and the coyotes in Riverglades all drop gray tails that sell to any vendor for several silver each. We compare them in [vendor gold farms](/blog/vendor-gold-farms-wow-forever/) and [gold farming by level](/blog/wow-forever-gold-farming-by-level/).
 
+Pick up the [library books](/blog/library-books-wow-forever/) as you pass through each zone. Ten of them get you a free necklace.
+
 ## Frequently Asked Questions
 
 ### Can I quest in the other faction's zones?

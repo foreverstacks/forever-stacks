@@ -112,6 +112,8 @@ Pets gain 25% of the experience you get from a kill and nothing from quests. If 
 
 Attack speed matters less than people think for questing. It matters more against casters, where a fast pet interrupts more often. Broken Tooth, a rare cat in the Badlands, attacks once a second. Ta'shkal is listed at 1.0 in one guide and 0.85 in another.
 
+For dungeons, raids and PvP, see [the best pet for each activity](/blog/best-hunter-pets-wow-forever/).
+
 ## Do Your Stats Help the Pet?
 
 Yes. Guides list 10% of your attack power and all of your critical strike chance passing to the pet. The gear you already want for yourself is good for both of you. See the [Beast Mastery list](/bis/hunter/beast-mastery/) for 60.

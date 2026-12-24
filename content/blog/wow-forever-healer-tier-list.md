@@ -12,7 +12,7 @@ classes: [paladin, priest, shaman, druid]
 roles: [healer]
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-healer-tier-list
 image_alt: A human priest, a dwarf paladin, a tauren druid and a troll shaman ready to heal in Moonglade
@@ -96,6 +96,8 @@ Riptide on an 8-second cooldown, a 50% Chain Heal bonus and a stronger Mana Tide
 ### Discipline Priest
 
 Cheaper shields, doubled Penance and a better Power Infusion make discipline far more playable than in November. It's still a support healer first. Pick it if you like preventing damage and buffing your strongest damage dealer.
+
+New to the role? Start with [how to heal your first dungeon](/blog/heal-first-dungeon-wow-forever/).
 
 ## Frequently Asked Questions
 

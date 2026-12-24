@@ -12,7 +12,7 @@ classes: [paladin, warrior, mage, druid, hunter, rogue, warlock, priest]
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-dungeon-gold-farming
 image_alt: A human paladin in Lightforge armor in front of the Zul'Farrak temple in Tanaris, with gold and bag icons
@@ -78,7 +78,9 @@ You can enter five instances an hour. A dungeon farm only pays if you use that h
 
 1. **Match the run length to 12 minutes.** Five 10-12 minute runs fill the hour. Zul'Farrak boss runs take about 8-10 minutes, so you have 10-15 spare minutes for the slow pyramid stairs event on your last run, or for selling.
 2. **Use the spare time.** Vendor, repair, mail materials, or switch to an outdoor farm such as [Hearthglen](/farm/scarlet-crusade-at-hearthglen/) for the rest of the hour.
-3. **Don't count on a second dungeon.** The limit counts instance entries, not dungeons, so switching dungeons doesn't add runs.
+3. **Don't count on a second dungeon.** Blizzard's note says "each dungeon", but some guides report one shared count. Try it with a cheap run before you plan an evening around switching.
+
+If a reset doesn't work, check [how dungeon resets work](/blog/reset-dungeons-wow-forever/).
 
 ## How to Make Each Run Pay More
 

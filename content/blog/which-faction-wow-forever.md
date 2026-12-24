@@ -12,7 +12,7 @@ classes: [paladin, shaman]
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: which-faction-wow-forever
 image_alt: A human paladin in front of Stormwind and an orc warrior in front of Orgrimmar, facing each other
@@ -54,7 +54,7 @@ Table: Playable races by faction in WoW Forever
 
 Blizzard added six new race and class combinations, three on each side. The biggest change is that **[[class:paladin|Paladins]] and [[class:shaman|Shamans]] exist on both factions**: Dwarves can be Shamans and Undead can be Paladins. The Skyborne race starts on Zephras Isle; it is sold in Forever's pre-purchase packs, and we couldn't confirm whether every player can make one.
 
-Each race has four racial abilities, two active and two passive. We don't list them here because we couldn't verify their Forever values.
+Each race has its own racial abilities, and Blizzard changed several of them just before launch. We compare the numbers in [the best race for every class](/blog/best-race-wow-forever/).
 
 ## The Economy: Almost the Same on Both Sides
 
