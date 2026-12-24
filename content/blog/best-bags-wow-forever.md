@@ -75,7 +75,7 @@ Table: Quest bags worth going out of your way for
 | Spidersilk Pouch | 12 | about 23 | Horde. "Stronger than Steel" from Yorn Grimtotem in Mulgore |
 | Explorer's Knapsack | 14 | 35 | "Cortello's Riddle", a treasure hunt that starts on the Bloodsail ships south of Booty Bay |
 | Thawpelt Sack | 14 | 40 | "The Platinum Discs", behind the last boss of Uldaman |
-| Demon Hide Sack | 16 | 45-50 | "You Are Rakh'likh, Demon", a long chain in the Blasted Lands. Bring a group for the end |
+| Demon Hide Sack | 16 | 45‑50 | "You Are Rakh'likh, Demon", a long chain in the Blasted Lands. Bring a group for the end |
 | Red Bag | 16 | 55 | "Red Bag Blues" from Nami in Everlook |
 | Hyjal Postal Satchel | 18 | 56 | "Top of the Post" in Mount Hyjal, a short chain that starts with Sebelia |
 | Big Bauble Bag | 22 | 60 | "The Wild King Must Die", from the Hyjal Summit raid |

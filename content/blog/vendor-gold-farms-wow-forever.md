@@ -50,11 +50,11 @@ Why bother avoiding the auction house? Vendor gold never drops in price because 
 Table: Vendor farms before 60
 | Farm | Level | Gold an hour | Evidence |
 |---|---|---|---|
-| [Black Ravagers](/farm/black-ravagers-in-southern-duskwood/) | 24-25 | about 5g, with Skinning | Player report |
-| [Tigers and panthers](/farm/tigers-and-panthers-south-of-gromgol/) | 32-37 | about 8g, mostly tails | Player report |
-| [Swamp Jaguars](/farm/swamp-jaguars-in-western-swamp-of-sorrows/) | 36-37 | about 12g | Player test, at level 52 on a mount |
-| [Plains Coyotes](/farm/plains-coyotes-below-wheelers-grange/) | 36-38 | 13-14g | Player test, timed 30 minutes at level 39-40 |
-| [Wild Plains Huntresses](/farm/wild-plains-huntresses-south-of-rogmar/) | 38-40 | 5-10g | Player report |
+| [Black Ravagers](/farm/black-ravagers-in-southern-duskwood/) | 24‑25 | about 5g, with Skinning | Player report |
+| [Tigers and panthers](/farm/tigers-and-panthers-south-of-gromgol/) | 32‑37 | about 8g, mostly tails | Player report |
+| [Swamp Jaguars](/farm/swamp-jaguars-in-western-swamp-of-sorrows/) | 36‑37 | about 12g | Player test, at level 52 on a mount |
+| [Plains Coyotes](/farm/plains-coyotes-below-wheelers-grange/) | 36‑38 | 13-14g | Player test, timed 30 minutes at level 39‑40 |
+| [Wild Plains Huntresses](/farm/wild-plains-huntresses-south-of-rogmar/) | 38‑40 | 5-10g | Player report |
 
 The secret is one dull item. **Long Soft Tails and Soft Bushy Tails** sell for about 7 to 8 silver each, drop from most kills, and stack. Fill a few bags with them and you're a good step closer to your [level 40 mount](/blog/level-40-mount-gold-farm-wow-forever/).
 

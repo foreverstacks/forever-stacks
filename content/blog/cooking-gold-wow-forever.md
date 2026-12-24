@@ -80,7 +80,7 @@ Fish have their own rules. Our [fishing gold guide](/blog/fishing-gold-wow-forev
 
 ## The "5 Silver" Recipes, Explained
 
-The December 17 hotfix mentioned eight cooking recipes that now sell for 5 silver and aren't Bind on Pickup anymore. A lot of players read that as "the food sells for 5 silver." It doesn't. **The recipe scroll does.** The cooked food still goes to a vendor for about 10 copper.
+The December 17 hotfix mentioned eight cooking recipes that now sell for 5 silver and aren't Bind on Pickup anymore. It's easy to read that as "the food sells for 5 silver." It doesn't. **The recipe scroll does.** The cooked food still goes to a vendor for about 10 copper.
 
 The eight are Soaring Pamplona, Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor and Clam Linguine. All need 275 Cooking, and each food gives 20 of a stat for 15 minutes.
 
