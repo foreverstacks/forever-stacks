@@ -18,7 +18,7 @@ image: easiest-legacy-points-wow-forever
 image_alt: A dwarf blacksmith and a gnome mage beside the Great Forge in Ironforge
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [reset-legacy-points-wow-forever, dungeon-list-wow-forever, pvp-ranks-wow-forever, wow-forever-profession-leveling-cost]

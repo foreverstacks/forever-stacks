@@ -18,7 +18,7 @@ image: best-food-buffs-wow-forever
 image_alt: An orc cook standing by a campfire at a camp in Elwynn Forest, with a bowl, a fish and a cooking pot
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [cooking-gold-wow-forever, wow-forever-raid-consumables-cost, best-flask-wow-forever, fishing-gold-wow-forever]

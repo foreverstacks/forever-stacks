@@ -18,7 +18,7 @@ image: best-race-wow-forever
 image_alt: A human warrior, an undead mage, an orc warrior and a tauren in front of Northshire Abbey
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [which-faction-wow-forever, best-class-wow-forever, easiest-class-to-play-wow-forever, wow-forever-beginner-guide]

@@ -18,7 +18,7 @@ image: heal-first-dungeon-wow-forever
 image_alt: A night elf priest casting a heal in the courtyard of Shadowfang Keep
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [heal-dungeons-in-dps-spec-wow-forever, wow-forever-healer-tier-list, dungeon-list-wow-forever, best-food-buffs-wow-forever]

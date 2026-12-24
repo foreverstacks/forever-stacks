@@ -18,7 +18,7 @@ image: raid-composition-wow-forever
 image_alt: A paladin tank, a night elf priest, an orc warrior and a troll hunter gathered in the Barrow Deeps
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-tank-tier-list, wow-forever-healer-tier-list, raid-entrances-wow-forever, wow-forever-raid-consumables-cost]

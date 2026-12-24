@@ -18,7 +18,7 @@ image: reputations-wow-forever
 image_alt: A night elf hunter among the roots of Mount Hyjal with bag, ring and trinket icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [fresh-level-60-checklist-wow-forever, best-bags-wow-forever, tier-token-turn-in-wow-forever, merchants-favor-guide-wow-forever]

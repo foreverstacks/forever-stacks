@@ -18,7 +18,7 @@ image: reset-dungeons-wow-forever
 image_alt: A human warrior at a dwarven stone gate inside Blackrock Mountain with portal, watch and key icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [wow-forever-dungeon-gold-farming, solo-dungeons-wow-forever, dungeon-list-wow-forever, gold-farm-nerfs-wow-forever]

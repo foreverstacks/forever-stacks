@@ -18,7 +18,7 @@ image: library-books-wow-forever
 image_alt: A gnome mage reading in a library with book icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [leveling-zones-wow-forever, how-to-get-to-zones-wow-forever, class-quests-wow-forever, fresh-level-60-checklist-wow-forever]

@@ -18,7 +18,7 @@ image: best-hunter-pets-wow-forever
 image_alt: An orc hunter with a boar, a wolf and a lion on the plains of Mulgore
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [hunter-pet-training-wow-forever, hunter-vs-mage-wow-forever, best-ranged-dps-classes-wow-forever, solo-dungeons-wow-forever]

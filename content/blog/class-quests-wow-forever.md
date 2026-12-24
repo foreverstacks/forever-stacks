@@ -18,7 +18,7 @@ image: class-quests-wow-forever
 image_alt: A night elf, an undead mage and a human paladin on the road through Goldshire with class quest icons
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
-status: draft
+status: published
 featured: 0
 evergreen: true
 related: [best-leveling-spec-wow-forever, paladin-epic-mount-quest-wow-forever, leveling-zones-wow-forever, fresh-level-60-checklist-wow-forever]
