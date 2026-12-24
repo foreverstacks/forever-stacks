@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-first-100-gold
 image_alt: A level 20 human warrior with a small coin pouch on the road through Westfall
@@ -63,7 +63,7 @@ Every ruleset has one huge mega-realm per region, so thousands of players dump t
 - **Vendor all greys.** Every grey item has a fixed vendor price, and Blizzard protects vendor prices: on November 10 it cut the vendor price of some crafted armor to stop players crafting just to vendor.
 - **Pick the quest reward that vendors best** when none of them is an upgrade for you.
 - **Train only what you use.** Each new spell rank costs gold. Skip ranks of spells you don't cast while leveling.
-- **Camping** unlocks around level 5 with the quest "The Great Outdoors", according to the community wiki. It's free to set up and saves on food and drink.
+- **Camping** unlocks around level 5 with the quest "The Great Outdoors", according to the community wiki. It's free to set up and saves on food and drink. See our [camping guide](/blog/camping-guide-wow-forever/).
 
 ## Level 20 to 30: Small Income Adds Up
 

@@ -12,7 +12,7 @@ classes: [hunter, warlock, paladin, druid, mage, shaman, priest, rogue, warrior]
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: best-solo-class-wow-forever
 image_alt: A troll hunter and an undead warlock fighting side by side in the Barrens
@@ -51,7 +51,7 @@ Forever changed solo play in a few ways that matter:
 
 - **Outdoor enemies hit 20% harder** since December 1, while **Stamina gives 15 health per point above 20** (was 10) and food, bandages and potions heal about 25% more. Classes with good self-healing gained the most.
 - **Low-rank absorbs and Drain Life were buffed** on December 11 to help leveling: Power Word: Shield ranks 1-6 +30%, Ice Barrier and Mana Shield low ranks +20%, Warlock Drain Life ranks 1-4 +20%.
-- **Pets scale with your gear** for both Hunters and Warlocks, so a pet keeps up as you level.
+- **Pets scale with your gear** for both Hunters and Warlocks, so a pet keeps up as you level. Hunters should also learn [how pet training works](/blog/hunter-pet-training-wow-forever/).
 
 We judged each class on six things: self-healing, a pet or tank, ranged kiting, crowd control, escapes and mana downtime.
 

@@ -88,7 +88,7 @@ A Holy Paladin's two best pieces cost **13,850 Honor**, 10 Arathi Basin Marks an
 
 ## Are the Epic Pieces Better for Raiding?
 
-They improved recently. In mid-December Blizzard raised epic PvP armor to **item level 68**, and chest and legs to 70. Each epic needs you to buy the blue piece, then a seal that costs 1,200 to 2,650 Honor and asks for rank 8 to 13.
+They improved recently. In mid-December Blizzard raised epic PvP armor to **item level 68**, and chest and legs to 70. Each epic needs you to buy the blue piece, then a seal that costs 1,200 to 2,650 Honor and asks for [rank 8 to 13](/blog/pvp-ranks-wow-forever/).
 
 The catch is still the stats. No epic rank piece adds hit, and most of the increase goes to Stamina. By the time you've reached the rank, you could have weeks of Barrow Deeps loot. Rank 14 weapons are the exception worth thinking about. WoW Honor's comparison puts most raid weapons only about 3 to 4% ahead of them in damage per second, and you don't need luck to get one.
 

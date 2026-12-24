@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-beginner-guide
 image_alt: A fresh level 1 human in starting gear pointing outside Northshire Abbey
@@ -75,7 +75,7 @@ Pick the class whose play style you like. Every class can reach 60 and raid on F
 
 Blizzard says the experience curve is the same as the original game, with no level scaling and no character boosts. What's different:
 
-- **Over 1,000 new quests** and new zones: Mount Hyjal, Shen'dralas, the Riverglades and Zephras Isle.
+- **Over 1,000 new quests** and new zones: Mount Hyjal, Shen'dralas, the Riverglades and Zephras Isle. Here's [how to get to every zone](/blog/how-to-get-to-zones-wow-forever/).
 - **Nine new dungeons** from level 13 to 60. Blizzard made dungeon quests much more rewarding than dungeon kills, then raised kill experience by 50% on November 8.
 - **An instance cap of 5 per hour.** You can't reset a dungeon endlessly; the sixth entry within an hour locks you out.
 - **Gold from quests.** Since November 10, most quests of level 48 and up pay extra gold.
@@ -98,7 +98,7 @@ All the original dungeons are still there too. Our [dungeon list](/blog/dungeon-
 
 ## Professions
 
-You get two primary professions plus Cooking, First Aid and Fishing. The skill cap is 300. Forever adds over 600 new recipes, a dedicated **reagent bag** slot, and **camping**, which lets professions build camp objects with small buffs.
+You get two primary professions plus Cooking, First Aid and Fishing. The skill cap is 300. Forever adds over 600 new recipes, a dedicated **reagent bag** slot, and [camping](/blog/camping-guide-wow-forever/), which lets professions build camp objects with small buffs.
 
 For a new character, take **one gathering profession** (Herbalism, Mining or Skinning). It earns gold from level 1 and pays for your training. Many high-level recipes need **Merchant's Favor**, a Forever currency earned from merchant crates, so crafting gets its real value at 60. Read [the best professions for gold](/blog/best-professions-for-gold-wow-forever/) before you commit.
 
