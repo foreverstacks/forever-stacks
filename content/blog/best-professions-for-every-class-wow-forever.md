@@ -96,7 +96,7 @@ Nothing in a warrior's pre-raid list binds on pickup, so pick for what you spend
 
 ### Hunter
 
-The **Legionite Glaive** is a Bind on Pickup Blacksmithing two-hander ranked Best in slot for Beast Mastery and Marksmanship as a stat stick. That's the one strong reason to level Blacksmithing on a hunter. If you'd rather not, **Skinning and Leatherworking** cover the many Leatherworking mail pieces in hunter lists, and a skinner earns while leveling.
+The **Legionite Glaive** is a Bind on Pickup Blacksmithing two-hander ranked Best in slot for Beast Mastery and Marksmanship as a stat stick. That's the one strong reason to level Blacksmithing on a hunter. If you'd rather not, **Skinning and Leatherworking** cover the many Leatherworking mail pieces in hunter lists, and a skinner earns while leveling. Our [Blacksmithing guide](/blog/is-blacksmithing-worth-it-wow-forever/) has what it costs.
 
 ### Rogue
 

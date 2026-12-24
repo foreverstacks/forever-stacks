@@ -12,7 +12,7 @@ classes: []
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-world-buffs
 image_alt: A human paladin and a gnome mage cheering in Stormwind under the head of Onyxia
@@ -55,8 +55,8 @@ Table: World buffs on WoW Forever (Forever tooltips from the community wiki)
 
 **Warchief's Blessing and Might of Stormwind are the same buff, one for each faction.** The community wiki ties them to the quests that follow Rend Blackhand's death in Upper Blackrock Spire. On December 10, Blizzard made Rend Blackhand an Elite, so that kill is a little harder than it was at launch.
 
-> [!UNVERIFIED] How Rallying Cry is triggered on Forever
-> In Classic, Rallying Cry came from turning in a dragon's head in your capital. We couldn't confirm which turn-ins trigger it on Forever, so watch your capital's general chat or ask your guild.
+> [!UNVERIFIED] How often Rallying Cry can go out
+> Turning in the Head of Onyxia triggers it: Major Mattingly in Stormwind or Overlord Runthak in Orgrimmar. We couldn't find a published wait time between two heads. The quest also gives [a reward to choose](/blog/onyxia-head-quest-rewards-wow-forever/).
 
 ## What Changed on December 9
 

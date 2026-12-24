@@ -74,7 +74,7 @@ Every crafting profession on Forever follows the same curve. Skill 1 to 225 uses
 - **Blacksmithing:** the Imperial Plate plans from Derotain Mudsipper in Gadgetzan take you from 245 to 300 and eat about 1,660 Thorium Bars. That one stretch is over 400 gold.
 - **Leatherworking:** Runic Leather Headbands from 265 to 300 cost about 290 gold on their own.
 - **Tailoring:** Runecloth items, Bolts of Runecloth and a Cenarion Circle stretch with Living Essence make up nearly all of the 485 gold after 225.
-- **Enchanting:** 1-225 costs about 11 gold. Then the Runed Arcanite Rod at 294 needs an Arcanite Rod worth about 80 gold, and the dust-heavy enchants around it add the rest.
+- **Enchanting:** 1-225 costs about 11 gold. Then the Runed Arcanite Rod at 294 needs an Arcanite Rod worth about 80 gold, and the dust-heavy enchants around it add the rest. Here's [whether it pays back](/blog/is-enchanting-worth-it-wow-forever/).
 
 > [!TIP] Stop at 225 if you don't need 300
 > If you level a crafting profession for a mid-game reason, such as Engineering for explosives or Tailoring for bags, check whether the recipe you want needs 300. Stopping at 225 or 250 can cut the bill by two thirds.

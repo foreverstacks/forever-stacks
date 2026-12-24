@@ -94,7 +94,7 @@ Table: The new Forever dungeons by level (community wiki)
 | Blackmaw Hold | 55-60 |
 | Shaper's Terrace | 58-60 |
 
-All the original dungeons are still there too.
+All the original dungeons are still there too. Our [dungeon list](/blog/dungeon-list-wow-forever/) has every level range and entrance.
 
 ## Professions
 

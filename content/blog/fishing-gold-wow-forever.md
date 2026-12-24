@@ -91,7 +91,7 @@ Table: Raw against cooked, December 23, 2026. Spices from a vendor.
 | Large Raw Mightfish | 15.0s | Mightfish Steak 16.1s | 2.0s | Sell raw |
 | Deviate Fish | 5.6s | Savory Deviate Delight 6.7s | 0.1s | **Cook** |
 
-**Baked Salmon** has one more thing going for it: about 16,000 sell a day on a typical house, close to three times the raw fish. If your salmon isn't moving, cook it. The [Cooking profit page](/crafting-profits/cooking/) checks this on your own auction house.
+**Baked Salmon** has one more thing going for it: about 16,000 sell a day on a typical house, close to three times the raw fish. If your salmon isn't moving, cook it. The [Cooking profit page](/crafting-profits/cooking/) checks this on your own auction house. For everything that isn't a fish, see [cooking for gold](/blog/cooking-gold-wow-forever/).
 
 ## What Forever Added
 

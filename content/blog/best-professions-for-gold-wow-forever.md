@@ -113,7 +113,7 @@ Thorium Ore sells for only [[price:Thorium Ore]], so mining for ore alone is slo
 
 ## Enchanting: Rare Crystals and Steady Shards
 
-Enchanting earns from disenchanting. A Nexus Crystal sells for [[price:Nexus Crystal]], while a Large Brilliant Shard brings [[price:Large Brilliant Shard]] and Illusion Dust [[price:Illusion Dust]]. Enchanting your own gear saves gold too. Note that since December 11, disenchanting crafted raid items no longer gives a Malleable Essence of Nature.
+Enchanting earns from disenchanting. A Nexus Crystal sells for [[price:Nexus Crystal]], while a Large Brilliant Shard brings [[price:Large Brilliant Shard]] and Illusion Dust [[price:Illusion Dust]]. Enchanting your own gear saves gold too. Note that since December 11, disenchanting crafted raid items no longer gives a Malleable Essence of Nature. [Is Enchanting worth it?](/blog/is-enchanting-worth-it-wow-forever/) goes through the numbers.
 
 ## Skinning: Last on Today's Prices
 

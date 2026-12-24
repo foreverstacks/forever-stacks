@@ -88,7 +88,7 @@ module.exports = {
   id: "leveling", name: "Leveling", format: "level", verified: "2026-12-21", patch: "1.60.1", level: "10-60",
   title: "Enhancement Shaman Leveling Build and Talent Order",
   desc: "The Enhancement Shaman leveling build for WoW Forever: every talent point from level 10 to 60, Stormstrike at 25, instant Ghost Wolf, Rage of the Farseer, and what to press at each level.",
-  intro: "Enhancement is the strongest Shaman leveling spec in Forever: a melee spec with totems, off-heals and Earth Shock as damage, taunt and interrupt. Use Rockbiter Weapon until 30, then a slow two-hander with Windfury Weapon.",
+  intro: "Enhancement is the strongest Shaman leveling spec in Forever: a melee spec with totems, off-heals and Earth Shock as damage, threat and interrupt. Use Rockbiter Weapon until 30, then a slow two-hander with Windfury Weapon.",
   builds: [{
    id: "enhancement", name: "Enhancement Leveling Build", def: true, levels: "10-60", diff: 2, for: "Leveling from 10 to 60",
    summary: "34 points in Enhancement for Stormstrike at 25, instant Ghost Wolf, Flurry, Maelstrom Weapon and Rage of the Farseer, 17 in Elemental for Concussion, Convection and Elemental Devastation.",

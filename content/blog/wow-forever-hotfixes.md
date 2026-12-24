@@ -12,7 +12,7 @@ classes: [warrior, paladin, hunter, rogue, priest, shaman, mage, warlock, druid]
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-18
-updated: 2026-12-21
+updated: 2026-12-24
 reviewed: 2026-12-21
 image: wow-forever-hotfixes
 image_alt: A priest and a gnome mage reading the latest notes in the garden of Stormwind Keep
@@ -78,7 +78,7 @@ If you only read one section, read this one:
 - **Herbs per node +100% on average.** Scarce, zone-specific and quest herbs are excluded.
 - **Bonus Black Lotus:** Gromsblood, Golden Sansam, Dreamfoil, Mountain Silversage, Plaguebloom, Icecap, Black Lotus, Demonsage and Marefoil nodes have a 1-3% chance to hold an extra [[item:Black Lotus]].
 - Mobs that drop food or potions now drop mana potions twice as often.
-- Eight cooking foods (Soaring Pamplona, Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor and Clam Linguine) sell for 5 silver to vendors and are no longer Bind on Pickup.
+- Eight cooking **recipes** (Soaring Pamplona, Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor and Clam Linguine) sell for 5 silver to vendors and are no longer Bind on Pickup. That's the recipe, [not the cooked food](/blog/cooking-gold-wow-forever/).
 - Formula: Enchant Bracer - Agility is no longer Bind on Pickup. Venomhide Ravasaur no longer needs Raptor Riding.
 - The Wild King's health cut was corrected to 40% (the December 16 notes said 60% in error). A ghost teleport was added at the Barrow Deeps' Winterspring entrance.
 - Leader of the Pack and Moonkin Aura no longer stack with the Camp Chair buff. [[class:warlock]] Rain of Fire's channel no longer benefits from Haste.
