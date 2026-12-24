@@ -22,7 +22,7 @@ Never edit files on Hostinger directly; the next deploy overwrites them.
 | Path | What |
 | --- | --- |
 | `app/` | App source pieces, `build.sh`, `mkpages.js` (search pages), `mkog.js` (share images, needs Chrome; images are committed in `app/site/og/`) |
-| `app/cguide.js` | Extra sections for a class gold guide (farm picker, gold by level, step-by-step run, professions, changes, FAQ). Hunter only so far. Never type today's price: `[[item id]]` shows the live price, `{m:method}` and `{f:farm id}` show the live gold an hour. Styles in `app/cguide.css` |
+| `app/cguide.js` | Extra sections for a class gold guide (farm picker, gold by level, step-by-step run, professions, changes, FAQ). Hunter is in this file; Paladin, Warrior and Druid are in `app/cguides/`, one file per class. Never type today's price: `[[item id]]` shows the live price, `{m:method}` and `{f:farm id}` show the live gold an hour. Styles in `app/cguide.css` |
 | `app/item-pages.json` | Every item price page that has ever been published: `"id": [slug, name, level]`. Never delete a row (the page would become a 404). Level 0 = visitors only (noindex, not in the sitemap), 1 = in Google, 2 = in Google with the "Worth knowing" section, which needs an entry in `app/item-notes.js` |
 | `app/site/` | Generated search pages, maps, share images, `sitemap.xml`, `robots.txt` |
 | `data/` | Price data the app reads: `data.json`, `history.json`, `meta.json`, `flips.json`, `fl/<house>.json`, `fp.json`, `flipmeta.json`, `fsprite.webp` |
