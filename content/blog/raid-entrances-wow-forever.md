@@ -50,7 +50,7 @@ Table: The three Barrow Deeps doors
 |---|---|---|
 | Mount Hyjal | 70, 62, up a ramp in the north of the Tainted Foothills | Tainted Foothills |
 | Winterspring | 51, 47, in the Ruins of Kel'Theril south of the lake | Everlook |
-| Blackmaw Hold | Portal behind the last boss, Varrox Bleakhoof | Not on the map |
+| Blackmaw Hold | Portal behind the last boss, Varrox Bleakhoof | Inside the dungeon |
 
 **Use Winterspring if anyone in the group is new.** Everyone at 60 can reach Everlook, while Hyjal needs an extra ride through Darkwhisper Gorge the first time. Each door drops you in a different part of the raid, so agree on one before you travel.
 
@@ -80,7 +80,7 @@ Every raider must have the **Drakefire Amulet in their bags**. One person can't 
 
 ## Before Raid Night
 
-1. **Fly there once in advance.** Half of all late starts are someone who never had the flight point.
+1. **Fly there once in advance.** One player without the flight point can hold up the whole group.
 2. **Bring a warlock early.** Two others at the door and the rest can be summoned.
 3. **Repair in town.** None of these entrances is next to a major city.
 4. **Check your lockout.** All three raids [reset weekly](/blog/weekly-quests-wow-forever/), and you're saved after your group's first boss kill.

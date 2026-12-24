@@ -36,7 +36,7 @@ methodology: >
 ---
 **Light a campfire, sit beside it for a minute, and you get buffs that last an hour.** Each player can add one object to the camp, and every object gives everyone there another buff. Anyone can do it from about level 5, with no profession trained past the basics.
 
-It's one of Forever's best new ideas, and lots of players walk straight past it.
+It's one of Forever's best new ideas, and easy to forget about.
 
 ## How to Set Up a Camp
 

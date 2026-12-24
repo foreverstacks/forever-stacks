@@ -67,13 +67,13 @@ Both form rules are written on the tooltips. They only matter from 40, when you 
 
 **Keep spare healing gear.** Pick up cloth or leather with Intellect and Spirit as you quest and carry it. Two or three pieces make a difference at 30. [Bigger bags](/blog/best-bags-wow-forever/) help.
 
-**Train your healing spells.** It's tempting to skip them when you quest as damage. A heal that's two ranks behind is the most common reason off-spec healers struggle.
+**Train your healing spells.** It's tempting to skip them when you quest as damage. A heal that's two ranks behind costs you healing you can't spare without healing talents.
 
 **Use the cheap heal.** For priests, one player got through with only Renew, Lesser Heal and Heal. Save the fast, expensive heal for emergencies.
 
 **Stop casting now and then.** Mana comes back faster after you've gone five seconds without spending any. Start a long heal early and cancel it if nobody needs it. A cancelled heal costs nothing.
 
-**Say it before the first pull.** "I'm Shadow, please pull small" fixes most of the problems people complain about. Several players put wipes down to overpulling and not to the healer.
+**Say it before the first pull.** "I'm Shadow, please pull small" sets expectations. In the forum threads we read, several players blamed overpulling more than the healer.
 
 **Wait for mana.** Drink whenever you're under half. A tank who can't see your mana will keep going.
 
