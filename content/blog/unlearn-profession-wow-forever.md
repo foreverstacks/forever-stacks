@@ -24,7 +24,7 @@ evergreen: true
 related: [best-professions-for-every-class-wow-forever, wow-forever-profession-leveling-cost, best-professions-for-gold-wow-forever, is-engineering-worth-it-wow-forever]
 tools:
   - /professions/mining/ | Profession Leveling | Cheapest route from 1 to 300
-  - /profit-assistant/alchemy/ | Crafting Profits | What each craft earns today
+  - /crafting-profits/alchemy/ | Crafting Profits | What each craft earns today
 sources:
   - Zockify: WoW Forever professions | https://www.zockify.com/forever/professions/ | checked Dec 24, 2026
   - GameRant: how to unlearn professions | https://gamerant.com/wow-forever-how-remove-unlearn-professions-explained/ | checked Dec 24, 2026
