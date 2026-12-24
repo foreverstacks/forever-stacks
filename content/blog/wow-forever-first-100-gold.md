@@ -69,7 +69,7 @@ Every ruleset has one huge mega-realm per region, so thousands of players dump t
 
 - **Craftsman's Writs.** Since December 8 they are one-time quests instead of dailies, and pay more: up to 1g for a Journeyman writ and up to 2g 50s for an Expert writ (level 20+), plus merchant reputation. Their destination shows on your map as soon as you have one.
 - **Dungeon runs** give vendor greens and blues. Don't roll Need on items you can't use; the vendor gold goes to whoever wins them.
-- **Bags.** If you have Tailoring or Leatherworking, make your own. Forever has a separate **reagent bag** slot; a Linen or Light Leather reagent bag holds 6 materials, so you vendor less often.
+- **Bags.** If you have Tailoring or Leatherworking, make your own. Forever has a separate **reagent bag** slot; a Linen or Light Leather reagent bag holds 6 materials, so you vendor less often. Our [bag guide](/blog/best-bags-wow-forever/) lists the free ones and today's cheapest.
 
 ## Level 30 to 40: Start Gathering for Gold
 

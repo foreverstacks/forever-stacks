@@ -39,7 +39,7 @@ methodology: >
 
 > [!ANSWER] Which dungeon to farm
 > - **Any geared 60:** Zul'Farrak boss loop. Easiest to learn, mobs are level 45-50, and Enchanting adds about 30g an hour by disenchanting the drops.
-> - **Protection Paladin:** the Stockade (Alliance), Scarlet Monastery or Krol'dok Stronghold for big AoE pulls, with the [AoE farming build](/rotations/paladin/protection/aoe-farming/).
+> - **Protection Paladin:** the Stockade (Alliance), Scarlet Monastery or Krol'dok Stronghold for big AoE pulls, with the [AoE farming build](/rotations/paladin/protection/aoe-farming/). Here's the [gear for it](/blog/best-protection-paladin-farming-gear-wow-forever/).
 > - **Mage:** Shaper's Terrace or Sunken Temple.
 > - **Warrior:** Blackmaw Hold or Maraudon, with the [Fury gold farming build](/rotations/warrior/fury/gold-farming/).
 > - **Rogue:** Blackrock Depths pickpocket and coffer laps.

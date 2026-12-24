@@ -81,7 +81,7 @@ Warriors are also one of Forever's three main raid tanks, so a Warrior with [dua
 
 Enhancement has had the most up-and-down launch. On November 10, **Stormstrike** was cut to 100% weapon damage with an 8-second cooldown, and Mental Dexterity was reduced. On December 4 and 7, **Maelstrom Weapon** was buffed to add spell hit and Lightning Bolt damage.
 
-Enhancement can also **tank** on Forever, using Spirit Weapons (which lets Shamans parry) and a Rockbiter Weapon that raises threat. It's the least proven of the four tanks, but along with Feral it's one of only two damage specs that double as one.
+Enhancement can also **tank** on Forever, using Spirit Weapons (which lets Shamans parry) and a Rockbiter Weapon that raises threat. It's the least proven of the four tanks, but along with Feral it's one of only two damage specs that double as one. It plays with a two-hander, because [Shamans can't dual wield](/blog/shaman-dual-wield-wow-forever/).
 
 **Choose it if** you want a damage spec that can tank, with Restoration as a [dual spec](/blog/wow-forever-dual-spec/) for healing.
 

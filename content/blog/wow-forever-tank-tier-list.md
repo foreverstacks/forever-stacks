@@ -12,7 +12,7 @@ classes: [warrior, paladin, druid, shaman]
 roles: [tank]
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-24
 reviewed: 2026-12-18
 image: wow-forever-tank-tier-list
 image_alt: A dwarf warrior, a human paladin, a tauren druid and an orc shaman lined up as tanks inside Blackrock Mountain
@@ -42,7 +42,7 @@ methodology: >
 > - **Best for raid main tanking:** Protection Warrior. Shield Wall, Last Stand and a full taunt kit, plus the crafted Battleplate of Glory set.
 > - **Best for dungeons and gold:** Protection Paladin. Seal of Fury taunts and shields, Consecration from level 20, and the top solo farmer.
 > - **Best flexible tank:** Feral Druid. Bear tank, cat DPS and off-heals from one character.
-> - **For shaman fans:** Enhancement can tank dungeons and some raid roles, but expect to prove yourself.
+> - **For shaman fans:** Enhancement can tank dungeons, but it has no taunt, and Blizzard describes it as a temporary tank for small groups. See the [Shaman tank guide](/blog/shaman-tank-guide-wow-forever/).
 
 ## Tank Tier List
 
@@ -59,7 +59,7 @@ Table: Toolkit summary from Forever class guides and Blizzard's tuning notes.
 | [[class:warrior|Protection Warrior]] | Strong single target; AoE takes work | Shield block, armor, Defense | Shield Wall, Last Stand | Intervene, shouts | Raid main tank |
 | [[class:paladin|Protection Paladin]] | Strong AoE; Righteous Fury now 80% threat | Holy Shield, Seal of Fury absorbs | Divine Protection, Lay on Hands | Blessings, Cleanse | Dungeons, solo farming |
 | [[class:druid|Feral Druid]] | Good; threat multipliers lowered Dec 4-7 | Bear armor, doubled dodge talent | Frenzied Regeneration, Barkskin | Battle resurrection, cat DPS | Flexible tank or off-tank |
-| [[class:shaman|Enhancement Shaman]] | Rockbiter Weapon raises threat 30% | Shield and parry via Spirit Weapons | Fewer tank cooldowns | Totems, Purge | Dungeons, niche raid roles |
+| [[class:shaman|Enhancement Shaman]] | Rockbiter Weapon raises threat 30% | Shield and parry via Spirit Weapons | Fewer tank cooldowns | Totems, Purge | Dungeons |
 
 ## Protection Warrior
 
@@ -84,7 +84,7 @@ Bears got the largest tank buff in December. **Natural Reaction's dodge was doub
 
 ## Enhancement Shaman
 
-This is Forever's new tank. **Spirit Weapons lets shamans parry, and Rockbiter Weapon raises threat by 30% instead of lowering it.** That makes Enhancement a real option for dungeons. It's the least tested in raids, and some guilds will prefer one of the three established tanks for main tank duty.
+This is Forever's new tank. **Spirit Weapons lets shamans parry, and Rockbiter Weapon raises threat by 30% instead of lowering it.** That makes Enhancement a real option for dungeons, and our [Shaman tank guide](/blog/shaman-tank-guide-wow-forever/) covers the talents and pulls. It's the least tested in raids, and some guilds will prefer one of the three established tanks for main tank duty.
 
 - **Pick it if** you love shaman and want a tank, DPS and totem utility on one character.
 - **Expect** to need extra gear checks before a raid trusts you with a main tank role.
