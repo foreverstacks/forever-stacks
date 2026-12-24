@@ -37,7 +37,7 @@ methodology: >
   The example nights assume a 3-hour raid, 2-hour flasks and the 1-hour elixir duration Blizzard set on December 11. The totals in the tables were worked out from prices on December 18, 2026, and the article says so wherever a total appears.
   The kits are a sensible standard for each role, not the only right answer. Your spec's exact list is on the Consumables tab.
 ---
-A full raid night in WoW Forever costs most players **45 to 60 gold** in consumables, and **flasks are about 80% of that bill**. Without flasks, the same night costs under 10 gold. So the quickest way to raid for less is to keep flasks for progression bosses and use elixirs, potions and food everywhere else.
+A full raid night in WoW Forever costs most players **45 to 60 gold** in consumables, and **flasks are about 80% of that bill**. Without flasks, the same night costs under 10 gold. So the quickest way to raid for less is to keep flasks for progression bosses and use elixirs, potions and food everywhere else. [Best Flask in WoW Forever](/blog/best-flask-wow-forever/) shows which one your spec wants.
 
 Prices here are live. A flask such as Flask of Supreme Power sells for [[price:Flask of Supreme Power]] on a typical auction house right now, while a stat elixir like Greater Arcane Elixir costs [[price:Greater Arcane Elixir]].
 

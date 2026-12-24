@@ -121,4 +121,7 @@ Yes, but they're the hardest solo class while leveling because they have no self
 
 - [Best Class in WoW Forever](/blog/best-class-wow-forever/)
 - [Best Class for Casual Players](/blog/wow-forever-best-class-for-casual-players/)
+- [Easiest Class to Play](/blog/easiest-class-to-play-wow-forever/)
+- [Solo Dungeons in WoW Forever](/blog/solo-dungeons-wow-forever/)
+- [Best Duo Leveling Classes](/blog/best-duo-leveling-classes-wow-forever/)
 - [Hunter vs Mage](/blog/hunter-vs-mage-wow-forever/)

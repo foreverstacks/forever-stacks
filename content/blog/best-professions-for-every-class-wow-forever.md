@@ -55,7 +55,7 @@ Crafted gear comes in two kinds. **Bind on Equip** items can be crafted by anyon
 On Forever this matters more than in Classic, because **every crafted tier set binds when equipped.** The Justice, Grovekeeper, Spiritcaller, Conviction, Manaflare, Demonheart, Glory, Wildstalker and Grimstitch sets all come from patterns, and you can buy any of the pieces. Leveling Blacksmithing just to wear Battlegear of Glory makes no sense; buying it does.
 
 > [!NOTE] Leatherworking makes mail on Forever
-> Wildthorn Mail and Invulnerable Mail moved from Blacksmithing to Leatherworking, and Leatherworking gained role-based mail sets such as Mender's, Skirmisher's, Skycaller's and Stalker's. That's why hunters and shamans see so many Leatherworking items in their lists.
+> Wildthorn Mail and Invulnerable Mail moved from Blacksmithing to Leatherworking, and Leatherworking gained role-based mail sets such as Mender's, Skirmisher's, Skycaller's and Stalker's. That's why hunters and shamans see so many Leatherworking items in their lists. [Is Leatherworking Worth It](/blog/is-leatherworking-worth-it-wow-forever/) and [Is Engineering Worth It](/blog/is-engineering-worth-it-wow-forever/) cover both professions in detail.
 
 ## Bind on Pickup Crafts in Pre-Raid BiS Lists
 

@@ -95,7 +95,7 @@ Mooncloth sells for [[price:Mooncloth]] and is made from Felcloth, which costs [
 
 ## Leatherworking: Salt Is the Quiet Earner
 
-The Salt Shaker turns Deeprock Salt into Refined Deeprock Salt, which sells for [[price:Refined Deeprock Salt]]. The tooltip cooldown is 71 hours. Cured Rugged Hide, which uses that salt, sells for [[price:Cured Rugged Hide]]. Most other leather crafts sell slowly.
+The Salt Shaker turns Deeprock Salt into Refined Deeprock Salt, which sells for [[price:Refined Deeprock Salt]]. The tooltip cooldown is 71 hours. Cured Rugged Hide, which uses that salt, sells for [[price:Cured Rugged Hide]]. Most other leather crafts sell slowly. [Is Leatherworking Worth It](/blog/is-leatherworking-worth-it-wow-forever/) does the full math.
 
 **Pair it with:** Skinning only if you want cheap leveling materials. For gold, Herbalism or Mining earns more alongside it.
 

@@ -121,7 +121,7 @@ About 1,200g in total: 1,000g for Journeyman Riding and about 200g for the mount
 
 ### Do Paladins and Warlocks pay for epic riding?
 
-Since November 25, Paladins and Warlocks get Journeyman Riding through their class quests.
+Since November 25, Paladins and Warlocks get Journeyman Riding through their class quests. The [Paladin epic mount quest](/blog/paladin-epic-mount-quest-wow-forever/) still costs gold in fees and materials.
 
 ### What is the fastest way to get 1,000 gold at 60?
 
