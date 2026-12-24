@@ -875,19 +875,19 @@ const CLASSES=[
 "id": "hunter",
 "name": "Hunter",
 "color": "#AAD372",
-"blurb": "Hunters have one of the best solo dungeon farms in Forever, the Dire Maul North tribute run at about 40 to 50 gold an hour for most players, and the pet makes them the easiest class for skinning elite and high-level beasts. Skinning with Leatherworking or Mining with Engineering (ammunition) are the natural profession pairs.",
+"blurb": "The pet does the hard part. It holds elites and bosses while you shoot, so Hunters can farm places most classes need a group for. This guide covers every level, from your first skins to solo dungeon runs at 60.",
 "specs": [
 {
 "name": "Beast Mastery",
-"line": "Beast Mastery lets the pet tank elite and high-level beasts, so it is the spec for skinning farms: Devilsaurs in Un'Goro, Frostsabers in Winterspring and Maraudon bosses."
+"line": "The pet tanks elites and bosses. Best all-round spec for farming, and for Zul'Farrak and Maraudon."
 },
 {
 "name": "Marksmanship",
-"line": "Marksmanship with the new Lone Wolf talent (+20% damage with no pet out) runs the Dire Maul North tribute, the best solo farm on any published list."
+"line": "Scatter Shot makes this the spec for Dire Maul North tribute runs."
 },
 {
 "name": "Survival",
-"line": "Survival's trap talents (Freezing Trap has no out-of-combat restriction in Forever, and Survivalist's Discipline cuts trap cooldowns by 40%) suit two-mob pulls on scorpids and Scorpok Stingers."
+"line": "Faster traps for Uldaman pulls, scorpids and other two-mob fights."
 }
 ],
 "methods": [
@@ -917,7 +917,8 @@ const CLASSES=[
 "how": "Check for the rares near the entrance (Sandarr Dunereaver, Dustwraith, Zerillis). Keep the pet on Antu'sul, kill his healing totems, and run clear once he is looted so his basilisks despawn. Kill Theka the Martyr and Witch Doctor Zum'rah, loot Zum'rah's chest, make the wall jump to Chief Ukorz Sandscalp and Ruuzlu, then ring the gong for Hydromancer Velratha and Gahz'rilla. Fight Gahz'rilla standing in the water so his knock-up does no fall damage. Run out, reset, and stop at five entries an hour.",
 "drops": "About nine blues a run: weapons to the vendor, cheap ones into Large Radiant Shards. Coin and Mageweave.",
 "src": "https://www.google.com/search?q=WoW+Forever+hunter+zul'farrak+solo+farm",
-"nopj": "Boss route with disenchanting, not modeled yet"
+"nopj": "Boss route with disenchanting, not modeled yet",
+"sum": "The pet tanks the bosses, you sell the blues. Steady gold in pre-raid gear."
 },
 {
 "n": "Dire Maul North tribute run",
@@ -932,13 +933,72 @@ const CLASSES=[
 92
 ],
 "gn": "A clean run is worth about 23-25g. A Dec 9 guide works out about 85g an hour at five 15-minute runs (92g with Enchanting, not counting books), and showed a 9-minute run. With the walk in, resets and the odd failed run, plan on about 60g while you learn it. A Dec 21 round-up quotes 85-125g with cards and books.",
-"req": "Marksmanship with Lone Wolf, a Wind Serpent pet for pulls, Iron Grenades, Invisibility Potion, Major Mana Potions. A Seaforium Charge or Truesilver Skeleton Key for the inner door.",
-"how": "Sneak past the guards with Feign Death and pet pulls, kill King Gordok with all the guards alive, and loot the Gordok Tribute chest. Killing or resetting a guard removes one chest item, and if the King despawns you lose the tribute. A clean run takes 10 to 15 minutes and is worth about 20 to 25 gold. In Forever, if you ever drop combat with King Gordok he resets and you lose chest loot, so keep him in combat. Hug the right side past the ogre that is sometimes level 58 (it pulls the pack); if you pull, jump on the railing to reset. Use a level 60 Wind Serpent (Dive and Lightning Breath) with /petstay and /petpassive macros, Viper Sting and rank 1 Distracting Shot on focus. Send the pet at Cho'Rush first so it is in combat with both bosses. You can't drink during the fight, so Spirit gear, Wicked Smoothie and Kreeg's Stout Beatdown (sold by Stomper Kreeg in Dire Maul) save minutes each run.",
-"drops": "Tarnished Elven Ring (22%), Ogre Forged Hauberk (13%), tribute chest items, Major Mana and Healing Potions, Dire Maul class books. The Ace of Warlords is the lucky drop (about 35g on PvP realms, 85g on Normal).",
+"req": "Crescent Key, a Truesilver Skeleton Key or seaforium charge for the inner door, Scatter Shot, a Wind Serpent, an Invisibility Potion and Major Mana Potions.",
+"how": "Follow the step-by-step route in the main Hunter guide. In short: leave every guard alive, kill King Gordok without dropping combat, and talk to Captain Kromcrush before Mizzle the Crafty. Carry Spirit food such as Wicked Smoothie, because you can't drink during the fight.",
+"drops": "Three blues from a full chest plus the King's own drops, Major Mana Potions ([[13444]] each) and Major Healing Potions ([[13446]]). Class books and the Ace of Warlords are the lucky drops.",
 "src": "https://www.google.com/search?q=WoW+Forever+hunter+tribute+run",
 "forever": "Players report that Dire Maul East and North count as one dungeon for the 5-entries-an-hour limit. Since Dec 7 soulbound boss loot goes only to players who were present, but the tribute chest still works solo.",
 "farm": "v4",
-"pj": "r_dmntrib"
+"pj": "r_dmntrib",
+"sum": "Sneak in, kill only the King, open the chest. The best solo gold for a Hunter, and the hardest route here."
+},
+{
+"n": "Warpwood Shredders",
+"t": "grind",
+"spec": [
+"Any"
+],
+"where": "Irontree Cavern, Felwood",
+"lvl": "53-60",
+"g": null,
+"farm": "w3",
+"ff": 1,
+"sum": "Tested by a Hunter for three hours. No key, no dungeon cap and no special gear.",
+"req": "Level 53 and a pet. Mining adds Mithril, Thorium, Truesilver and Gold from the cave walls.",
+"how": "Send the pet at one shredder, shoot a second, and loot everything. They're easy to kill and respawn quickly. If the cave is busy, change layer. The Tainted Shrubbery on the ledge in Mount Hyjal has the same chance to drop Living Essence.",
+"drops": "Living Essence at about 5% ([[12803]] each today), herbs, potions, green and blue items you can sell, and ore with Mining.",
+"gn": "A Hunter made about 70g an hour over three hours on December 11: 21 Living Essence, 17g in coin, and the rest in greens, herbs and ore. Without Mining, expect less.",
+"src": "https://www.google.com/search?q=WoW+Forever+living+essence+farm",
+"nopj": "No loot table for the cave yet"
+},
+{
+"n": "Frostmaul giants and Rich Thorium",
+"t": "gather",
+"spec": [
+"Beast Mastery",
+"Marksmanship"
+],
+"where": "Winterspring, south of Everlook",
+"lvl": "60",
+"g": null,
+"farm": "w4",
+"ff": 1,
+"sum": "Mine Rich Thorium, and let the pet tank giants while the veins respawn.",
+"req": "Mining 275, level 60 and a pet that can hold a level 59 to 60 elite.",
+"how": "Loop the ridges above Frostwhisper Gorge and mine every Rich Thorium Vein. Fight giants one at a time between veins. Finish the Frostmaul Echo quest first, because echoes don't drop until you do.",
+"drops": "Arcane Crystals ([[12363]] each today), Blue Sapphires ([[12361]]), Thorium Ore ([[10620]]) and Frostmaul Echoes.",
+"gn": "Five solo hours averaged about 70g, between 59g and 83g, on December 8. The report doesn't name a Hunter, but pet classes are among the safest here.",
+"src": "https://www.google.com/search?q=WoW+Forever+frostmaul+giants+farm",
+"nopj": "Mining and elites together aren't modeled yet"
+},
+{
+"n": "Elite black dragonkin",
+"t": "skin",
+"spec": [
+"Beast Mastery"
+],
+"where": "Burning Steppes, near Morgan's Vigil",
+"lvl": "55-60",
+"g": null,
+"farm": "z3",
+"ff": 1,
+"sum": "Two camps of level 52 to 55 elites that Hunters handle better than most classes.",
+"req": "Skinning, and a pet that can hold an elite.",
+"how": "Go back and forth between the two camps and pull one elite at a time. Kill the drakes and broodlings on the way. Skin everything.",
+"drops": "Black Dragonscale ([[15416]] each today), Rugged Leather ([[4304]]) and green items you can sell.",
+"gn": "A Rogue made 56g an hour and an Elemental Shaman 45g, both with Skinning, around December 6. No timed Hunter test yet.",
+"src": "https://www.google.com/search?q=WoW+Forever+black+dragonscale+farm",
+"nopj": "Elite loot isn't modeled yet"
 },
 {
 "n": "Devilsaur skinning",
@@ -954,9 +1014,10 @@ const CLASSES=[
 ],
 "req": "Skinning 300 (Devilsaur Leather drops from level 54-60 beasts). A pet that can hold an elite, Concussive Shot.",
 "how": "Let the pet tank the elite Devilsaurs while you shoot, and kite with Concussive Shot if it dies. Each kill gives about two leathers. The spot is contested, so the figure only holds when the area is quiet.",
-"drops": "Devilsaur Leather about 77 to 85s (about 3,500 sold a day). It fell from about 2g 10s on Nov 11.",
+"drops": "Devilsaur Leather, [[15417]] each today. It sold for about 2g 10s in mid-November.",
 "src": "https://foreverdb.net/item/15417-devilsaur-leather",
-"farm": "x3"
+"farm": "x3",
+"sum": "The pet tanks elite Devilsaurs. Good when the crater is quiet, poor when it isn't."
 },
 {
 "n": "Maraudon boss route",
@@ -973,11 +1034,12 @@ const CLASSES=[
 ],
 "req": "Scepter of Celebras chain. A sturdy pet.",
 "how": "Use the Scepter to start at the waterfall and kill the last bosses with the pet tanking. Gather herbs and ore inside to reach the top of the range. Aim for 12-minute runs so you get all five entries an hour; if you run long, skip Rotgrip, who is slow to spawn. Ghost Mushrooms and ore inside add a little.",
-"drops": "About 9g of vendor items a run, Star Ruby (about 55s), herbs and ore.",
+"drops": "About 9g of vendor items a run, Star Ruby ([[7910]]), herbs and ore.",
 "src": "https://www.google.com/search?q=WoW+Forever+maraudon+solo+farm",
 "farm": "d1",
 "pj": "r_mara",
-"gn": "Hunters report 40-50g an hour depending on drops (Nov 30), more with five bosses and a rare."
+"gn": "Hunters report 40-50g an hour depending on drops (Nov 30), more with five bosses and a rare.",
+"sum": "Start at the waterfall with the Scepter and kill the last bosses."
 },
 {
 "n": "Uldaman back door AoE",
@@ -998,7 +1060,8 @@ const CLASSES=[
 "drops": "About 11-13g a run in coin, vendor items and greens.",
 "gn": "A timed run made 13g in 14 minutes (Nov 30), about 52g an hour; the player calls 40-65g the range. That was before the Dec 4 Hunter changes (Volley now has a 30-second cooldown), so expect less.",
 "nopj": "Back-door route, not modeled yet",
-"src": "https://www.google.com/search?q=WoW+Forever+hunter+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+hunter+gold+farm",
+"sum": "Trap and shoot packs on the stairs. Slower since the Volley change on December 4."
 },
 {
 "n": "Winterspring Frostsabers",
@@ -1013,10 +1076,11 @@ const CLASSES=[
 40
 ],
 "req": "Skinning 300. Pet tanking.",
-"how": "Chain-pull the Frostsabers around Frostsaber Rock with the pet and skin each one. Players report 50 to 60 gold an hour on quiet servers.",
-"drops": "Frostsaber Leather about 1g 7s, Rugged Leather about 15 to 18s.",
+"how": "Chain-pull the Frostsabers around Frostsaber Rock with the pet and skin each one. If you also mine, take the Rich Thorium veins nearby. One farmer with both made 63 gold an hour over three hours on November 26.",
+"drops": "Rugged Leather ([[4304]]), Rugged Hides ([[8171]]) and cat parts for the vendor. Frostsaber Leather is only worth [[15422]] now.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": "s35"
+"farm": "s35",
+"sum": "Fast cat kills for Rugged Leather and vendor parts. Needs Skinning to be worth it."
 },
 {
 "n": "Scorpok Stingers",
@@ -1034,10 +1098,11 @@ const CLASSES=[
 "gn": "No timed test of this camp on its own yet. A week-long player test across the Blasted Lands averaged 39g an hour from the zone's buff items, skins and rares (Nov). Older guide claims of 43 to 65g were not timed.",
 "req": "Any spec. Skinning adds Heavy Scorpid Scale.",
 "how": "Pull the Scorpok Stingers one or two at a time, using Freezing Trap on the second. Scorpok Pincers feed the Blasted Lands buff turn-ins that other players buy.",
-"drops": "Scorpok Pincer, Heavy Scorpid Scale (about 14s) with Skinning.",
+"drops": "Scorpok Pincer ([[8393]]) and, with Skinning, Heavy Scorpid Scale ([[15408]]).",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
 "forever": "Freezing Trap has no out-of-combat restriction in Forever, and its cooldown is 30 seconds.",
-"farm": "s20"
+"farm": "s20",
+"sum": "Kill one, freeze one. The pincers sell to players doing buff quests."
 },
 {
 "n": "Blasted Lands buff turn-in items",
@@ -1058,7 +1123,8 @@ const CLASSES=[
 "how": "Loop the fixed vulture spawns with the basilisks and boars around Dreadmaul Post, adding scorpions in the north for Scorpok Pincers. Basilisks, boars and felhounds share spawns, so kill all three. Check the rares every few hours and kill the two Portal Seekers whenever you pass.",
 "drops": "About 1,000 gold over a week (25 hours) at levels 50 to 55. Vulture Gizzards sell best, then Basilisk Brains and Blasted Boar Lungs; the Heavy Scorpid Vest pattern sells for 1.5 to 3 gold.",
 "forever": "Levelling add-ons tell players to buy these turn-ins, which keeps prices high.",
-"src": "https://www.google.com/search?q=WoW+Forever+gold+farm"
+"src": "https://www.google.com/search?q=WoW+Forever+gold+farm",
+"sum": "Loop vultures, basilisks and boars. Leveling players buy the parts."
 },
 {
 "n": "Firetail Scorpids",
@@ -1074,9 +1140,10 @@ const CLASSES=[
 ],
 "req": "Skinning 285. Survivalist's Discipline for shorter trap cooldowns.",
 "how": "Loop the Firetail Scorpids and trap the add on double pulls. Skin each one and vendor the Glowing Scorpid Blood.",
-"drops": "Heavy Scorpid Scale about 14s, Glowing Scorpid Blood 11s 80c to a vendor.",
+"drops": "Heavy Scorpid Scale ([[15408]] each) and Glowing Scorpid Blood, 11s 80c to a vendor.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
-"farm": "s33"
+"farm": "s33",
+"sum": "Easy single pulls with Skinning, and vendor drops on top."
 },
 {
 "n": "Hyjal stags",
@@ -1101,13 +1168,14 @@ const CLASSES=[
 "gn": "Timed with Skinning: 33g an hour on turtles and stags, about 40g on stags alone. A lucky hour with 7 Felhide made 68g.",
 "req": "Skinning. Forever-only zone and material.",
 "how": "Hunt the Predatory Hyjal Stags and skin them for Fel Hide, a new Forever material used in Leatherworking armor kits. Demonic Runes drop from the area as well.",
-"drops": "Fel Hide about 3 to 4g 40s, Fel Leather, Demonic Runes.",
+"drops": "Rugged Leather ([[4304]]), Fel Hide when you're lucky, and Demonic Runes.",
 "src": "https://www.google.com/search?q=WoW+Forever+gold+farming+60",
 "farm": "y36",
-"nopj": "New Forever zone, no loot data yet"
+"nopj": "New Forever zone, no loot data yet",
+"sum": "A calm skinning loop in Mount Hyjal. Most hours are modest, and a few are lucky."
 },
 {
-"n": "Turtles on the Shimmering Flats",
+"n": "Elemental Air on the Shimmering Flats",
 "t": "skin",
 "spec": [
 "Beast Mastery"
@@ -1116,10 +1184,13 @@ const CLASSES=[
 "lvl": "33-35",
 "g": null,
 "req": "Skinning 150-250. Pet tanking.",
-"how": "Pick off the turtles and vortexes on the Shimmering Flats while questing and skin the turtles.",
-"drops": "Turtle Scale (about 3s 60c) and Medium and Heavy Leather.",
+"how": "Kill the Swirling Vortexes out on the salt whenever they're up, and skin the turtles along the edge while you wait.",
+"drops": "Elemental Air ([[7069]] each today), Turtle Scales ([[8167]]) and Medium and Heavy Leather.",
 "src": "https://www.google.com/search?q=WoW+Forever+skinning+gold+farming",
-"farm": "s12"
+"farm": "s12",
+"sum": "Vortexes drop Elemental Air, which is where the gold is. Skin turtles in between.",
+"ff": 1,
+"gn": "No timed Hunter test yet. The figure rides on Elemental Air: guides put the drop at 13% and Classic loot tables at about 40%, so our estimate sits between them. Check the price before you travel."
 },
 {
 "n": "Surf Gliders on the Tanaris coast",
@@ -1137,7 +1208,8 @@ const CLASSES=[
 "how": "Kill and skin the turtles on the quiet east and south shores, opening every Big-mouth Clam and fishing any wreckage pool you pass.",
 "drops": "20 to 42 gold an hour from Turtle Scales, Turtle Meat, clams (Golden Pearls) and Mithril Bound Trunks.",
 "src": "https://www.google.com/search?q=WoW+Forever+skinning+gold+farming",
-"farm": "s22"
+"farm": "s22",
+"sum": "Quiet beaches, turtles to skin and clams to open."
 },
 {
 "n": "Swamp Jaguars in Swamp of Sorrows",
@@ -1155,7 +1227,8 @@ const CLASSES=[
 "how": "Ride a loop through the west half of the swamp killing Swamp Jaguars, which are on a dynamic respawn from a quest. Vendor the trophies and skin everything.",
 "drops": "About 12 gold an hour from vendor items alone, mostly Long Soft Tails (8s each) and Bristly Whiskers (7s 33c), plus Medium and Heavy Leather if you skin.",
 "src": "https://www.destructoid.com/fastest-ways-to-farm-gold-in-wow-forever/",
-"farm": "y12"
+"farm": "y12",
+"sum": "Vendor gold with no auction house needed."
 },
 {
 "n": "Tigers and panthers south of Grom'gol",
@@ -1173,7 +1246,8 @@ const CLASSES=[
 "how": "Kill the tigers and panthers along the road just south of Grom'gol; panthers share the tigers' loot table. They spawn more often since the Nov 13 hotfix. Vendor the trophies and skin everything.",
 "drops": "Just under 8 gold an hour in a four-hour test, mostly Long Soft Tails and Bristly Whiskers, plus Medium and Heavy Leather if you skin.",
 "src": "https://www.destructoid.com/fastest-ways-to-farm-gold-in-wow-forever/",
-"farm": "y8"
+"farm": "y8",
+"sum": "Low gold but good experience, close to a flight path."
 },
 {
 "n": "Mining with Feign Death",
@@ -1190,9 +1264,10 @@ const CLASSES=[
 "g": null,
 "req": "Mining 245+.",
 "how": "Run a Thorium loop and use Feign Death to drop aggro when a node is guarded. Rich Thorium Veins give Arcane Crystals.",
-"drops": "Thorium Ore about 15s, Thorium Bar about 17s, Arcane Crystal about 14g.",
+"drops": "Thorium Ore ([[10620]] each) and Arcane Crystals ([[12363]] each) from Rich Thorium Veins.",
 "src": "https://ahledger.com/guides/gold/hunter",
-"gm": "mine60"
+"gm": "mine60",
+"sum": "Ride a Thorium loop and Feign Death when a node is guarded."
 },
 {
 "n": "Skinning + Leatherworking",
@@ -1208,8 +1283,9 @@ const CLASSES=[
 "g": null,
 "req": "Leatherworking 300, patterns for the dragonscale and Timbermaw pieces.",
 "how": "Turn your own skins into mail and leather that Hunters, Shamans, Rogues and Druids buy. Cure Rugged Hides every 3 days.",
-"drops": "Timbermaw Brawlers about 20 to 49g margin, Living Shoulders about 16g (32 a day), Blue Dragonscale Helm about 129g margin (3.7 a day), Black Dragonscale Helm sells about 175g, Cured Rugged Hide about 18 to 20g.",
-"src": "https://ahledger.com/guides/gold/hunter"
+"drops": "Margins move every day. See today's best crafts on the Crafting Profits page for Leatherworking before you buy or skin for a recipe.",
+"src": "https://ahledger.com/guides/gold/hunter",
+"sum": "Craft from your own skins. Check today's margins before you make anything."
 },
 {
 "n": "Mining + Engineering ammunition",
@@ -1225,8 +1301,9 @@ const CLASSES=[
 "g": null,
 "req": "Mining 300, Engineering 285 for Thorium Shells.",
 "how": "Make your own ammunition and sell the surplus in big stacks. Scopes and gadgets have the larger margins.",
-"drops": "Thorium Shells about 26 to 30c each (40,000 listed), Hi-Impact Mithril Slugs, Sniper Scope; Stealthman 52 about 92g margin.",
-"src": "https://ahledger.com/guides/gold/hunter"
+"drops": "Thorium Shells and Hi-Impact Mithril Slugs sell in stacks. The Crafting Profits page for Engineering has today's margins.",
+"src": "https://ahledger.com/guides/gold/hunter",
+"sum": "Make your own ammunition and sell what's left."
 }
 ],
 "tips": [
