@@ -1,8 +1,10 @@
-/* ---------- Class guide sections (Hunter first, Dec 24 2026) ----------
+/* ---------- Class guide sections (Hunter here, the other classes in cguides/<class>.js) ----------
    Extra sections for a class gold guide: which farm to pick, gold by level, a step-by-step for the class's main run,
    professions, what changed and an FAQ. A class without an entry in CGUIDE keeps the plain list of methods.
    Every gold figure comes from mGold()/fGold(), so it moves with the auction house. Never type today's price into the text:
-   write [[item id]] for a live price, and {m:method name} or {f:farm id} for a live gold-an-hour estimate. */
+   write [[item id]] for a live price ([[item id*5]] for five of them), and {m:method name} or {f:farm id} for a live gold-an-hour estimate.
+   run = the step-by-step for the class's main farm. nav: its button; loseT: heading over the lose list; payH: the two column heads of the pay table;
+   pays: [label, runs] rows are multiplied by per, [label, "text"] rows are printed as written. */
 const CGUIDE={
 hunter:{
  checked:"December 24, 2026",
@@ -24,7 +26,7 @@ hunter:{
   ["53-60","Move to Irontree Cavern for <a href=\"/farm/warpwood-shredders-in-irontree-cavern/\">Warpwood Shredders</a>. Skinners can switch to the <a href=\"/farm/elite-black-dragonkin-near-morgans-vigil/\">black dragonkin</a> when the cave is busy. Most quests from 48 pay gold too.",[["Warpwood Shredders","w3"],["Black dragonkin","z3"]]]
  ],
  run:{
-  id:"tribute",t:"Dire Maul North Tribute Run, Step by Step",m:"Dire Maul North tribute run",
+  id:"tribute",nav:"Tribute run",t:"Dire Maul North Tribute Run, Step by Step",m:"Dire Maul North tribute run",
   intro:"You sneak through the north wing, kill only King Gordok, and open the chest that appears. Every guard you leave alone makes that chest better.",
   need:[
    ["Crescent Key","Opens the wing. It drops from Pusillin in Dire Maul East, and you keep it."],
@@ -77,31 +79,31 @@ const CGSPEC={hunter:{
 }};
 const cgM=n=>{const c=CLASSES.find(c=>c.id===state.cls);return c&&c.methods.find(m=>m.n===n)};
 const cgG=v=>v>0?"≈ "+pjg(v):"not priced yet";
-function cgT(s){return String(s).replace(/\{m:([^}]+)\}/g,(_,n)=>{const m=cgM(n);return `<b class="cgv">${m?cgG(mGold(m)):"–"}</b>`}).replace(/\{f:(\w+)\}/g,(_,i)=>{const f=FARMS.find(x=>x.id===i);return `<b class="cgv">${f?cgG(fGold(f)):"–"}</b>`}).replace(/\[\[(\d+)\]\]/g,(_,i)=>{const p=FPD?pjPrices()[0][i]:null;return p?coin(p>=1e4?Math.round(p/100)/100:p/1e4):"no price yet"})}
+function cgT(s){return String(s).replace(/\{m:([^}]+)\}/g,(_,n)=>{const m=cgM(n);return `<b class="cgv">${m?cgG(mGold(m)):"–"}</b>`}).replace(/\{f:(\w+)\}/g,(_,i)=>{const f=FARMS.find(x=>x.id===i);return `<b class="cgv">${f?cgG(fGold(f)):"–"}</b>`}).replace(/\[\[(\d+)(?:\*(\d+))?\]\]/g,(_,i,k)=>{const p=FPD?pjPrices()[0][i]*(k||1):null;return p?coin(p>=1e4?Math.round(p/100)/100:p/1e4):"no price yet"})}
 const cgId=m=>"m-"+slug(m.n);
 const cgH=(id,t)=>`<h2 class="sech out cgh" id="cg-${id}">${esc(t)}</h2>`;
 /* Above the method list. */
 function cgTop(sel,spec){const G=CGUIDE[sel.id];if(!G)return "";
  if(spec!=="all"){const S=(CGSPEC[sel.id]||{})[spec];return S?`${cgH("spec",S[0])}<div class="card cgc">${S.slice(1).map(p=>`<p>${cgT(p)}</p>`).join("")}</div>`:""}
- const R=G.run,row=([who,n,need])=>{const m=cgM(n);if(!m)return "";return `<tr><td class="cgw">${esc(who)}</td><td class="cgn"><button class="lnk" data-mjump="${cgId(m)}">${esc(m.n)}</button></td><td class="cgg">${cgG(mGold(m))}</td><td class="cgx">${esc(need)}</td></tr>`};
- return `<nav class="cgnav" aria-label="On this page">${[["pick","Pick a farm"],["level","By level"],[R.id,"Tribute run"],["all","All "+sel.methods.length+" methods"],["prof","Professions"],["faq","FAQ"]].map(([k,n])=>`<button data-jump="cg-${k}">${esc(n)}</button>`).join("")}</nav>
+ const R=G.run,row=([who,n,need])=>{const m=cgM(n);if(!m)return "";return `<tr><td class="cgw">${esc(who)}</td><td class="cgn"><button class="lnk" data-mjump="${cgId(m)}">${esc(m.n)}</button></td><td class="cgg">${mGold(m)==null&&FPD?"Varies":cgG(mGold(m))}</td><td class="cgx">${esc(need)}</td></tr>`};
+ return `<nav class="cgnav" aria-label="On this page">${[["pick","Pick a farm"],["level","By level"],[R.id,R.nav],["all","All "+sel.methods.length+" methods"],["prof","Professions"],["faq","FAQ"]].map(([k,n])=>`<button data-jump="cg-${k}">${esc(n)}</button>`).join("")}</nav>
  ${cgH("pick","Which Farm Should You Run?")}
  <div class="card cgc"><p class="cga">${cgT(G.answer)}</p>
- <table class="cgt"><thead><tr><th>Your Hunter</th><th>Run this</th><th>Gold an hour</th><th>What it takes</th></tr></thead><tbody>${G.picks.map(row).join("")}</tbody></table>
+ <table class="cgt"><thead><tr><th>Your ${esc(sel.name)}</th><th>Run this</th><th>Gold an hour</th><th>What it takes</th></tr></thead><tbody>${G.picks.map(row).join("")}</tbody></table>
  <p class="cgs">Estimates for ${esc(hname(hk()))}, updated every hour. Methods checked ${esc(G.checked)}. <a href="/how-we-calculate/">How we calculate</a></p></div>
- ${cgH("level","Hunter Gold by Level")}
+ ${cgH("level",sel.name+" Gold by Level")}
  <div class="card cgc cgl">${G.levels.map(([l,t,fs])=>`<div class="cglv"><b class="cgln">${esc(l)}</b><div><p>${cgT(t)}</p><p class="cgf">${fs.map(([n,i])=>`<span>${esc(n)} ${cgT(`{f:${i}}`)}</span>`).join("")}</p></div></div>`).join("")}</div>
  ${cgH(R.id,R.t)}
  <div class="card cgc"><p>${cgT(R.intro)}</p>
  <h3>What to Bring</h3><dl class="cgd">${R.need.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${cgT(b)}</dd></div>`).join("")}</dl>
  <h3>The Route</h3><ol class="cgo">${R.steps.map(([a,b])=>`<li><b>${esc(a)}</b><span>${cgT(b)}</span></li>`).join("")}</ol>
- <h3>What Costs You Loot</h3><ul class="cgu">${R.lose.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><p class="cgs">${esc(R.loseNote)}</p>
- <h3>What It Pays</h3><p>${cgT(R.perNote)}</p><table class="cgt cgt2"><thead><tr><th>Clean runs an hour</th><th>Before supplies</th></tr></thead><tbody>${R.pays.map(([a,n])=>`<tr><td>${esc(a)}</td><td class="cgg">≈ ${n*R.per}g</td></tr>`).join("")}</tbody></table></div>`}
+ <h3>${esc(R.loseT||"What Costs You Loot")}</h3><ul class="cgu">${R.lose.map(x=>`<li>${cgT(esc(x))}</li>`).join("")}</ul>${R.loseNote?`<p class="cgs">${esc(R.loseNote)}</p>`:""}
+ <h3>What It Pays</h3><p>${cgT(R.perNote)}</p><table class="cgt cgt2"><thead><tr>${(R.payH||["Clean runs an hour","Before supplies"]).map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${R.pays.map(([a,n])=>`<tr><td>${esc(a)}</td><td class="cgg">${typeof n==="number"?`≈ ${n*R.per}g`:cgT(esc(n))}</td></tr>`).join("")}</tbody></table></div>`}
 /* Below the method list. */
 function cgEnd(sel,spec){const G=CGUIDE[sel.id];if(!G||spec!=="all")return "";
- return `${cgH("prof","Best Professions for Hunter Gold")}<div class="card cgc"><dl class="cgd">${G.profs.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${cgT(b)}</dd></div>`).join("")}</dl></div>
- ${cgH("new","What Changed for Hunters")}<div class="card cgc"><table class="cgt cgt3"><thead><tr><th>Date</th><th>Change</th><th>What it means</th></tr></thead><tbody>${G.changes.map(r=>`<tr><td class="cgdt">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
- ${cgH("faq","Hunter Gold FAQ")}<div class="card cgc cgq">${G.faq.map(([q,a])=>`<h3>${esc(q)}</h3><p>${cgT(a)}</p>`).join("")}</div>`}
+ return `${cgH("prof",`Best Professions for ${sel.name} Gold`)}<div class="card cgc"><dl class="cgd">${G.profs.map(([a,b])=>`<div><dt>${esc(a)}</dt><dd>${cgT(b)}</dd></div>`).join("")}</dl></div>
+ ${cgH("new",`What Changed for ${sel.name}s`)}<div class="card cgc"><table class="cgt cgt3"><thead><tr><th>Date</th><th>Change</th><th>What it means</th></tr></thead><tbody>${G.changes.map(r=>`<tr><td class="cgdt">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>
+ ${cgH("faq",sel.name+" Gold FAQ")}<div class="card cgc cgq">${G.faq.map(([q,a])=>`<h3>${esc(q)}</h3><p>${cgT(a)}</p>`).join("")}</div>`}
 /* Method cards on a guided class are short until opened; the ones a reader opened stay open when prices refresh. */
 const CGOPEN=new Set();
 const cgWrap=(sel,m,sum,inner)=>CGUIDE[sel.id]?`${sum?`<p class="cgsum">${esc(sum)}</p>`:""}<details class="cgm" data-cgm="${cgId(m)}"${CGOPEN.has(cgId(m))?" open":""}><summary>Route, map and drops</summary><div class="cgmi">${inner}</div></details>`:inner;

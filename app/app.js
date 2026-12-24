@@ -222,8 +222,8 @@ function vClasses(){const el=$("#v-classes");
  const card=m=>`<article class="card mc2" id="${cgId(m)}"><header class="mh2">${kimg(mIco(m,sel.id),"lg")}<div class="mt2"><h4>${esc(m.n)}</h4><div class="mm2"><span class="pill">${MTN[tkey(m)]||m.t}</span>${m.spec.map(s=>s==="Any"?`<span class="stag any">Any spec</span>`:`<span class="stag">${spIco(sel.id,s)}${esc(s)}</span>`).join("")}${m.unv?'<span class="badge-unv">unconfirmed</span>':""}</div></div></header>${(()=>{const P=pjFor(mPids(m),m.t==="skin",m.kh);return expectBox({v:mGold(m),t:m.g?[m.g[0],m.g[1],gtx(m.g),mDrift(m),null]:null,P,sk:false,gx:m.gx||(mGx(m)!=null?(()=>{const f=FARMS.find(x=>x.id===m.farm);return f&&f.gx})():null),why:noPj(m)},"mx")})()}
   <div class="mwhere"><div><span class="k">Where</span><span class="v">${esc(m.where)}</span></div><div><span class="k">Level</span><span class="v">${esc(m.lvl)}</span></div></div>
   ${cgWrap(sel,m,m.sum,`${mLoc(m)}
-  <dl class="mcf2"><dt>What you need</dt><dd>${esc(m.req)}</dd><dt>How to run it</dt><dd>${esc(m.how)}</dd><dt>What it earns</dt><dd>${cgT(esc(m.drops))}</dd></dl>
-  ${m.gn?`<p class="gnote"><span class="fv rp">Player tests</span>${esc(m.gn)}</p>`:""}
+  <dl class="mcf2"><dt>What you need</dt><dd>${cgT(esc(m.req))}</dd><dt>How to run it</dt><dd>${cgT(esc(m.how))}</dd><dt>What it earns</dt><dd>${cgT(esc(m.drops))}</dd></dl>
+  ${m.gn?`<p class="gnote"><span class="fv rp">Player tests</span>${cgT(esc(m.gn))}</p>`:""}
   ${(()=>{const P=pjFor(mPids(m),m.t==="skin",m.kh);return P?`<p class="pjx"><span class="fv pj">Drop-rate math</span>${pjText(P)}</p>`:""})()}
   ${m.forever?`<p class="fvn"><span class="fv">Forever</span>${esc(m.forever)}</p>`:""}`)}</article>`;
  const groups=T==="all"?typesHere.map(([k,n])=>[k,n,pool.filter(m=>tkey(m)===k).sort(byG)]):[[T,MTN[T],list.slice().sort(byG)]];
