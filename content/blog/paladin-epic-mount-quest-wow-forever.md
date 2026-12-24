@@ -4,7 +4,7 @@ title: "WoW Forever Epic Paladin Mount Quest: Cost and Steps"
 slug: paladin-epic-mount-quest-wow-forever
 seo_title: "Paladin Epic Mount Quest in WoW Forever: Cost and Steps"
 description: "The Charger quest costs about 500g in WoW Forever and teaches the riding skill too. Every step for Alliance and Forsaken Paladins, with materials priced today."
-excerpt: "Every other class pays up to 1,200 gold for an epic mount. Paladins pay about 500 and kill a death knight for it. Here is the shopping list, both faction routes and the step where most people get stuck."
+excerpt: "Most other classes pay up to 1,200 gold for an epic mount. Paladins pay about 500 and kill a death knight for it. Here is the shopping list, both faction routes and the step where most people get stuck."
 category: class-guides
 type: guide
 tags: [paladin, charger, epic mount, scholomance, dire maul, class quest]
