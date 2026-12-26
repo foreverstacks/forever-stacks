@@ -21,7 +21,7 @@ h3>.slot,h3>.emb{flex:none}
 h4{font-family:Inter,sans-serif;font-weight:700;letter-spacing:0}
 a{color:var(--accent)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-/* big monitors (27" 1440p and up): content grows with the screen instead of staying ~1040px wide; side padding stops at 48px. Up to 1920px wide nothing changes (Jared, Dec 19) */
+/* big monitors (27" 1440p and up): content grows with the screen instead of staying ~1040px wide; side padding stops at 48px. Up to 1920px wide nothing changes (owner, Dec 19) */
 @media(min-width:1921px){.wrap{max-width:min(61vw,1800px);padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
 header.top{background:linear-gradient(180deg,#07080d,#121726);border-bottom:1px solid var(--trim);box-shadow:0 1px 0 #000,0 2px 0 rgba(245,197,66,.35);color:#f4f2ea;padding-block:16px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 .toprow{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
@@ -686,7 +686,7 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(min-width:1081px){nav.tabs button{font-size:11.5px;padding:8px 8px 8px 5px;gap:5px}}
 @media(max-width:760px){nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1081px) and (max-width:1160px){nav.tabs button{font-size:10.5px;padding:8px 6px 8px 4px;gap:4px}nav.tabs button img.ticon,nav.tabs a:where([data-nav]) img.ticon{width:18px;height:18px}}
-/* skill markers under the ladder (Jared, Dec 5) */
+/* skill markers under the ladder (owner, Dec 5) */
 .lmarks{position:relative;height:40px;margin:0 4px 4px}
 .lm{position:absolute;top:8px;transform:translateX(-50%);font:700 12px Inter,sans-serif;min-width:30px;height:24px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:#121827;color:#d9dbe4;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
 .lm::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:8px;background:rgba(201,162,74,.5)}
@@ -712,7 +712,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pht h3{font-size:24px}
 .ph1 .slot.wi.xl{width:60px;height:60px}
 @media(max-width:600px){.pht p{font-size:13px}.pht h3{font-size:21px}.ph1 .slot.wi.xl{width:52px;height:52px}}
-/* Professions: stack sections vertically (Jared, Dec 5) */
+/* Professions: stack sections vertically (owner, Dec 5) */
 #v-prof .chow,#v-prof .chow.two,.pkit,.ranks{grid-template-columns:minmax(0,1fr)!important}
 @media(min-width:700px){.rk{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px;row-gap:8px}
 .rk .rkh{grid-column:1;grid-row:1}.rk .rkf{grid-column:1;grid-row:2/4;align-self:start}.rk .rkt{grid-column:2;grid-row:1/3;align-self:start}.rk .rko{grid-column:2;grid-row:3}
@@ -728,7 +728,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .lmarks .lm:first-child,.lmarks .lm:last-child{margin-left:-19px}
 .lmarks .lm:first-child::before,.lmarks .lm:last-child::before{left:50%;right:auto}
 @media(max-width:760px){.ladder,.lmarks{margin-left:16px;margin-right:16px}.lmarks .lm:first-child,.lmarks .lm:last-child{margin-left:-16px}}
-/* Profession picker: three rows, smaller tiles (Jared, Dec 5) */
+/* Profession picker: three rows, smaller tiles (owner, Dec 5) */
 .ppick .pgrp{flex:0 0 100%}
 .ppick{gap:8px}
 .ptile{width:104px;height:76px;gap:5px;padding:6px 3px}
@@ -736,7 +736,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .ptile span:last-child{font-size:12px}
 @media(max-width:480px){.ptiles{max-width:340px;margin-left:auto;margin-right:auto}.ptile{width:auto;height:70px}.ptile .slot.wi.lg{width:30px;height:30px}.ptile span:last-child{font-size:11.5px}}
 @media(max-width:350px){.ptile span:last-child{font-size:10px}}
-/* Profession picker: tighter square chips, icon beside the name; group headings keep their size (Jared, Dec 21) */
+/* Profession picker: tighter square chips, icon beside the name; group headings keep their size (owner, Dec 21) */
 .ppick{padding:10px 12px 8px;gap:4px}
 .ppick .pkl.sm{margin-top:10px;margin-bottom:6px}.ppick .pgrp:first-child .pkl.sm{margin-top:2px}
 .ppick .ptiles{gap:5px;margin-top:0}
@@ -744,13 +744,13 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .ppick .ptile .slot.wi.lg{width:26px;height:26px;border-radius:5px}
 .ppick .ptile span:last-child{font-size:11.5px}
 @media(max-width:480px){.ppick .ptiles{display:flex;max-width:none;gap:5px}.ppick .ptile{min-width:0;height:32px;padding:0 9px 0 3px;gap:5px}.ppick .ptile .slot.wi.lg{width:24px;height:24px}.ppick .ptile span:last-child{font-size:11px}}
-/* Professions: larger section titles (Jared, Dec 5) */
+/* Professions: larger section titles (owner, Dec 5) */
 #v-prof .sech{font-size:23px;padding-bottom:10px;margin-top:22px}
 #v-prof .sech .slot.wi{width:30px;height:30px;margin-right:10px;vertical-align:-7px}
 #v-prof .sech small{font-size:12.5px}
 #v-prof .chc h4,#v-prof .pkit h4{font-size:19px}
 @media(max-width:600px){#v-prof .sech{font-size:20px}#v-prof .sech .slot.wi{width:26px;height:26px}#v-prof .chc h4,#v-prof .pkit h4{font-size:17px}}
-/* Professions: more breathing room between sections (Jared, Dec 5) */
+/* Professions: more breathing room between sections (owner, Dec 5) */
 #v-prof .sech{margin-top:48px;margin-bottom:18px}
 #v-prof .phero{margin-bottom:8px}
 #v-prof .ranks{gap:14px;margin:0}
@@ -766,7 +766,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .tgl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
 .pmats.tor{align-items:center}
 .or{font-size:12px;font-style:italic;font-weight:600;color:var(--muted);padding:0 2px}
-/* Enchants intro compact (Jared, Dec 5) */
+/* Enchants intro compact (owner, Dec 5) */
 .einfo{padding:12px 16px;margin:4px 0 16px;display:flex;flex-direction:column;gap:10px}
 .eil{margin:0;font-size:13px;line-height:1.55;color:#cfc8b4}.eil b{color:var(--gold)}
 .eid{font-size:13px;color:#cfc8b4}.eid summary{cursor:pointer;color:var(--gold2);font-weight:600;font-size:12.5px}
@@ -774,8 +774,8 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .ekm2{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding-top:8px;border-top:1px solid rgba(44,50,71,.8)}
 .ekl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fe3a6;margin-right:4px}
 .ekm2 .emc{font-size:12px;padding:2px 8px;gap:5px}
-/* Class buttons glow in class color everywhere (Jared, Dec 5) */
-.pick .chips button[style*="--cc"],/* Class buttons glow in class color everywhere (Jared, Dec 5) */
+/* Class buttons glow in class color everywhere (owner, Dec 5) */
+.pick .chips button[style*="--cc"],/* Class buttons glow in class color everywhere (owner, Dec 5) */
 .pick .chips a:where([data-nav])[style*="--cc"]{position:relative}
 .pick .chips button[style*="--cc"][aria-pressed=true],.pick .chips a:where([data-nav])[style*="--cc"][aria-pressed=true]{border-color:var(--cc);box-shadow:0 0 0 1px var(--cc),0 0 16px color-mix(in srgb,var(--cc) 40%,transparent);color:#fff}
 .pick .chips button[style*="--cc"]:hover,.pick .chips a:where([data-nav])[style*="--cc"]:hover{border-color:color-mix(in srgb,var(--cc) 70%,transparent)}
@@ -789,7 +789,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .mlgo{all:unset;cursor:pointer;align-self:flex-start;font:600 12px Inter,sans-serif;color:#d4a73a;padding:2px 0}
 .mlgo:hover,.mlgo:focus-visible{color:#ffe9b0;text-decoration:underline}
 @media (max-width:640px){.mlr{grid-template-columns:1fr}}
-/* Dec 6: space between tab buttons and the gold header line (Jared) */
+/* Dec 6: space between tab buttons and the gold header line (owner) */
 nav.tabs{padding-bottom:16px}
 @media(min-width:1081px){nav.tabs button,nav.tabs a:where([data-nav]){border-bottom:1px solid #3a4260;border-radius:7px}nav.tabs button[aria-selected=true],nav.tabs a:where([data-nav])[aria-selected=true]{border-color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(245,197,66,.25),0 0 10px rgba(245,197,66,.15)}}
 @media(max-width:760px){nav.tabs{padding-bottom:14px}}
@@ -955,7 +955,7 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .btype.tier{color:#ffd76a;border-color:#7a6320;background:linear-gradient(90deg,rgba(255,215,106,.16),rgba(182,92,255,.12))}
 .btok{margin-top:10px}.btok b{color:var(--gold)}
 .braids{margin-top:14px}
-/* Dec 21 (Jared): section headers are one gold title, same size, centered. No grey kicker above them. */
+/* Dec 21 (owner): section headers are one gold title, same size, centered. No grey kicker above them. */
 .bbph,.bth{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;flex-wrap:nowrap}
 .bbph h3,.bth h3{margin:2px auto 0;max-width:100%;font:700 22px/1.3 Cinzel,Georgia,serif;letter-spacing:.01em;color:var(--gold);text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);text-wrap:balance;overflow-wrap:anywhere}
 .bbph .pill,.bth .pill{align-self:center}
@@ -1588,7 +1588,7 @@ main .cstat #refreshMsg:empty{display:none}
 .t-chars .g-chip{max-width:none;margin:0 0 8px}
 .t-chars .g-quick{justify-content:flex-start;margin:0;max-width:none}
 @media(max-width:640px){.t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}.t-stbtn{width:100%}.t-stf{justify-content:center;text-align:center}.t-sth b{font-size:16px}}
-/* One gold title per section (Dec 7: Jared dropped the small gold kicker + white title pairs) */
+/* One gold title per section (Dec 7: owner dropped the small gold kicker + white title pairs) */
 h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title,.t-xh h3.g-title{margin:0;font:700 23px/1.25 Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.01em;text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
 .t-xh h3.g-title{justify-content:center;text-align:center;font-size:26px}
 .t-hl :is(h1,h2){color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.3)}
@@ -1618,7 +1618,7 @@ main .controls{justify-content:center}main .cstat{align-items:center;text-align:
 @media(max-width:1000px){.t-hero.nochar .t-stats{grid-template-columns:1fr 1fr}.t-hero.nochar .t-stat{flex-direction:row;align-items:center}}
 @media(max-width:1000px) and (min-width:701px){.t-hero.nochar .t-cls{grid-template-columns:repeat(9,minmax(0,1fr))}.t-hero.nochar .t-cls button span,.t-hero.nochar .t-cls a:where([data-nav]) span{font-size:11px}}
 @media(max-width:700px){.t-hero.nochar .t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Dec 7 (Jared): market bar under the header line, character button in it, View all characters popup */
+/* Dec 7 (owner): market bar under the header line, character button in it, View all characters popup */
 .t-hero :is(h1,h2) .t-h2s, character a:where([data-nav]) in it{display:block;font-size:.62em;color:var(--ink);opacity:.92;margin-top:4px;letter-spacing:0}
 main .controls .market .mchar{min-width:0}
 .g-barc{display:inline-flex;align-items:center;gap:8px;height:36px;max-width:230px;padding:0 12px 0 5px;border-radius:8px;border:1px solid color-mix(in srgb,var(--cc,var(--gold)) 70%,#2c3247);background:linear-gradient(180deg,rgba(28,35,53,.95),rgba(13,17,28,.95));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 0 12px color-mix(in srgb,var(--cc,var(--gold)) 22%,transparent)}
@@ -2191,7 +2191,7 @@ body.slim #hdrSearch{margin-left:auto;flex:0 1 340px}
 body.slim #hdrSearch+.hhouse{margin-left:0}
 body:not(.slim) header.top .toprow{position:relative}
 body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:auto;max-width:none}
-/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (Jared picked C, then the gold-glow look, Dec 10); it opens the search over the page */
+/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (owner picked C, then the gold-glow look, Dec 10); it opens the search over the page */
 @media(min-width:761px){body:not(.slim) #hdrSearch .fss-box{display:none}
  body:not(.slim) #hdrSearch .fss-btn{display:flex;width:auto;height:42px;gap:8px;padding:0 16px;border-radius:999px;border:1.5px solid #f5c542;background:rgba(20,18,12,.85);box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08);transition:box-shadow .2s}
  body:not(.slim) #hdrSearch .fss-btn:hover{box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12)}
@@ -2200,7 +2200,7 @@ body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:auto;max-wid
  body:not(.slim) #hdrSearch .fss-bk{display:inline;font:600 11px Inter,system-ui,sans-serif;color:#9a8f78;border:1px solid #4a3f22;border-radius:5px;padding:1px 6px;margin-left:4px}}
 @media(max-width:760px){body.slim #hdrSearch{flex:none}body:not(.slim) #hdrSearch{top:8px;right:4px;width:auto}}
 body:not(.slim) #hdrSearch .fss-dd,body.slim #hdrSearch .fss-dd{left:auto;right:0}
-/* Price status under Ruleset/Region/Faction on one line (Jared, Dec 10): "Normal Alliance US · sales read … | Prices refreshed … | New prices loaded" side by side, wrapping only when there's no room */
+/* Price status under Ruleset/Region/Faction on one line (owner, Dec 10): "Normal Alliance US · sales read … | Prices refreshed … | New prices loaded" side by side, wrapping only when there's no room */
 main .controls .cstat{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:center!important;text-align:center!important;column-gap:0;row-gap:2px;width:100%}
 main .controls .cstat>*{display:flex;align-items:center}
 main .controls .cstat>*+*:not(:empty)::before{content:"";width:1px;height:12px;background:rgba(245,197,66,.35);margin:0 12px}
@@ -2244,7 +2244,7 @@ body.slim header.top nav.tabs button,body.slim header.top nav.tabs a[role=tab]{g
 @media(max-width:420px){.pkl span{letter-spacing:.13em;padding-left:.13em}.pkl{max-width:100%}}
 .pind{display:none}
 @media (max-width:560px){
-/* Phone swipe rows for the Class and Spec pickers (Dec 21, Jared), set up by app/pickrow.js */
+/* Phone swipe rows for the Class and Spec pickers (Dec 21, owner), set up by app/pickrow.js */
 .pick:not(.ppick):not(.atl-pick){padding-left:0!important;padding-right:0!important;overflow:hidden}
 .pick:not(.ppick):not(.atl-pick) .pkl{padding:0 8px}
 .pick:not(.ppick):not(.atl-pick) .chips.ctr,.pick:not(.ppick):not(.atl-pick) .cgrid{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:6px;margin:8px 0 4px!important;padding:5px 12px 8px;max-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
@@ -2255,7 +2255,7 @@ body.slim header.top nav.tabs button,body.slim header.top nav.tabs a[role=tab]{g
 .pick:not(.ppick):not(.atl-pick) .pind{display:block;position:relative;width:96px;height:2px;margin:2px auto 12px;border-radius:2px;background:rgba(255,255,255,.12)}
 .pick:not(.ppick):not(.atl-pick) .pind i{position:absolute;left:0;top:0;height:100%;border-radius:2px;background:#f5c542;box-shadow:0 0 5px rgba(245,197,66,.6)}
 }
-/* Collapsible settings panel (Dec 21, Jared picked "A: Title Bar"): the Ruleset/Region/Faction/Character box has a gold title bar
+/* Collapsible settings panel (Dec 21, owner picked "A: Title Bar"): the Ruleset/Region/Faction/Character box has a gold title bar
    that hides or shows it. Collapsed, the bar keeps the title and the current choices, so it's always clear what it is. app/setbar.js */
 main .controls{padding-top:0;overflow:hidden}
 .setbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% + 28px);margin:0 -14px;padding:7px 14px;box-sizing:border-box;border:0;border-bottom:1px solid rgba(201,160,70,.35);border-radius:9px 9px 0 0;background:linear-gradient(180deg,rgba(245,197,66,.1),rgba(245,197,66,.03));color:var(--gold);font:inherit;text-align:left;cursor:pointer}
@@ -2301,7 +2301,7 @@ main .controls.setoff .market,main .controls.setoff .cstat{display:none}
 .fs-brc span{min-width:0;display:flex;flex-direction:column;gap:3px}.fs-brc small{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#f5c542}
 .fs-brc b{font-size:15px;line-height:1.35;color:#ffe7a6}.fs-brc em{font-style:normal;font-size:13px;line-height:1.45;color:#bdb5a1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:900px){.fs-brg{grid-template-columns:minmax(0,1fr)}}
-/* Sticky slot bar on BiS Gear and Enchants (jumpbar.js, Jared picked option A, Dec 21; slot names + phone swipe row added the same day) */
+/* Sticky slot bar on BiS Gear and Enchants (jumpbar.js, owner picked option A, Dec 21; slot names + phone swipe row added the same day) */
 #jbar{position:fixed;left:0;right:0;z-index:29;background:linear-gradient(180deg,#111624,#0d111c);border-bottom:1px solid rgba(245,197,66,.28);box-shadow:0 6px 14px rgba(0,0,0,.45)}
 #jbar[hidden]{display:none}
 #jbar .jbi{position:relative;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;max-width:1240px;margin:0 auto;padding:4px 10px;justify-content:center}
@@ -2539,7 +2539,7 @@ li.later{opacity:.55}
 .rtip-w{margin-top:10px;padding-top:8px;border-top:1px solid #333a55;color:var(--ink);font-size:13.5px}
 .rtip-w .ralt{margin-top:5px}
 .rtip-w.rno{opacity:.8}
-/* Phones (Dec 21, Jared): the tooltip is a centered card, never a sheet stuck to the bottom edge, because Safari's
+/* Phones (Dec 21, owner): the tooltip is a centered card, never a sheet stuck to the bottom edge, because Safari's
    floating address bar covers the bottom of the screen. It keeps clear of both bars and scrolls inside if it is long. */
 @media(max-width:600px){#rottip{align-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
  #rottip .btbox{width:100%;max-height:72vh;max-height:72svh;border-radius:12px;padding:14px 14px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
@@ -2681,7 +2681,7 @@ li.later{opacity:.55}
 #v-rot .rintro.open{-webkit-line-clamp:unset;display:block;cursor:auto}
 @media(min-width:980px){#v-rot .rintro{-webkit-line-clamp:3}}
 
-/* Dec 21 (Jared): tighter build card + build chips */
+/* Dec 21 (owner): tighter build card + build chips */
 .rbhd{padding:10px 12px}
 .rbhn{font-size:17px}
 .rbhm{gap:4px;margin-top:4px}

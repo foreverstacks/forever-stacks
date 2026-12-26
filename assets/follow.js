@@ -32,14 +32,14 @@ var FZ_SOC=[{"key":"youtube","name":"YouTube","url":"https://www.youtube.com/@fo
    '<button type="button" class="fzh-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="fzhMenu" aria-label="Follow Forever Stacks">'+PERSON+'<span class="fzh-t">Follow</span></button>'+menu("fzhMenu","header","","handle");
   row.insertBefore(h,row.firstChild);wire(h.querySelector(".fzh-btn"))}
 
- // A2. Slim tab bar (Dec 19, Jared picked A): the four circles to the left of Search, where the house chip was.
+ // A2. Slim tab bar (Dec 19, owner picked A): the four circles to the left of Search, where the house chip was.
  // It goes before #hdrSearch, or at the end of the row when the app adds #hdrSearch later (then it lands after this).
  function slim(){
   var row=document.querySelector("header.top .toprow");if(!row||row.querySelector(".fzs"))return;
   var d=document.createElement("div");d.className="fzs";
   d.innerHTML=FZ_SOC.map(function(s){
    return '<a '+attrs(s,"slim")+' aria-label="Forever Stacks on '+esc(s.name)+' ('+esc(s.handle)+')" title="'+esc(s.name)+' '+esc(s.handle)+'">'+ic(s)+'</a>'}).join("")+
-   // phones (Dec 19, Jared picked A): one Follow circle that opens the list of profiles, so the title can be bigger
+   // phones (Dec 19, owner picked A): one Follow circle that opens the list of profiles, so the title can be bigger
    '<button type="button" class="fzs-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="fzsMenu" aria-label="Follow Forever Stacks">'+PERSON+'</button>'+menu("fzsMenu","slim","Follow Forever Stacks","handle");
   wire(d.querySelector(".fzs-btn"));
   var q=document.getElementById("hdrSearch");if(q&&q.parentNode===row)row.insertBefore(d,q);else row.appendChild(d)}
@@ -53,7 +53,7 @@ var FZ_SOC=[{"key":"youtube","name":"YouTube","url":"https://www.youtube.com/@fo
   if(fabs)fabs.insertBefore(f,fabs.firstChild);else{var g=document.createElement("div");g.className="fzfabs";g.appendChild(f);document.body.appendChild(g)}
   wire(f.querySelector(".fzf-btn"))}
 
- // Slim tab bar on computers (Dec 19, Jared picked B): Search is a short gold "Search" pill like Today's that widens
+ // Slim tab bar on computers (Dec 19, owner picked B): Search is a short gold "Search" pill like Today's that widens
  // when clicked; the placeholder reads "Search" while it is short and the full hint while it is open.
  var MQ=window.matchMedia&&matchMedia("(min-width:761px)"),FULL="Search items, farms, guides",
   MQ2=window.matchMedia&&matchMedia("(min-width:1280px),(min-width:761px) and (hover:hover) and (pointer:fine)");
