@@ -78,8 +78,8 @@ function rotPick(c,s,a,bid){
  const CI=c&&ROTI.classes.find(x=>x.k===c);let sb="",bb="";
  if(CI)sb=CI.specs.map(x=>x.acts.length?`<a data-nav href="${rHref("rot/"+c+"/"+x.k+"/"+x.acts[0].k)}" data-rspec="${x.k}" aria-pressed="${x.k===s}">${rotSpIco(c,x.n)}<span>${esc(x.n)}</span></a>`:`<span class="rpkx" aria-disabled="true">${rotSpIco(c,x.n)}<span>${esc(x.n)}</span></span>`).join("");
  const C=c&&ROTC[c];const sp=C&&s&&C.specs.find(x=>x.k===s);
- if(sp)bb=sp.acts.map(A=>`<div class="rpkg" role="group" aria-label="${esc(A.n)}"><span class="rpkgl">${esc(ROT_GRP[A.k]||A.n)}</span>${A.builds.map(B=>{const on=A.k===a&&B.id===bid;const h="rot/"+c+"/"+s+"/"+A.k+(B.def?"":"/"+B.id);
-  return `<a data-nav href="${rHref(h)}" data-rbp="${A.k}|${esc(B.id)}" aria-pressed="${on}"><b>${esc(rotShort(sp,B))}</b>${B.def&&A.builds.length>1?`<small>Recommended</small>`:B.for?`<small>${esc(B.for)}</small>`:""}</a>`}).join("")}</div>`).join("");
+ if(sp)bb=sp.acts.map(A=>`<div class="rpkg" role="group" aria-label="${esc(A.n)}"><span class="rpkgl">${esc(ROT_GRP[A.k]||A.n)}</span><div class="rpkgb">${A.builds.map(B=>{const on=A.k===a&&B.id===bid;const h="rot/"+c+"/"+s+"/"+A.k+(B.def?"":"/"+B.id);
+  return `<a data-nav href="${rHref(h)}" data-rbp="${A.k}|${esc(B.id)}" aria-pressed="${on}"><b>${esc(rotShort(sp,B))}</b>${B.def&&A.builds.length>1?`<small>Recommended</small>`:B.for?`<small>${esc(B.for)}</small>`:""}</a>`}).join("")}</div></div>`).join("");
  return `<nav class="rpk" aria-label="Choose a class, spec and build"><div class="rpkc" role="group" aria-label="Class">${cb}</div>
  ${CI?`<div class="rpks" role="group" aria-label="Specialization">${sb}</div>`:""}
  ${bb?`<div class="rpkb sw" role="group" aria-label="Build">${bb}</div>`:""}</nav>`}
