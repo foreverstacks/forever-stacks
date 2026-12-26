@@ -1,7 +1,6 @@
 /* ---------- What makes each spec's page its own (gold guides and enchants) ----------
-   Every spec keeps its own page. FSV picks the layout while this is a preview:
-   "0" = the page as it is today, "A" = spec sections on top, "B" = spec sections on top and everything the class shares in short rows that open. */
-const FSV=(()=>{try{return localStorage.getItem("fsv")||"B"}catch(e){return "B"}})();
+   Every spec keeps its own page. It opens with what is different for that spec. Farms and enchants only that spec uses get full cards;
+   the ones it shares are short rows, and a row builds its full card when it is opened. */
 const sdList=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
 /* Enchant picks that differ inside a shared ESPEC list. t: slot -> picks (null removes the slot), lead: what is different for this spec, wep: what the weapon enchant goes on.
    Checked December 26 against the spec's own enchant guide and our BiS lists. */
@@ -37,7 +36,7 @@ const ESPX={
  t:{oh:["Wisdom","none:Superior Intellect (+9) and Excellent Spirit (+12) are close, so use whichever is cheapest today."]}}
 };
 /* The enchant list for one spec: the shared ESPEC entry with that spec's own picks on top. */
-function esx(sp){const X=ESPX[sp.c+"/"+sp.k];if(FSV==="0"||!X)return sp.e;const t={...sp.e.t};for(const k in X.t||{}){if(X.t[k])t[k]=X.t[k];else delete t[k]}return {...sp.e,t,first:X.first||sp.e.first}}
+function esx(sp){const X=ESPX[sp.c+"/"+sp.k];if(!X)return sp.e;const t={...sp.e.t};for(const k in X.t||{}){if(X.t[k])t[k]=X.t[k];else delete t[k]}return {...sp.e,t,first:X.first||sp.e.first}}
 const sdE=k=>{const x=EN[k];return x?(x.n||k)+(x.v?" ("+x.v+")":""):"–"};
 /* Slots where no other spec of the class wants the same enchant. */
 function sdOwn(c,sp){const L=ESPK.filter(x=>x.c===c),me=esx(sp);return new Set(ESLOT.map(x=>x[0]).filter(k=>me.t[k]&&!L.some(x=>{if(x.k===sp.k)return false;const o=esx(x).t[k];return o&&o[0]===me.t[k][0]})))}
@@ -46,11 +45,17 @@ function sdEnchTop(c,cn,sp){const X=ESPX[sp.c+"/"+sp.k],L=ESPK.filter(x=>x.c===c
  const mine=x=>x.k===sp.k?' class="me"':"";
  return `<section class="card cgc sdx"><h2 class="sdh">What's Different for ${esc(sp.n)}</h2>${X?`<p>${esc(X.lead)}</p><p>${esc(X.wep)}</p>`:`<p>${esc(sp.n)} has its own list. These are the slots where the ${esc(cn)} specs part ways.</p>`}
  ${rows.length?`<h3>${esc(cn)} Specs Side by Side</h3><div class="sdw"><table class="cgt sdt"><thead><tr><th>Slot</th>${L.map(x=>`<th${mine(x)}>${esc(x.n)}</th>`).join("")}</tr></thead><tbody>${rows.map(([k,label])=>`<tr><td class="cgw">${esc(label)}</td>${L.map((x,i)=>`<td${mine(x)}>${E[i].t[k]?esc(sdE(E[i].t[k][0])):"–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="cgs">Slots that aren't in the table are the same for every ${esc(cn)}.</p>`:""}</section>`}
-/* Layout B: a slot the whole class shares is one row; the full card is built when the row is opened. */
-function sdRows(sl,s,c,i){return `<h3 class="sdsh">Shared With Other ${esc(CCLS.find(x=>x[0]===c)[1])} Specs</h3><p class="cgs sdsp">Open a slot for the materials, where the enchant comes from and a cheaper pick.</p>${sl.map(([k,label,img])=>{const v=s.t[k],x=EN[v[0]];return `<details class="sdr" id="es-${c}-${i}-${k}" data-sde="${k}"><summary><img src="${EIMG[img]}" alt="" width="30" height="30"><span class="sl">${esc(label)}</span><span class="sn"><b>${esc(sdE(v[0]))}</b><small>${esc(x.e)}</small></span></summary><div class="sdi"></div></details>`}).join("")}`}
-document.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||!d.open)return;const b=d.querySelector(".sdi");if(!b||b.firstChild)return;
+/* Rows the reader opened stay open when prices refresh. */
+const SDOPEN=new Set();
+const sdRow=(id,key,attr,cls,sum,inner)=>{const o=SDOPEN.has(key);return `<details class="sdr${cls}" id="${id}" data-sdk="${key}" ${attr}${o?" open":""}><summary>${sum}</summary><div class="sdi">${o?inner():""}</div></details>`};
+/* A slot another spec of the class shares is one row. */
+function sdRows(sl,s,c,i){return `<h3 class="sdsh">Shared With Other ${esc(CCLS.find(x=>x[0]===c)[1])} Specs</h3><p class="cgs sdsp">Open a slot for the materials, where the enchant comes from and a cheaper pick.</p>${sl.map(([k,label,img])=>{const v=s.t[k],x=EN[v[0]];return sdRow(`es-${c}-${i}-${k}`,`e/${c}/${k}`,`data-sde="${k}"`,"",`<img src="${EIMG[img]}" alt="" width="30" height="30"><span class="sl">${esc(label)}</span><span class="sn"><b>${esc(sdE(v[0]))}</b><small>${esc(x.e)}</small></span>`,()=>eslot(k,v))}).join("")}`}
+document.addEventListener("toggle",e=>{const d=e.target;if(!d.dataset||!d.dataset.sdk)return;SDOPEN[d.open?"add":"delete"](d.dataset.sdk);const b=d.querySelector(".sdi");if(!d.open||b.firstChild)return;
  if(d.dataset.sde){const c=state.ecls||"paladin",sp=ESPK.find(x=>x.c===c&&x.k===enchH(c).split("/")[2]);b.innerHTML=eslot(d.dataset.sde,esx(sp).t[d.dataset.sde])}
- if(d.dataset.sdm&&window.sdCard){b.innerHTML=window.sdCard(+d.dataset.sdm)}},true);
+ else b.innerHTML=sdCard(+d.dataset.sdm)},true);
+/* A link or slot button that jumps to a folded row opens it too. */
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jump],[data-mjump]");if(!b)return;const d=document.getElementById(b.dataset.jump||b.dataset.mjump);if(d&&d.matches("details.sdr"))d.open=true});
+let sdCard=()=>"";/* set by vClasses: the full card of one method */
 /* Gold guide, spec page: this spec's farms ranked at today's prices, and the farms another spec does better. */
 const sdWho=(m,spec)=>m.spec.includes("Any")?"Any spec":m.spec.length===1?"Only "+spec:"Also "+sdList(m.spec.filter(x=>x!==spec));
 function sdGoldTop(sel,spec){const g=m=>mGold(m)||0,solo=m=>!["group","craft"].includes(tkey(m));
@@ -61,7 +66,7 @@ function sdGoldTop(sel,spec){const g=m=>mGold(m)||0,solo=m=>!["group","craft"].i
  return `${mine.length?`${cgH("best",`Best Farms for ${spec} Today`)}<div class="card cgc"><table class="cgt sdg"><thead><tr><th>Farm</th><th>Gold an hour</th><th>Level</th><th>Who can run it</th></tr></thead><tbody>${mine.map(m=>row(m,sdWho(m,spec))).join("")}</tbody></table>
  ${grp.length?`<p><b>With a group:</b> ${esc(grp.map(m=>m.n).join(", "))}. ${esc(grp[0].sum||"")}</p>`:""}
  <p class="cgs">Estimates for ${esc(hname(hk()))}, updated every hour. <a href="/how-we-calculate/">How we calculate</a></p></div>`:""}
- ${not.length?`${cgH("not",`Farms That Need Another Spec`)}<div class="card cgc"><p>These ${esc(sel.name)} farms don't suit ${esc(spec)}. If one pays much more than your best farm above, it may be worth changing spec for it.</p><table class="cgt sdg"><thead><tr><th>Farm</th><th>Gold an hour</th><th>Level</th><th>Spec you need</th></tr></thead><tbody>${not.map(m=>`<tr><td class="cgn"><a data-nav href="${rHref("classes/"+sel.id+"/"+slug(m.spec[0]))}">${esc(m.n)}</a><small>${esc(m.sum||"")}</small></td><td class="cgg">${cgG(g(m))}</td><td class="sdl">${esc(m.lvl)}</td><td class="sdwho">${esc(sdList(m.spec))}</td></tr>`).join("")}</tbody></table></div>`:""}`}
-function sdGoldRows(sel,spec,ms){return ms.map(m=>`<details class="sdr sdm" id="${cgId(m)}" data-sdm="${sel.methods.indexOf(m)}"><summary>${kimg(mIco(m,sel.id),"sm")}<span class="sn"><b>${esc(m.n)}</b><small>${esc(m.sum||"")}</small></span><span class="sg">${mGold(m)?cgG(mGold(m)):"No estimate"}</span><span class="sw">${esc(sdWho(m,spec))}</span></summary><div class="sdi"></div></details>`).join("")}
+ ${not.length?`${cgH("not",`Farms That Need Another Spec`)}<div class="card cgc"><p>These ${esc(sel.name)} farms don't suit ${esc(spec)}. If one pays much more than your best farm above, it may be worth changing spec for it.</p><table class="cgt sdg"><thead><tr><th>Farm</th><th>Gold an hour</th><th>Level</th><th>Spec you need</th></tr></thead><tbody>${not.map(m=>`<tr><td class="cgn"><a href="${rHref("classes/"+sel.id+"/"+slug(m.spec[0]))}">${esc(m.n)}</a><small>${esc(m.sum||"")}</small></td><td class="cgg">${cgG(g(m))}</td><td class="sdl">${esc(m.lvl)}</td><td class="sdwho">${esc(sdList(m.spec))}</td></tr>`).join("")}</tbody></table></div>`:""}`}
+function sdGoldRows(sel,spec,ms){return ms.map(m=>{const i=sel.methods.indexOf(m);return sdRow(cgId(m),`g/${sel.id}/${i}`,`data-sdm="${i}"`," sdm",`${kimg(mIco(m,sel.id),"sm")}<span class="sn"><b>${esc(m.n)}</b><small>${esc(m.sum||"")}</small></span><span class="sg">${mGold(m)?cgG(mGold(m)):"No estimate"}</span><span class="sw">${esc(sdWho(m,spec))}</span>`,()=>sdCard(i))}).join("")}
 /* The top of a spec page speaks about that spec, not the class. */
 const sdSub=(sel,spec)=>{const n=sel.methods.filter(m=>m.spec.includes(spec)||m.spec.includes("Any")).length;return `The ${n} ways a ${spec} ${sel.name} can make gold in WoW Forever, ranked by what they pay today, plus the farms that work better in another spec.`};
