@@ -330,6 +330,10 @@ li.later{opacity:.55}
  .rpkb.sw::-webkit-scrollbar{display:none}
  .rpkg{flex:none}
  .rpkgl{align-self:center;position:sticky;left:12px;right:28px}
+ /* same short gold slide bar as the tab strip (app/pickrow.js); the right edge stops fading at the end */
+ .rpkb.sw.atE{-webkit-mask-image:none;mask-image:none}
+ #v-rot .rpk .pind{display:block;position:relative;width:96px;height:2px;margin:0 auto;border-radius:2px;background:rgba(255,255,255,.12)}
+ #v-rot .rpk .pind i{position:absolute;left:0;top:0;height:100%;border-radius:2px;background:#f5c542;box-shadow:0 0 5px rgba(245,197,66,.6)}
  .rtabs.sw{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
  .rtabs.sw::-webkit-scrollbar{display:none}
 }
