@@ -121,7 +121,7 @@ function article(A,draft){
  const chips=[...A.classes.map(c=>`<span class="bc-cls" style="--cc:${CLS[c].color}"><img src="/assets/bi/cls-${c}.webp" alt="" width="18" height="18">${esc(CLS[c].name)}</span>`),...A.roles.map(r=>`<span class="bc-role r-${r}">${ROLES[r]}</span>`)].join("");
  const html=`${draft?`<div class="bp-draft" role="status">Draft (${esc(A.status)}): not published, not in the sitemap, not indexed.</div>`:""}
 ${A.image?`<figure class="bp-hero">${bgImg(A,"(max-width:1000px) 100vw, (min-width:1921px) min(61vw, 1800px), 1100px",true).replace('alt=""',`alt="${esc(A.image_alt)}"`)}${A.image_credit?`<figcaption>${esc(A.image_credit)}</figcaption>`:""}</figure>`:""}
-<div class="bp-meta"><span class="bp-by"><img src="/brand/fs-32.png" alt="" width="20" height="20">By <a href="/about/">Forever Stacks Editorial</a></span><span>Published ${dates(A)}</span><span>${A.mins} min read</span><span class="bp-ver" title="Game version this article was checked against">WoW Forever ${esc(A.game_version)}</span></div>
+<div class="bp-meta"><span class="bp-by"><img src="/brand/fs-32.png" alt="" width="20" height="20">By <a href="/about/">Forever Stacks Editorial</a></span><span class="bp-run">Site run by <a href="/about/#saik">Saik</a></span><span>Published ${dates(A)}</span><span>${A.mins} min read</span><span class="bp-ver" title="Game version this article was checked against">WoW Forever ${esc(A.game_version)}</span></div>
 <p class="bp-dek">${esc(A.excerpt)}</p>
 ${A.usedPrice?`<p class="bp-pnote">Gold prices in this article are live: each one is the median market price on the 16 Alliance and Horde auction houses, read from Blizzard every hour. Click a price to see your own auction house.</p>`:""}
 ${chips?`<div class="bp-chips">${chips}</div>`:""}
@@ -131,7 +131,7 @@ ${chips?`<div class="bp-chips">${chips}</div>`:""}
  ${body}
  ${tools?`<section class="bp-sec" aria-labelledby="tools-h"><h2 id="tools-h">Use It on Forever Stacks</h2><div class="bc-tools">${tools}</div></section>`:""}
  ${A.methodology?`<section class="bp-sec bp-method" aria-labelledby="method-h"><h2 id="method-h">How We Put This Together</h2><p>${esc(A.methodology)}</p></section>`:""}
- <section class="bp-sec bp-src" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p class="bp-chk">Facts last checked against WoW Forever on <time datetime="${A.reviewed}">${fmt(A.reviewed)}</time>.</p><ol>${srcs}</ol></section>
+ <section class="bp-sec bp-src" aria-labelledby="src-h"><h2 id="src-h">Sources</h2><p class="bp-chk">Sources last checked on <time datetime="${A.reviewed}">${fmt(A.reviewed)}</time>.</p><ol>${srcs}</ol></section>
  <div class="bp-share" data-url="${esc(url)}" data-title="${esc(A.title)}"><b>Share this guide</b><button type="button" class="bp-sb" data-share="copy">Copy link</button><a class="bp-sb" href="https://x.com/intent/post?url=${encodeURIComponent(url)}&amp;text=${encodeURIComponent(A.title)}" rel="noopener" target="_blank">Post on X</a><a class="bp-sb" href="https://www.reddit.com/submit?url=${encodeURIComponent(url)}&amp;title=${encodeURIComponent(A.title)}" rel="noopener" target="_blank">Share on Reddit</a><button type="button" class="bp-sb" data-share="native" hidden>Share…</button></div>
  <div class="bp-fix"><b>Spot something wrong or out of date?</b><span>Forever changes often. Tell us and we'll check it and fix the article.</span><a href="/contact/correction/">Report a correction</a></div>
  </div>

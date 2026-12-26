@@ -43,7 +43,7 @@ function rotMeta(h,m,cn){const R=typeof ROT_LIVE!=="undefined"?ROT_LIVE:{};const
  if(k){const [ti,de,fm,sn,cl,an]=R[k];return m(`${sn} ${cl} ${an} Guide for WoW Forever: ${ROT_SUF[fm]||"Talents and Rotation"}`,de,`${ti.replace(`${sn} ${cl} `,`${sn} ${cl}: `)} for WoW Forever`)}
  if(a){const n=cn(a);const G=Object.keys(R).filter(x=>x.startsWith(a+"/"));
   return m(`WoW Forever ${n} Talent Builds and Rotations by Spec`,G.length?`${n} talent builds and rotation guides for WoW Forever: ${G.map(x=>R[x][3]+" "+R[x][5]).join(", ")}, with interactive talent trees, priorities, level-by-level talents and the mistakes to avoid.`:`${n} talent builds and rotation guides for WoW Forever, with interactive talent trees and priorities checked against the live game.`,`${n} talents and rotations`)}
- return m("WoW Forever Rotations and Talent Builds: Guides by Class, Spec and Activity","Interactive WoW Forever talent trees and rotation guides by class, spec and activity: raid DPS priorities, healer decisions, leveling talents level by level and AoE farming, checked against the live game.","Rotations and talent builds")}
+ return m("WoW Forever Rotations and Talent Builds: Guides by Class, Spec and Activity","Interactive WoW Forever talent trees and rotation guides by class, spec and activity: raid DPS priorities, healer decisions, leveling talents level by level and AoE farming, checked against Forever's game data.","Rotations and talent builds")}
 /* route key -> address */
 function hToPath(h){const [t,a,b,c,d]=String(h||"").split("/");const seg=RSEG[t];if(!seg)return "/";
  if(t==="rot"&&d)return "/"+seg+"/"+[a,b,c].filter(Boolean).map(x=>x+"/").join("")+"?build="+encodeURIComponent(d);

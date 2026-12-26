@@ -54,7 +54,7 @@
 /* ---------- article ---------- */
 .bp-draft{background:#3a1d12;border:1px solid #a4552b;color:#ffd2b0;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-weight:600}
 .bp-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13.5px;color:var(--muted);margin:-4px 0 14px}
-.bp-by{display:inline-flex;align-items:center;gap:6px}.bp-by img{border-radius:4px}.bp-by a{color:#e9dfc4;font-weight:600}
+.bp-by{display:inline-flex;align-items:center;gap:6px}.bp-by img{border-radius:4px}.bp-by a{color:#e9dfc4;font-weight:600}.bp-run a{color:#e9dfc4;font-weight:600}
 .bp-ver{color:#c9bf9f;border:1px solid var(--line);border-radius:99px;padding:0 9px}
 .bp-dek{font-size:19px;line-height:1.6;color:#e2dccb;max-width:760px;margin:0 0 14px}
 .bp-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 20px}
