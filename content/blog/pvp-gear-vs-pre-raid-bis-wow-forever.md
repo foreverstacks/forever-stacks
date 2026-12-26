@@ -43,7 +43,7 @@ Table: Two item level 60 plate boots for Warriors
 | Boots | Strength | Agility | Stamina | Hit |
 |---|---|---|---|---|
 | Premier Mortarplate Boots (PvP) | 9 | 8 | 20 | None |
-| Boots of Heroism (Tier 0.5) | 20 | None | 20 | 1% |
+| Battleboots of Heroism (Tier 0.5) | 20 | None | 20 | 1% |
 
 They have the same item level and the same Stamina, but the dungeon pair has more than twice the Strength and some hit.
 
