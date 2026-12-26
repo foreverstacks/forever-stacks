@@ -50,11 +50,13 @@ fs.writeFileSync(path.join(OUT,cssName),css.join("\n"));fs.writeFileSync(path.jo
 // Keep the script and CSS of the last few deploys. A browser or the CDN can hold a page for 5 minutes (and phones restore
 // old tabs for longer); if that page's /assets/app.<old>.js were gone, the app would not start and tabs would do nothing.
 // PREV_ASSETS = the assets folder of the site being replaced (the deploy workflow fetches it from the `live` branch).
+// scrub: older copies had a personal name in their code comments; it is matched by hash so the name is not written here.
+const scrub=t=>t.replace(/[A-Z][a-z]{4}(?![a-z])/g,w=>require("crypto").createHash("sha256").update(w.toLowerCase()).digest("hex").startsWith("27d300fe53b3b94f")?"owner":w);
 {const KEEP=8,prev=process.env.PREV_ASSETS,histF=path.join(OUT,"assets","app-history.json");let hist=[];
  if(prev&&fs.existsSync(path.join(prev,"app-history.json"))){try{hist=JSON.parse(fs.readFileSync(path.join(prev,"app-history.json"),"utf8"))}catch(_){hist=[]}}
  else if(prev&&fs.existsSync(prev))hist=[fs.readdirSync(prev).filter(f=>/^app\.[0-9a-f]+\.(css|js)$/.test(f)).map(f=>"assets/"+f)]; // first deploy with this list
  hist=hist.filter(x=>Array.isArray(x)&&!(x[0]===cssName&&x[1]===jsName)).slice(-(KEEP-1));
- for(const pair of hist)for(const f of pair){const src=path.join(prev,path.basename(f)),dst=path.join(OUT,f);if(/^assets\/app\.[0-9a-f]+\.(css|js)$/.test(f)&&fs.existsSync(src)&&!fs.existsSync(dst))fs.copyFileSync(src,dst)}
+ for(const pair of hist)for(const f of pair){const src=path.join(prev,path.basename(f)),dst=path.join(OUT,f);if(/^assets\/app\.[0-9a-f]+\.(css|js)$/.test(f)&&fs.existsSync(src)&&!fs.existsSync(dst))fs.writeFileSync(dst,scrub(fs.readFileSync(src,"utf8")))}
  hist.push([cssName,jsName]);fs.writeFileSync(histF,JSON.stringify(hist))}
 // the per-page tags are written fresh for every page
 head=head.replace(/<title>[\s\S]*?<\/title>\s*/,"").replace(/<meta name="description"[^>]*>\s*/,"").replace(/<link rel="canonical"[^>]*>\s*/,"")
@@ -122,7 +124,7 @@ async function launch(){let pw;try{pw=require("playwright");return await pw.chro
  {const RL=Object.keys(ctx.ROT_LIVE),seen=new Set();for(const k of RL){const [c,sp]=k.split("/");if(!seen.has(c+"/"+sp)){seen.add(c+"/"+sp);rr(`rotations/${c}/${sp}/?`,`/rotations/${k}/`)}}
   for(const c of CCLS)if(!RL.some(k=>k.startsWith(c[0]+"/")))rr(`rotations/${c[0]}(/.*)?`,"/rotations/")}
  for(const c of CCLS)rr(`enchants/${c[0]}/?`,`/enchants/${c[0]}/${R_BDEF[c[0]]}/`);
- // tab addresses renamed Dec 10 (Jared): Tracked items -> Prices, Profit Assistant -> Crafting Profits, Farm atlas -> Farm Spots
+ // tab addresses renamed Dec 10 (owner): Tracked items -> Prices, Profit Assistant -> Crafting Profits, Farm atlas -> Farm Spots
  rr("tracked-items/?","/prices/");rr("profit-assistant/?","/crafting-profits/alchemy/");rr("profit-assistant/(.+)","/crafting-profits/$1");rr("farm-atlas(/.*)?","/farm-spots/");
  // addresses of the old static pages (before Dec 7) go to the app page that replaced them
  rr("class/?","/classes/");rr("profession/?","/professions/mining/");rr("raid/?","/raids/barrow-deeps/");

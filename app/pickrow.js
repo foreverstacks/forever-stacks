@@ -1,4 +1,4 @@
-// Phone swipe rows for the Class and Spec pickers (Dec 21, Jared): on phones (CSS at the end of slimhead.css) the
+// Phone swipe rows for the Class and Spec pickers (Dec 21, owner): on phones (CSS at the end of slimhead.css) the
 // rows scroll sideways like the tab strip. Each row gets the tab strip's short gold bar, the picked class/spec is
 // brought into view, and the right edge fades until the end. Views redraw their pickers often, so a MutationObserver
 // sets up every new row. Plain JS properties, not data- attributes (prerendered pages copy the markup).

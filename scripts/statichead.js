@@ -1,5 +1,5 @@
 // Gives the static pages (farm spots, zones, item prices, about...) the app's own header: wordmark, auction house chip,
-// search and the 12 icon tabs, so the whole site looks like one thing (Jared, Dec 10).
+// search and the 12 icon tabs, so the whole site looks like one thing (owner, Dec 10).
 // Usage: node scripts/statichead.js <public dir>. Run by scripts/assemble.sh after app/mkroutes.js.
 // It opens the built app's Farm atlas page in headless Chrome, copies its slim header (HTML, the icons as files under
 // /assets/hdr/, and only the CSS rules that style the header, scoped to header.top), then swaps that header into every

@@ -1,6 +1,6 @@
 # Blog Expansion: 30 More Articles (December 2026)
 
-Jared's two-part brief of December 18, 2026: research and select 30 genuinely new articles (Part 1), then write, check, format and publish them (Part 2). This file is the working plan and the progress log, so the work can continue from here if a session ends. Research inputs: `research/game-facts.md`, `research/player-demand.md`, `research/competitors.md` and the new `research/dec18-refresh.md`. The scored idea database is `opportunities.json` (built by `scripts/editorial-ideas.py`).
+The site owner's two-part brief of December 18, 2026: research and select 30 genuinely new articles (Part 1), then write, check, format and publish them (Part 2). This file is the working plan and the progress log, so the work can continue from here if a session ends. Research inputs: `research/game-facts.md`, `research/player-demand.md`, `research/competitors.md` and the new `research/dec18-refresh.md`. The scored idea database is `opportunities.json` (built by `scripts/editorial-ideas.py`).
 
 ## 1. Audit of the 10 Existing Articles
 
@@ -21,9 +21,9 @@ Updating these does not count toward the 30.
 
 ## 2. Candidates
 
-The database now holds the original 171 ideas plus 24 new candidates from Jared's Part 1 list and the December 18 research (see `scripts/editorial-ideas.py`, section "Expansion candidates"). That is 195 candidates, well over the 75 asked for. Scoring is unchanged (demand 25, search opportunity 20, value 20, verifiability 15, longevity 10, tool integration 10), and scores are editorial estimates, not search volumes: none were available and none were invented.
+The database now holds the original 171 ideas plus 24 new candidates from the owner's Part 1 list and the December 18 research (see `scripts/editorial-ideas.py`, section "Expansion candidates"). That is 195 candidates, well over the 75 asked for. Scoring is unchanged (demand 25, search opportunity 20, value 20, verifiability 15, longevity 10, tool integration 10), and scores are editorial estimates, not search volumes: none were available and none were invented.
 
-Topics from Jared's list that were researched and **not** selected, with the reason:
+Topics from the owner's list that were researched and **not** selected, with the reason:
 
 - **Addons, macros, UI, keybinds** (17 ideas): we can't test the Forever client, and no source confirms which addons and macro functions work. Publishing them would risk wrong advice.
 - **Mechanics with formulas** (hit chance, weapon skill, armor, crit, threat math): no Forever-specific formula source. Classic formulas can't be assumed to carry over.

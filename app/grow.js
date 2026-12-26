@@ -41,12 +41,12 @@ function applyChar(c){if(!c)return;const sp=specOf(c);
  const p=c.profs.find(x=>!["mining","herbalism","skinning"].includes(x))||c.profs[0];if(p){state.prof=p;store.set("prof",p)}}
 const charLine=c=>`${c.lvl} ${specOf(c)} ${clsObj(c.cls).name}`;
 const houseLine=c=>`${RL[c.rule]} ${c.fac==="horde"?"Horde":"Alliance"} ${c.reg==="eu"?"EU":"US"}`;
-/* The character chip and switcher live on the Today page (Dec 7: Jared moved setup out of the header controls). */
+/* The character chip and switcher live on the Today page (Dec 7: owner moved setup out of the header controls). */
 function chipHtml(){const c=curChar();if(!c)return "";const others=chars().filter(x=>x.id!==c.id);
  return `<button type="button" id="charChip" class="g-chip" data-gchar style="--cc:${ccolor(c.cls)}" aria-label="Edit your character">${cic(c.cls)}<span class="g-chipt"><b>${esc(c.name||"My character")}</b><small>${esc(charLine(c))} · ${esc(c.profs.map(pname).join(" and ")||"no professions set")}</small></span><span class="g-chipe">Edit</span></button>
  <div id="charQuick" class="g-quick" role="group" aria-label="Switch character">${others.slice(0,6).map(x=>`<button type="button" data-gswitch="${x.id}" style="--cc:${ccolor(x.cls)}" title="Switch to ${esc(x.name||"Unnamed")} (${esc(charLine(x))})" aria-label="Switch to ${esc(x.name||"Unnamed")}">${cic(x.cls)}<span>${esc((x.name||"?").slice(0,12))}</span></button>`).join("")}<button type="button" class="g-qadd" data-gnew title="Add another character" aria-label="Add another character">+</button><button type="button" class="g-qall" data-gall>View all characters${chars().length>1?` (${chars().length})`:""}</button></div>`}
 function renderChip(){const s=$("#charSlot");if(s)s.innerHTML=chipHtml();renderBar()}
-/* Market bar character button (Dec 7: Jared, every character owns its ruleset, region and faction). */
+/* Market bar character button (Dec 7: owner, every character owns its ruleset, region and faction). */
 function renderBar(){const b=$("#barChar");if(!b)return;setbarSync();const c=curChar(),n=chars().length;
  b.style.setProperty("--cc",c?ccolor(c.cls):"var(--gold)");
  b.innerHTML=c?`${cic(c.cls)}<span><b>${esc(c.name||"My character")}</b><small>${n>1?`View all ${n} characters`:"View characters"}</small></span>`:`<span><b>No character yet</b><small>Set one up</small></span>`;
@@ -340,7 +340,7 @@ function tBalance(){const box=document.querySelector("#v-today .t-bal");if(!box)
  const two=getComputedStyle(box).gridTemplateColumns.split(" ").length>1;items.forEach(x=>c1.appendChild(x));if(!two)return;
  let h1=0,h2=0;const gap=16;items.forEach((x,i)=>{const h=x.getBoundingClientRect().height+gap;if(i===0||h1<=h2){c1.appendChild(x);h1+=h}else{c2.appendChild(x);h2+=h}})}
 let tBalT;addEventListener("resize",()=>{clearTimeout(tBalT);tBalT=setTimeout(()=>{if(state.tab==="today")tBalance()},120)});
-/* Weekly market report link (Jared picked A on desktop, A1 on phones): a thin strip above the Hello box for the week
+/* Weekly market report link (owner picked A on desktop, A1 on phones): a thin strip above the Hello box for the week
    after each report comes out. market-report/latest.json is written at deploy by mkreports.js. */
 let WRL=null,WRLL=false;
 function tReport(){if(!WRLL){WRLL=true;fetch("/market-report/latest.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d)return;WRL=d;const el=document.querySelector("#v-today .t-hero");if(el&&!document.querySelector("#v-today .wrA"))el.insertAdjacentHTML("beforebegin",tReport())}).catch(()=>{})}

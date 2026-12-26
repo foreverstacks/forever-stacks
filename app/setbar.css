@@ -1,4 +1,4 @@
-/* Collapsible settings panel (Dec 21, Jared picked "A: Title Bar"): the Ruleset/Region/Faction/Character box has a gold title bar
+/* Collapsible settings panel (Dec 21, owner picked "A: Title Bar"): the Ruleset/Region/Faction/Character box has a gold title bar
    that hides or shows it. Collapsed, the bar keeps the title and the current choices, so it's always clear what it is. app/setbar.js */
 main .controls{padding-top:0;overflow:hidden}
 .setbar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:calc(100% + 28px);margin:0 -14px;padding:7px 14px;box-sizing:border-box;border:0;border-bottom:1px solid rgba(201,160,70,.35);border-radius:9px 9px 0 0;background:linear-gradient(180deg,rgba(245,197,66,.1),rgba(245,197,66,.03));color:var(--gold);font:inherit;text-align:left;cursor:pointer}

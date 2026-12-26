@@ -167,7 +167,7 @@ const mDrift=m=>{if(m.gk)return gDrift(m.gk);const id=m.farm?[].concat(m.farm)[0
 const gScale=(lo,hi,d)=>d>0.93&&d<1.07?null:(Math.round(lo*d)===Math.round(hi*d)?Math.round(lo*d)+"g":Math.round(lo*d)+"–"+Math.round(hi*d)+"g");
 const gHi=x=>{if(Array.isArray(x))return x[1];const m=String(x||"").match(/(\d+(?:\.\d+)?)\s*(?:[-–]\s*(\d+(?:\.\d+)?))?/);return m?+(m[2]||m[1]):null};
 /* The player-test box: today's repriced figure big, the tested figure and date small. */
-/* One headline number per card (Jared, Dec 11): "Estimated ≈ Xg an hour" in gold, nothing else.
+/* One headline number per card (owner, Dec 11): "Estimated ≈ Xg an hour" in gold, nothing else.
    o: {v: expected gold an hour, t: [lo, hi, raw text, price drift, date] player test, P: projection, sk: show "+Xg with Skinning", gx: players' average, why: reason when there is no estimate, pk: per-kill fallback text} */
 function expectBox(o,cls){const v=o.v;return `<div class="hgx${cls?" "+cls:""}"><span class="pjl">Estimated</span>${v!=null?`<b>≈ ${pjg(v)}</b><span class="hgu">an hour</span>`:`<b class="hgn">Not enough data yet</b>`}</div>`}
 function testBox(cls,lo,hi,raw,d,date,P){const now=gScale(lo,hi,d),hc=hiClaim(lo*d,P);
@@ -185,7 +185,7 @@ const sGold=(s,P)=>{const d=gDrift(s.gk);return withGx(blendG(s.g?s.g[0]*d:null,
 /* A player claim more than twice everything the loot tables can explain (drops, rare drops and skins at today's prices) gets a warning. */
 const hiClaim=(lo,P)=>lo!=null&&P&&lo>=20&&lo>2*(P.hi+pjLuck(P)+(P.withSkin?0:pjSkin(P)));
 const CLAIMW="Far above what today's prices and drop rates explain: likely a lucky hour, launch-week prices or chests and BoE drops the loot tables don't cover.";
-/* Rare drops are shown as odds in the card details (never in the gold boxes, per Jared): "+50g an hour" from a 190g formula that drops once in 4 hours would mislead. */
+/* Rare drops are shown as odds in the card details (never in the gold boxes, per owner): "+50g an hour" from a 190g formula that drops once in 4 hours would mislead. */
 const pjHrs=h=>h<1.5?"most hours":h<10?"about 1 hour in "+Math.round(h):h<100?"about 1 hour in "+Math.round(h/5)*5:"under 1 hour in 100";
 const luckLine=P=>{const l=pjLuck(P);if(l<0.5)return "";const r=P.rs.filter(x=>x.lbig).sort((a,b)=>b.lbig.g/b.lbig.hrs-a.lbig.g/a.lbig.hrs)[0];
  return `<small class="luck" title="Drops you would see in fewer than half your hours. They are not in the main figure; over many hours they average about ${pjg(l)} an hour.">${r?`Lucky drop: ${esc(r.lbig.n)} (${pjg(r.lbig.g)}), ${pjHrs(r.lbig.hrs)}`:`+${pjg(l)} rare-drop luck`}</small>`};

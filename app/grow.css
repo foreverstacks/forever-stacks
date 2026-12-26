@@ -466,7 +466,7 @@ main .cstat #refreshMsg:empty{display:none}
 .t-chars .g-chip{max-width:none;margin:0 0 8px}
 .t-chars .g-quick{justify-content:flex-start;margin:0;max-width:none}
 @media(max-width:640px){.t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}.t-stbtn{width:100%}.t-stf{justify-content:center;text-align:center}.t-sth b{font-size:16px}}
-/* One gold title per section (Dec 7: Jared dropped the small gold kicker + white title pairs) */
+/* One gold title per section (Dec 7: owner dropped the small gold kicker + white title pairs) */
 h3.g-title,.g-gh h3.g-title,.g-fh h3.g-title,.t-xh h3.g-title{margin:0;font:700 23px/1.25 Cinzel,Georgia,serif;color:var(--gold);letter-spacing:.01em;text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);justify-content:flex-start;text-align:left;overflow-wrap:anywhere}
 .t-xh h3.g-title{justify-content:center;text-align:center;font-size:26px}
 .t-hl :is(h1,h2){color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6),0 0 24px rgba(245,197,66,.3)}
@@ -495,7 +495,7 @@ main .controls{justify-content:center}main .cstat{align-items:center;text-align:
 @media(max-width:1000px){.t-hero.nochar .t-stats{grid-template-columns:1fr 1fr}.t-hero.nochar .t-stat{flex-direction:row;align-items:center}}
 @media(max-width:1000px) and (min-width:701px){.t-hero.nochar .t-cls{grid-template-columns:repeat(9,minmax(0,1fr))}.t-hero.nochar .t-cls button span{font-size:11px}}
 @media(max-width:700px){.t-hero.nochar .t-cls{grid-template-columns:repeat(3,minmax(0,1fr))}}
-/* Dec 7 (Jared): market bar under the header line, character button in it, View all characters popup */
+/* Dec 7 (owner): market bar under the header line, character button in it, View all characters popup */
 .t-hero :is(h1,h2) .t-h2s{display:block;font-size:.62em;color:var(--ink);opacity:.92;margin-top:4px;letter-spacing:0}
 main .controls .market .mchar{min-width:0}
 .g-barc{display:inline-flex;align-items:center;gap:8px;height:36px;max-width:230px;padding:0 12px 0 5px;border-radius:8px;border:1px solid color-mix(in srgb,var(--cc,var(--gold)) 70%,#2c3247);background:linear-gradient(180deg,rgba(28,35,53,.95),rgba(13,17,28,.95));color:var(--ink);cursor:pointer;text-align:left;font:inherit;box-shadow:0 0 12px color-mix(in srgb,var(--cc,var(--gold)) 22%,transparent)}

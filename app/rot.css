@@ -216,7 +216,7 @@ li.later{opacity:.55}
 .rtip-w{margin-top:10px;padding-top:8px;border-top:1px solid #333a55;color:var(--ink);font-size:13.5px}
 .rtip-w .ralt{margin-top:5px}
 .rtip-w.rno{opacity:.8}
-/* Phones (Dec 21, Jared): the tooltip is a centered card, never a sheet stuck to the bottom edge, because Safari's
+/* Phones (Dec 21, owner): the tooltip is a centered card, never a sheet stuck to the bottom edge, because Safari's
    floating address bar covers the bottom of the screen. It keeps clear of both bars and scrolls inside if it is long. */
 @media(max-width:600px){#rottip{align-items:center;padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))}
  #rottip .btbox{width:100%;max-height:72vh;max-height:72svh;border-radius:12px;padding:14px 14px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}}
@@ -358,7 +358,7 @@ li.later{opacity:.55}
 #v-rot .rintro.open{-webkit-line-clamp:unset;display:block;cursor:auto}
 @media(min-width:980px){#v-rot .rintro{-webkit-line-clamp:3}}
 
-/* Dec 21 (Jared): tighter build card + build chips */
+/* Dec 21 (owner): tighter build card + build chips */
 .rbhd{padding:10px 12px}
 .rbhn{font-size:17px}
 .rbhm{gap:4px;margin-top:4px}

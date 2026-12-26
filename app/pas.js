@@ -40,7 +40,7 @@ const PRULES=[
 ];
 function pv_p(id){const f=fany(id);return f&&f.p?f.p:null}
 function pv_dur(n){const e=(CI[n]||{}).e||"";if(/2 hours/.test(e))return 120;if(/1 hour|, 1 h\b/.test(e))return 60;const m=e.match(/(\d+) min/);return m?+m[1]:0}
-// Per raid quantity by raid style. st 0 Relaxed: buffs on hard bosses only. 1 Standard: buffs for about every other boss, flasks per Jared (2 a Hyjal raid).
+// Per raid quantity by raid style. st 0 Relaxed: buffs on hard bosses only. 1 Standard: buffs for about every other boss, flasks per owner (2 a Hyjal raid).
 // 2 Progression: 30/60 min buffs up all raid, food and potions every boss.
 const PSTYLE=[["Relaxed","New to raiding or a farmed raid","Food, an elixir and an oil for the hard bosses, a few potions. No flask."],["Standard","What most raiders bring","Buffs for about every other boss, potions as needed, flasks in the two Hyjal raids."],["Progression","Learning new bosses","Every buff up all raid, food and a potion on every boss."]];
 function pv_qty(n,R,st){const k=(CI[n]||{}).k||"",b=R[3]+(st===2&&R[0]==="bd"?1:0); // Progression also kills the hidden Umbrinoth

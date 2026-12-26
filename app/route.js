@@ -77,7 +77,7 @@ function tabH(t){const was=state.tab;state.tab=t;let h=t;try{h=curHash()}catch(_
 /* Called after anything that may change the page (it replaces the old syncHash). A new address adds a history entry; a change of ?skill= or #spot only replaces it. */
 let rLast=null,rY=0; /* rY: scroll position when the click that leaves a page happened (handlers may scroll before navSync runs) */
 const rPage=h=>{const [t,a]=String(h||"").split("/");return t==="profit"?t+"/"+(a||""):t==="atlas"?t:t==="rot"?String(h||"").split("/").slice(0,4).join("/"):String(h||"")};
-/* Scroll rule (Dec 15, Jared): a click that opens another tab starts at the top of that tab; Back and Forward return
+/* Scroll rule (Dec 15, owner): a click that opens another tab starts at the top of that tab; Back and Forward return
    to where you were on that page (rRestore). Clicks inside one tab (a class, a spec, a raid) keep the scroll, and links
    that jump to a spot on another tab (a farm card, the Farm finder) scroll there themselves. */
 const rTab=h=>String(h||"").split("/")[0];
@@ -105,7 +105,7 @@ function routeGo(h){if(!h||h==="today"){state.tab="today";return}
  const [t,a]=h.split("/");if(t==="classes"&&!a){state.cls="all";state.cspec="all"}
  growRoute(h)}
 /* Google's full-screen vignette ads (AdSense auto ads) take over clicks on same-site links, because they expect each link to load a new page.
-   Our tabs and pickers only switch the view, so Chrome could swallow a tab click until the page was refreshed (Dec 12, Jared).
+   Our tabs and pickers only switch the view, so Chrome could swallow a tab click until the page was refreshed (Dec 12, owner).
    data-google-vignette="false" (Google's own opt-out) keeps every in-app link out of it; real page loads (farm, zone and item pages) still show vignettes. */
 /* draggable=false: tabs and pickers are links with an icon inside, and in desktop browsers a click where the mouse moves a hair
    starts dragging the icon instead, so no click happens (the CSS in tabs.css does the same where JS hasn't run yet). */
