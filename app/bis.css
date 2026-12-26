@@ -154,16 +154,16 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .bbps,.btier .btok{text-align:center;max-width:76ch;margin-left:auto;margin-right:auto;text-wrap:pretty}
 @media(max-width:600px){.bbph h3,.bth h3{font-size:18px}.btier .btok{text-align:left}}
 /* Tier 1 set verdict: answer line + the six set slots */
-.bbpg{display:flex;flex-wrap:wrap;justify-content:center;gap:0 28px;max-width:1120px;margin:0 auto}
-.bbpt{display:flex;align-items:center;gap:12px;flex:0 0 calc(50% - 14px);min-width:0;padding:7px 0;border-top:1px solid var(--line);--c:#e8dcb8}
+.bbpg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:1120px;margin:0 auto}
+.bbpt{display:flex;align-items:center;gap:12px;flex:0 0 calc(50% - 3px);min-width:0;padding:6px 12px 6px 6px;border:1px solid var(--line);border-left:3px solid var(--k);border-radius:8px;background:rgba(255,255,255,.03);--c:#e8dcb8;--k:#6b7280}
 .bbpt b{flex:0 0 78px;white-space:nowrap;text-align:center;font:700 19px/1.1 Cinzel,Georgia,serif;color:var(--c)}
 .bbpt b.w{font-size:13.5px;line-height:1.2;white-space:normal}
 .bbpt p{margin:0;font-size:13.5px;line-height:1.4;color:#ddd3bd}.bbpt strong{color:var(--c)}
-.bbpt.hit{--c:#ffd970}.bbpt.tank{--c:#9cc0ff}.bbpt.exp{--c:#7fd6c0}.bbpt.dw{--c:#ffb27f}
-.card.bbx{padding:12px 14px 8px}
+.bbpt.hit{--c:#ffd970;--k:#f5c542}.bbpt.tank{--c:#9cc0ff;--k:#5b9bff}.bbpt.exp{--c:#7fd6c0;--k:#3fb6a8}.bbpt.dw{--c:#ffb27f;--k:#ff9c5b}
+.card.bbx{padding:12px 14px}
 .card.bbx>h3{display:block;margin:0;text-align:center;text-wrap:balance;font:700 18px/1.25 Cinzel,serif;color:var(--gold);text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22)}
 .bbx .bbps{max-width:100ch;text-wrap:balance;margin:5px auto 8px;font-size:14px;line-height:1.4}
-@media(max-width:760px){.bbpt{flex-basis:100%}.bbpt b{flex-basis:58px;font-size:18px}.bbpt b.m{font-size:15px}.bbpt b.w{font-size:10.5px}.bbpt{gap:10px;padding:6px 0}}
+@media(max-width:760px){.bbpt{flex-basis:100%}.bbpt b{flex-basis:58px;font-size:18px}.bbpt b.m{font-size:15px}.bbpt b.w{font-size:10.5px}.bbpt{gap:7px;padding:5px 8px 5px 5px}.bbpg{gap:5px}.card.bbx{padding:12px 10px 10px}}
 @media(max-width:600px){.card.bbx>h3{font-size:16px}.bbx .bbps{font-size:13.5px}.bbpt p{font-size:13px}.bbph h3{font-size:17px}}
 .card.bsv{padding:12px 14px}
 .bsvh{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:1px 10px;margin:0 0 9px;text-align:center}
