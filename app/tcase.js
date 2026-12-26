@@ -1,4 +1,4 @@
-/* tcase.js (Dec 11, Jared): every heading in Title Case, with small words (a, an, the, and, for, in, of...) lowercase
+/* tcase.js (Dec 11, owner): every heading in Title Case, with small words (a, an, the, and, for, in, of...) lowercase
    unless they start the heading or follow a colon or dash. Used in the browser (headings the app draws) and by
    scripts/titlecase.js at build time (static farm, zone, item and trust pages, and the prerendered app pages).
    Words that already hold a capital (WoW, BiS, PvP) or start with a digit or slash (1-300, /way) are left as they are. */

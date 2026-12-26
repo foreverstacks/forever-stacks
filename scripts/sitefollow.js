@@ -1,4 +1,4 @@
-// Follow Forever Stacks on every built page (Dec 18, Jared picked A + C + D):
+// Follow Forever Stacks on every built page (Dec 18, owner picked A + C + D):
 //  - writes /assets/follow.css and /assets/follow.js (app/follow/, with the profiles from site.config.json in front of the script)
 //  - links both into every page; follow.js adds the header Follow (A) and the floating Follow button (C)
 //  - puts the follow banner (D) right above the site footer

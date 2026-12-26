@@ -146,7 +146,7 @@ const ESPEC=[
 {c:"druid",s:"Restoration",role:"Healer",src:[["Method, Restoration",MSR("restoration-druid")],["Timesaver",TS]],date:"Nov 30",first:[["2h","+100 healing on a staff is the largest single gain."],["wrist","+24 healing."],["head","+8 healing on two slots."]],t:{
  head:["Arcanum of Focus","Voracity Spirit"],neck:["Necklace Healing Power","none:It is the only healing necklace enchant."],shoulder:SH_NONE,back:["Greater Resistance","Resistance"],chest:["Major Intellect (chest)","Greater Stats"],wrist:["Healing Power (bracer)","Lesser Healing Power (bracer)"],hands:["Minor Haste","Mystic Rugged Armor Kit","The Classic Healing Power gloves formula comes from Ahn'Qiraj, which is not open."],legs:["Arcanum of Focus","Mystic Rugged Armor Kit"],feet:["Spirit (boots)","Greater Stamina (boots)"],"2h":["Mighty Healing Power","Major Intellect (2H)"],mh:["Insight","none:Insight is already one of the cheapest weapon enchants."],oh:["Excellent Spirit","Wisdom"]}}
 ];
-// One Enchants page per spec (Dec 21, Jared): [class, address slug, spec name], in BiS Gear order with the same slugs.
+// One Enchants page per spec (Dec 21, owner): [class, address slug, spec name], in BiS Gear order with the same slugs.
 // Specs that want the same enchants (Arms and Fury, the three Mage specs...) point at the same ESPEC entry.
 const ESPK=[["warrior","arms","Arms"],["warrior","fury","Fury"],["warrior","protection","Protection"],["paladin","holy","Holy"],["paladin","protection","Protection"],["paladin","retribution","Retribution"],
  ["hunter","beast-mastery","Beast Mastery"],["hunter","marksmanship","Marksmanship"],["hunter","survival","Survival"],["rogue","assassination","Assassination"],["rogue","combat","Combat"],["rogue","subtlety","Subtlety"],

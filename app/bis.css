@@ -147,7 +147,7 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .btype.tier{color:#ffd76a;border-color:#7a6320;background:linear-gradient(90deg,rgba(255,215,106,.16),rgba(182,92,255,.12))}
 .btok{margin-top:10px}.btok b{color:var(--gold)}
 .braids{margin-top:14px}
-/* Dec 21 (Jared): section headers are one gold title, same size, centered. No grey kicker above them. */
+/* Dec 21 (owner): section headers are one gold title, same size, centered. No grey kicker above them. */
 .bbph,.bth{flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:8px;flex-wrap:nowrap}
 .bbph h3,.bth h3{margin:2px auto 0;max-width:100%;font:700 22px/1.3 Cinzel,Georgia,serif;letter-spacing:.01em;color:var(--gold);text-shadow:0 1px 0 #000,0 0 16px rgba(245,197,66,.22);text-wrap:balance;overflow-wrap:anywhere}
 .bbph .pill,.bth .pill{align-self:center}

@@ -1,4 +1,4 @@
-/* Sticky slot bar on BiS Gear and Enchants (jumpbar.js, Jared picked option A, Dec 21; slot names + phone swipe row added the same day) */
+/* Sticky slot bar on BiS Gear and Enchants (jumpbar.js, owner picked option A, Dec 21; slot names + phone swipe row added the same day) */
 #jbar{position:fixed;left:0;right:0;z-index:29;background:linear-gradient(180deg,#111624,#0d111c);border-bottom:1px solid rgba(245,197,66,.28);box-shadow:0 6px 14px rgba(0,0,0,.45)}
 #jbar[hidden]{display:none}
 #jbar .jbi{position:relative;display:flex;gap:2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;max-width:1240px;margin:0 auto;padding:4px 10px;justify-content:center}

@@ -1,4 +1,4 @@
-// Slim header (Dec 9, Jared picked desktop A + phone A): every tab but Today gets a slim sticky bar
+// Slim header (Dec 9, owner picked desktop A + phone A): every tab but Today gets a slim sticky bar
 // (small logo and wordmark, plus a chip showing the chosen auction house) above one row of all 12 tabs.
 // On phones the tabs are a strip you swipe sideways. The chip jumps to the Ruleset/Region/Faction bar.
 function hdrSync(){

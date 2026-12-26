@@ -1,4 +1,4 @@
-/* Follow Forever Stacks (Dec 18, Jared picked A + C + D). Built by scripts/sitefollow.js into /assets/follow.css.
+/* Follow Forever Stacks (Dec 18, owner picked A + C + D). Built by scripts/sitefollow.js into /assets/follow.css.
    A: header Follow, mirrors the Search button (icon row on wide screens, a Follow button with a menu below 1280px).
    C: floating Follow button next to Share and To the top, on every page.
    D: follow banner above the footer, on every page. */
@@ -80,7 +80,7 @@ body.slim .fzh{display:none!important}
  .fzd-g a small{display:none}
 }
 
-/* Dec 18 (Jared): the floating row (Follow, Share, To the top) on every page, smaller, closer together and lower,
+/* Dec 18 (owner): the floating row (Follow, Share, To the top) on every page, smaller, closer together and lower,
    so it covers as little of the page as possible. Loaded after the app CSS, so these sizes win everywhere. */
 .fabs{right:max(12px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));gap:6px}
 .fabs .shfab,.fabs .totop,.fabs .fzf-btn{min-height:34px;padding:6px 10px 6px 8px;gap:5px;font-size:12px;letter-spacing:0}
@@ -95,7 +95,7 @@ body.slim .fzh{display:none!important}
  .shp{bottom:calc(44px + env(safe-area-inset-bottom,0px))}
  .fzf .fzm{bottom:calc(44px + env(safe-area-inset-bottom,0px))}
 }
-/* Dec 19 (Jared): on iPhone and iPad the row sits right on the bottom edge of the page area (bottom:0), as close to
+/* Dec 19 (owner): on iPhone and iPad the row sits right on the bottom edge of the page area (bottom:0), as close to
    Safari's floating address bar as it can go. Safari cuts off anything below that edge (a negative bottom was clipped
    in half), so never go below 0. -webkit-touch-callout is only supported by iOS WebKit. */
 @supports (-webkit-touch-callout:none){
@@ -104,9 +104,9 @@ body.slim .fzh{display:none!important}
   .shp,.fzf .fzm{bottom:calc(40px + env(safe-area-inset-bottom,0px))}
  }
 }
-/* Dec 19 (Jared): desktop header icons in a row centred on Search's middle line (Search is 42px tall at
+/* Dec 19 (owner): desktop header icons in a row centred on Search's middle line (Search is 42px tall at
    top 12px, so its middle is at 33px), with "Follow us" underneath, clear of the Alliance emblem.
-   Circles are 28px (Jared's pick from 42/36/32/28/24 previews), so top = 33 - 14 = 19px. */
+   Circles are 28px (the owner's pick from 42/36/32/28/24 previews), so top = 33 - 14 = 19px. */
 @media(min-width:1280px){
  body:not(.slim) header.top .fzh{top:19px}
  .fzh-row{display:grid!important;grid-template-columns:repeat(4,28px);gap:4px 5px;height:auto;justify-items:center}
@@ -114,7 +114,7 @@ body.slim .fzh{display:none!important}
  .fzh-row a svg{width:12px;height:12px}
  .fzh-row>span{grid-row:2;grid-column:1/-1;margin:0;font-size:9.5px;line-height:1.1;letter-spacing:.14em}
 }
-/* Dec 19 (Jared): phones show the header Follow button as the person-with-plus icon alone, and it and the
+/* Dec 19 (owner): phones show the header Follow button as the person-with-plus icon alone, and it and the
    Search button are the same 34px square on the same line (top 8px). Tablet and desktop are unchanged. */
 @media(max-width:760px){
  .fzh .fzh-t{display:none}
@@ -123,7 +123,7 @@ body.slim .fzh{display:none!important}
  body:not(.slim) #hdrSearch .fss-btn{width:34px;height:34px}
  body:not(.slim) #hdrSearch .fss-btn svg{width:17px;height:17px}
 }
-/* Dec 19 (Jared): the slim tab bar drops the "Normal · Alliance · US" chip on every device (the
+/* Dec 19 (owner): the slim tab bar drops the "Normal · Alliance · US" chip on every device (the
    Ruleset/Region/Faction bar on each tab still changes it). Search moves into its spot in the corner, and the
    four glowing circles (he picked A) sit to its left, clear of the Forever Stacks wordmark. */
 body.slim #hdrHouse{display:none!important}
@@ -144,13 +144,13 @@ body.slim #hdrHouse{display:none!important}
  .fzs>a svg{width:14px;height:14px}
 }
 @media(max-width:360px){body.slim .fzs{gap:3px;margin-right:6px}.fzs>a{width:26px;height:26px}.fzs>a svg{width:12px;height:12px}}
-/* Dec 19 (Jared): on the phone Today header, Follow and Search sit higher and tucked into their corners,
+/* Dec 19 (owner): on the phone Today header, Follow and Search sit higher and tucked into their corners,
    10px from the top and side edges of the screen (the header has 16px padding, so -6px). */
 @media(max-width:760px){
  body:not(.slim) header.top .fzh{top:-6px;left:-6px}
  body:not(.slim) #hdrSearch{top:-6px!important;right:-6px!important}
 }
-/* Dec 19 (Jared): touch screens between phone and desktop width (a foldable opened up, tablets) get the
+/* Dec 19 (owner): touch screens between phone and desktop width (a foldable opened up, tablets) get the
    phone look on the Today header too: icon-only Follow and Search, same-size rounded squares, in the corners. */
 @media(min-width:761px) and (max-width:1279px) and (hover:none) and (pointer:coarse){
  .fzh .fzh-t{display:none}
@@ -162,9 +162,9 @@ body.slim #hdrHouse{display:none!important}
  body:not(.slim) header.top .fzh{top:-2px;left:-12px}
  body:not(.slim) #hdrSearch{top:-2px!important;right:-12px!important}
 }
-/* Dec 19 (Jared picked B): on computers with a mouse, the slim tab bar's Search is the same gold glowing pill as
+/* Dec 19 (owner picked B): on computers with a mouse, the slim tab bar's Search is the same gold glowing pill as
    Today's "Search /" button. It is short until clicked, then widens to a full box with the drop-down under it
-   (follow.js swaps the placeholder). The circles sit 6px from it. Tablets get it too (Jared); phones keep the icon. */
+   (follow.js swaps the placeholder). The circles sit 6px from it. Tablets get it too (owner); phones keep the icon. */
 @media(min-width:761px){
  body.slim .fzs{margin-right:6px}
  body.slim header.top .toprow #hdrSearch{flex:0 0 auto;width:170px;max-width:none;transition:width .2s}
@@ -178,7 +178,7 @@ body.slim #hdrHouse{display:none!important}
  body.slim header.top .fss-k{right:13px;color:#9a8f78;border-color:#4a3f22}
  body.slim header.top .fss-dd{left:auto;right:0}
 }
-/* Dec 19 (Jared picked B, +35%): a bigger logo and wordmark in the slim tab bar. 56px logo and a 270px
+/* Dec 19 (owner picked B, +35%): a bigger logo and wordmark in the slim tab bar. 56px logo and a 270px
    wordmark on computers; tablets scale with the room (never under the old 200px); phones grow a little,
    and 360px and narrower keep the old size so it never meets the social circles. */
 body.slim header.top .title .logo{width:56px!important}
@@ -187,7 +187,7 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
 @media(max-width:360px){body.slim header.top .wordmark{width:118px!important}}
 /* Under 1100px the circles step aside while Search is open and wide, so they never slide into the title */
 @media(max-width:1099px){body.slim header.top .toprow:has(#hdrSearch:focus-within) .fzs{display:none!important}}
-/* Dec 19 (Jared): Today's big header uses the same inline gold Search pill as the tab pages instead of the
+/* Dec 19 (owner): Today's big header uses the same inline gold Search pill as the tab pages instead of the
    darkened full-screen search: "Search" until clicked, then it widens (to the left) with the drop-down under it.
    Computers and anything 1280px+; touch tablets keep the icon button (PR 81) and phones keep their icon. */
 @media(min-width:1280px),(min-width:761px) and (hover:hover) and (pointer:fine){
@@ -203,14 +203,14 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
  body:not(.slim) header.top .fss-ic{left:15px;width:18px;height:18px;color:#f5c542}
  body:not(.slim) header.top .fss-k{right:13px;color:#9a8f78;border-color:#4a3f22}
 }
-/* Dec 19 (Jared): laptops, desktops and bigger screens (mouse, 1025px+) get the +55% size: 64px logo and a
+/* Dec 19 (owner): laptops, desktops and bigger screens (mouse, 1025px+) get the +55% size: 64px logo and a
    310px wordmark. Tablets and phones keep the +35% size above. */
 @media(min-width:1025px) and (hover:hover) and (pointer:fine){
  body.slim header.top .title .logo{width:64px!important}
  body.slim header.top .wordmark{width:310px!important}
 }
 
-/* Dec 19 (Jared picked A): on phones the slim tab bar shows ONE Follow circle instead of four; it opens the list of
+/* Dec 19 (owner picked A): on phones the slim tab bar shows ONE Follow circle instead of four; it opens the list of
    profiles with their handles (same menu as Today's Follow), and the title grows into the space that frees up. */
 .fzs-btn,.fzs .fzm{display:none}
 @media(max-width:760px){
@@ -224,7 +224,7 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
  body.slim header.top .wordmark{width:clamp(150px,calc(100vw - 150px),260px)!important}
 }
 
-/* Dec 20 (Jared): the gold rings around the social circles and the Search pill looked thin and jagged on normal
+/* Dec 20 (owner): the gold rings around the social circles and the Search pill looked thin and jagged on normal
    (non-Retina) and scaled Windows screens. A 1px or 1.5px ring lands between screen pixels there, so it breaks up
    and the soft glow smears it. Rings are now a whole 2px on those screens (1.5px = 3 sharp pixels on Retina), the
    dark fill stops under the ring instead of showing through its edge, and a thin dark line outside the ring plus a
@@ -262,7 +262,7 @@ body.slim header.top .wordmark{width:clamp(200px,calc(100vw - 480px),270px)!impo
  .fzh-btn:hover,.fzh-btn[aria-expanded="true"]{box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(245,197,66,.5),inset 0 0 10px rgba(245,197,66,.12)}
 }
 
-/* Dec 24 (Jared): the floating Follow, Share and Top buttons get the header's ring: bright gold, a whole 2px on
+/* Dec 24 (owner): the floating Follow, Share and Top buttons get the header's ring: bright gold, a whole 2px on
    normal screens (1.5px on Retina), a dark hairline outside it and the same soft gold glow. The negative margin
    takes back the pixel the thicker ring adds, so the row keeps its size. */
 .fabs .shfab,.fabs .totop,.fabs .fzf-btn{border:2px solid #f5c542;background-clip:padding-box;margin:0 -1px;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 12px rgba(245,197,66,.32),0 6px 18px rgba(0,0,0,.5),inset 0 0 10px rgba(245,197,66,.07)}

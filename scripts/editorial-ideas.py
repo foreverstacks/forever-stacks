@@ -2,7 +2,7 @@
 """Builds content/editorial/opportunities.json (the scored article idea database) from the rows below.
 Run: python3 scripts/editorial-ideas.py   (edit rows here, never the JSON by hand)
 Scores are 1-5 editorial judgments from the research files in content/editorial/research/, not measured data.
-Weights (Jared's brief): demand 25, SERP opportunity 20, value 20, verifiability 15, longevity 10, integration 10."""
+Weights (the owner's brief): demand 25, SERP opportunity 20, value 20, verifiability 15, longevity 10, integration 10."""
 import json, os, re
 W = dict(demand=25, serp=20, value=20, verify=15, longevity=10, integration=10)
 CL = {"A":"Class rankings and tier lists","B":"Fun and play style","C":"Class and role comparisons","D":"Professions",
@@ -181,7 +181,7 @@ R("wow-forever-fishing-extravaganza","Stranglethorn Fishing Extravaganza in WoW 
 R("wow-forever-best-farming-spec","Best Farming Spec for Every Class in WoW Forever","best farming spec wow forever","aoe farming spec wow forever","informational","builds","G","gold farmers","Medium","c5,g15","3 5 4 3 2 5","after tuning","classes spots","Pairs with dual spec; uses the Class Gold Guides","idea")
 for c in CLS:
     R(f"{c}-gold-farming-wow-forever",f"{CN[c]} Gold Farming Guide for WoW Forever",f"{c} gold farming wow forever",f"best {c} farm wow forever; {c} solo farm","informational","farming","E",f"{CN[c]} players","Medium","g15,c5","3 5 5 4 3 5","monthly","classes spots",f"Already served by /classes/{c}/",classes=(c,),status="consolidate",note=f"The Class Gold Guides page /classes/{c}/ owns this query; link to it rather than writing a competing post.")
-# ---- Expansion candidates (Dec 18 research, Jared's Part 1 list). See content/editorial/EXPANSION-30.md
+# ---- Expansion candidates (Dec 18 research, the owner's Part 1 list). See content/editorial/EXPANSION-30.md
 R("wow-forever-herb-change-prices","What the December 17 Herb Change Did to Prices","herb change wow forever","herbalism buff wow forever; black lotus bonus wow forever","informational","patch-updates","L","gold makers","High (new)","c12,g11","4 5 5 5 1 5","once, then fold into hotfix articles","prices profit","Measured before and after prices from Blizzard's API","consolidate",note="Covered inside the Herbalism vs Mining vs Skinning, Black Lotus and Alchemy articles and the hotfixes article.")
 R("best-gold-farms-30-minutes-wow-forever","Best Gold Farms When You Only Have 30 Minutes","quick gold farm wow forever","short gold farm wow forever; gold with little time wow forever","commercial-investigation","gold-making","E","time-poor players","Medium","c5,x E","3 5 4 3 3 5","monthly","spots farms","Filters farms by setup time and travel; uses Farm Spots","idea")
 R("raw-gold-farms-no-ah-wow-forever","Raw Gold Farms That Don't Need the Auction House","raw gold farm wow forever","vendor gold farm wow forever; gold without ah wow forever","commercial-investigation","farming","E","Self-Found and casual farmers","Medium","c5","3 5 4 3 3 5","monthly","spots farms","Vendor-only gold, useful for Hardcore Self-Found","idea")

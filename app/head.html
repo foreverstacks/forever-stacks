@@ -29,7 +29,7 @@ h3>.slot,h3>.emb{flex:none}
 h4{font-family:Inter,sans-serif;font-weight:700;letter-spacing:0}
 a{color:var(--accent)}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-/* big monitors (27" 1440p and up): content grows with the screen instead of staying ~1040px wide; side padding stops at 48px. Up to 1920px wide nothing changes (Jared, Dec 19) */
+/* big monitors (27" 1440p and up): content grows with the screen instead of staying ~1040px wide; side padding stops at 48px. Up to 1920px wide nothing changes (owner, Dec 19) */
 @media(min-width:1921px){.wrap{max-width:min(61vw,1800px);padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
 header.top{background:linear-gradient(180deg,#07080d,#121726);border-bottom:1px solid var(--trim);box-shadow:0 1px 0 #000,0 2px 0 rgba(245,197,66,.35);color:#f4f2ea;padding-block:16px 0;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 16px)}
 .toprow{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between}
@@ -694,7 +694,7 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 @media(min-width:1081px){nav.tabs button{font-size:11.5px;padding:8px 8px 8px 5px;gap:5px}}
 @media(max-width:760px){nav.tabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1081px) and (max-width:1160px){nav.tabs button{font-size:10.5px;padding:8px 6px 8px 4px;gap:4px}nav.tabs button img.ticon{width:18px;height:18px}}
-/* skill markers under the ladder (Jared, Dec 5) */
+/* skill markers under the ladder (owner, Dec 5) */
 .lmarks{position:relative;height:40px;margin:0 4px 4px}
 .lm{position:absolute;top:8px;transform:translateX(-50%);font:700 12px Inter,sans-serif;min-width:30px;height:24px;padding:0 6px;border-radius:12px;border:1px solid var(--line);background:#121827;color:#d9dbe4;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
 .lm::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:8px;background:rgba(201,162,74,.5)}
@@ -720,7 +720,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .pht h3{font-size:24px}
 .ph1 .slot.wi.xl{width:60px;height:60px}
 @media(max-width:600px){.pht p{font-size:13px}.pht h3{font-size:21px}.ph1 .slot.wi.xl{width:52px;height:52px}}
-/* Professions: stack sections vertically (Jared, Dec 5) */
+/* Professions: stack sections vertically (owner, Dec 5) */
 #v-prof .chow,#v-prof .chow.two,.pkit,.ranks{grid-template-columns:minmax(0,1fr)!important}
 @media(min-width:700px){.rk{display:grid;grid-template-columns:270px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:20px;row-gap:8px}
 .rk .rkh{grid-column:1;grid-row:1}.rk .rkf{grid-column:1;grid-row:2/4;align-self:start}.rk .rkt{grid-column:2;grid-row:1/3;align-self:start}.rk .rko{grid-column:2;grid-row:3}
@@ -736,7 +736,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .lmarks .lm:first-child,.lmarks .lm:last-child{margin-left:-19px}
 .lmarks .lm:first-child::before,.lmarks .lm:last-child::before{left:50%;right:auto}
 @media(max-width:760px){.ladder,.lmarks{margin-left:16px;margin-right:16px}.lmarks .lm:first-child,.lmarks .lm:last-child{margin-left:-16px}}
-/* Profession picker: three rows, smaller tiles (Jared, Dec 5) */
+/* Profession picker: three rows, smaller tiles (owner, Dec 5) */
 .ppick .pgrp{flex:0 0 100%}
 .ppick{gap:8px}
 .ptile{width:104px;height:76px;gap:5px;padding:6px 3px}
@@ -744,7 +744,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .ptile span:last-child{font-size:12px}
 @media(max-width:480px){.ptiles{max-width:340px;margin-left:auto;margin-right:auto}.ptile{width:auto;height:70px}.ptile .slot.wi.lg{width:30px;height:30px}.ptile span:last-child{font-size:11.5px}}
 @media(max-width:350px){.ptile span:last-child{font-size:10px}}
-/* Profession picker: tighter square chips, icon beside the name; group headings keep their size (Jared, Dec 21) */
+/* Profession picker: tighter square chips, icon beside the name; group headings keep their size (owner, Dec 21) */
 .ppick{padding:10px 12px 8px;gap:4px}
 .ppick .pkl.sm{margin-top:10px;margin-bottom:6px}.ppick .pgrp:first-child .pkl.sm{margin-top:2px}
 .ppick .ptiles{gap:5px;margin-top:0}
@@ -752,13 +752,13 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .ppick .ptile .slot.wi.lg{width:26px;height:26px;border-radius:5px}
 .ppick .ptile span:last-child{font-size:11.5px}
 @media(max-width:480px){.ppick .ptiles{display:flex;max-width:none;gap:5px}.ppick .ptile{min-width:0;height:32px;padding:0 9px 0 3px;gap:5px}.ppick .ptile .slot.wi.lg{width:24px;height:24px}.ppick .ptile span:last-child{font-size:11px}}
-/* Professions: larger section titles (Jared, Dec 5) */
+/* Professions: larger section titles (owner, Dec 5) */
 #v-prof .sech{font-size:23px;padding-bottom:10px;margin-top:22px}
 #v-prof .sech .slot.wi{width:30px;height:30px;margin-right:10px;vertical-align:-7px}
 #v-prof .sech small{font-size:12.5px}
 #v-prof .chc h4,#v-prof .pkit h4{font-size:19px}
 @media(max-width:600px){#v-prof .sech{font-size:20px}#v-prof .sech .slot.wi{width:26px;height:26px}#v-prof .chc h4,#v-prof .pkit h4{font-size:17px}}
-/* Professions: more breathing room between sections (Jared, Dec 5) */
+/* Professions: more breathing room between sections (owner, Dec 5) */
 #v-prof .sech{margin-top:48px;margin-bottom:18px}
 #v-prof .phero{margin-bottom:8px}
 #v-prof .ranks{gap:14px;margin:0}
@@ -774,7 +774,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .tgl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
 .pmats.tor{align-items:center}
 .or{font-size:12px;font-style:italic;font-weight:600;color:var(--muted);padding:0 2px}
-/* Enchants intro compact (Jared, Dec 5) */
+/* Enchants intro compact (owner, Dec 5) */
 .einfo{padding:12px 16px;margin:4px 0 16px;display:flex;flex-direction:column;gap:10px}
 .eil{margin:0;font-size:13px;line-height:1.55;color:#cfc8b4}.eil b{color:var(--gold)}
 .eid{font-size:13px;color:#cfc8b4}.eid summary{cursor:pointer;color:var(--gold2);font-weight:600;font-size:12.5px}
@@ -782,7 +782,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .ekm2{display:flex;flex-wrap:wrap;gap:5px;align-items:center;padding-top:8px;border-top:1px solid rgba(44,50,71,.8)}
 .ekl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8fe3a6;margin-right:4px}
 .ekm2 .emc{font-size:12px;padding:2px 8px;gap:5px}
-/* Class buttons glow in class color everywhere (Jared, Dec 5) */
+/* Class buttons glow in class color everywhere (owner, Dec 5) */
 .pick .chips button[style*="--cc"]{position:relative}
 .pick .chips button[style*="--cc"][aria-pressed=true]{border-color:var(--cc);box-shadow:0 0 0 1px var(--cc),0 0 16px color-mix(in srgb,var(--cc) 40%,transparent);color:#fff}
 .pick .chips button[style*="--cc"]:hover{border-color:color-mix(in srgb,var(--cc) 70%,transparent)}
@@ -796,7 +796,7 @@ span.rk{display:inline-block;border:0!important;border-radius:999px;padding:3px 
 .mlgo{all:unset;cursor:pointer;align-self:flex-start;font:600 12px Inter,sans-serif;color:#d4a73a;padding:2px 0}
 .mlgo:hover,.mlgo:focus-visible{color:#ffe9b0;text-decoration:underline}
 @media (max-width:640px){.mlr{grid-template-columns:1fr}}
-/* Dec 6: space between tab buttons and the gold header line (Jared) */
+/* Dec 6: space between tab buttons and the gold header line (owner) */
 nav.tabs{padding-bottom:16px}
 @media(min-width:1081px){nav.tabs button{border-bottom:1px solid #3a4260;border-radius:7px}nav.tabs button[aria-selected=true]{border-color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(245,197,66,.25),0 0 10px rgba(245,197,66,.15)}}
 @media(max-width:760px){nav.tabs{padding-bottom:14px}}

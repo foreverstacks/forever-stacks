@@ -22,7 +22,7 @@ On almost every "wow forever" query, gold and boost selling sites fill 30 to 60%
 
 ## 3. Scoring
 
-Each idea gets a 1 to 5 score on six factors, weighted as Jared's brief asked, and a total out of 100:
+Each idea gets a 1 to 5 score on six factors, weighted as the owner's brief asked, and a total out of 100:
 
 | Factor | Weight | What 5 means |
 | --- | ---: | --- |
@@ -99,7 +99,7 @@ See `keyword-map.md` (grouped by cluster, with tier) or filter `opportunities.js
 
 ## 8. Research Gaps to Close
 
-1. Search Console data for foreverstacks.com (Jared can export Performance and Pages).
+1. Search Console data for foreverstacks.com (the owner can export Performance and Pages).
 2. Trustworthy Forever raid logs, before any lettered DPS ranking.
 3. A verified Forever talent and racial source.
 4. Undermine Satchel contents and the In Demand weeklies (wiki only).

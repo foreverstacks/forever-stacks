@@ -63,7 +63,7 @@ body.slim #hdrSearch{margin-left:auto;flex:0 1 340px}
 body.slim #hdrSearch+.hhouse{margin-left:0}
 body:not(.slim) header.top .toprow{position:relative}
 body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:auto;max-width:none}
-/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (Jared picked C, then the gold-glow look, Dec 10); it opens the search over the page */
+/* Today's big header: a small "Search /" pill instead of the full box, so it stays clear of the Horde emblem (owner picked C, then the gold-glow look, Dec 10); it opens the search over the page */
 @media(min-width:761px){body:not(.slim) #hdrSearch .fss-box{display:none}
  body:not(.slim) #hdrSearch .fss-btn{display:flex;width:auto;height:42px;gap:8px;padding:0 16px;border-radius:999px;border:1.5px solid #f5c542;background:rgba(20,18,12,.85);box-shadow:0 0 18px rgba(245,197,66,.35),inset 0 0 10px rgba(245,197,66,.08);transition:box-shadow .2s}
  body:not(.slim) #hdrSearch .fss-btn:hover{box-shadow:0 0 24px rgba(245,197,66,.55),inset 0 0 10px rgba(245,197,66,.12)}
@@ -72,7 +72,7 @@ body:not(.slim) #hdrSearch{position:absolute;top:12px;right:0;width:auto;max-wid
  body:not(.slim) #hdrSearch .fss-bk{display:inline;font:600 11px Inter,system-ui,sans-serif;color:#9a8f78;border:1px solid #4a3f22;border-radius:5px;padding:1px 6px;margin-left:4px}}
 @media(max-width:760px){body.slim #hdrSearch{flex:none}body:not(.slim) #hdrSearch{top:8px;right:4px;width:auto}}
 body:not(.slim) #hdrSearch .fss-dd,body.slim #hdrSearch .fss-dd{left:auto;right:0}
-/* Price status under Ruleset/Region/Faction on one line (Jared, Dec 10): "Normal Alliance US · sales read … | Prices refreshed … | New prices loaded" side by side, wrapping only when there's no room */
+/* Price status under Ruleset/Region/Faction on one line (owner, Dec 10): "Normal Alliance US · sales read … | Prices refreshed … | New prices loaded" side by side, wrapping only when there's no room */
 main .controls .cstat{flex-direction:row!important;flex-wrap:wrap;align-items:center!important;justify-content:center!important;text-align:center!important;column-gap:0;row-gap:2px;width:100%}
 main .controls .cstat>*{display:flex;align-items:center}
 main .controls .cstat>*+*:not(:empty)::before{content:"";width:1px;height:12px;background:rgba(245,197,66,.35);margin:0 12px}
@@ -115,7 +115,7 @@ body.slim header.top nav.tabs button,body.slim header.top nav.tabs a[role=tab]{g
 @media(max-width:420px){.pkl span{letter-spacing:.13em;padding-left:.13em}.pkl{max-width:100%}}
 .pind{display:none}
 @media (max-width:560px){
-/* Phone swipe rows for the Class and Spec pickers (Dec 21, Jared), set up by app/pickrow.js */
+/* Phone swipe rows for the Class and Spec pickers (Dec 21, owner), set up by app/pickrow.js */
 .pick:not(.ppick):not(.atl-pick){padding-left:0!important;padding-right:0!important;overflow:hidden}
 .pick:not(.ppick):not(.atl-pick) .pkl{padding:0 8px}
 .pick:not(.ppick):not(.atl-pick) .chips.ctr,.pick:not(.ppick):not(.atl-pick) .cgrid{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:none;gap:6px;margin:8px 0 4px!important;padding:5px 12px 8px;max-width:none;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}

@@ -1,7 +1,7 @@
-// Sticky slot bar (Dec 21, Jared picked option A): on BiS Gear and Enchants, once the page's own slot buttons
+// Sticky slot bar (Dec 21, owner picked option A): on BiS Gear and Enchants, once the page's own slot buttons
 // (.bdoll) scroll away, a thin row of slot icons sticks under the header. The slot you're reading is ringed in gold;
 // tap an icon to jump there. Built from the .bdoll buttons, so it follows whatever spec and phase is showing.
-// Dec 21 (Jared): a small slot name under each icon; where the row doesn't fit (phones, tablets), it's a swipe
+// Dec 21 (owner): a small slot name under each icon; where the row doesn't fit (phones, tablets), it's a swipe
 // row like the tab strip: the right edge fades until the end and a short gold bar under it shows how far along you are.
 (()=>{const q=(s,r=document)=>[...r.querySelectorAll(s)];
 let bar=document.getElementById("jbar");if(bar)bar.remove();
