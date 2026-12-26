@@ -33,9 +33,11 @@ if (ga) {
   head += `<script async src="https://www.googletagmanager.com/gtag/js?id=${ga}"></script>\n` +
     `<script>gtag('js',new Date());gtag('config','${ga}');</script>\n`;
 }
+// The account tag proves site ownership, so it goes on every page. The ad script is left off pages hidden from search (noindex).
+let ads = '';
 if (pubRaw) {
-  head += `<meta name="google-adsense-account" content="ca-pub-${pubDigits}">\n` +
-    `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-${pubDigits}" crossorigin="anonymous"></script>\n`;
+  head += `<meta name="google-adsense-account" content="ca-pub-${pubDigits}">\n`;
+  ads = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-${pubDigits}" crossorigin="anonymous"></script>\n`;
 }
 
 // The app changes pages with the History API; GA4's enhanced measurement counts those as pageviews on its own.
@@ -53,13 +55,18 @@ function walk(dir, list) {
   return list;
 }
 
-let n = 0;
+const HIDDEN = /<meta name="robots" content="[^"]*noindex/i;
+
+let n = 0, adFree = 0;
 for (const file of walk(out, [])) {
   let h = fs.readFileSync(file, 'utf8');
   const before = h;
   if (head) {
-    if (/<\/head>/i.test(h)) h = h.replace(/<\/head>/i, head + '</head>');
-    else h = h.replace(/(<link rel="canonical"[^>]*>)/, '$1\n' + head);
+    const hidden = HIDDEN.test(h);
+    if (ads && hidden) adFree++;
+    const tags = head + (hidden ? '' : ads);
+    if (/<\/head>/i.test(h)) h = h.replace(/<\/head>/i, tags + '</head>');
+    else h = h.replace(/(<link rel="canonical"[^>]*>)/, '$1\n' + tags);
   }
   if (h.includes('<nav class="fsf-site"')) {
     // Site footer (scripts/sitefooter.js): community links join the Forever Stacks column; the Blizzard credit is already there.
@@ -77,4 +84,4 @@ for (const file of walk(out, [])) {
 
 if (pubRaw) fs.writeFileSync(path.join(out, 'ads.txt'), `google.com, pub-${pubDigits}, DIRECT, f08c47fec0942fa0\n`);
 
-console.log(`integrations: ${n} pages updated; analytics ${ga ? 'on' : 'off'}, ads ${pubRaw ? 'on' : 'off'}, Ko-fi ${kofi ? 'on' : 'off'}, Discord ${discord ? 'on' : 'off'}`);
+console.log(`integrations: ${n} pages updated; analytics ${ga ? 'on' : 'off'}, ads ${pubRaw ? `on (off on ${adFree} hidden pages)` : 'off'}, Ko-fi ${kofi ? 'on' : 'off'}, Discord ${discord ? 'on' : 'off'}`);
