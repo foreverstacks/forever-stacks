@@ -1,8 +1,8 @@
-// Phone swipe rows for the Class and Spec pickers (Dec 21, owner): on phones (CSS at the end of slimhead.css) the
+// Phone swipe rows for the Class and Spec pickers, and the builds row on Rotations & Talents (phones and tablets, rot.css) (Dec 21, owner): on phones (CSS at the end of slimhead.css) the
 // rows scroll sideways like the tab strip. Each row gets the tab strip's short gold bar, the picked class/spec is
 // brought into view, and the right edge fades until the end. Views redraw their pickers often, so a MutationObserver
 // sets up every new row. Plain JS properties, not data- attributes (prerendered pages copy the markup).
-const PR_SEL=".pick:not(.ppick):not(.atl-pick) .chips.ctr,.pick .cgrid";
+const PR_SEL=".pick:not(.ppick):not(.atl-pick) .chips.ctr,.pick .cgrid,#v-rot .rpkb.sw";
 function pickRows(){document.querySelectorAll(PR_SEL).forEach(row=>{if(row._pr)return;row._pr=1;
  let ind=row.nextElementSibling;if(!ind||!ind.classList.contains("pind")){ind=document.createElement("div");ind.className="pind";ind.setAttribute("aria-hidden","true");ind.innerHTML="<i></i>";row.after(ind)}
  const bar=ind.firstElementChild;
