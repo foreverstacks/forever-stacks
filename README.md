@@ -23,6 +23,7 @@ Never edit files on Hostinger directly; the next deploy overwrites them.
 | --- | --- |
 | `app/` | App source pieces, `build.sh`, `mkpages.js` (search pages), `mkog.js` (share images, needs Chrome; images are committed in `app/site/og/`) |
 | `app/cguide.js` | Extra sections for a class gold guide (farm picker, gold by level, step-by-step run, professions, changes, FAQ). Hunter is in this file; the other upgraded classes are in `app/cguides/`, one file per class. Never type today's price: `[[item id]]` shows the live price, `{m:method}` and `{f:farm id}` show the live gold an hour. Styles in `app/cguide.css` |
+| `app/zoneguide.js` | The written guide on each zone page (`/zone/<zone>/`). Every zone in `farms.js` needs an entry, or the build stops. Never type prices or gold an hour in it |
 | `app/specdiff.js` | What makes each spec's gold guide and enchant page its own: enchant picks that differ inside a shared list (`ESPX`), the spec comparison table, best farms per spec, and the folded rows for shared farms and enchants. Styles in `app/specdiff.css` |
 | `app/item-pages.json` | Every item price page that has ever been published: `"id": [slug, name, level]`. Never delete a row (the page would become a 404). Level 0 = visitors only (noindex, not in the sitemap), 1 = in Google, 2 = in Google with the "Worth knowing" section, which needs an entry in `app/item-notes.js` |
 | `app/site/` | Generated search pages, maps, share images, `sitemap.xml`, `robots.txt` |
