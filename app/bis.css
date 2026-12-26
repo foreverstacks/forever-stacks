@@ -179,3 +179,4 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .bsvk span::before{content:"";display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:currentColor}
 .bsvt{text-wrap:pretty;max-width:92ch;margin:0 auto;text-align:center;font:400 14px/1.45 Inter,sans-serif;color:#ddd3bd}.bsvt b{color:#f3e7c4}
 @media(max-width:600px){.bsv .bsvh h3,.bsva{font-size:16px}.bsvt{font-size:13.5px}.bsvc b{font-size:10.5px}}
+@media(max-width:380px){.bsvc{min-width:30px}.bsvc .bico{--s:28px}.bsvc b{font-size:10px}}
