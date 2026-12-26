@@ -1,0 +1,16 @@
+/* Spec sections on the gold and enchant pages (specdiff.js) */
+.sdx{margin:0 0 16px}.sdh{margin:0 0 10px;font-family:Cinzel,serif;font-size:20px;color:var(--gold);text-align:center}.sdx h3{text-align:center}
+.sdt th.me,.sdt td.me{background:rgba(245,197,66,.1);color:#ffe9ad}.sdt td.me{font-weight:700}.sdt th,.sdt td{padding-left:10px}
+.sdw{overflow-x:auto}
+.sdg .cgn small{display:block;font-size:13px;line-height:1.45;color:#c9cdd9;margin-top:2px}.sdg td.sdwho,.sdg td.sdl{color:#e4e6ee;font-size:14px}.sdg td.sdl{white-space:nowrap}
+.sdr{border:1px solid #6d5a30;border-radius:8px;background:rgba(245,197,66,.03);margin:0 0 8px;scroll-margin-top:80px}
+.sdr>summary{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;list-style:none}.sdr>summary::-webkit-details-marker{display:none}
+.sdr>summary::after{content:"";flex:none;width:7px;height:7px;border:solid var(--gold);border-width:0 2px 2px 0;transform:rotate(45deg)}.sdr[open]>summary::after{transform:rotate(-135deg)}
+.sdr img{border-radius:4px;flex:none}.sdr .sl{flex:none;width:92px;font:700 14px Cinzel,serif;color:var(--gold)}.sdr .sn{flex:1;min-width:0}.sdr .sn b{display:block;color:#f3e3b5;font-size:15px}.sdr .sn small{display:block;font-size:13.5px;line-height:1.45;color:#d6d9e4}
+.sdr .sg{flex:none;color:var(--gold);font-weight:700;white-space:nowrap}.sdr .sw{flex:none;width:150px;font-size:13px;color:#d6d9e4;text-align:right}
+.sdi{padding:0 12px 12px}.sdi:empty{padding:0}
+.sdsh{font-family:Cinzel,serif;font-size:18px;color:var(--gold);text-align:center;margin:22px 0 4px}.sdsp{text-align:center;margin:0 0 12px}
+@media (max-width:640px){.sdr .sw{display:none}.sdr .sl{width:74px;font-size:12.5px}.sdr>summary{gap:9px;padding:10px}
+.cgt.sdg thead{display:none}.cgt.sdg tr{display:grid;grid-template-columns:auto auto 1fr;gap:3px 14px;padding:10px 0;border-bottom:1px solid rgba(44,50,71,.8)}.cgt.sdg tr:last-child{border:0}.cgt.sdg td{display:block;border:0;padding:0;grid-column:auto;grid-row:auto;text-align:left}.cgt.sdg td.cgn{grid-column:1/-1}.cgt.sdg td.sdl::before{content:"Level "}
+.cgt.sdt{display:table;table-layout:fixed;min-width:calc(var(--n)*80px + 50px)}.cgt.sdt thead{display:table-header-group}.cgt.sdt tbody{display:table-row-group}.cgt.sdt tr{display:table-row}.cgt.sdt th,.cgt.sdt td{display:table-cell;width:auto;padding:8px 3px;font-size:11.5px;line-height:1.35;border-bottom:1px solid rgba(44,50,71,.8);overflow-wrap:break-word;hyphens:auto}.cgt.sdt th{font:700 11px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.cgt.sdt th:first-child{width:50px}}
