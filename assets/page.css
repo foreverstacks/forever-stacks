@@ -67,3 +67,10 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;padding
 details.src{margin:4px 0 16px}details.src summary{cursor:pointer;color:var(--muted);font-size:13px}details.src[open] summary{margin-bottom:6px}
 @media(max-width:600px){.intro{font-size:15px}table.bis thead{display:none}table.bis tr{display:block;border-bottom:1px solid var(--line);padding:10px 12px}table.bis td{display:block;border:0;padding:2px 0}table.bis td:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--gold2)}table.bis td:last-child{margin-top:4px}}
 
+
+/* Zone guides (/zone/): written sections in two columns, then the comparison and price tables (cards on phones) */
+.zguide{columns:2;column-gap:18px;margin:18px 0 8px}.zguide .card{break-inside:avoid;max-width:none;margin:0 0 18px}.zguide h2{margin-top:0}.zguide li{margin:6px 0}.zguide a{color:#ffd76a}
+.zcmp td,.zsell td{vertical-align:top}.zcmp td:nth-child(2),.zcmp td:nth-child(4),.zsell td:nth-child(2){white-space:nowrap}
+@media(max-width:820px){.zguide{columns:1}}
+@media(max-width:640px){.zcmp thead,.zsell thead{display:none}.zcmp tr,.zsell tr{display:block;padding:12px 14px;border-bottom:1px solid var(--line)}.zcmp tr:last-child,.zsell tr:last-child{border:0}.zcmp td,.zsell td{display:block;border:0;padding:2px 0;white-space:normal!important}.zcmp td[data-l]::before,.zsell td[data-l]::before{content:attr(data-l)": ";color:var(--muted)}}
+.zsell .tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:9px;font-size:11px;background:#2b2236;color:#c9a6f5;vertical-align:middle}
