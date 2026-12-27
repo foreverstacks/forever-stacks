@@ -82,7 +82,7 @@ function draw(){if(!IP)return;const h=`${sel.r}-${sel.f}-${sel.g}`,hi=IP.houses.
   $$("td[data-h]").forEach(td=>{const r=IP.p[id][IP.houses.indexOf(td.dataset.h)];td.className=(r&&r[0]===lo?"lo":r&&r[0]===mx&&mx>lo?"hi":"")+(td.dataset.h===h?" me":"");
    td.innerHTML=r&&r[0]>0?`<b>${money(r[0])}</b><small>${num(r[2])} sold a day</small>`:`<span class="na">Not listed</span>`})}
  const w2=$(".iworth");if(w2&&id&&IP.p[id]){const x=JSON.parse(w2.dataset.x);$(".iw-t",w2).innerHTML=today(week(IP,id,PH),id,hi,x.n);const put=(c,f)=>{const e=$(c,w2);if(e)e.innerHTML=f()};
-  put(".iw-c",()=>craft(IP,x.mk?x.mk.id:id,hi,x.cr,x.mk?x.mk.n:x.n));put(".iw-p",()=>payback(IP,hi,x.pay));put(".iw-u",()=>uses(IP,hi,x.uses));put(".iw-d",()=>deck(IP,id,hi,x.deck,x.n))}
+  put(".iw-c",()=>craft(IP,x.mk?x.mk.id:id,hi,x.cr,x.mk?x.mk.n:x.n));put(".iw-p",()=>payback(IP,hi,x.pay));put(".iw-u",()=>uses(IP,hi,x.uses));put(".iw-d",()=>deck(IP,x.deckId||id,hi,x.deck,x.n))}
  $$(".irel a[data-id]").forEach(a=>{const r=IP.p[a.dataset.id]&&IP.p[a.dataset.id][hi];cell($(".rp",a),r?money(r[0]):"–")});
  $$("tr[data-id]").forEach(tr=>{const r=IP.p[tr.dataset.id]&&IP.p[tr.dataset.id][hi];cell($(".c-m",tr),r?money(r[0]):"–");cell($(".c-s",tr),r?num(r[2]):"–");cell($(".c-u",tr),r?num(r[3]):"–")});
  const u=$(".iupd");if(u&&IP.made){const m=Math.max(0,Math.round((Date.now()/1e3-IP.made)/60));u.textContent=`Prices from Blizzard's auction house data, updated ${m<2?"just now":m<90?m+" minutes ago":Math.round(m/60)+" hours ago"}.`}}
