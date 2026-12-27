@@ -5,6 +5,8 @@ set -e
 cd "$(dirname "$0")/.."
 OUT="${1:-public}"
 rm -rf "$OUT"; mkdir -p "$OUT"
+# 0. Gear lists: stops the build if a pick doesn't fit its spec or was never checked against a guide for it
+node scripts/bischeck.js
 # 1. The app (app/build.sh writes app/dist/index.html)
 mkdir -p app/dist
 # Rotations & Talents data (app/rot/ -> app/rotd/ and app/rot/live.js); fails the build on any invalid talent build or guide
