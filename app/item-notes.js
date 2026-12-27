@@ -651,7 +651,7 @@ module.exports={
   "You can't farm it directly. Sell the other herbs you pick on the way."]},
 5267:{title:"Scarlet Kris in WoW Forever: Price, Drop and Who Uses It",
  desc:"Scarlet Kris price today on every WoW Forever auction house, which bosses have the best odds to drop this dagger, and which Rogues should buy it.",
- what:"Scarlet Kris is an epic dagger with 43 to 81 damage, a very fast 1.50 speed, 10 Agility and 10 Stamina. It needs level 58, and you can only carry one.",
+ what:"Scarlet Kris is a rare dagger with 43 to 81 damage, a very fast 1.50 speed, 10 Agility and 10 Stamina. It needs level 58, and you can only carry one.",
  get:["The best odds on record are The Razza in the Dire Maul arena in Feralas, at about 7 or 8 of every 100 kills. Skarr the Unbreakable, in the same arena, drops it about once in 100.",
   "Onyxia drops it in about 4 of every 100 kills. Everywhere else it is a very rare world drop.",
   "You can also buy it on the auction house."],
