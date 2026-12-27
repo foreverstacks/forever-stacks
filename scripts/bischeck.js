@@ -4,7 +4,9 @@
 //    Reading a guide for a different spec doesn't count. That is how Fel Cape (Shadow damage) got on the Protection Paladin list.
 // 2. Its stats must fit the spec: no damage type the spec doesn't use, no attack power gear on casters, no spell gear on
 //    fighters, no pure tank gear on damage specs. Only "o" skips this.
-// 3. "Also used" (rank A) on a pre-raid list needs "g" or "o".
+// 3. Every slot shows 4 or 5 good options (up to 6 for rings and trinkets, where you wear two), for both factions. No filler:
+//    an "s" pick is only allowed in a slot the guides leave short of 4, and items nobody can get yet (rank X) stay off.
+//    A slot that really has fewer than 4 good options needs an entry under "few" in app/bis-guides.json that says why.
 // 4. Every slot, before raids and in Tier 1, starts with the item in Icy Veins' own set for that spec (two for rings and trinkets).
 //    app/bis-guides.json holds those sets by item id. Nothing else in the slot may say "Best in slot", except the other faction's
 //    version of the same item. A slot that differs on purpose needs an entry under "ok" with the item we use and why.
@@ -43,7 +45,7 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]])fo
   if(seen.has(id))bad.push(w+" is listed twice");seen.add(id);
   if(!ok)bad.push(w+" was never reviewed for this spec. Check a guide for this exact spec, then add it to app/bis-reviewed.json");
   if(ok!=="o")for(const m of misfit(s.k,it))bad.push(w+" "+m);
-  if(rank==="A"&&f==="s"&&ok==="s")bad.push(w+' is "Also used", but no guide for this spec lists it');
+  if(rank==="X")bad.push(w+" can't be bought or found yet");
  }}
 const G=JSON.parse(fs.readFileSync(path.join(APP,"bis-guides.json"),"utf8"));
 const nm=id=>(D.items[id]||["item "+id])[0],WEAPON=/^(MainHand|OffHand|TwoHand|Shield)$/;
@@ -54,6 +56,11 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]]){
   const ex=G.ok[`${s.k} ${f} ${sl}`],want=(ex?ex.use:g[sl]||[]).map(String),fac=id=>(D.items[id]||[])[4]||"";
   if(!want.length&&!ex&&!WEAPON.test(sl)){bad.push(`${s.k} ${ph} ${sl}: no Icy Veins pick on file`);continue}
   for(const [id0,rank] of list){const id=String(id0);if(rank==="B"&&!want.includes(id)&&!(fac(id)&&want.some(w=>fac(w)&&fac(w)!==fac(id))))bad.push(`${s.k} ${ph} ${sl}: ${nm(id)} says "Best in slot", but Icy Veins doesn't wear it`)}
+  const few=G.few[`${s.k} ${f} ${sl}`],max=/^(Rings|Trinkets)$/.test(sl)?6:5,hand=list.filter(([id])=>(R[s.k]||{})[id]==="s");
+  for(const me of ["a","h"]){const vis=list.filter(([id])=>!fac(id)||fac(id)===me),who=`${s.k} ${ph} ${sl} (${me==="a"?"Alliance":"Horde"})`,note=(s[f].find(x=>x[0]===sl)[2]||"");
+   if(vis.length<4&&!few)bad.push(`${who}: only ${vis.length} good options. Find more in a guide for this spec, or say why under "few" in app/bis-guides.json`);
+   if(vis.filter(([id])=>!note.includes(nm(id))).length>max)bad.push(`${who}: ${vis.length} items. Keep the best ${max}`)}
+  if(hand.length&&["a","h"].every(me=>list.filter(([id])=>!hand.some(x=>x[0]===id)&&(!fac(id)||fac(id)===me)).length>=4))bad.push(`${s.k} ${ph} ${sl}: ${hand.map(x=>nm(x[0])).join(" and ")} is filler. No guide names it and the slot already has 4 good options`);
   for(const me of ["a","h"]){const top=list.filter(([id])=>!fac(id)||fac(id)===me).slice(0,want.length).map(x=>String(x[0]));
    for(const w of want)if((!fac(w)||fac(w)===me)&&!top.includes(w))bad.push(`${s.k} ${ph} ${sl}: Icy Veins wears ${nm(w)}, but the list starts with ${top.map(nm).join(" and ")}`)}
  }
