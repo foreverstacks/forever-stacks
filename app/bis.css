@@ -1,5 +1,5 @@
 /* ===== BIS Lists tab ===== */
-.bico{--s:40px;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:6px;background:#000 url(bis-icons.webp?v=t1-1226a) no-repeat;background-size:calc(var(--s)*24) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);border:1px solid #000;box-shadow:0 0 0 1px #4a4a4a,0 2px 6px rgba(0,0,0,.6)}
+.bico{--s:40px;display:inline-block;flex:none;width:var(--s);height:var(--s);border-radius:6px;background:#000 url(bis-icons.webp?v=t1-1227b) no-repeat;background-size:calc(var(--s)*24) auto;background-position:calc(var(--x)*var(--s)*-1) calc(var(--y)*var(--s)*-1);border:1px solid #000;box-shadow:0 0 0 1px #4a4a4a,0 2px 6px rgba(0,0,0,.6)}
 .bico.q2{box-shadow:0 0 0 1px #1a9e0a,0 2px 6px rgba(0,0,0,.6)}.bico.q3{box-shadow:0 0 0 1px #2d6fd6,0 2px 6px rgba(0,0,0,.6)}.bico.q4{box-shadow:0 0 0 1px #9a49e0,0 2px 6px rgba(0,0,0,.6)}.bico.q5{box-shadow:0 0 0 1px #e07300,0 2px 6px rgba(0,0,0,.6)}
 .bico.big{--s:52px}
 .bphase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 16px}
@@ -180,3 +180,9 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 .bsvt{text-wrap:pretty;max-width:92ch;margin:0 auto;text-align:center;font:400 14px/1.45 Inter,sans-serif;color:#ddd3bd}.bsvt b{color:#f3e7c4}
 @media(max-width:600px){.bsv .bsvh h3,.bsva{font-size:16px}.bsvt{font-size:13.5px}.bsvc b{font-size:10.5px}}
 @media(max-width:380px){.bsvc{min-width:30px}.bsvc .bico{--s:28px}.bsvc b{font-size:10px}}
+.bhl+.bnote{margin:0 0 10px}
+/* PvP bonus under a slot: set apart from the ranking */
+.bpvp{margin-top:12px;padding:8px 8px 6px;border:1px dashed #5a3a3a;border-radius:9px;background:rgba(214,84,84,.05)}
+.bpvp .bhl{margin:0 2px 2px;color:#f0a0a0}
+.bpvpn{font-size:12.5px;line-height:1.4;color:#d8cfb6;margin:0 2px 6px}
+.brk.p{color:#f0a0a0;border-color:#7a3f3f}

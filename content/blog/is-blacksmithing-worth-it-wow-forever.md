@@ -12,8 +12,8 @@ classes: [warrior, paladin]
 roles: []
 game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-24
-updated: 2026-12-24
-reviewed: 2026-12-24
+updated: 2026-12-27
+reviewed: 2026-12-27
 image: is-blacksmithing-worth-it-wow-forever
 image_alt: A dwarf blacksmith with a hammer at the Great Forge in Ironforge, with helm, plate and rod icons
 image_focus: 50
@@ -50,11 +50,11 @@ Table: Bind on pickup pieces in our top three pre-raid choices
 |---|---|
 | Warder's Wristguards, Gloves, Waistguard and Sabatons | [Protection Paladin](/bis/paladin/protection/) |
 | Enriched Thorium Helm, Breastplate and Leggings | Protection Paladin |
-| Legionite Glaive | Beast Mastery and Marksmanship Hunter, Feral Druid (cat) |
+| Legionite Glaive | Beast Mastery and Marksmanship Hunter |
 
 The Warder's pieces are the bargain. The Waistguard needs only 250 skill and cost about **9.70g** in materials. Its plan comes from the Merchant's Favor vendors, Stondry Darkhammer in Redridge for the Alliance and Gor'mak outside the Crossroads for the Horde.
 
-The Legionite Glaive is the opposite. It's a top pick in those three lists, but its materials ran to about 469g, on top of the 600g to level. Only a Hunter or cat who's settled on their main should consider it.
+The Legionite Glaive is the opposite. It's the best pick for those Hunters, but its materials ran to about 469g, on top of the 600g to level. Only a Hunter who's settled on their main should consider it.
 
 ## What You Can Just Buy
 
@@ -63,9 +63,9 @@ These rank just as high and bind when equipped, so you can get them without the 
 Table: Buy it or make it, December 24, 2026
 | Item | Who wants it | Auction price | Materials |
 |---|---|---|---|
-| Lionheart Helm | Best helm in four of our lists | 457g | 381g |
-| Sageblade | Seven caster and healer specs | 500g | 406g |
-| Stalwart Helm | Protection Paladin | 491g | 396g |
+| Lionheart Helm | Best helm for Arms, Fury and Retribution | 457g | 381g |
+| Sageblade | Protection Paladin; Mages and Warlocks without a staff | 500g | 406g |
+| Stalwart Helm | Protection and Retribution Paladin (second choice) | 491g | 396g |
 | Arcanite Reaper | Two-handed melee | about 710g, only 1 listed | 475g |
 
 Doing it yourself saves 75 to 95g on the first three. But every one of those plans is a **drop**. A new smith can't make any of them on day one, and buying the plan can cost more than the saving.

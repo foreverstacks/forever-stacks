@@ -12,8 +12,8 @@ classes: [paladin, priest, shaman, druid]
 roles: [healer]
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-24
-reviewed: 2026-12-18
+updated: 2026-12-27
+reviewed: 2026-12-27
 image: wow-forever-healer-tier-list
 image_alt: A human priest, a dwarf paladin, a tauren druid and a troll shaman ready to heal in Moonglade
 image_focus: 50
@@ -79,7 +79,7 @@ Table: Toolkit summary from Forever class guides and Blizzard's tuning notes.
 
 ### Holy Priest
 
-The classic raid healer, with the biggest group heals. Pick it if you want to heal the raid, not one target. Tailoring's Bind on Pickup **Truefaith Vestments** is Best in slot for holy and discipline priests, so plan your professions with [Best Professions for Every Class](/blog/best-professions-for-every-class-wow-forever/).
+The classic raid healer, with the biggest group heals. Pick it if you want to heal the raid, not one target. Tailoring's Bind on Pickup **Truefaith Vestments** is a close second for the chest slot of holy and discipline priests, so plan your professions with [Best Professions for Every Class](/blog/best-professions-for-every-class-wow-forever/).
 
 ### Restoration Druid
 
