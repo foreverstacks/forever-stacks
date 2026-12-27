@@ -23,15 +23,23 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
  // Items worth a page that don't have one yet: only a hint in the build log, never added on their own
  const cand=Object.keys(vol).filter(id=>!REG[id]&&names[id]&&seenIn[id]>=6).sort((a,b)=>vol[b]-vol[a]).slice(0,10);
  if(cand.length)console.log("items: traded a lot but no page: "+cand.map(id=>names[id]).join(", "));
- // Materials of the crafted items with a "Worth knowing" section need live prices too
- const extra=new Set();for(const pr of Object.values(pa.profs))for(const r of pr.r)if(LV[r[6]]===2)for(let i=0;i<(r[9]||[]).length;i+=2)if(!REG[r[9][i]])extra.add(String(r[9][i]));
+ // Items on "Worth knowing" pages whose prices the page compares: craft materials, what a recipe makes, what a material goes into, deck cards
+ const N2=Object.keys(REG).filter(id=>LV[id]===2).map(id=>[id,NOTES[id]||{}]);
+ const byOut={};for(const pr of Object.values(pa.profs))for(const r of pr.r)if(r[6]&&!byOut[r[6]])byOut[r[6]]=r;
+ const recOf=(id,why)=>{const r=byOut[id];if(!r)throw new Error("item-notes.js: "+why+" "+id+" has no recipe in pa-data.json");return r};
+ const extra=new Set();const addX=id=>{if(!REG[id])extra.add(String(id))};
+ const addR=r=>{addX(r[6]);for(let i=0;i<(r[9]||[]).length;i+=2)addX(r[9][i])};
+ for(const [id,nt] of N2){if(byOut[id])addR(byOut[id]);if(nt.recipe)addX(nt.recipe);if(nt.makes)addR(recOf(nt.makes,"makes"));for(const u of nt.uses||[])addR(recOf(u,"uses"));for(const c of nt.deck||[])addX(c)}
+ // Whose place on the gear lists a page shows: the item itself, or what its recipe or deck gives you
+ const gearOf=Object.fromEntries(N2.map(([id,nt])=>[id,String(nt.gear||id)])),gearIds=new Set(Object.values(gearOf));
+ const BOP=NOTES.untradable;
  const priced=[...pick,...extra];
  fs.writeFileSync(path.join(OUT,"item-ids.json"),JSON.stringify(priced.map(Number)));
  const snap=IP.build(fl,priced);fs.writeFileSync(path.join(OUT,"ip.json"),JSON.stringify(snap));
  const HOUSES=snap.houses,hix=Object.fromEntries(HOUSES.map((h,i)=>[h,i]));
  const RUL={normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"},FAC={alliance:"Alliance",horde:"Horde",blackwater:"Blackwater"};
  const QCOL=["#9d9d9d","#ffffff","#1eff00","#0070dd","#a335ee","#ff8000"];
- const {money,num,chart:drawChart,today,craft,week}=require("./site/assets/item.js");
+ const {money,num,chart:drawChart,today,craft,week,payback,uses,deck}=require("./site/assets/item.js");
  const icon=(id,big)=>{const m=meta[id],q=pa.items&&pa.items[id];const cls="ii"+(big?" big":"");if(m&&m[2]!=null)return`<span class="${cls}" style="--x:${m[2]%24};--y:${Math.floor(m[2]/24)}"></span>`;if(q&&q[1]!=null)return`<span class="${cls} pa" style="--x:${q[1]%32};--y:${Math.floor(q[1]/32)}"></span>`;return`<span class="${cls} none"></span>`};
  const qc=id=>QCOL[(meta[id]||[])[1]??1]||"#fff";
  const ilink=id=>S[id]?`<a class="il" href="/item/${S[id]}/">${icon(id)}<span style="color:${qc(id)}">${esc(names[id])}</span></a>`:`<a class="il" href="https://www.wowhead.com/forever/item=${id}" rel="noopener" target="_blank">${icon(id)}<span style="color:${qc(id)}">${esc(names[id]||"Item "+id)}</span></a>`;
@@ -48,21 +56,32 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
  const BRK={B:["Best in slot",0],N:["Close second",1],G:["Great",2],g:["Good",3],O:["Solid option",4],S:["Situational",5],A:["Also used",6]};
  const BSLOT={MainHand:"main hand",OffHand:"off hand",TwoHand:"two-hander"};
  const bis=JSON.parse(fs.readFileSync(path.join(D,"bis.json"),"utf8")),wants={};
- for(const sp of bis.specs)for(const ph of ["s","t1"])for(const [slot,list] of sp[ph]||[])for(const [iid,rk] of list||[]){if(LV[iid]!==2||!BRK[rk])continue;const w=(wants[iid]=wants[iid]||{});const e=(w[sp.k]=w[sp.k]||{k:sp.k,n:sp.n,slot});if(!e[ph]||BRK[rk][1]<BRK[e[ph]][1])e[ph]=rk}
+ for(const sp of bis.specs)for(const ph of ["s","t1"])for(const [slot,list] of sp[ph]||[])for(const [iid,rk] of list||[]){if(!gearIds.has(String(iid))||!BRK[rk])continue;const w=(wants[iid]=wants[iid]||{});const e=(w[sp.k]=w[sp.k]||{k:sp.k,n:sp.n,slot});if(!e[ph]||BRK[rk][1]<BRK[e[ph]][1])e[ph]=rk}
  const phOf=id=>{try{return JSON.parse(fs.readFileSync(path.join(DATA,"ph",id+".json"),"utf8"))}catch(e){return null}};
  const cap=s=>s.split("-").map(w=>w[0].toUpperCase()+w.slice(1)).join(" ");
  // "Worth knowing": what the item is, today's price against its own week, what crafting it pays, and who wants it. Only parts with real data.
  function worth(id,mb){const nt=NOTES[id];if(!nt)throw new Error("item-pages.json: item "+id+" is level 2 but has no entry in item-notes.js");
-  const H=hix[DEF],n=names[id],tip=(bis.items[id]||[])[5]||[];
-  const cr=mb.map(r=>({q:r.min,re:r.re.map(([rid,q])=>[rid,q,((pa.items||{})[rid]||[])[3]||0,names[rid]||"Item "+rid])}))[0];
-  const L=Object.values(wants[id]||{}).sort((a,b)=>Math.min(...["s","t1"].map(p=>a[p]?BRK[a[p]][1]:9))-Math.min(...["s","t1"].map(p=>b[p]?BRK[b[p]][1]:9))||a.k.localeCompare(b.k));
+  const H=hix[DEF],n=names[id],gid=gearOf[id],gn=gid===id?n:bis.items[gid][0],tip=(bis.items[gid]||[])[5]||[];
+  const link=x=>S[x]?`/item/${S[x]}/`:"";
+  const mats=re=>re.map(([rid,q])=>[rid,q,((pa.items||{})[rid]||[])[3]||0,names[rid]||"Item "+rid,BOP.has(+rid)?1:0]);
+  const pairs=r=>{const o=[];for(let i=0;i<r[9].length;i+=2)o.push([r[9][i],r[9][i+1]]);return o};
+  const mk=nt.makes?{id:nt.makes,n:names[nt.makes]}:null;
+  const cr=mk?{q:byOut[mk.id][7]||1,re:mats(pairs(byOut[mk.id]))}:mb.map(r=>({q:r.min,re:mats(r.re)}))[0];
+  const pay=cr&&(mk||nt.recipe)?{rid:mk?+id:nt.recipe,rn:mk?n:names[nt.recipe],id:mk?mk.id:+id,n:mk?mk.n:n,cr}:null;
+  const us=nt.uses?nt.uses.map(u=>{const r=byOut[u];return{id:u,n:names[u],l:link(u),q:r[7]||1,re:mats(pairs(r))}}):null;
+  const dk=nt.deck?nt.deck.map(c=>[c,names[c],link(c)]):null;
+  const L=Object.values(wants[gid]||{}).sort((a,b)=>Math.min(...["s","t1"].map(p=>a[p]?BRK[a[p]][1]:9))-Math.min(...["s","t1"].map(p=>b[p]?BRK[b[p]][1]:9))||a.k.localeCompare(b.k));
   const rk=x=>x?BRK[x][0]:"Not on the list";
-  const who=L.length?`<h2 class="sec">Who wants ${esc(n)}</h2><div class="tbl"><table class="iwho"><thead><tr><th>Spec</th><th>Before raids</th><th>With Tier 1 raid gear</th></tr></thead><tbody>${L.map(e=>`<tr><th><a href="/bis/${e.k}/">${esc(e.n)} ${cap(e.k.split("/")[0])}</a>${BSLOT[e.slot]?` <small>${BSLOT[e.slot]}</small>`:""}</th><td${e.s==="B"?' class="b"':""}>${rk(e.s)}</td><td${e.t1==="B"?' class="b"':""}>${rk(e.t1)}</td></tr>`).join("")}</tbody></table></div>`:"";
+  // One sentence above the table, from the same ranks, so it can never disagree with them
+  const sp=e=>`${e.n} ${cap(e.k.split("/")[0])}`,and=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1),best=ph=>L.filter(e=>e[ph]==="B").map(sp);
+  const b0=best("s"),b1=best("t1"),sum=!b0.length&&!b1.length?`No spec on our gear lists ranks ${gn} best in slot, so compare it with the other picks on your spec's list.`:`${b0.length?`Before raids, ${gn} is best in slot for ${and(b0)}.`:`No spec ranks ${gn} best in slot before raids.`} ${b1.length?`With Tier 1 raid gear, it is best for ${and(b1)}.`:"With Tier 1 raid gear, no spec still ranks it best."}`;
+  const who=L.length?`<h2 class="sec">Who wants ${esc(gn)}</h2><p class="note iw-s1">${esc(sum)}</p><div class="tbl"><table class="iwho"><thead><tr><th>Spec</th><th>Before raids</th><th>With Tier 1 raid gear</th></tr></thead><tbody>${L.map(e=>`<tr><th><a href="/bis/${e.k}/">${esc(e.n)} ${cap(e.k.split("/")[0])}</a>${BSLOT[e.slot]?` <small>${BSLOT[e.slot]}</small>`:""}</th><td${e.s==="B"?' class="b"':""}>${rk(e.s)}</td><td${e.t1==="B"?' class="b"':""}>${rk(e.t1)}</td></tr>`).join("")}</tbody></table></div>`:"";
   const stats=tip.filter(([k,a])=>k!=="il"&&k!=="fl"&&a).map(x=>x.slice(1).filter(Boolean).join(" · "));
   return{top:`<p class="intro">${nt.what}</p>`,
-   now:`<section class="card iworth" data-x="${esc(JSON.stringify({n,cr}))}"><h2>Is today a good price?</h2><p class="iw-t">${today(week(snap,id,phOf(id)),id,H,n)}</p>${cr?`<h3>Does crafting it pay?</h3><div class="iw-c">${craft(snap,id,H,cr,n)}</div>`:""}</section>`,
+   now:`<section class="card iworth" data-x="${esc(JSON.stringify({n,cr,mk,pay,uses:us,deck:dk}))}"><h2>Is today a good price?</h2><p class="iw-t">${today(week(snap,id,phOf(id)),id,H,n)}</p>${dk?`<h3>Buy the deck or the eight cards?</h3><div class="iw-d">${deck(snap,id,H,dk,n)}</div>`:""}${cr?`<h3>${mk?`What does making ${/^[AEIOU]/.test(mk.n)?"an":"a"} ${esc(mk.n)} earn?`:"Does crafting it pay?"}</h3><div class="iw-c">${craft(snap,mk?mk.id:id,H,cr,mk?mk.n:n)}</div>`:""}${pay?`<h3>Does the recipe pay for itself?</h3><p class="iw-t iw-p">${payback(snap,H,pay)}</p>`:""}${us?`<h3>${esc(nt.usesTitle||"What can you make with it?")}</h3>${nt.usesText?`<p class="iw-t">${nt.usesText}</p>`:""}<div class="iw-u">${uses(snap,H,us)}</div>`:""}</section>`,
+   get:nt.get?`<h2 class="sec">${esc(nt.getTitle||"Where to get it")}</h2><div class="card"><ul class="iw-l">${nt.get.map(t=>`<li>${t}</li>`).join("")}</ul></div>`:"",
    more:who+(nt.tips&&nt.tips.length?`<h2 class="sec">Before you buy or sell</h2><div class="card"><ul class="iw-l">${nt.tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`:""),
-   stats:stats.length?`<h2 class="sec">Stats</h2><div class="card"><ul class="iw-s">${stats.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}}
+   stats:stats.length?`<h2 class="sec">${gid===id?"Stats":esc(gn)+" stats"}</h2><div class="card"><ul class="iw-s">${stats.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}}
  const cur=(id,h)=>{const r=snap.p[id]&&snap.p[id][hix[h]];return r||null};
  const hist=(id,h)=>{const x=snap.d[id]&&snap.d[id][hix[h]];return x||null};
  const chart=(id,h)=>drawChart(hist(id,h),snap.day);
@@ -92,9 +111,9 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
 <section class="card ilive" data-id="${id}" data-made="${made}"><div class="ihead"><h2>Price on <span class="ihn">Normal Alliance US</span></h2><div class="ipick" hidden><select class="ip-r" aria-label="Ruleset">${Object.entries(RUL).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><select class="ip-f" aria-label="Faction">${Object.entries(FAC).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select><select class="ip-g" aria-label="Region"><option value="us">US</option><option value="eu">EU</option></select></div></div>
 <div class="facts">${facts.map(([l,k,v])=>`<div><small>${l}</small><b class="${k}">${v}</b></div>`).join("")}</div>
 <div class="ichw">${chart(id,DEF)}</div><p class="note iupd">Prices from Blizzard's auction house data, ${made.slice(0,16).replace("T"," ")} UTC.</p></section>
-${W?W.now+W.more:""}<div class="two"><div><h2 class="sec">Price on every auction house</h2>${houseTable(id)}<p class="note">Cheapest house in green, most expensive in red. Americas average ${money(us)}, Europe average ${money(eu)}.</p></div>
+${W?W.now+W.get+W.more:""}<div class="two"><div><h2 class="sec">Price on every auction house</h2>${houseTable(id)}<p class="note">Cheapest house in green, most expensive in red. Americas average ${money(us)}, Europe average ${money(eu)}.</p></div>
 <div><h2 class="sec">Item facts</h2><div class="card"><dl class="idl">${[["Category",CATN[cat]?CATN[cat].replace(/s$/,"").replace(/Food and drin$/,"Food and drink"):cat],m[12]?["Slot",m[12]]:0,m[6]?["Binds",m[6]==="BoE"?"When equipped":"When picked up"]:0,m[3]?["Stack size",m[3]]:0,vendor?["Sells to a vendor for",money(vendor)]:0,m[7]&&!mb.length?["Made with",m[7]]:0].filter(Boolean).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join("")}</dl></div>
-${W?W.stats:""}${sources.length?`<h2 class="sec">How to get it</h2><div class="card">${sources.join("")}</div>`:""}</div></div>
+${W?W.stats:""}${sources.length?`<h2 class="sec">${W&&W.get?"Recipe and materials":"How to get it"}</h2><div class="card">${sources.join("")}</div>`:""}</div></div>
 ${ui.length?`<h2 class="sec">Used to make <small>${ui.length} recipe${ui.length>1?"s":""}</small></h2><ul class="recs grid2">${ui.slice(0,6).map(r=>recipeRow(r,id)).join("")}</ul>${ui.length>6?`<details class="more"><summary>Show ${ui.length-6} more recipe${ui.length>7?"s":""}</summary><ul class="recs grid2">${ui.slice(6).map(r=>recipeRow(r,id)).join("")}</ul></details>`:""}`:""}
 ${rel2.length?`<h2 class="sec">Other ${cat==="Other"?"items":esc((CATN[cat]||cat).toLowerCase())} people trade most</h2><div class="irel">${rel2.map(x=>{const r=cur(x,DEF);return`<a href="/item/${S[x]}/" data-id="${x}">${icon(x)}<span><b style="color:${qc(x)}">${esc(names[x])}</b><small class="rp">${r?money(r[0]):"–"}</small></span></a>`}).join("")}</div>`:""}
 <a class="cta" href="/flips/"><b>Find flips and price everything in the live app</b><span>Buy-low sell-high flips, crafting profit with live costs, and a watchlist with price targets for your own auction house.</span></a>${JS}`;

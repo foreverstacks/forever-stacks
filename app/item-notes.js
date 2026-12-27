@@ -1,11 +1,16 @@
 // The hand-written part of the improved item pages (item-pages.json level 2). Facts only: tooltips, bis.json, hotfix notes.
 // what = opening paragraph (HTML), tips = "Before you buy or sell", title (under 60 characters) and desc for Google.
-// Live prices, crafting costs and gear lists are added by mkitems.js, so never write a price here.
+// Optional parts, each filled with live prices by mkitems.js:
+//   get = where it comes from (HTML list), getTitle = another heading for it
+//   makes = item id a recipe or blueprint teaches ("does the recipe pay for itself?")   recipe = item id of the recipe for a crafted item
+//   uses = item ids a material goes into, with today's profit on each   deck = the eight card ids of a Darkmoon deck
+//   gear = item id whose place on the gear lists to show, when that is not the item itself
+// Live prices, crafting costs and gear lists are added by mkitems.js, so never write a price or a gear rank here.
 module.exports={
 252561:{title:"Living Crown in WoW Forever: Price, Craft Cost, Who Wants It",
  desc:"Living Crown price today on every WoW Forever auction house, what the materials cost to craft it, and which healers use it before and after Tier 1.",
  what:"Living Crown is an epic leather helm for healers. It gives 18 Intellect, 14 Spirit and up to 73 extra healing, and needs level 56. Leatherworkers make it at skill 300 from a pattern that drops, and it can be sold until someone equips it.",
- tips:["The pattern sells on the auction house too. Compare the <a href=\"/item/pattern-living-crown/\">Pattern: Living Crown price</a> with the profit on each craft before you buy it.","It binds when equipped, so check your spec's list above before you put it on.","It is the best pre-raid helm for three healing specs, but only Restoration Shaman still ranks it best once Tier 1 raid gear is available."]},
+ tips:["The pattern sells on the auction house too. Compare the <a href=\"/item/pattern-living-crown/\">Pattern: Living Crown price</a> with the profit on each craft before you buy it.","It binds when equipped, so check your spec's list above before you put it on."]},
 274030:{title:"Malleable Essence of Nature in WoW Forever: Price and Uses",
  desc:"Malleable Essence of Nature price today on every WoW Forever auction house, where it comes from, and the raid gear crafted with it.",
  what:"Malleable Essence of Nature is the crafting reagent behind Forever's crafted raid sets. It comes from disenchanting items from Hyjal Summit and the Barrow Deeps.",
@@ -21,5 +26,64 @@ module.exports={
 1263:{title:"Brain Hacker in WoW Forever: Price and Who Should Buy It",
  desc:"Brain Hacker price today on every WoW Forever auction house, its stats and proc, and which specs should buy this two-handed axe.",
  what:"Brain Hacker is an epic two-handed axe with 158 to 238 damage and a slow 3.50 speed. Its hits can deal 200 to 300 extra damage and slow the target's spell casting by 30% for 30 seconds. It is a world drop that needs level 55.",
- tips:["No spec ranks it best in slot, so compare it with the other weapons on your spec's list before paying this much.","It ranks highest for Enhancement Shaman, as a great two-hander before raids.","No spec keeps it on the list with Tier 1 raid gear, so treat it as a pre-raid weapon.","It binds when equipped, so you can't resell it after using it."]}
+ tips:["No spec ranks it best in slot, so compare it with the other weapons on your spec's list before paying this much.","It ranks highest for Enhancement Shaman, as a great two-hander before raids.","No spec keeps it on the list with Tier 1 raid gear, so treat it as a pre-raid weapon.","It binds when equipped, so you can't resell it after using it."]},
+248822:{title:"Death Lotus in WoW Forever: Price, Where to Farm, Uses",
+ desc:"Death Lotus price today on every WoW Forever auction house, where Herbalists find it in Mount Hyjal, and which flasks and gear need it.",
+ what:"Death Lotus is a herb that only exists in WoW Forever. Herbalists find it in Mount Hyjal while gathering other herbs, and every Natural flask needs one.",
+ get:["There is no Death Lotus plant to look for. It turns up when you pick <a href=\"/item/marefoil/\">Marefoil</a> and <a href=\"/item/demonsage/\">Demonsage</a>, two Mount Hyjal herbs that need 300 Herbalism.",
+  "The Lotus Claw enchant for gloves adds a small chance to find one when you pick any herb in Hyjal. Dala Fairmaw sells the formula in Mount Hyjal at 21.0, 78.6, and learning it takes 295 Enchanting.",
+  "Damaged Undermine Supply Crates can also contain one since the December 11 hotfix.",
+  "The <a href=\"/zone/mount-hyjal/\">Mount Hyjal guide</a> covers what else you can gather and farm there."],
+ uses:[274273,274274,274275,274276],
+ usesText:"Alchemists use it for the four Natural flasks. This is what each one earns at today's prices, after the 5% auction cut.",
+ tips:["A Natural flask takes only one Death Lotus, but 12 or 18 Demonsage or Marefoil. Check those prices too before you brew.",
+  "The extra 2% bonus on Natural flasks only works in Mount Hyjal, Hyjal Summit and the Barrow Deeps, so the buyers are mostly raiders.",
+  "The four classic flasks use <a href=\"/item/black-lotus/\">Black Lotus</a> instead. The two are easy to mix up when you search the auction house.",
+  "Blacksmiths need one for Legionite Glaive too. The glaive binds when picked up, so they can only make it for themselves.",
+  "It stacks to 20."]},
+18510:{title:"Hide of the Wild in WoW Forever: Price, Craft Cost, Specs",
+ desc:"Hide of the Wild price today on every WoW Forever auction house, what the materials cost, if the pattern pays off, and which healers should buy it.",
+ what:"Hide of the Wild is an epic cloak made mainly for healers. It gives 8 Stamina, 10 Intellect, up to 42 extra healing and up to 14 spell damage, and needs level 57.",
+ get:["You can buy the finished cloak on the auction house and wear it right away.",
+  "Leatherworkers make it at skill 300, but only with the Tribal Leatherworking specialization.",
+  "The <a href=\"/item/pattern-hide-of-the-wild/\">Pattern: Hide of the Wild</a> sells on the auction house too. The numbers above show how many cloaks it takes to earn it back."],
+ recipe:18518,
+ tips:["It binds when equipped, so you can't resell it after you put it on.",
+  "Damage casters get just 14 spell damage from it, so check the table above before you pay this much.",
+  "<a href=\"/item/living-essence/\">Living Essence</a> and <a href=\"/item/essence-of-water/\">Essence of Water</a> make up most of the crafting cost, so farming those yourself saves the most."]},
+273085:{title:"Blueprint: Fermenter in WoW Forever: Price, Drop and Use",
+ desc:"Blueprint: Fermenter price today on every WoW Forever auction house, which boss drops it, what the Fermenter does and if it pays for itself.",
+ what:"Blueprint: Fermenter teaches Alchemists to place a Fermenter at a campsite. The Fermenter lets you make certain reagents and gives the same mana buff as a Mana Well. You need 140 Alchemy.",
+ get:["It drops from Rath'mael, the last boss of the Ruins of Lordaeron, in about 7 or 8 of every 100 kills.",
+  "You can also buy it on the auction house."],
+ makes:279970,uses:[249431],usesTitle:"What does a Fermenter let you make?",
+ usesText:"Viridian Dye needs a Fermenter. Alchemy trainers teach it at skill 215, and Tailors, Engineers and Enchanters use it. This is what one dye earns at today's prices, after the 5% auction cut.",
+ tips:["Buy it for the dye, not to sell Fermenters. The numbers above show how little each Fermenter earns.",
+  "If you only want the mana buff, place a Mana Well instead. It gives the same buff and Alchemy trainers teach it at skill 20.",
+  "The mana buff doesn't stack with Blessing of Wisdom.",
+  "You need a campfire nearby, and all camping features share a 1 hour cooldown. The <a href=\"/blog/camping-guide-wow-forever/\">camping guide</a> explains how campsites work."]},
+19257:{title:"Warlords Deck in WoW Forever: Price, Cards and Reward",
+ desc:"Warlords Deck price today on every WoW Forever auction house, if the eight cards are cheaper than the deck, and what Darkmoon Card: Heroism does.",
+ what:"The Warlords Deck is a full set of eight Darkmoon cards. It starts a quest that you hand in at the Darkmoon Faire for Darkmoon Card: Heroism, an epic trinket that can heal you when you hit enemies in melee.",
+ get:["Combine the Ace through Eight of Warlords to make the deck. The cards and the deck can all be bought on the auction house.",
+  "The Ace drops from King Gordok, the last boss of Dire Maul North.",
+  "The other seven cards are random drops from humanoids and undead between level 45 and 60.",
+  "Hand the deck in to Professor Thaddeus Paleo at the Darkmoon Faire. The Faire opens for one week a month, starting on the Monday after the first Saturday, and moves between Elwynn Forest and Mulgore."],
+ deck:[19258,19259,19260,19261,19262,19263,19264,19265],gear:19287,
+ tips:["Decks can be handed in since December 9. If the Faire is closed, you have to hold the deck until it opens again.",
+  "The trinket binds when picked up, so sell the deck or the cards if you want gold. You can't sell the reward.",
+  "If you want a damage trinket, look at the <a href=\"/item/elementals-deck/\">Elementals Deck</a> instead. More melee specs rank its reward, Darkmoon Card: Maelstrom."]},
+22390:{title:"Plans: Persuader in WoW Forever: Price and Is It Worth It",
+ desc:"Plans: Persuader price today on every WoW Forever auction house, what it costs to craft Persuader, and how many you must sell to earn the plans back.",
+ what:"Plans: Persuader teaches Blacksmiths to make Persuader, an epic one-hand mace with 89 to 167 damage, 1% hit and 1% crit. You need 300 Blacksmithing and the Master Hammersmith specialization.",
+ get:["The auction house is the simplest way to get the plans.",
+  "In Classic they were a rare drop from world bosses and some raid bosses. We haven't confirmed where they drop in Forever, so we don't suggest farming for them.",
+  "If you only want the mace, you can buy a finished <a href=\"/item/persuader/\">Persuader</a> instead."],
+ makes:22384,gear:22384,
+ tips:["Check your specialization first. Other Blacksmiths can't learn these plans, even at skill 300.",
+  "Each mace needs 2 Skin of Shadow. That material binds when picked up, so you have to collect it yourself.",
+  "Few of these plans sell each day, so the price can jump a lot. Look at the chart above before you pay.",
+  "Persuader is Unique-Equipped, so nobody can wear two of them."]}
 };
+// Materials that bind when picked up, so they never have an auction house price
+module.exports.untradable=new Set([12753]);
