@@ -1,0 +1,4317 @@
+{
+ "read": "2026-12-27",
+ "picks": {
+  "warrior/arms": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Locket of Forbidden Love"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Shoulders of Glory"
+    ],
+    "Wowhead": [
+     "Shoulders of Glory"
+    ],
+    "wowtbc.gg": [
+     "Pauldrons of Shattered Summits"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Eskhandar's Pelt"
+    ],
+    "Wowhead": [
+     "Eskhandar's Pelt"
+    ],
+    "wowtbc.gg": [
+     "Eskhandar's Pelt"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Vest of the Lightless Sky"
+    ],
+    "Wowhead": [
+     "Warplate of Burden"
+    ],
+    "wowtbc.gg": [
+     "Warplate of Burden"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Nightwarden Bindings"
+    ],
+    "Wowhead": [
+     "Nightwarden Bindings"
+    ],
+    "wowtbc.gg": [
+     "Destructive Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grips of Fading Life"
+    ],
+    "Wowhead": [
+     "Great-Horn Gauntlets"
+    ],
+    "wowtbc.gg": [
+     "Grips of Fading Life"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Mortal King Legguards"
+    ],
+    "Wowhead": [
+     "Mortal King Legguards"
+    ],
+    "wowtbc.gg": [
+     "Mortal King Legguards"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Greaves of Glory"
+    ],
+    "Wowhead": [
+     "Greaves of Glory"
+    ],
+    "wowtbc.gg": [
+     "Greaves of Glory"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Ring of Last Light",
+     "Band of Fallen Ambition"
+    ],
+    "Wowhead": [
+     "Band of Fallen Ambition",
+     "Ring of Last Light"
+    ],
+    "wowtbc.gg": [
+     "Band of Fallen Ambition",
+     "Ring of Last Light"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Hand of Justice",
+     "Heart of Wyrmthalak"
+    ],
+    "Wowhead": [
+     "Hand of Justice",
+     "Heart of Wyrmthalak"
+    ],
+    "wowtbc.gg": [
+     "Hand of Justice",
+     "Heart of Wyrmthalak"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Premier High Warlord's Greatsword"
+    ],
+    "Wowhead": [
+     "Temerabor, Greatsword of Reckoning"
+    ],
+    "wowtbc.gg": [
+     "Temerabor, Greatsword of Reckoning"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Crystalstring Hornbow"
+    ],
+    "Wowhead": [
+     "Crystalstring Hornbow"
+    ],
+    "wowtbc.gg": [
+     "Crystalstring Hornbow"
+    ]
+   }
+  },
+  "warrior/fury": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Locket of Forbidden Love"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Shoulders of Glory"
+    ],
+    "Wowhead": [
+     "Pauldrons of Shattered Summits"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Eskhandar's Pelt"
+    ],
+    "Wowhead": [
+     "Eskhandar's Pelt"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Warplate of Burden"
+    ],
+    "Wowhead": [
+     "Warplate of Burden"
+    ],
+    "wowtbc.gg": [
+     "Warplate of Burden"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Nightwarden Bindings"
+    ],
+    "Wowhead": [
+     "Nightwarden Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Great-Horn Gauntlets"
+    ],
+    "Wowhead": [
+     "Great-Horn Gauntlets"
+    ],
+    "wowtbc.gg": [
+     "Great-Horn Gauntlets"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Mortal King Legguards"
+    ],
+    "Wowhead": [
+     "Mortal King Legguards"
+    ],
+    "wowtbc.gg": [
+     "Mortal King Legguards"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Greaves of Glory"
+    ],
+    "Wowhead": [
+     "Direclaw Greaves"
+    ],
+    "wowtbc.gg": [
+     "Greaves of Glory"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Ring of Last Light",
+     "Band of Fallen Ambition"
+    ],
+    "Wowhead": [
+     "Band of Fallen Ambition",
+     "Ring of Last Light"
+    ],
+    "wowtbc.gg": [
+     "Band of Fallen Ambition",
+     "Ring of Last Light"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Darkmoon Card: Maelstrom",
+     "Heart of Wyrmthalak"
+    ],
+    "Wowhead": [
+     "Darkmoon Card: Maelstrom",
+     "Blackhand's Breadth"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Deathbringer"
+    ],
+    "Wowhead": [
+     "Deathbringer"
+    ],
+    "wowtbc.gg": [
+     "Deathbringer"
+    ]
+   },
+   "OffHand": {
+    "Icy Veins": [
+     "Rumination"
+    ],
+    "Wowhead": [
+     "Eskhandar's Left Claw"
+    ],
+    "wowtbc.gg": [
+     "Rumination"
+    ]
+   },
+   "TwoHand": {
+    "Wowhead": [
+     "Wyr'raendor, the Rotcleaver"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Crystalstring Hornbow"
+    ],
+    "Wowhead": [
+     "Crystalstring Hornbow"
+    ]
+   }
+  },
+  "warrior/protection": {
+   "Head": {
+    "Icy Veins": [
+     "Greathelm of Glory"
+    ],
+    "Wowhead": [
+     "Greathelm of Glory"
+    ],
+    "wowtbc.gg": [
+     "Helm of the Unbreakable"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Gorget of Remorse"
+    ],
+    "Wowhead": [
+     "Gorget of Remorse"
+    ],
+    "wowtbc.gg": [
+     "Gorget of Remorse"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Pauldrons of Glory"
+    ],
+    "Wowhead": [
+     "Pauldrons of Glory"
+    ],
+    "wowtbc.gg": [
+     "Thundercrest Pauldrons"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Cloak of the Unerring"
+    ],
+    "Wowhead": [
+     "Cloak of the Unerring"
+    ],
+    "wowtbc.gg": [
+     "Regent's Veil"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Breastplate of Glory"
+    ],
+    "Wowhead": [
+     "Breastplate of Glory"
+    ],
+    "wowtbc.gg": [
+     "Breastplate of Glory"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Bracers of Royal Authority"
+    ],
+    "Wowhead": [
+     "Bracers of Royal Authority"
+    ],
+    "wowtbc.gg": [
+     "Armplates of Dominion"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Gauntlets of Glory"
+    ],
+    "Wowhead": [
+     "Gauntlets of Glory"
+    ],
+    "wowtbc.gg": [
+     "Gauntlets of Glory"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Shattering Star Girdle"
+    ],
+    "Wowhead": [
+     "Shattering Star Girdle"
+    ],
+    "wowtbc.gg": [
+     "Shattering Star Girdle"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Legguards of Glory"
+    ],
+    "Wowhead": [
+     "Mortal King Legguards"
+    ],
+    "wowtbc.gg": [
+     "Mortal King Legguards"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Sabatons of Glory"
+    ],
+    "Wowhead": [
+     "Earthshaker Sabatons"
+    ],
+    "wowtbc.gg": [
+     "Earthshaker Sabatons"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Don Julio's Band",
+     "Gloomrunner's Ring"
+    ],
+    "Wowhead": [
+     "Band of Fallen Ambition",
+     "Gloomrunner's Ring"
+    ],
+    "wowtbc.gg": [
+     "Don Julio's Band",
+     "Gloomrunner's Ring"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Adaptive Combat Assistant",
+     "Royal Seal of Eldre'Thalas"
+    ],
+    "Wowhead": [
+     "Adaptive Combat Assistant",
+     "Royal Seal of Eldre'Thalas"
+    ],
+    "wowtbc.gg": [
+     "Adaptive Combat Assistant",
+     "Royal Seal of Eldre'Thalas"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Amalgamation Splitter"
+    ],
+    "Wowhead": [
+     "Ironfoe"
+    ],
+    "wowtbc.gg": [
+     "Amalgamation Splitter"
+    ]
+   },
+   "Shield": {
+    "Icy Veins": [
+     "Bulwark of Lost Seasons"
+    ],
+    "Wowhead": [
+     "Bulwark of Lost Seasons"
+    ],
+    "wowtbc.gg": [
+     "Bulwark of Lost Seasons"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Crystalstring Hornbow"
+    ],
+    "Wowhead": [
+     "Crystalstring Hornbow"
+    ],
+    "wowtbc.gg": [
+     "Crystalstring Hornbow"
+    ]
+   }
+  },
+  "paladin/holy": {
+   "Head": {
+    "Icy Veins": [
+     "Hood of Twisted Renewal"
+    ],
+    "Wowhead": [
+     "Hood of Twisted Renewal"
+    ],
+    "wowtbc.gg": [
+     "Hood of Twisted Renewal"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Umbrinoth's Heart"
+    ],
+    "Wowhead": [
+     "Umbrinoth's Heart"
+    ],
+    "wowtbc.gg": [
+     "Umbrinoth's Heart"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Spritewing Mantle"
+    ],
+    "Wowhead": [
+     "Spritewing Mantle"
+    ],
+    "wowtbc.gg": [
+     "Spritewing Mantle"
+    ]
+   },
+   "Back": {
+    "Wowhead": [
+     "Hide of the Wild"
+    ],
+    "wowtbc.gg": [
+     "Drape of the Black March"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Gloomhide Chestguard"
+    ],
+    "Wowhead": [
+     "Gloomhide Chestguard"
+    ],
+    "wowtbc.gg": [
+     "Gloomhide Chestguard"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Snowdrift Bindings"
+    ],
+    "Wowhead": [
+     "Snowdrift Bindings"
+    ],
+    "wowtbc.gg": [
+     "Snowdrift Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grips of Tortured Worlds"
+    ],
+    "Wowhead": [
+     "Gloves of Flourishing Grace"
+    ],
+    "wowtbc.gg": [
+     "Grips of Tortured Worlds"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Grovemender's Cinch"
+    ],
+    "Wowhead": [
+     "Grovemender's Cinch"
+    ],
+    "wowtbc.gg": [
+     "Grovemender's Cinch"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Kilt of Eternal Devotion"
+    ],
+    "Wowhead": [
+     "Kilt of Eternal Devotion"
+    ],
+    "wowtbc.gg": [
+     "Chaps of Faded Reverie"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Broodweaver's Sabatons"
+    ],
+    "Wowhead": [
+     "Broodweaver's Sabatons"
+    ],
+    "wowtbc.gg": [
+     "Justice Treads"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Votive Ring",
+     "Astraea's Promise"
+    ],
+    "Wowhead": [
+     "Darkened Apotheosis Signet",
+     "Astraea's Promise"
+    ],
+    "wowtbc.gg": [
+     "Astraea's Promise",
+     "Dragonslayer's Signet"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Cleansed Vilebranch Icon",
+     "Burst of Knowledge"
+    ],
+    "Wowhead": [
+     "Burst of Knowledge",
+     "Royal Seal of Eldre'Thalas"
+    ],
+    "wowtbc.gg": [
+     "Burst of Knowledge",
+     "Serenity Field"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Felbrand"
+    ],
+    "Wowhead": [
+     "Felbrand"
+    ],
+    "wowtbc.gg": [
+     "Felbrand"
+    ]
+   },
+   "OffHand": {},
+   "TwoHand": {},
+   "Shield": {
+    "Icy Veins": [
+     "Evergreen Shield"
+    ],
+    "Wowhead": [
+     "Evergreen Shield"
+    ],
+    "wowtbc.gg": [
+     "Evergreen Shield"
+    ]
+   }
+  },
+  "paladin/protection": {
+   "Head": {
+    "Icy Veins": [
+     "Justice Greathelm"
+    ],
+    "Wowhead": [
+     "Justice Greathelm"
+    ],
+    "wowtbc.gg": [
+     "Justice Greathelm"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Great Bear's Mark"
+    ],
+    "Wowhead": [
+     "Horn of Ve'han"
+    ],
+    "wowtbc.gg": [
+     "Gorget of Remorse"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Justice Pauldrons"
+    ],
+    "Wowhead": [
+     "Thundercrest Pauldrons"
+    ],
+    "wowtbc.gg": [
+     "Thundercrest Pauldrons"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Cloak of the Verdant Conclave"
+    ],
+    "Wowhead": [
+     "Astral Veil"
+    ],
+    "wowtbc.gg": [
+     "Cloak of the Verdant Conclave"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Justice Breastplate"
+    ],
+    "Wowhead": [
+     "Justice Chestguard"
+    ],
+    "wowtbc.gg": [
+     "Justice Chestguard"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Dream Prison Shackles"
+    ],
+    "Wowhead": [
+     "Dream Prison Shackles"
+    ],
+    "wowtbc.gg": [
+     "Dream Prison Shackles"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Justice Gauntlets"
+    ],
+    "Wowhead": [
+     "Suffocating Gauntlets"
+    ],
+    "wowtbc.gg": [
+     "Chillhowl's Dominion"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Rootbound Girdle"
+    ],
+    "Wowhead": [
+     "Rootbound Girdle"
+    ],
+    "wowtbc.gg": [
+     "Rootbound Girdle"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Justice Legguards"
+    ],
+    "Wowhead": [
+     "Sentinel's Lamellar Legguards"
+    ],
+    "wowtbc.gg": [
+     "Justice Legguards"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Justice Sabatons"
+    ],
+    "Wowhead": [
+     "Dreadbound Sabatons"
+    ],
+    "wowtbc.gg": [
+     "Justice Sabatons"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Warden's Signet of Vigilance",
+     "Purified Loop"
+    ],
+    "Wowhead": [
+     "Don Julio's Band",
+     "Ring of Awareness"
+    ],
+    "wowtbc.gg": [
+     "Ring of Root and Star",
+     "Warden's Signet of Vigilance"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Defender's Grip Stabilizer",
+     "Seed of Eternity"
+    ],
+    "Wowhead": [
+     "The Lion Horn of Stormwind",
+     "Adaptive Combat Assistant"
+    ],
+    "wowtbc.gg": [
+     "Weakness Analyzer",
+     "Seed of Eternity"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Sageblade"
+    ],
+    "Wowhead": [
+     "Sageblade"
+    ],
+    "wowtbc.gg": [
+     "Sageblade"
+    ]
+   },
+   "Shield": {
+    "Icy Veins": [
+     "Bulwark of Lost Seasons"
+    ],
+    "Wowhead": [
+     "The Immovable Object"
+    ],
+    "wowtbc.gg": [
+     "Bulwark of Lost Seasons"
+    ]
+   }
+  },
+  "paladin/retribution": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Justice Spaulders"
+    ],
+    "Wowhead": [
+     "Justice Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Pauldrons of Shattered Summits"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Cloak of the Unerring"
+    ],
+    "Wowhead": [
+     "Cloak of the Verdant Conclave"
+    ],
+    "wowtbc.gg": [
+     "Cloak of the Verdant Conclave"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Justice Breastplate"
+    ],
+    "Wowhead": [
+     "Justice Breastplate"
+    ],
+    "wowtbc.gg": [
+     "Warplate of Burden"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Kindred Bands"
+    ],
+    "Wowhead": [
+     "Vambraces of Echoing Stone"
+    ],
+    "wowtbc.gg": [
+     "Destructive Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Talons of the Iron Raven"
+    ],
+    "Wowhead": [
+     "Justice Gauntlets"
+    ],
+    "wowtbc.gg": [
+     "Talons of the Iron Raven"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Warbelt of the Wildlord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Worldbreaker Belt"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Undertow Legplates"
+    ],
+    "Wowhead": [
+     "Justice Leggings"
+    ],
+    "wowtbc.gg": [
+     "Undertow Legplates"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Direclaw Greaves"
+    ],
+    "Wowhead": [
+     "Justice Greaves"
+    ],
+    "wowtbc.gg": [
+     "Direclaw Greaves"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Ring of Violet Diamonds",
+     "Band of Fallen Ambition"
+    ],
+    "wowtbc.gg": [
+     "Ring of Violet Diamonds",
+     "Band of Fallen Ambition"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ],
+    "wowtbc.gg": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Wyr'raendor, the Rotcleaver"
+    ],
+    "wowtbc.gg": [
+     "Drazhuul, Harvester of Empires"
+    ]
+   }
+  },
+  "hunter/beast-mastery": {
+   "Head": {
+    "Icy Veins": [
+     "Black Dragonscale Helm"
+    ],
+    "Wowhead": [
+     "Wildstalker's Helm"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Helm"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Onyxia Tooth Pendant"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Wildstalker's Spaulders"
+    ],
+    "Wowhead": [
+     "Wildstalker's Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Phantom Commander Cloak"
+    ],
+    "Wowhead": [
+     "Omenfur Pelt"
+    ],
+    "wowtbc.gg": [
+     "Omenfur Pelt"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Dawn Armor"
+    ],
+    "Wowhead": [
+     "Wildstalker's Breastplate"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Breastplate"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Sky-Shorn Bracers"
+    ],
+    "Wowhead": [
+     "Nightwarden Bindings"
+    ],
+    "wowtbc.gg": [
+     "Kindred Bands"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Longwatch Handguards"
+    ],
+    "Wowhead": [
+     "Wildstalker's Gauntlets"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Gauntlets"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Leggings of Borrowed Flesh"
+    ],
+    "Wowhead": [
+     "Leggings of Borrowed Flesh"
+    ],
+    "wowtbc.gg": [
+     "Leggings of Borrowed Flesh"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Wildstalker's Greaves"
+    ],
+    "Wowhead": [
+     "Wildstalker's Greaves"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Greaves"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Loop of Lingering Echoes",
+     "Don Julio's Band"
+    ],
+    "Wowhead": [
+     "Loop of Lingering Echoes",
+     "Band of Fallen Ambition"
+    ],
+    "wowtbc.gg": [
+     "Band of Fallen Ambition",
+     "Loop of Lingering Echoes"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Blackhand's Breadth",
+     "Heart of Wyrmthalak"
+    ],
+    "Wowhead": [
+     "Blackhand's Breadth",
+     "Heart of Wyrmthalak"
+    ],
+    "wowtbc.gg": [
+     "Blackhand's Breadth",
+     "Heart of Wyrmthalak"
+    ]
+   },
+   "MainHand": {},
+   "TwoHand": {
+    "Icy Veins": [
+     "Blackmaw Chopper"
+    ],
+    "Wowhead": [
+     "Blackmaw Chopper"
+    ],
+    "wowtbc.gg": [
+     "Blackmaw Chopper"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Featherstorm Longbow"
+    ],
+    "Wowhead": [
+     "Featherstorm Longbow"
+    ],
+    "wowtbc.gg": [
+     "Buriza-Do Kyanon"
+    ]
+   }
+  },
+  "hunter/marksmanship": {
+   "Head": {
+    "Icy Veins": [
+     "Black Dragonscale Helm"
+    ],
+    "Wowhead": [
+     "Black Dragonscale Helm"
+    ],
+    "wowtbc.gg": [
+     "Black Dragonscale Helm"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Onyxia Tooth Pendant"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Wildstalker's Spaulders"
+    ],
+    "Wowhead": [
+     "Wildstalker's Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Phantom Commander Cloak"
+    ],
+    "Wowhead": [
+     "Omenfur Pelt"
+    ],
+    "wowtbc.gg": [
+     "Omenfur Pelt"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Dawn Armor"
+    ],
+    "Wowhead": [
+     "Dawn Armor"
+    ],
+    "wowtbc.gg": [
+     "Dawn Armor"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Sky-Shorn Bracers"
+    ],
+    "Wowhead": [
+     "Kindred Bands"
+    ],
+    "wowtbc.gg": [
+     "Kindred Bands"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Longwatch Handguards"
+    ],
+    "Wowhead": [
+     "Longwatch Handguards"
+    ],
+    "wowtbc.gg": [
+     "Longwatch Handguards"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Leggings of Borrowed Flesh"
+    ],
+    "Wowhead": [
+     "Leggings of Borrowed Flesh"
+    ],
+    "wowtbc.gg": [
+     "Leggings of Borrowed Flesh"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Wildstalker's Greaves"
+    ],
+    "Wowhead": [
+     "Wildstalker's Greaves"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Greaves"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Loop of Lingering Echoes",
+     "Don Julio's Band"
+    ],
+    "Wowhead": [
+     "Loop of Lingering Echoes",
+     "Don Julio's Band"
+    ],
+    "wowtbc.gg": [
+     "Loop of Lingering Echoes",
+     "Don Julio's Band"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Blackhand's Breadth",
+     "Heart of Wyrmthalak"
+    ],
+    "Wowhead": [
+     "Blackhand's Breadth",
+     "Heart of Wyrmthalak"
+    ],
+    "wowtbc.gg": [
+     "Blackhand's Breadth",
+     "Heart of Wyrmthalak"
+    ]
+   },
+   "MainHand": {},
+   "TwoHand": {
+    "Icy Veins": [
+     "Blackmaw Chopper"
+    ],
+    "Wowhead": [
+     "Blackmaw Chopper"
+    ],
+    "wowtbc.gg": [
+     "Blackmaw Chopper"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Featherstorm Longbow"
+    ],
+    "Wowhead": [
+     "Buriza-Do Kyanon"
+    ],
+    "wowtbc.gg": [
+     "Buriza-Do Kyanon"
+    ]
+   }
+  },
+  "hunter/survival": {
+   "Head": {
+    "Icy Veins": [
+     "Black Dragonscale Helm"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Onyxia Tooth Pendant"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Wildstalker's Spaulders"
+    ],
+    "Wowhead": [
+     "Wildstalker's Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Phantom Commander Cloak"
+    ],
+    "Wowhead": [
+     "Eskhandar's Pelt"
+    ],
+    "wowtbc.gg": [
+     "Eskhandar's Pelt"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Dawn Armor"
+    ],
+    "Wowhead": [
+     "Scarletfang Vest"
+    ],
+    "wowtbc.gg": [
+     "Scarletfang Vest"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Sky-Shorn Bracers"
+    ],
+    "Wowhead": [
+     "Kindred Bands"
+    ],
+    "wowtbc.gg": [
+     "Kindred Bands"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Longwatch Handguards"
+    ],
+    "Wowhead": [
+     "Longwatch Handguards"
+    ],
+    "wowtbc.gg": [
+     "Longwatch Handguards"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Leggings of Borrowed Flesh"
+    ],
+    "Wowhead": [
+     "Leggings of Borrowed Flesh"
+    ],
+    "wowtbc.gg": [
+     "Leggings of Borrowed Flesh"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Wildstalker's Greaves"
+    ],
+    "Wowhead": [
+     "Wildstalker's Greaves"
+    ],
+    "wowtbc.gg": [
+     "Wildstalker's Greaves"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Loop of Lingering Echoes",
+     "Don Julio's Band"
+    ],
+    "Wowhead": [
+     "Loop of Lingering Echoes",
+     "The Uncertain Circle"
+    ],
+    "wowtbc.gg": [
+     "Loop of Lingering Echoes",
+     "The Uncertain Circle"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Blackhand's Breadth",
+     "Heart of Wyrmthalak"
+    ],
+    "Wowhead": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ],
+    "wowtbc.gg": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "Deathbringer"
+    ],
+    "wowtbc.gg": [
+     "Deathbringer"
+    ]
+   },
+   "OffHand": {
+    "wowtbc.gg": [
+     "Eskhandar's Left Claw"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Strataspike"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Featherstorm Longbow"
+    ],
+    "wowtbc.gg": [
+     "Crystalstring Hornbow"
+    ]
+   }
+  },
+  "rogue/assassination": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Locket of Forbidden Love"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Grimstitch Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Eskhandar's Pelt"
+    ],
+    "Wowhead": [
+     "Eskhandar's Pelt"
+    ],
+    "wowtbc.gg": [
+     "Eskhandar's Pelt"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Grimstitch Chestpiece"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Chestpiece"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Nightwarden Bindings"
+    ],
+    "Wowhead": [
+     "Destructive Bindings"
+    ],
+    "wowtbc.gg": [
+     "Destructive Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grimstitch Gloves"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Gloves"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Grimstitch Pants"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Pants"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Grimstitch Boots"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "The Uncertain Circle",
+     "Band of Fallen Ambition"
+    ],
+    "Wowhead": [
+     "Band of Fallen Ambition"
+    ],
+    "wowtbc.gg": [
+     "Band of Fallen Ambition",
+     "Loop of Lingering Echoes"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Heart of Wyrmthalak",
+     "Hand of Justice"
+    ],
+    "Wowhead": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ],
+    "wowtbc.gg": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Secare'alas, Edge of Shattering Skies"
+    ],
+    "Wowhead": [
+     "Secare'alas, Edge of Shattering Skies"
+    ],
+    "wowtbc.gg": [
+     "Secare'alas, Edge of Shattering Skies"
+    ]
+   },
+   "OffHand": {
+    "Icy Veins": [
+     "Secare'alas, Edge of Shattering Skies"
+    ],
+    "Wowhead": [
+     "Secare'alas, Edge of Shattering Skies"
+    ],
+    "wowtbc.gg": [
+     "Felstriker"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Wraithfang Knives"
+    ],
+    "Wowhead": [
+     "Crystalstring Hornbow"
+    ],
+    "wowtbc.gg": [
+     "Crystalstring Hornbow"
+    ]
+   }
+  },
+  "rogue/combat": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Locket of Forbidden Love"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Grimstitch Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Eskhandar's Pelt"
+    ],
+    "Wowhead": [
+     "Omenfur Pelt"
+    ],
+    "wowtbc.gg": [
+     "Eskhandar's Pelt"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Grimstitch Chestpiece"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Chestpiece"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Nightwarden Bindings"
+    ],
+    "Wowhead": [
+     "Destructive Bindings"
+    ],
+    "wowtbc.gg": [
+     "Destructive Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grimstitch Gloves"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Gloves"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Grimstitch Pants"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Pants"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Grimstitch Boots"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "The Uncertain Circle",
+     "Band of Fallen Ambition"
+    ],
+    "Wowhead": [
+     "Band of Fallen Ambition",
+     "Loop of Lingering Echoes"
+    ],
+    "wowtbc.gg": [
+     "Band of Fallen Ambition",
+     "Loop of Lingering Echoes"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Heart of Wyrmthalak",
+     "Hand of Justice"
+    ],
+    "Wowhead": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ],
+    "wowtbc.gg": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Deathbringer"
+    ],
+    "Wowhead": [
+     "Deathbringer"
+    ],
+    "wowtbc.gg": [
+     "Deathbringer"
+    ]
+   },
+   "OffHand": {
+    "Icy Veins": [
+     "Rumination"
+    ],
+    "Wowhead": [
+     "Rumination"
+    ],
+    "wowtbc.gg": [
+     "Rumination"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Wraithfang Knives"
+    ],
+    "Wowhead": [
+     "Crystalstring Hornbow"
+    ],
+    "wowtbc.gg": [
+     "Crystalstring Hornbow"
+    ]
+   }
+  },
+  "rogue/subtlety": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Eskhandar's Collar"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Grimstitch Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Eskhandar's Pelt"
+    ],
+    "Wowhead": [
+     "Phantom Commander Cloak"
+    ],
+    "wowtbc.gg": [
+     "Phantom Commander Cloak"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Grimstitch Chestpiece"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Chestpiece"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Nightwarden Bindings"
+    ],
+    "Wowhead": [
+     "Destructive Bindings"
+    ],
+    "wowtbc.gg": [
+     "Nightwarden Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grimstitch Gloves"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Gloves"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Grimstitch Pants"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Pants"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Grimstitch Boots"
+    ],
+    "wowtbc.gg": [
+     "Grimstitch Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "The Uncertain Circle",
+     "Band of Fallen Ambition"
+    ],
+    "Wowhead": [
+     "Band of Fallen Ambition",
+     "Loop of Lingering Echoes"
+    ],
+    "wowtbc.gg": [
+     "Band of Fallen Ambition",
+     "Loop of Lingering Echoes"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Heart of Wyrmthalak",
+     "Cleansed Vilebranch Medallion"
+    ],
+    "Wowhead": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ],
+    "wowtbc.gg": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Deathbringer"
+    ],
+    "Wowhead": [
+     "Deathbringer"
+    ],
+    "wowtbc.gg": [
+     "Deathbringer"
+    ]
+   },
+   "OffHand": {
+    "Icy Veins": [
+     "Eskhandar's Left Claw"
+    ],
+    "Wowhead": [
+     "Eskhandar's Left Claw"
+    ],
+    "wowtbc.gg": [
+     "Eskhandar's Left Claw"
+    ]
+   },
+   "Ranged": {
+    "Icy Veins": [
+     "Wraithfang Knives"
+    ],
+    "Wowhead": [
+     "Crystalstring Hornbow"
+    ],
+    "wowtbc.gg": [
+     "Crystalstring Hornbow"
+    ]
+   }
+  },
+  "priest/discipline": {
+   "Head": {
+    "Icy Veins": [
+     "Halo of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Circlet of Preserved Moments"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Animated Chain Necklace"
+    ],
+    "wowtbc.gg": [
+     "Umbrinoth's Heart"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Pauldrons of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Shoulders of the First Priestess"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Shroud of Vitality"
+    ],
+    "wowtbc.gg": [
+     "Shroud of Vitality"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Robes of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Robe"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Shackles of Lost Sisters"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Bracers"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Handguards of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Mitts"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of Restorative Gales"
+    ],
+    "wowtbc.gg": [
+     "Belt of Restorative Gales"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Lucid Slumber Leggings"
+    ],
+    "wowtbc.gg": [
+     "Lucid Slumber Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Boots of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Sandals"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Astraea's Promise",
+     "Votive Ring"
+    ],
+    "wowtbc.gg": [
+     "Astraea's Promise",
+     "Warden's Signet of Resolve"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Mindtap Talisman",
+     "Serenity Field"
+    ],
+    "wowtbc.gg": [
+     "Burst of Knowledge",
+     "Serenity Field"
+    ]
+   },
+   "MainHand": {
+    "wowtbc.gg": [
+     "Matron's Call"
+    ]
+   },
+   "OffHand": {
+    "wowtbc.gg": [
+     "Lei of the Lifegiver"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Gallowsbough"
+    ],
+    "wowtbc.gg": [
+     "Taldramir, the Whispering Wood"
+    ]
+   }
+  },
+  "priest/holy": {
+   "Head": {
+    "Icy Veins": [
+     "Halo of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Circlet of Preserved Moments"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Animated Chain Necklace"
+    ],
+    "Wowhead": [
+     "Jeweled Amulet of Cainwyn"
+    ],
+    "wowtbc.gg": [
+     "Umbrinoth's Heart"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Pauldrons of Conviction"
+    ],
+    "Wowhead": [
+     "Pauldrons of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Shoulders of the First Priestess"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Shroud of Vitality"
+    ],
+    "Wowhead": [
+     "Shroud of Vitality"
+    ],
+    "wowtbc.gg": [
+     "Shroud of Vitality"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Robes of Conviction"
+    ],
+    "Wowhead": [
+     "Truefaith Vestments"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Robe"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Shackles of Lost Sisters"
+    ],
+    "Wowhead": [
+     "Shackles of Lost Sisters"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Bracers"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Handguards of Conviction"
+    ],
+    "Wowhead": [
+     "Handguards of Conviction"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Mitts"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of Restorative Gales"
+    ],
+    "Wowhead": [
+     "Belt of Restorative Gales"
+    ],
+    "wowtbc.gg": [
+     "Belt of Restorative Gales"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Lucid Slumber Leggings"
+    ],
+    "Wowhead": [
+     "Lucid Slumber Leggings"
+    ],
+    "wowtbc.gg": [
+     "Lucid Slumber Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Boots of Conviction"
+    ],
+    "Wowhead": [
+     "Footwraps of Serenity"
+    ],
+    "wowtbc.gg": [
+     "Virtuous Sandals"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Astraea's Promise",
+     "Votive Ring"
+    ],
+    "Wowhead": [
+     "Astraea's Promise",
+     "Warden's Signet of Resolve"
+    ],
+    "wowtbc.gg": [
+     "Astraea's Promise",
+     "Warden's Signet of Resolve"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Mindtap Talisman",
+     "Serenity Field"
+    ],
+    "Wowhead": [
+     "Darkmoon Card: Blue Dragon",
+     "Burst of Knowledge"
+    ],
+    "wowtbc.gg": [
+     "Burst of Knowledge",
+     "Serenity Field"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "Fang of the Forlorn"
+    ],
+    "wowtbc.gg": [
+     "Matron's Call"
+    ]
+   },
+   "OffHand": {
+    "Wowhead": [
+     "Penelope's Rose"
+    ],
+    "wowtbc.gg": [
+     "Lei of the Lifegiver"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Gallowsbough"
+    ],
+    "Wowhead": [
+     "Gallowsbough"
+    ],
+    "wowtbc.gg": [
+     "Taldramir, the Whispering Wood"
+    ]
+   }
+  },
+  "priest/shadow": {
+   "Head": {
+    "Icy Veins": [
+     "Crown of the Hollow Queen"
+    ],
+    "Wowhead": [
+     "Crown of the Hollow Queen"
+    ],
+    "wowtbc.gg": [
+     "Crown of the Hollow Queen"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Shockseed Amulet"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ],
+    "wowtbc.gg": [
+     "Shockseed Amulet"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Deepburn Mantle"
+    ],
+    "Wowhead": [
+     "Deepburn Mantle"
+    ],
+    "wowtbc.gg": [
+     "Deepburn Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Decayer's Drape"
+    ],
+    "Wowhead": [
+     "Decayer's Drape"
+    ],
+    "wowtbc.gg": [
+     "Decayer's Drape"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Vest of Unshackled Beasts"
+    ],
+    "Wowhead": [
+     "Robe of Withered Boughs"
+    ],
+    "wowtbc.gg": [
+     "Vest of Unshackled Beasts"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Bracers of the Unmade King"
+    ],
+    "Wowhead": [
+     "Moonwake Bands"
+    ],
+    "wowtbc.gg": [
+     "Bracers of the Unmade King"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Gloves of Distant Self"
+    ],
+    "Wowhead": [
+     "Gloves of Distant Self"
+    ],
+    "wowtbc.gg": [
+     "Gloves of Distant Self"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "Wowhead": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Leggings of Overwhelming Power"
+    ],
+    "Wowhead": [
+     "Leggings of Overwhelming Power"
+    ],
+    "wowtbc.gg": [
+     "Leggings of Overwhelming Power"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Shriekstep Slippers"
+    ],
+    "Wowhead": [
+     "Shriekstep Slippers"
+    ],
+    "wowtbc.gg": [
+     "Shriekstep Slippers"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Weakness Analyzer",
+     "Prism of Duality"
+    ],
+    "Wowhead": [
+     "Weakness Analyzer",
+     "Prism of Duality"
+    ],
+    "wowtbc.gg": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "Dream's Divide"
+    ]
+   },
+   "OffHand": {
+    "Wowhead": [
+     "Ancient Cornerstone Grimoire"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Soulrip Staff"
+    ],
+    "Wowhead": [
+     "Soulrip Staff"
+    ],
+    "wowtbc.gg": [
+     "Soulrip Staff"
+    ]
+   }
+  },
+  "shaman/elemental": {
+   "Head": {
+    "Icy Veins": [
+     "Starsong Circlet"
+    ],
+    "Wowhead": [
+     "Starsong Circlet"
+    ],
+    "wowtbc.gg": [
+     "Starsong Circlet"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ],
+    "wowtbc.gg": [
+     "King's Covenant"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Skyhowl Spaulder"
+    ],
+    "Wowhead": [
+     "Skyhowl Spaulder"
+    ],
+    "wowtbc.gg": [
+     "Skyhowl Spaulder"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Decayer's Drape"
+    ],
+    "Wowhead": [
+     "Decayer's Drape"
+    ],
+    "wowtbc.gg": [
+     "Decayer's Drape"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Robe of Withered Boughs"
+    ],
+    "Wowhead": [
+     "Starshaper Vestments"
+    ],
+    "wowtbc.gg": [
+     "Starshaper Vestments"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Vambraces of Echoing Stone"
+    ],
+    "Wowhead": [
+     "Vambraces of Echoing Stone"
+    ],
+    "wowtbc.gg": [
+     "Vambraces of Echoing Stone"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grips of Influence"
+    ],
+    "Wowhead": [
+     "Legionmaster's Handgrips"
+    ],
+    "wowtbc.gg": [
+     "Legionmaster's Handgrips"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Starcaller Cord"
+    ],
+    "Wowhead": [
+     "Starcaller Cord"
+    ],
+    "wowtbc.gg": [
+     "Starcaller Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Miststalker Leggings"
+    ],
+    "Wowhead": [
+     "Miststalker Leggings"
+    ],
+    "wowtbc.gg": [
+     "Miststalker Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Phasewalkers"
+    ],
+    "Wowhead": [
+     "Phasewalkers"
+    ],
+    "wowtbc.gg": [
+     "Phasewalkers"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Band of the Bound Wyrm",
+     "Warden's Signet of Brilliance"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ],
+    "Wowhead": [
+     "Prism of Duality"
+    ],
+    "wowtbc.gg": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ]
+   },
+   "MainHand": {
+    "Icy Veins": [
+     "Bandalar's Grasp"
+    ],
+    "Wowhead": [
+     "Bandalar's Grasp"
+    ],
+    "wowtbc.gg": [
+     "Bandalar's Grasp"
+    ]
+   },
+   "OffHand": {},
+   "TwoHand": {
+    "Wowhead": [
+     "Soulrip Staff"
+    ]
+   },
+   "Shield": {
+    "Icy Veins": [
+     "Crystalline Rampart"
+    ],
+    "Wowhead": [
+     "Crystalline Rampart"
+    ],
+    "wowtbc.gg": [
+     "Crystalline Rampart"
+    ]
+   }
+  },
+  "shaman/enhancement": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "Wowhead": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Locket of Forbidden Love"
+    ],
+    "Wowhead": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Spiritcaller Spaulders"
+    ],
+    "Wowhead": [
+     "Spiritcaller Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Spiritcaller Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Astral Veil"
+    ],
+    "Wowhead": [
+     "Astral Veil"
+    ],
+    "wowtbc.gg": [
+     "Astral Veil"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Spiritcaller Armor"
+    ],
+    "Wowhead": [
+     "Spiritcaller Armor"
+    ],
+    "wowtbc.gg": [
+     "Spiritcaller Armor"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Kindred Bands"
+    ],
+    "Wowhead": [
+     "Vambraces of Echoing Stone"
+    ],
+    "wowtbc.gg": [
+     "Destructive Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Spiritcaller Grips"
+    ],
+    "Wowhead": [
+     "Spiritcaller Grips"
+    ],
+    "wowtbc.gg": [
+     "Spiritcaller Grips"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "Wowhead": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Spiritcaller Leggings"
+    ],
+    "Wowhead": [
+     "Spiritcaller Leggings"
+    ],
+    "wowtbc.gg": [
+     "Spiritcaller Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Spiritcaller Treads"
+    ],
+    "Wowhead": [
+     "Spiritcaller Treads"
+    ],
+    "wowtbc.gg": [
+     "Spiritcaller Treads"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Ring of Violet Diamonds",
+     "Ring of Last Light"
+    ],
+    "Wowhead": [
+     "Ring of Violet Diamonds",
+     "Band of Fallen Ambition"
+    ],
+    "wowtbc.gg": [
+     "Ring of Violet Diamonds",
+     "Band of Fallen Ambition"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Prism of Duality",
+     "Heart of Wyrmthalak"
+    ],
+    "Wowhead": [
+     "Heart of Wyrmthalak",
+     "Prism of Duality"
+    ],
+    "wowtbc.gg": [
+     "Heart of Wyrmthalak",
+     "Darkmoon Card: Maelstrom"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Wyr'raendor, the Rotcleaver"
+    ],
+    "Wowhead": [
+     "Wyr'raendor, the Rotcleaver"
+    ],
+    "wowtbc.gg": [
+     "Wyr'raendor, the Rotcleaver"
+    ]
+   }
+  },
+  "shaman/restoration": {
+   "Head": {
+    "Icy Veins": [
+     "Circlet of Preserved Moments"
+    ],
+    "Wowhead": [
+     "Circlet of Preserved Moments"
+    ],
+    "wowtbc.gg": [
+     "Hood of Twisted Renewal"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Umbrinoth's Heart"
+    ],
+    "Wowhead": [
+     "Umbrinoth's Heart"
+    ],
+    "wowtbc.gg": [
+     "Umbrinoth's Heart"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Final Bloom Spaulders"
+    ],
+    "Wowhead": [
+     "Final Bloom Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Final Bloom Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Shroud of Vitality"
+    ],
+    "Wowhead": [
+     "Shroud of Vitality"
+    ],
+    "wowtbc.gg": [
+     "Shroud of Vitality"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Gloomhide Chestguard"
+    ],
+    "Wowhead": [
+     "Gloomhide Chestguard"
+    ],
+    "wowtbc.gg": [
+     "Gloomhide Chestguard"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Shackles of Lost Sisters"
+    ],
+    "Wowhead": [
+     "Shackles of Lost Sisters"
+    ],
+    "wowtbc.gg": [
+     "Spiritbound Wristguards"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Hands of the Ancestors"
+    ],
+    "Wowhead": [
+     "Hands of the Ancestors"
+    ],
+    "wowtbc.gg": [
+     "Hands of the Ancestors"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of Restorative Gales"
+    ],
+    "Wowhead": [
+     "Belt of Restorative Gales"
+    ],
+    "wowtbc.gg": [
+     "Belt of Restorative Gales"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Chaps of Faded Reverie"
+    ],
+    "Wowhead": [
+     "Chaps of Faded Reverie"
+    ],
+    "wowtbc.gg": [
+     "Chaps of Faded Reverie"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Footpads of the Sisterhood"
+    ],
+    "Wowhead": [
+     "Footpads of the Sisterhood"
+    ],
+    "wowtbc.gg": [
+     "Sayaadstep Sandals"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Astraea's Promise",
+     "Warden's Signet of Resolve"
+    ],
+    "Wowhead": [
+     "Astraea's Promise",
+     "Warden's Signet of Resolve"
+    ],
+    "wowtbc.gg": [
+     "Astraea's Promise",
+     "Votive Ring"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Serenity Field",
+     "Second Wind"
+    ],
+    "Wowhead": [
+     "Serenity Field"
+    ],
+    "wowtbc.gg": [
+     "Burst of Knowledge",
+     "Serenity Field"
+    ]
+   },
+   "MainHand": {
+    "wowtbc.gg": [
+     "Matron's Call"
+    ]
+   },
+   "OffHand": {
+    "wowtbc.gg": [
+     "Penelope's Rose"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Gallowsbough"
+    ],
+    "Wowhead": [
+     "Gallowsbough"
+    ],
+    "wowtbc.gg": [
+     "Taldramir, the Whispering Wood"
+    ]
+   }
+  },
+  "mage/arcane": {
+   "Head": {
+    "Icy Veins": [
+     "Manaflare Crown"
+    ],
+    "Wowhead": [
+     "Manaflare Crown"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Crown"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ],
+    "wowtbc.gg": [
+     "King's Covenant"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Manaflare Mantle"
+    ],
+    "Wowhead": [
+     "Manaflare Mantle"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Decayer's Drape"
+    ],
+    "Wowhead": [
+     "Decayer's Drape"
+    ],
+    "wowtbc.gg": [
+     "Decayer's Drape"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Manaflare Robes"
+    ],
+    "Wowhead": [
+     "Manaflare Robes"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Robes"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Bracers of the Unmade King"
+    ],
+    "Wowhead": [
+     "Bracers of the Unmade King"
+    ],
+    "wowtbc.gg": [
+     "Bracers of the Unmade King"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Manaflare Gloves"
+    ],
+    "Wowhead": [
+     "Manaflare Gloves"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Gloves"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "Wowhead": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Moonscribe Trousers"
+    ],
+    "Wowhead": [
+     "Moonscribe Trousers"
+    ],
+    "wowtbc.gg": [
+     "Moonscribe Trousers"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Manaflare Boots"
+    ],
+    "Wowhead": [
+     "Manaflare Boots"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Channeler's Ring"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Weakness Analyzer",
+     "Prism of Duality"
+    ],
+    "Wowhead": [
+     "Prism of Duality",
+     "Draconic Infused Emblem"
+    ],
+    "wowtbc.gg": [
+     "Weakness Analyzer",
+     "Prism of Duality"
+    ]
+   },
+   "MainHand": {},
+   "OffHand": {},
+   "TwoHand": {
+    "Icy Veins": [
+     "Soulrip Staff"
+    ],
+    "Wowhead": [
+     "Soulrip Staff"
+    ],
+    "wowtbc.gg": [
+     "Soulrip Staff"
+    ]
+   }
+  },
+  "mage/fire": {
+   "Head": {
+    "Icy Veins": [
+     "Manaflare Crown"
+    ],
+    "Wowhead": [
+     "Manaflare Crown"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Crown"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ],
+    "wowtbc.gg": [
+     "King's Covenant"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Manaflare Mantle"
+    ],
+    "Wowhead": [
+     "Deepburn Mantle"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Decayer's Drape"
+    ],
+    "Wowhead": [
+     "Decayer's Drape"
+    ],
+    "wowtbc.gg": [
+     "Decayer's Drape"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Manaflare Robes"
+    ],
+    "Wowhead": [
+     "Robe of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Robes"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Black Court Bindings"
+    ],
+    "Wowhead": [
+     "Black Court Bindings"
+    ],
+    "wowtbc.gg": [
+     "Black Court Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Manaflare Gloves"
+    ],
+    "Wowhead": [
+     "Gloves of Distant Self"
+    ],
+    "wowtbc.gg": [
+     "Gloves of Distant Self"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "Wowhead": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Moonscribe Trousers"
+    ],
+    "Wowhead": [
+     "Wildweave Pants"
+    ],
+    "wowtbc.gg": [
+     "Moonscribe Trousers"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Manaflare Boots"
+    ],
+    "Wowhead": [
+     "Manaflare Boots"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Weakness Analyzer",
+     "Prism of Duality"
+    ],
+    "Wowhead": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ],
+    "wowtbc.gg": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ]
+   },
+   "MainHand": {},
+   "OffHand": {},
+   "TwoHand": {
+    "Icy Veins": [
+     "Soulrip Staff"
+    ],
+    "Wowhead": [
+     "Soulrip Staff"
+    ],
+    "wowtbc.gg": [
+     "Soulrip Staff"
+    ]
+   }
+  },
+  "mage/frost": {
+   "Head": {
+    "Icy Veins": [
+     "Manaflare Crown"
+    ],
+    "Wowhead": [
+     "Manaflare Crown"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Crown"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "Shockseed Amulet"
+    ],
+    "wowtbc.gg": [
+     "Shockseed Amulet"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Manaflare Mantle"
+    ],
+    "Wowhead": [
+     "Manaflare Mantle"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Decayer's Drape"
+    ],
+    "Wowhead": [
+     "Cloak of Wild Majesty"
+    ],
+    "wowtbc.gg": [
+     "Cloak of Wild Majesty"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Robe of the Archmage"
+    ],
+    "Wowhead": [
+     "Robe of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Robe of the Archmage"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Bracers of the Unmade King"
+    ],
+    "Wowhead": [
+     "Bracers of the Unmade King"
+    ],
+    "wowtbc.gg": [
+     "Bracers of the Unmade King"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Manaflare Gloves"
+    ],
+    "Wowhead": [
+     "Manaflare Gloves"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Gloves"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "Wowhead": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Manaflare Pants"
+    ],
+    "Wowhead": [
+     "Manaflare Pants"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Pants"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Manaflare Boots"
+    ],
+    "Wowhead": [
+     "Manaflare Boots"
+    ],
+    "wowtbc.gg": [
+     "Manaflare Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Weakness Analyzer",
+     "Prism of Duality"
+    ],
+    "Wowhead": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ],
+    "wowtbc.gg": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ]
+   },
+   "MainHand": {},
+   "OffHand": {},
+   "TwoHand": {
+    "Icy Veins": [
+     "Key to the Kingdom"
+    ],
+    "Wowhead": [
+     "Key to the Kingdom"
+    ],
+    "wowtbc.gg": [
+     "Key to the Kingdom"
+    ]
+   }
+  },
+  "warlock/affliction": {
+   "Head": {
+    "Icy Veins": [
+     "Tempestwing Circlet"
+    ],
+    "Wowhead": [
+     "Shawl of the Seventh Vision"
+    ],
+    "wowtbc.gg": [
+     "Tempestwing Circlet"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Deepburn Mantle"
+    ],
+    "Wowhead": [
+     "Deepburn Mantle"
+    ],
+    "wowtbc.gg": [
+     "Deepburn Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Astral Veil"
+    ],
+    "Wowhead": [
+     "Astral Veil"
+    ],
+    "wowtbc.gg": [
+     "Astral Veil"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Robe of the Void"
+    ],
+    "Wowhead": [
+     "Robe of Withered Boughs"
+    ],
+    "wowtbc.gg": [
+     "Robe of the Void"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Dryad's Wrist Bindings"
+    ],
+    "wowtbc.gg": [
+     "Dryad's Wrist Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Gloves of Distant Self"
+    ],
+    "Wowhead": [
+     "Gloves of Distant Self"
+    ],
+    "wowtbc.gg": [
+     "Gloves of Distant Self"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Leggings of Overwhelming Power"
+    ],
+    "Wowhead": [
+     "Leggings of Overwhelming Power"
+    ],
+    "wowtbc.gg": [
+     "Leggings of Overwhelming Power"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Shriekstep Slippers"
+    ],
+    "Wowhead": [
+     "Shriekstep Slippers"
+    ],
+    "wowtbc.gg": [
+     "Shriekstep Slippers"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Royal Seal of Eldre'Thalas",
+     "Weakness Analyzer"
+    ],
+    "wowtbc.gg": [
+     "Weakness Analyzer",
+     "Royal Seal of Eldre'Thalas"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "Eventide Blade"
+    ]
+   },
+   "OffHand": {
+    "Wowhead": [
+     "Ancient Cornerstone Grimoire"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Soulrip Staff"
+    ],
+    "Wowhead": [
+     "Soulrip Staff"
+    ],
+    "wowtbc.gg": [
+     "Soulrip Staff"
+    ]
+   }
+  },
+  "warlock/demonology": {
+   "Head": {
+    "Icy Veins": [
+     "Demonheart Skullcap"
+    ],
+    "Wowhead": [
+     "Demonheart Skullcap"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Skullcap"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Deepburn Mantle"
+    ],
+    "Wowhead": [
+     "Deepburn Mantle"
+    ],
+    "wowtbc.gg": [
+     "Deepburn Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Astral Veil"
+    ],
+    "Wowhead": [
+     "Astral Veil"
+    ],
+    "wowtbc.gg": [
+     "Astral Veil"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Demonheart Robes"
+    ],
+    "Wowhead": [
+     "Demonheart Robes"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Robes"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Moonwake Bands"
+    ],
+    "Wowhead": [
+     "Black Court Bindings"
+    ],
+    "wowtbc.gg": [
+     "Black Court Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Gloves of Distant Self"
+    ],
+    "Wowhead": [
+     "Gloves of Distant Self"
+    ],
+    "wowtbc.gg": [
+     "Gloves of Distant Self"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Leggings of Overwhelming Power"
+    ],
+    "Wowhead": [
+     "Demonheart Leggings"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Shriekstep Slippers"
+    ],
+    "Wowhead": [
+     "Demonheart Boots"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ],
+    "Wowhead": [
+     "Band of the Bound Wyrm",
+     "Signet of Darkhallow"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ],
+    "Wowhead": [
+     "Prism of Duality"
+    ],
+    "wowtbc.gg": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "Eventide Blade"
+    ]
+   },
+   "OffHand": {
+    "Wowhead": [
+     "Ancient Cornerstone Grimoire"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Soulrip Staff"
+    ],
+    "Wowhead": [
+     "Soulrip Staff"
+    ],
+    "wowtbc.gg": [
+     "Soulrip Staff"
+    ]
+   }
+  },
+  "warlock/destruction": {
+   "Head": {
+    "Icy Veins": [
+     "Demonheart Skullcap"
+    ],
+    "Wowhead": [
+     "Demonheart Skullcap"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Skullcap"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Demonheart Spaulders"
+    ],
+    "Wowhead": [
+     "Demonheart Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Spaulders"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Decayer's Drape"
+    ],
+    "Wowhead": [
+     "Astral Veil"
+    ],
+    "wowtbc.gg": [
+     "Decayer's Drape"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Demonheart Robes"
+    ],
+    "Wowhead": [
+     "Demonheart Robes"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Robes"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Black Court Bindings"
+    ],
+    "Wowhead": [
+     "Black Court Bindings"
+    ],
+    "wowtbc.gg": [
+     "Black Court Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Gloves of Distant Self"
+    ],
+    "Wowhead": [
+     "Gloves of Distant Self"
+    ],
+    "wowtbc.gg": [
+     "Gloves of Distant Self"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Demonheart Leggings"
+    ],
+    "Wowhead": [
+     "Demonheart Leggings"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Demonheart Boots"
+    ],
+    "Wowhead": [
+     "Demonheart Boots"
+    ],
+    "wowtbc.gg": [
+     "Demonheart Boots"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Royal Seal of Eldre'Thalas",
+     "Weakness Analyzer"
+    ],
+    "wowtbc.gg": [
+     "Royal Seal of Eldre'Thalas",
+     "Weakness Analyzer"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "Eventide Blade"
+    ]
+   },
+   "OffHand": {
+    "Wowhead": [
+     "Ancient Cornerstone Grimoire"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Parallax"
+    ],
+    "Wowhead": [
+     "Soulrip Staff"
+    ],
+    "wowtbc.gg": [
+     "Soulrip Staff"
+    ]
+   }
+  },
+  "druid/balance": {
+   "Head": {
+    "Icy Veins": [
+     "Starsong Circlet"
+    ],
+    "Wowhead": [
+     "Starsong Circlet"
+    ],
+    "wowtbc.gg": [
+     "Starsong Circlet"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "King's Covenant"
+    ],
+    "Wowhead": [
+     "King's Covenant"
+    ],
+    "wowtbc.gg": [
+     "King's Covenant"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Deepburn Mantle"
+    ],
+    "Wowhead": [
+     "Deepburn Mantle"
+    ],
+    "wowtbc.gg": [
+     "Deepburn Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Decayer's Drape"
+    ],
+    "Wowhead": [
+     "Decayer's Drape"
+    ],
+    "wowtbc.gg": [
+     "Decayer's Drape"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Starshaper Vestments"
+    ],
+    "Wowhead": [
+     "Starshaper Vestments"
+    ],
+    "wowtbc.gg": [
+     "Starshaper Vestments"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Bracers of the Unmade King"
+    ],
+    "Wowhead": [
+     "Bracers of the Unmade King"
+    ],
+    "wowtbc.gg": [
+     "Moonwake Bands"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Songwood Grasps"
+    ],
+    "Wowhead": [
+     "Songwood Grasps"
+    ],
+    "wowtbc.gg": [
+     "Songwood Grasps"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of the Archmage"
+    ],
+    "Wowhead": [
+     "Belt of the Archmage"
+    ],
+    "wowtbc.gg": [
+     "Belt of the Archmage"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Miststalker Leggings"
+    ],
+    "Wowhead": [
+     "Miststalker Leggings"
+    ],
+    "wowtbc.gg": [
+     "Miststalker Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Summitrider Footpads"
+    ],
+    "Wowhead": [
+     "Summitrider Footpads"
+    ],
+    "wowtbc.gg": [
+     "Summitrider Footpads"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Band of the Bound Wyrm",
+     "Signet of Darkhallow"
+    ],
+    "Wowhead": [
+     "Signet of Darkhallow",
+     "Band of the Bound Wyrm"
+    ],
+    "wowtbc.gg": [
+     "Signet of Darkhallow",
+     "Warden's Signet of Brilliance"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ],
+    "Wowhead": [
+     "Weakness Analyzer",
+     "Prism of Duality"
+    ],
+    "wowtbc.gg": [
+     "Prism of Duality",
+     "Weakness Analyzer"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "The Tangleclaw"
+    ]
+   },
+   "OffHand": {
+    "Wowhead": [
+     "Ancient Cornerstone Grimoire"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Soulrip Staff"
+    ],
+    "Wowhead": [
+     "Soulrip Staff"
+    ],
+    "wowtbc.gg": [
+     "Soulrip Staff"
+    ]
+   }
+  },
+  "druid/feral-cat": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Locket of Forbidden Love"
+    ],
+    "wowtbc.gg": [
+     "Locket of Forbidden Love"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Darkspear Pauldrons"
+    ],
+    "wowtbc.gg": [
+     "Twin Fang Mantle"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Cloak of the Unerring"
+    ],
+    "wowtbc.gg": [
+     "Cloak of the Unerring"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Vest of the Lightless Sky"
+    ],
+    "wowtbc.gg": [
+     "Vest of the Lightless Sky"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Nightwarden Bindings"
+    ],
+    "wowtbc.gg": [
+     "Destructive Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Talons of the Iron Raven"
+    ],
+    "wowtbc.gg": [
+     "Gloves of Stolen Divinity"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Moonsplitter Cord"
+    ],
+    "wowtbc.gg": [
+     "Moonsplitter Cord"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Dusksong Dungarees"
+    ],
+    "wowtbc.gg": [
+     "Dusksong Dungarees"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Stillwater Striders"
+    ],
+    "wowtbc.gg": [
+     "Stillwater Striders"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Band of Fallen Ambition",
+     "The Uncertain Circle"
+    ],
+    "wowtbc.gg": [
+     "Band of Fallen Ambition",
+     "The Uncertain Circle"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Blackhand's Breadth",
+     "Behemoth Bones"
+    ],
+    "wowtbc.gg": [
+     "Blackhand's Breadth",
+     "Behemoth Bones"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Sorlandris, Branch of a Thousand Shapes"
+    ],
+    "wowtbc.gg": [
+     "Sorlandris, Branch of a Thousand Shapes"
+    ]
+   }
+  },
+  "druid/feral": {
+   "Head": {
+    "Icy Veins": [
+     "Thaloruun, Crown of the Wild King"
+    ],
+    "wowtbc.gg": [
+     "Thaloruun, Crown of the Wild King"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Great Bear's Mark"
+    ],
+    "wowtbc.gg": [
+     "Great Bear's Mark"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Grovekeeper Spaulders"
+    ],
+    "wowtbc.gg": [
+     "Doomwarden Spaulders"
+    ]
+   },
+   "Back": {
+    "wowtbc.gg": [
+     "Cloak of the Verdant Conclave"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Grovekeeper Armor"
+    ],
+    "wowtbc.gg": [
+     "Grovekeeper Armor"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Astral Bindings"
+    ],
+    "wowtbc.gg": [
+     "Astral Bindings"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grovekeeper Gauntlets"
+    ],
+    "wowtbc.gg": [
+     "Grovekeeper Gauntlets"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Cord of Ancient Burden"
+    ],
+    "wowtbc.gg": [
+     "Cord of Ancient Burden"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Grovekeeper Leggings"
+    ],
+    "wowtbc.gg": [
+     "Grovekeeper Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Grovekeeper Treads"
+    ],
+    "wowtbc.gg": [
+     "Grovekeeper Treads"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Nordrassil's Ward",
+     "Ring of Root and Star"
+    ],
+    "wowtbc.gg": [
+     "Nordrassil's Ward",
+     "Ring of Root and Star"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Seed of Eternity",
+     "The Lion Horn of Stormwind"
+    ],
+    "wowtbc.gg": [
+     "Heart of Wyrmthalak",
+     "Adaptive Combat Assistant"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Halberd of Regret"
+    ],
+    "wowtbc.gg": [
+     "Halberd of Regret"
+    ]
+   }
+  },
+  "druid/restoration": {
+   "Head": {
+    "Icy Veins": [
+     "Grovekeeper Cover"
+    ],
+    "Wowhead": [
+     "Grovekeeper Cover"
+    ],
+    "wowtbc.gg": [
+     "Headdress of Enduring Faith"
+    ]
+   },
+   "Neck": {
+    "Icy Veins": [
+     "Umbrinoth's Heart"
+    ],
+    "Wowhead": [
+     "Umbrinoth's Heart"
+    ],
+    "wowtbc.gg": [
+     "Umbrinoth's Heart"
+    ]
+   },
+   "Shoulder": {
+    "Icy Veins": [
+     "Grovekeeper Pauldrons"
+    ],
+    "Wowhead": [
+     "Grovekeeper Pauldrons"
+    ],
+    "wowtbc.gg": [
+     "Shoulders of the First Priestess"
+    ]
+   },
+   "Back": {
+    "Icy Veins": [
+     "Shroud of Vitality"
+    ],
+    "Wowhead": [
+     "Shroud of Vitality"
+    ],
+    "wowtbc.gg": [
+     "Shroud of Vitality"
+    ]
+   },
+   "Chest": {
+    "Icy Veins": [
+     "Grovekeeper Chestguard"
+    ],
+    "Wowhead": [
+     "Grovekeeper Chestguard"
+    ],
+    "wowtbc.gg": [
+     "Embrace of the Wind Serpent"
+    ]
+   },
+   "Wrist": {
+    "Icy Veins": [
+     "Shackles of Lost Sisters"
+    ],
+    "Wowhead": [
+     "Shackles of Lost Sisters"
+    ],
+    "wowtbc.gg": [
+     "Shackles of Lost Sisters"
+    ]
+   },
+   "Hands": {
+    "Icy Veins": [
+     "Grovekeeper Handguards"
+    ],
+    "Wowhead": [
+     "Grovekeeper Handguards"
+    ],
+    "wowtbc.gg": [
+     "Hands of the Ancestors"
+    ]
+   },
+   "Waist": {
+    "Icy Veins": [
+     "Belt of Restorative Gales"
+    ],
+    "Wowhead": [
+     "Belt of Restorative Gales"
+    ],
+    "wowtbc.gg": [
+     "Belt of Restorative Gales"
+    ]
+   },
+   "Legs": {
+    "Icy Veins": [
+     "Grovekeeper Legguards"
+    ],
+    "Wowhead": [
+     "Grovekeeper Legguards"
+    ],
+    "wowtbc.gg": [
+     "Lucid Slumber Leggings"
+    ]
+   },
+   "Feet": {
+    "Icy Veins": [
+     "Feralheart Sandals"
+    ],
+    "Wowhead": [
+     "Footpads of the Sisterhood"
+    ],
+    "wowtbc.gg": [
+     "Footpads of the Sisterhood"
+    ]
+   },
+   "Rings": {
+    "Icy Veins": [
+     "Warden's Signet of Resolve",
+     "Votive Ring"
+    ],
+    "Wowhead": [
+     "Astraea's Promise",
+     "Warden's Signet of Resolve"
+    ],
+    "wowtbc.gg": [
+     "Astraea's Promise",
+     "Warden's Signet of Resolve"
+    ]
+   },
+   "Trinkets": {
+    "Icy Veins": [
+     "Serenity Field",
+     "Darkmoon Card: Blue Dragon"
+    ],
+    "Wowhead": [
+     "Serenity Field",
+     "Darkmoon Card: Blue Dragon"
+    ],
+    "wowtbc.gg": [
+     "Darkmoon Card: Blue Dragon",
+     "Serenity Field"
+    ]
+   },
+   "MainHand": {
+    "Wowhead": [
+     "Fang of the Forlorn"
+    ],
+    "wowtbc.gg": [
+     "Fang of the Forlorn"
+    ]
+   },
+   "OffHand": {
+    "wowtbc.gg": [
+     "Penelope's Rose"
+    ]
+   },
+   "TwoHand": {
+    "Icy Veins": [
+     "Taldramir, the Whispering Wood"
+    ],
+    "Wowhead": [
+     "Taldramir, the Whispering Wood"
+    ],
+    "wowtbc.gg": [
+     "Taldramir, the Whispering Wood"
+    ]
+   }
+  }
+ },
+ "ok": {
+  "paladin/retribution Hands": "part of the set pieces this list wears for the set bonus",
+  "paladin/retribution Legs": "part of the set pieces this list wears for the set bonus",
+  "paladin/retribution Feet": "part of the set pieces this list wears for the set bonus",
+  "mage/fire Hands": "part of the set pieces this list wears for the set bonus",
+  "paladin/protection Shoulder": "part of the set pieces this list wears for the set bonus",
+  "paladin/protection Chest": "the DPS chest and gloves are worn together for the 2-piece bonus",
+  "priest/discipline Neck": "guides disagree, each names a different one",
+  "priest/discipline MainHand": "most guides use a two-hander",
+  "priest/discipline OffHand": "most guides use a two-hander",
+  "shaman/restoration MainHand": "most guides use a two-hander",
+  "shaman/restoration OffHand": "most guides use a two-hander",
+  "druid/restoration OffHand": "guides use a two-hander",
+  "warlock/demonology MainHand": "guides use a two-hander",
+  "hunter/survival TwoHand": "guides split between the ranged and melee builds",
+  "rogue/assassination OffHand": "one dagger in each hand",
+  "warrior/protection Legs": "part of the set pieces this list wears for the set bonus",
+  "warrior/protection Feet": "part of the set pieces this list wears for the set bonus"
+ }
+}

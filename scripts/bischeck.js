@@ -5,6 +5,9 @@
 // 2. Its stats must fit the spec: no damage type the spec doesn't use, no attack power gear on casters, no spell gear on
 //    fighters, no pure tank gear on damage specs. Only "o" skips this.
 // 3. "Also used" (rank A) on a pre-raid list needs "g" or "o".
+// 4. The first pick in every Tier 1 slot (first two for rings and trinkets) must be the one most guides put first.
+//    app/bis-guides.json holds each guide's first picks and the slots that differ on purpose, with the reason.
+//    "Best in slot" on several items is not enough: that is how Ironfoe got to the top of the Protection Warrior list.
 // Run: node scripts/bischeck.js [bis.json] [bis-reviewed.json]
 const fs=require("fs"),path=require("path");
 const APP=path.join(__dirname,"..","app");
@@ -40,5 +43,15 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]])fo
   if(ok!=="o")for(const m of misfit(s.k,it))bad.push(w+" "+m);
   if(rank==="A"&&f==="s"&&ok==="s")bad.push(w+' is "Also used", but no guide for this spec lists it');
  }}
+const G=JSON.parse(fs.readFileSync(path.join(APP,"bis-guides.json"),"utf8"));
+for(const s of D.specs)for(const x of s.t1||[]){
+ const g=(G.picks[s.k]||{})[x[0]];if(!g||!Object.keys(g).length||G.ok[s.k+" "+x[0]])continue;
+ const votes={};for(const l of Object.values(g))for(const n of l)votes[n]=(votes[n]||0)+1;
+ const top=x[1].slice(0,/^(Rings|Trinkets)$/.test(x[0])?2:1).map(r=>(D.items[r[0]]||["?"])[0]);
+ const low=top.reduce((a,b)=>(votes[b]||0)<(votes[a]||0)?b:a);
+ for(const [n,v] of Object.entries(votes))if(!top.includes(n)&&v>=2&&v>(votes[low]||0))
+  bad.push(`${s.k} Tier 1 ${x[0]}: "${low}" is first with ${votes[low]||0} guide(s), but ${v} put "${n}" first. Move it up, or give the reason under "ok" in app/bis-guides.json`);
+ if(!votes[low])bad.push(`${s.k} Tier 1 ${x[0]}: no guide puts "${low}" first`);
+}
 if(bad.length){console.error("Gear list check failed:\n  "+bad.join("\n  "));process.exit(1)}
 console.log(`Gear list check: ${n} picks on ${D.specs.length} specs OK`);
