@@ -29,13 +29,13 @@ module.exports = {
     {a: "Water Shield", t: "Keep it up all fight."}
    ]},
    {id: "st", t: "Single-Target Healing", type: "prio", q: 1, items: [
-    {a: "Riptide", w: "Ready", t: "On targets taking steady damage, usually tanks."},
+    {a: "Riptide", w: "Ready", t: "On cooldown, on the most injured target."},
     {a: "Healing Wave", w: "Big damage", t: "Your efficient single-target heal. Downrank it when max rank would overheal."},
     {a: "Lesser Healing Wave", w: "Fast heal needed", t: "Quick but less efficient."},
     {a: "Healing Wave", w: "Tank without Ancestral Healing", t: "Low ranks (2 or 3) on the main tank to fish for Ancestral Healing's 25% armor."}
    ]},
    {id: "aoe", t: "Group Healing", type: "prio", q: 1, items: [
-    {a: "Riptide", w: "Ready", t: "On someone taking damage."},
+    {a: "Riptide", w: "Ready", t: "On cooldown, on the most injured target."},
     {a: "Chain Heal", w: "Group damage", t: "Start it on an injured target with Riptide for 50% more healing. Downrank when damage is light."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [

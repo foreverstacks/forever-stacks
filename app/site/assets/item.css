@@ -25,7 +25,7 @@
 .idl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;align-items:baseline}.idl dt{color:var(--muted);font-size:13.5px;text-transform:none;letter-spacing:0;font-weight:500;margin:0}.idl dd{margin:0;font-weight:600}
 .two>div>h2.sec:first-child{margin-top:20px}
 .recs{list-style:none;padding:0!important;margin:0;display:flex;flex-direction:column;gap:8px}
-.recs.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.recs.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:10px}
 .rec{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0!important}
 .rh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.rh b{font-size:14px}.rh small{color:var(--muted);font-size:12px;width:100%}
 .rh .il+b{display:none}
@@ -79,3 +79,10 @@
 .iwc tr:last-child td,.iwho tbody tr:last-child>*{border-bottom:0}
 .iw-l,.iw-s{margin:0;padding-left:20px}.iw-l li{margin:6px 0;line-height:1.55}.iw-s{list-style:none;padding:0}.iw-s li{margin:4px 0}
 @media(max-width:600px){.iwc th,.iwc td,.iwho th,.iwho td{padding:7px 6px;font-size:13px}.iwho small{display:block}}
+
+.iwu td.up{color:var(--up)}
+.iwu td.dn{color:#f87171}
+.iw-d a,.iwu a{color:var(--gold)}
+.iw-s1{margin:0 0 10px;color:var(--ink);font-size:15px}
+/* Very small phones: the 24 auction house table fits without sideways scrolling */
+@media(max-width:350px){.iwu th,.iwu td{padding-left:3px;padding-right:3px;font-size:12.5px;white-space:normal}.iht th,.iht td{padding-left:4px;padding-right:4px;font-size:12px}.iht thead th{font-size:10px;letter-spacing:0}.iht td b,.iht .na{font-size:12px}}

@@ -29,8 +29,8 @@ module.exports = {
     {a: "Regrowth", t: "Max rank for spot healing; it is mana-efficient too."},
     {a: "Swiftmend", t: "An instant emergency heal on a target with your Rejuvenation or Regrowth."},
     {a: "Wild Growth", t: "Group heal over time. Best with Omen of Clarity because it is expensive."},
-    {a: "Tranquility", t: "Big group heal, 2 min cooldown with Improved Tranquility."},
-    {a: "Healing Touch", t: "Big single heal for tanks, but weak for its cost. Use it as little as you can."}
+    {a: "Tranquility", t: "In dungeons, when your whole group needs healing. With Improved Tranquility it is back every 2 min."},
+    {a: "Healing Touch", t: "A big heal, but too slow and expensive to spam. Save it for emergencies, when Nature's Swiftness makes it instant."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Nature's Swiftness", a: ["Nature's Swiftness", "Healing Touch"], x: "An instant Healing Touch for an emergency, or an instant Wild Growth."},
