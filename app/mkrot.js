@@ -14,6 +14,7 @@ const CHECK = process.argv.includes("--check");
 const TAL = JSON.parse(fs.readFileSync(path.join(ROT, "talents.json"), "utf8"));
 const ICONS = JSON.parse(fs.readFileSync(path.join(ROT, "icons.json"), "utf8"));
 const CLASSES = require(path.join(ROT, "classes.js"));
+const HUBS = require(path.join(ROT, "hubs.js"));
 const ORDER = ["warrior", "paladin", "hunter", "rogue", "priest", "shaman", "mage", "warlock", "druid"];
 const CCOL = {warrior: "#C69B6D", paladin: "#F48CBA", hunter: "#AAD372", rogue: "#FFF468", priest: "#FFFFFF", shaman: "#0070DD", mage: "#3FC7EB", warlock: "#8788EE", druid: "#FF7C0A"};
 const ROLE = {0: "Tank", 1: "Healer", 2: "DPS"};
@@ -197,8 +198,19 @@ for (const c of ORDER) {
   out.specs.push(S);
   cls.specs.push({k: S.k, n: S.n, role: S.role, acts: S.acts.map(a => ({k: a.k, n: a.n, lv: a.lv, def: a.builds.find(b => b.def)?.n || ""})), blurb: S.blurb || "", diff: S.diff || 0});
  }
+ /* class page sections (app/rot/hubs.js): every guide link, spell name and level is checked */
+ const H = HUBS[c];
+ if (H) {
+  const wh = "hubs.js " + c;
+  for (const [t, g, x] of H.pick) { if (!t || !x) err(wh, "pick: missing text"); const [sk, ak] = g.split("/"); if (!out.specs.some(s => s.k === sk && s.acts.some(a => a.k === ak))) err(wh, "pick: no guide " + g); refs(wh, x, knownSpell); }
+  let pl = 0;
+  const sp = (a, w) => { for (const n of a) { if (!knownSpell(n)) err(wh, `${w}: unknown spell or talent "${n}"`); else if (abil(n)) usedAb.add(n); } };
+  for (const [lv, a, x] of H.lvl.rows) { if (!(lv > pl && lv <= 60)) err(wh, "lvl: levels must go up, see " + lv); pl = lv; sp(a, "level " + lv); for (const n of a) if (abil(n) && !info.by[n] && abil(n).lvl > lv) err(wh, `${n} is only learned at level ${abil(n).lvl}, not ${lv}`); refs(wh, x, knownSpell); }
+  for (const [a, x] of H.now) { sp(a, "now"); refs(wh, x, knownSpell); }
+  out.hub = H;
+ }
  /* abilities: every one a guide names, plus any [[link]] in the text */
- const txt = JSON.stringify(out.specs);
+ const txt = JSON.stringify([out.specs, H || 0]);
  txt.replace(/\[\[([^\]|]+)(?:\|[^\]]*)?\]\]/g, (m, n) => { if (abil(n)) usedAb.add(n); return m; });
  for (const n of usedAb) { if (n[0] === "\u0000") continue; const a = abil(n); const ix = ICONS[c][a.i]; if (ix == null) err(c, "no icon on the sheet for " + n); out.ab[n] = {x: ix, lvl: a.lvl, h: a.h, d: a.d, id: a.ranks[a.ranks.length - 1][1], rk: a.ranks.length}; }
  const ip = (out.specs.find(s => s.acts.length) || out.specs[0]);
