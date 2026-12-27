@@ -105,7 +105,7 @@ function rotClass(c,C,CI){const col=rotCol(c);
  ${s.acts.length?`<div class="rspa">${s.acts.map(a=>`<a data-nav data-rgo="rot/${c}/${s.k}/${a.k}" class="rbtnl" href="${rHref("rot/"+c+"/"+s.k+"/"+a.k)}"><b>${esc(a.n)}</b><small>${esc(ROT_FMT[a.fmt]||"Guide")} · Level ${esc(a.lv)}</small></a>`).join("")}</div>`:`<p class="rsoonp">This guide is being written and checked against the live game.</p>`}</section>`).join("")}</div>${rotHub(c,C,CI)}`}
 /* Class page sections. The text is in app/rot/hubs.js; the raid priorities are read from the guides, so the two can't disagree. */
 function rotHubPrio(c,s,a){const S=a.secs.find(x=>x.id==="st")||a.secs.find(x=>x.type==="prio")||a.secs.find(x=>x.id==="spells");if(!S)return "";
- const it=S.items.filter(x=>x.a),top=it.slice(0,5),h="rot/"+c+"/"+s.k+"/"+a.k;const heal=S.type!=="prio";
+ const it=S.items.filter(x=>x.a),top=it.filter(x=>!/ Prot only$/.test(x.w||"")&&!/^Full Melee build/.test(x.t||"")).slice(0,5),h="rot/"+c+"/"+s.k+"/"+a.k;const heal=S.type!=="prio";
  return `<div class="rhp"><h3>${esc(s.acts.filter(x=>x.k==="raiding"||x.k==="tanking").length>1?s.n+" "+a.n.replace(/^Raid /,""):s.n)}</h3>${heal?`<p class="rhn">Main heals, in no fixed order</p>`:""}
  <${heal?"ul":"ol"} class="${heal?"rhl":"rhl num"}">${top.map(x=>`<li>${[].concat(x.a).map(n=>rotAb(c,n)).join("")}${x.w?`<small>${rotTxt(c,x.w)}</small>`:""}</li>`).join("")}</${heal?"ul":"ol"}>
  <a data-nav data-rgo="${h}" class="rhgo" href="${rHref(h)}">${it.length>5?`See all ${it.length} ${heal?"spells":"steps"}`:"Open the full guide"}</a></div>`}
