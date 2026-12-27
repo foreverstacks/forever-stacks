@@ -405,7 +405,7 @@ module.exports={
  uses:[16040,16022,260818],
  usesText:"Engineers also need it for the Voice Amplification Modulator, Bloodvine Goggles and Bloodvine Lens. Those recipes start at skill 290 to 300.",
  tips:["The Arcanite Bar is nearly all of the cost. When bars get cheaper, making the part yourself gets cheaper too.",
-  "Only Engineers buy it, and they need just a few at a time. List one or two, not a full stack.",
+  "Only Engineers buy it. Most recipes take 1 or 2, so list them one or two at a time. The Arcanite Dragonling takes 8.",
   "If you are leveling Engineering, check the price of the finished part first. Buying one can cost less than the bar and the trip to Winterspring."]},
 2915:{title:"Taran Icebreaker in WoW Forever: Price, Drop and Best Specs",
  desc:"Taran Icebreaker price today on every WoW Forever auction house, what its fireball does, how it differs from Classic, and who should buy it.",
