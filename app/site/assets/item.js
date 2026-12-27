@@ -46,7 +46,7 @@ function craft(ip,id,h,cr,n){const c=cost(ip,h,cr.re);const rows=c.rows.map(([q,
  const say=c.miss.length?`We can't price this craft on ${hname(ip.houses[h])} right now, because nobody is selling ${esc(c.miss.join(" or "))}.`:!sell?`The materials cost <b>${money(c.sum)}</b>, but nobody is selling ${esc(n)} there right now, so there is no price to compare.`:`The materials cost <b>${money(c.sum)}</b> and the finished item brings <b>${money(net)}</b> after the 5% auction cut. That is a <b class="${gain>=0?"up":"dn"}">${gain>=0?"profit":"loss"} of ${money(Math.abs(gain))}</b> if you already know the recipe.`;
  return`<p class="iw-t">${say}${own}</p><div class="tbl"><table class="iwc"><thead><tr><th>Material</th><th>Each</th><th>Total</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`}
 // Names such as Mithril Spurs are already plural
-const one=n=>(/[^s]s$/.test(n)?"craft of ":"")+esc(n);
+const one=n=>(/[^s]s( of |$)/.test(n)?"craft of ":"")+esc(n);
 // Does buying the recipe pay? x = {rid: recipe item, rn: its name, id: what it makes, n, cr}
 function payback(ip,h,x){const nm=hname(ip.houses[h]),r=price(ip,x.rid,h),c=cost(ip,h,x.cr.re),sell=price(ip,x.id,h)*x.cr.q,gain=sell*.95-c.sum,own=c.own.length?`, not counting ${esc(c.own.join(" and "))}, which you have to collect yourself`:"";
  if(!r)return`Nobody is selling ${esc(x.rn)} on ${nm} right now.`;
