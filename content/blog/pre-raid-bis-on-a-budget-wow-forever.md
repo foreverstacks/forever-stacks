@@ -102,7 +102,7 @@ These alternatives come from the same BiS list as the BoE, ranked by our lists a
 | Main hand (Mage, if you have no staff) | Sageblade | Sageclaw or Mindfang | Exalted with League of Arathor or The Defilers |
 | Main hand (Warlock, if you have no staff) | Sageblade | [[item:Witchblade]] | Darkmaster Gandling, Scholomance |
 | Staff (Mage) | Elemental Mage Staff | Ironbark Staff | Exalted with League of Arathor or The Defilers |
-| Hands (Warlock) | Gloves of Spell Mastery | [[item:Earth Warder's Gloves]] | Quest: Winterfall Activity |
+| Hands (Warlock) | Gloves of Spell Mastery | [[item:Hands of Power]] | Quartermaster Zigris, Lower Blackrock Spire |
 | Shoulders (Warlock) | Argent Shoulders | [[item:Shroud of the Nathrezim]] | Balnazzar, Stratholme |
 
 ### Healers

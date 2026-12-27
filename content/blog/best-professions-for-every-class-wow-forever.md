@@ -80,7 +80,7 @@ Table: Bind on Pickup crafts ranked BiS, Close second or Great on our pre-raid l
 | [[class:mage|Arcane and Frost Mage]] | Enchanting | [[item:Brilliant Wand]] | Great |
 | [[class:warlock|All Warlock specs]] | Tailoring | [[item:Robe of the Void]] | BiS |
 | [[class:warlock|Affliction Warlock]] | Tailoring | [[item:Netherpearl Cuffs]], [[item:Black Sandals]] | Close second |
-| [[class:warlock|Demonology and Destruction Warlock]] | Tailoring | Netherpearl or Netherflame Cuffs | Great |
+| [[class:warlock|Demonology and Destruction Warlock]] | Tailoring | [[item:Runecloth Cuffs]] | Great |
 | [[class:warlock|All Warlock specs]] | Enchanting | [[item:Brilliant Wand]] | Great |
 
 Warriors, rogues, retribution and holy paladins, survival hunters, shadow priests, enhancement shamans and balance druids have **no** BoP craft at those ranks. Their crafted options all bind when equipped.
@@ -117,7 +117,7 @@ No BoP crafts. Rogue lists use several Leatherworking items, but all bind when e
 
 ### Warlock
 
-**Tailoring again.** Robe of the Void binds on pickup and is the Best in slot chest for all three specs. Netherpearl Cuffs, Netherflame Cuffs and Black Sandals are good second choices. Enchanting adds the Brilliant Wand.
+**Tailoring again.** Robe of the Void binds on pickup and is the Best in slot chest for all three specs. Netherpearl Cuffs, Runecloth Cuffs and Black Sandals are good second choices. Enchanting adds the Brilliant Wand.
 
 ### Druid
 
