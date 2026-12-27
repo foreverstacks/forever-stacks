@@ -5,9 +5,11 @@
 // 2. Its stats must fit the spec: no damage type the spec doesn't use, no attack power gear on casters, no spell gear on
 //    fighters, no pure tank gear on damage specs. Only "o" skips this.
 // 3. "Also used" (rank A) on a pre-raid list needs "g" or "o".
-// 4. The first pick in every Tier 1 slot (first two for rings and trinkets) must be the one most guides put first.
-//    app/bis-guides.json holds each guide's first picks and the slots that differ on purpose, with the reason.
-//    "Best in slot" on several items is not enough: that is how Ironfoe got to the top of the Protection Warrior list.
+// 4. Every slot, before raids and in Tier 1, starts with the item in Icy Veins' own set for that spec (two for rings and trinkets).
+//    app/bis-guides.json holds those sets by item id. Nothing else in the slot may say "Best in slot", except the other faction's
+//    version of the same item. A slot that differs on purpose needs an entry under "ok" with the item we use and why.
+//    This is here because Ironfoe reached the top of the Protection Warrior list by sharing "Best in slot" with two other weapons.
+// 5. The set card (tv and pv in bis.json) must say the same number of pieces as the list really wears.
 // Run: node scripts/bischeck.js [bis.json] [bis-reviewed.json]
 const fs=require("fs"),path=require("path");
 const APP=path.join(__dirname,"..","app");
@@ -44,14 +46,20 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]])fo
   if(rank==="A"&&f==="s"&&ok==="s")bad.push(w+' is "Also used", but no guide for this spec lists it');
  }}
 const G=JSON.parse(fs.readFileSync(path.join(APP,"bis-guides.json"),"utf8"));
-for(const s of D.specs)for(const x of s.t1||[]){
- const g=(G.picks[s.k]||{})[x[0]];if(!g||!Object.keys(g).length||G.ok[s.k+" "+x[0]])continue;
- const votes={};for(const l of Object.values(g))for(const n of l)votes[n]=(votes[n]||0)+1;
- const top=x[1].slice(0,/^(Rings|Trinkets)$/.test(x[0])?2:1).map(r=>(D.items[r[0]]||["?"])[0]);
- const low=top.reduce((a,b)=>(votes[b]||0)<(votes[a]||0)?b:a);
- for(const [n,v] of Object.entries(votes))if(!top.includes(n)&&v>=2&&v>(votes[low]||0))
-  bad.push(`${s.k} Tier 1 ${x[0]}: "${low}" is first with ${votes[low]||0} guide(s), but ${v} put "${n}" first. Move it up, or give the reason under "ok" in app/bis-guides.json`);
- if(!votes[low])bad.push(`${s.k} Tier 1 ${x[0]}: no guide puts "${low}" first`);
+const nm=id=>(D.items[id]||["item "+id])[0],WEAPON=/^(MainHand|OffHand|TwoHand|Shield)$/;
+for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]]){
+ const g=(G.picks[s.k]||{})[f];if(!g){bad.push(`${s.k} ${ph}: no Icy Veins set in app/bis-guides.json`);continue}
+ for(const sl of Object.keys(g))if(!s[f].some(x=>x[0]===sl))bad.push(`${s.k} ${ph}: the list has no ${sl} slot, but Icy Veins wears ${g[sl].map(nm).join(" and ")} there`);
+ for(const [sl,list] of s[f]){
+  const ex=G.ok[`${s.k} ${f} ${sl}`],want=(ex?ex.use:g[sl]||[]).map(String),fac=id=>(D.items[id]||[])[4]||"";
+  if(!want.length&&!ex&&!WEAPON.test(sl)){bad.push(`${s.k} ${ph} ${sl}: no Icy Veins pick on file`);continue}
+  for(const [id0,rank] of list){const id=String(id0);if(rank==="B"&&!want.includes(id)&&!(fac(id)&&want.some(w=>fac(w)&&fac(w)!==fac(id))))bad.push(`${s.k} ${ph} ${sl}: ${nm(id)} says "Best in slot", but Icy Veins doesn't wear it`)}
+  for(const me of ["a","h"]){const top=list.filter(([id])=>!fac(id)||fac(id)===me).slice(0,want.length).map(x=>String(x[0]));
+   for(const w of want)if((!fac(w)||fac(w)===me)&&!top.includes(w))bad.push(`${s.k} ${ph} ${sl}: Icy Veins wears ${nm(w)}, but the list starts with ${top.map(nm).join(" and ")}`)}
+ }
+ const v=f==="t1"?s.tv:s.pv,set=f==="t1"?s.set:v&&v.set;if(!v)continue;
+ const on=s[f].filter(([sl,l])=>/^(Head|Shoulder|Chest|Wrist|Hands|Waist|Legs|Feet)$/.test(sl)&&((D.items[l[0][0]]||[])[5]||[]).some(x=>x[0]==="sn"&&x[1].split(" (")[0]===set)).length;
+ if(on!==v.n)bad.push(`${s.k} ${ph}: the set card says ${v.n} pieces, but the list wears ${on}`);
 }
 if(bad.length){console.error("Gear list check failed:\n  "+bad.join("\n  "));process.exit(1)}
 console.log(`Gear list check: ${n} picks on ${D.specs.length} specs OK`);
