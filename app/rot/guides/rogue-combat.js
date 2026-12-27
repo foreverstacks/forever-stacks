@@ -33,19 +33,16 @@ module.exports = {
   }],
   sections: [
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
-    {t: "Apply Instant Poison and Deadly Poison before the pull."},
-    {a: "Blade Flurry", t: "Then Sinister Strike (Backstab in the dagger build)."},
-    {a: "Vanish", t: "Then Garrote from the new stealth."},
-    {a: "Shank", t: "Then Slice and Dice."},
-    {a: "Adrenaline Rush", t: "Once your opening Energy is spent and threat is safe."},
-    {a: "Cold Blood", t: "Into a 5 combo point Eviscerate."}
+    {t: "Put Instant Poison on your main hand and Deadly Poison on your off hand before the pull."},
+    {a: "Garrote", t: "Open from Stealth with Garrote."},
+    {a: "Adrenaline Rush", t: "Once your opening Energy is spent."},
+    {t: "Then follow the single-target priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Slice and Dice", w: "Not active", t: "Keep it up with as few combo points as possible."},
-    {a: "Garrote", w: "After Vanish", t: "Vanish to put Garrote back on."},
-    {a: "Shank", w: "Ready", t: "On cooldown, unless it would overcap your Energy."},
-    {a: "Eviscerate", w: "5 combo points", t: "4 or more in the dagger build, so Puncturing Wounds doesn't waste points."},
-    {a: "Sinister Strike", w: "Under 5 combo points", t: "Your builder (Backstab with a dagger)."}
+    {a: "Slice and Dice", w: "Not active", t: "Keep it up at all times."},
+    {a: "Shank", w: "Ready", t: "On cooldown, unless it would push you over max Energy.", x: "Shank costs 5 Energy and gives back 25, so near full Energy that Energy goes to waste."},
+    {a: "Sinister Strike", w: "Building combo points", t: "Your builder (Backstab with a dagger)."},
+    {a: "Eviscerate", w: "5 combo points", t: "While Slice and Dice is up and Shank is on cooldown. 4 or more in the dagger build, so Puncturing Wounds doesn't waste points."}
    ]},
    {id: "weapons", t: "Hack and Slash Weapon Choices", type: "list", items: [
     {a: "Hack and Slash", t: "Maces: the armor ignore works for both weapons with only one mace. Axes and swords: extra attacks always come from the main hand, even if the sword or axe is in the off hand. Daggers and fist weapons: the critical bonus only works for that slot."},
@@ -56,13 +53,14 @@ module.exports = {
     {t: "Blade Flurry", a: ["Blade Flurry"], x: "+20% attack speed and cleave for 15 sec, 2 min cooldown. Use it whenever a second enemy is close; on pure single target, use it early for the speed."},
     {t: "Adrenaline Rush", a: ["Adrenaline Rush"], x: "Double Energy for 15 sec, 5 min cooldown. Use it once your opening Energy is spent."},
     {t: "Cold Blood", a: ["Cold Blood"], x: "Pair it with a 5 combo point Eviscerate."},
-    {t: "Vanish", a: ["Vanish"], x: "Skip a mechanic, drop threat, or refresh Garrote."}
+    {t: "Vanish", a: ["Vanish"], x: "Skip a mechanic or drop threat."}
    ]},
    {id: "aoe", t: "AoE", type: "text", items: [
     {t: "Combat has no real AoE. [[Blade Flurry]] is your cleave: use it whenever a second enemy is in reach."}
    ]},
    C.poisons, C.expose, C.stealth, C.utility, C.stats,
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Shank near full Energy", x: "The Energy it gives back goes to waste."},
     {t: "Letting Slice and Dice drop", x: "It is a big part of your damage."},
     {t: "Sitting at full Energy", x: "Every second at full Energy is wasted damage."},
     {t: "Bad weapon pairs for Hack and Slash", x: "See the weapon list above."},

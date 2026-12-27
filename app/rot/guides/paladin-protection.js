@@ -201,7 +201,7 @@ module.exports = {
     {a: "Holy Strike", w: "Ready", t: "Also on enemies Consecration isn't fully hitting."}
    ]},
    {id: "offtank", t: "When You Are Not the Active Tank", type: "list", items: [
-    {a: "Seal of Righteousness", t: "Swap to it so your Judgement doesn't taunt the boss off the other tank."},
+    {a: "Seal of Wisdom", t: "In raids with two tanks, use Seal of Wisdom or Seal of Light when you're not the active tank, so your Judgements don't taunt the boss off them."},
     {a: "Seal of Wisdom", t: "If no other paladin keeps Judgement of Wisdom up, judge it for the raid's mana."},
     {a: "Consecration", t: "Limit it when mana gets low."}
    ]},
@@ -226,7 +226,7 @@ module.exports = {
     {t: "Expertise and spell power", x: "Then block chance and critical chance."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Seal of Fury while off-tanking", x: "Judgement of Fury taunts. Use Seal of Righteousness."},
+    {t: "Seal of Fury while off-tanking", x: "Judgement of Fury taunts. Use Seal of Wisdom or Seal of Light."},
     {t: "Letting Righteous Fury expire", x: "Threat and the 12% damage reduction go with it."},
     {t: "Consecration with no mana plan", x: "It is your most expensive spell. Watch your mana on long fights."},
     {t: "Thinking one Consecration holds 10 enemies", x: "Full damage only hits 4. Judge and Holy Strike the rest."}

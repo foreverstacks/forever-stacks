@@ -36,9 +36,8 @@ module.exports = {
     {a: "Wrath", w: "Filler", t: "Builds Eclipse charges (up to 4)."}
    ]},
    {id: "multi", t: "Multiple Targets", type: "list", q: 1, items: [
-    {t: "2 to 3 targets", x: "Keep Insect Swarm and Moonfire on all of them, then Starfire with Eclipse and Wrath on the priority target."},
-    {t: "4 to 5 targets", x: "Dots on all, then Hurricane."},
-    {a: "Hurricane", t: "6 or more targets: just Hurricane."}
+    {t: "2 to 4 targets", x: "Keep Insect Swarm and Moonfire on all of them and use your normal rotation on the priority target."},
+    {a: "Hurricane", t: "5 or more targets: channel Hurricane."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
     {t: "Mana-saving rotation", x: "Only Starfire with an Omen of Clarity proc. About 10% less damage, for long fights or when Rebirth will cost a lot of mana."},

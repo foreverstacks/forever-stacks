@@ -6,7 +6,7 @@ const pick = require("../why/warlock.js");
 const B0 = {"Agonizing Flames": 3, "Ruin": 5, "Aftermath": 5, "Bane": 5, "Demonic Pact": 1, "Master Demonologist": 5, "Soul Link": 1, "Demonic Knowledge": 3, "Fel Domination": 1, "Demonic Brand": 3, "Decimation": 2, "Master Summoner": 2, "Demonic Energies": 1, "Demonic Sacrifice": 1, "Fel Vitality": 3, "Unholy Power": 5, "Improved Imp": 3, "Suppression": 2}, B2 = {"Agonizing Flames": 3, "Ruin": 5, "Cataclysm": 2, "Bane": 5, "Improved Shadow Bolt": 5, "Demonic Pact": 1, "Master Demonologist": 5, "Soul Link": 1, "Demonic Knowledge": 3, "Fel Domination": 1, "Demonic Brand": 3, "Decimation": 2, "Master Summoner": 2, "Demonic Energies": 1, "Demonic Sacrifice": 1, "Fel Vitality": 3, "Unholy Power": 5, "Improved Imp": 3};
 module.exports = {
  cls: "warlock", spec: "Demonology", slug: "demonology", tree: 1, role: "Ranged DPS",
- blurb: "A pet-focused caster: your demon does a big share of the damage, Searing Pain brands the target for it, and Decimation turns Soul Fire into a free, fast execute.",
+ blurb: "A pet-focused caster: Searing Pain brands the target so your demon hits harder, and Decimation turns Soul Fire into a free, fast execute.",
  difficulty: 3,
  strengths: ["Strong execute with Decimation and Soul Fire", "Very safe with Soul Link", "Both Demonic Sacrifice and a pet with Demonic Pact"],
  weaknesses: ["Your demon must stay alive and attacking", "Pet threat with Demonic Brand"],
@@ -41,11 +41,12 @@ module.exports = {
    ]},
    {id: "st", t: "Single-Target Priority (Fire Brand)", type: "prio", q: 1, items: [
     {a: "Bane of Doom", w: "Will last its full 1 min"},
-    {a: "Corruption", w: "Not on target"},
+    {a: "Searing Pain", w: "Demonic Brand missing", t: "Your demon's next 6 attacks deal extra damage."},
     {a: "Immolate", w: "Not on target"},
+    {a: "Corruption", w: "Not on target"},
     {a: "Soul Fire", w: "Decimation proc", t: "Below 35%: 40% faster and no Soul Shard."},
-    {a: "Searing Pain", w: "Filler", t: "Also keeps Demonic Brand on the target."},
-    {a: "Life Tap", w: "Below 30% mana", t: "Not in the last minute of a fight."}
+    {a: "Life Tap", w: "You need mana", t: "When you need mana to keep casting. Not in the last minute of a fight."},
+    {a: "Searing Pain", w: "Filler", t: "Also keeps Demonic Brand on the target."}
    ]},
    {id: "st2", t: "Single-Target Priority (Execute)", type: "prio", q: 1, items: [
     {a: "Bane of Doom", w: "Will last its full 1 min"},
@@ -56,7 +57,7 @@ module.exports = {
     {a: "Demonic Sacrifice", w: "Boss hits 35%", t: "Sacrifice the Succubus, then Fel Domination and Summon Imp."},
     {a: "Searing Pain", w: "Boss below 35%", t: "Instead of Shadow Bolt."},
     {a: "Soul Fire", w: "Decimation proc"},
-    {a: "Life Tap", w: "Below 30% mana"}
+    {a: "Life Tap", w: "You need mana"}
    ]},
    {id: "aoe", t: "AoE", type: "steps", items: [
     {a: "Corruption", t: "On targets that will live a while."},
@@ -73,7 +74,7 @@ module.exports = {
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Wasting Decimation procs", x: "Free, fast Soul Fires are your execute damage."},
-    {t: "Letting your demon die", x: "A big share of your damage and Soul Link's protection go with it."},
+    {t: "Letting your demon die", x: "You lose its damage and Soul Link's protection."},
     {t: "Refreshing dots early", x: "The remaining damage is lost."}
    ]}
   ],

@@ -12,7 +12,7 @@ module.exports = {
   id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
   title: "Assassination Rogue Raid DPS Build and Rotation",
   desc: "The Assassination Rogue raid build and rotation for WoW Forever: Mutilate and Combat Venom builds explained, the opener, Slice and Dice, Shank with Venom, Mutilate and Eviscerate, poisons and cooldowns.",
-  intro: "Assassination builds combo points with Mutilate (or Sinister Strike in Combat Venom), keeps Slice and Dice up all fight, and spends the rest on 5 combo point Eviscerates. Shank with Venom boosts your poisons, so press it often without overcapping Energy.",
+  intro: "Assassination builds combo points with Mutilate (or Sinister Strike in Combat Venom), keeps Slice and Dice up all fight, and spends the rest on Eviscerates at 3 or more combo points. Shank with Venom boosts your poisons, so press it often without overcapping Energy.",
   builds: [{
    id: "mutilate", name: "Mutilate", def: true, levels: "60", diff: 2,
    summary: "33 points in Assassination for Venom, Seal Fate and Mutilate, 13 in Combat for Coup de Grace, Puncturing Wounds and Precision, 5 in Subtlety for Opportunity.",
@@ -32,18 +32,15 @@ module.exports = {
   }],
   sections: [
    {id: "opener", t: "Opener (Mutilate)", type: "steps", q: 1, items: [
-    {t: "Apply Instant Poison and Deadly Poison before the pull."},
-    {a: "Mutilate", t: "First hit."},
-    {a: "Vanish", t: "Then Garrote from the new stealth."},
-    {a: "Shank", t: "Starts Venom."},
-    {a: "Slice and Dice", t: "Then Cold Blood into a 5 combo point Eviscerate."}
+    {t: "Put Instant Poison on your main hand and Deadly Poison on your off hand before the pull."},
+    {a: "Garrote", t: "Open from Stealth with Garrote."},
+    {t: "Then follow the single-target priority."}
    ]},
    {id: "st", t: "Single-Target Priority (Mutilate)", type: "prio", q: 1, items: [
-    {a: "Slice and Dice", w: "Not active", t: "Refresh it with just 1 combo point."},
-    {a: "Garrote", w: "After Vanish", t: "Use Vanish to put Garrote back on."},
-    {a: "Shank", w: "Ready", t: "As often as you can without wasting Energy. It also starts Venom."},
-    {a: "Eviscerate", w: "5 combo points", t: "Spend extra combo points here."},
-    {a: "Mutilate", w: "Under 5 combo points", t: "Your main builder."}
+    {a: "Slice and Dice", w: "Not active", t: "Keep it up. Refresh it whenever it falls off."},
+    {a: "Shank", w: "Ready", t: "On cooldown, for Venom. Skip it when your Energy is nearly full.", x: "Shank costs 5 Energy and gives back 25. With Venom it also makes your poisons hit 30% harder for 6 sec."},
+    {a: "Mutilate", w: "Building combo points", t: "Your builder. It hits 50% harder when the target is poisoned."},
+    {a: "Eviscerate", w: "3+ combo points", t: "While Slice and Dice is up and Shank is on cooldown."}
    ]},
    {id: "venom", t: "Combat Venom Opener and Priority", type: "steps", items: [
     {a: "Blade Flurry", t: "Open with it, then Sinister Strike, Vanish into Garrote, Shank, Slice and Dice, and Cold Blood into Eviscerate."},
@@ -52,7 +49,7 @@ module.exports = {
    C.basics,
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Cold Blood", a: ["Cold Blood"], x: "A guaranteed critical hit, 3 min cooldown. Use it on a 5 combo point Eviscerate."},
-    {t: "Vanish", a: ["Vanish"], x: "Back into stealth for another Garrote, or to drop threat."},
+    {t: "Vanish", a: ["Vanish"], x: "Drops threat in an emergency."},
     {t: "Blade Flurry", a: ["Blade Flurry"], x: "Combat Venom only. 2 min cooldown, use it when a second enemy is close or right away for the attack speed."}
    ]},
    C.poisons, C.expose, C.stealth, C.utility, C.stats,

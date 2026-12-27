@@ -106,13 +106,14 @@ module.exports = {
     {t: "Then follow the single-target priority."}
    ]},
    {id: "st", tab: "Single Target", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Execute", w: "Target below 20%", t: "Top priority in the execute phase.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage."},
-    {a: "Bloodthirst", w: "Ready", t: "On cooldown.", x: "When Bloodthirst and Whirlwind are both ready, sources split: the open-source sim rotation presses Bloodthirst first, Icy Veins and others Whirlwind first. The difference is small. Never delay either."},
-    {a: "Whirlwind", w: "Ready", t: "On cooldown, even on one target, thanks to Improved Whirlwind."},
-    {a: "Overpower", w: "25 Rage or less", t: "Dip into Battle Stance for Overpower (or Spearing Strike, if your build takes it), keep Rend up while there, then go back.", x: "Only dip while Bloodthirst and Whirlwind are on cooldown. Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less."},
-    {a: "Heroic Strike", w: "Spare Rage", t: "Dump extra Rage. Pre-raid: about 60 Rage. Raid gear: from about 40.", x: "The sim rotation queues it at 40 Rage and cancels it when Rage drops below 35 with Bloodthirst or Whirlwind ready within 1.5 sec. The swing it replaces gives no Rage, so in weak gear wait longer."},
-    {a: "Reckless Swings", w: "Low on Rage", t: "4 swings with 5 extra Rage each."},
-    {a: "Hamstring", w: "Extra Rage, nothing ready", t: "Filler only when Bloodthirst and Whirlwind are more than 1 sec away.", x: "From the sim rotation. Skip it if you are short on Rage."},
+    {a: "Battle Shout", w: "Missing", t: "Keep it up. It lasts 3 min."},
+    {a: "Whirlwind", w: "Ready", t: "On cooldown, even on one target. It hits up to 4 enemies with both weapons.", x: "When Whirlwind and Bloodthirst are both ready, Icy Veins presses Whirlwind first; the open-source sim rotation presses Bloodthirst first. The difference is small. Never delay either."},
+    {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
+    {a: "Execute", w: "Target below 20%", t: "Use it while Whirlwind and Bloodthirst are on cooldown.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage."},
+    {a: "Reckless Swings", w: "Low on Rage", t: "Your next 4 swings give extra Rage."},
+    {a: "Berserker Rage", w: "Need Rage", t: "With its talent it gives you 10 Rage."},
+    {a: "Overpower", w: "25 Rage or less", t: "With Whirlwind and Bloodthirst on cooldown, dip into Battle Stance. Use Overpower after a dodge, or Rend, then swap back.", x: "Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less."},
+    {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage, and keep enough for Whirlwind and Bloodthirst.", x: "The swing it replaces gives no Rage, so pressing it too early starves Whirlwind and Bloodthirst."},
     {a: "Bloodrage", w: "Below 90 Rage", t: "On cooldown, so its Rage is never wasted."}
    ]},
    {id: "cleave", tab: "Cleave", t: "Two Targets", type: "prio", q: 1, items: [
@@ -127,7 +128,7 @@ module.exports = {
    ]},
    {id: "execute", tab: "Execute", t: "Execute Phase", type: "text", items: [
     {t: "Below 20% health, [[Execute]] turns your extra Rage into damage: 600 plus 15 for each extra point of Rage."},
-    {t: "Guides disagree on how far up to put it. With very high attack power, [[Bloodthirst]] hits about as hard for its Rage, so some players keep Bloodthirst and [[Whirlwind]] first and Execute with what is left. In most gear, Execute first."}
+    {t: "Icy Veins keeps [[Whirlwind]] and [[Bloodthirst]] on cooldown first and spends the Rage left over on Execute. That is the order this guide and its video use."}
    ]},
    CDS,
    {id: "rage", t: "Rage Management", type: "list", items: [
@@ -182,10 +183,10 @@ module.exports = {
     {a: "Demoralizing Shout", w: "Tank is taking a lot", t: "If no one else covers it."}
    ]},
    {id: "st", tab: "Single Target", t: "Bosses", type: "prio", q: 1, items: [
-    {a: "Execute", w: "Target below 20%", t: "Top priority."},
-    {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
     {a: "Whirlwind", w: "Ready", t: "On cooldown."},
-    {a: "Heroic Strike", w: "About 60 Rage or more", t: "Dump extra Rage."}
+    {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
+    {a: "Execute", w: "Target below 20%", t: "With Whirlwind and Bloodthirst on cooldown."},
+    {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage."}
    ]},
    CDS,
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [

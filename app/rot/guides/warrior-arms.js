@@ -73,11 +73,11 @@ module.exports = {
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Sunder Armor, Demoralizing Shout or Thunder Clap up, those come first."},
     {a: "Rend", w: "Not on the target", t: "Keep it up all fight. Without Rend there are no Bloodthrill procs."},
+    {a: "Spearing Strike", w: "80 Rage or less", t: "At 80 Rage or less. It gives you 15 Rage."},
     {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},
     {a: "Mortal Strike", w: "Ready", t: "On cooldown. Keep 30 Rage ready as it comes back."},
     {a: "Slam", w: "Ready", t: "Only when you can finish the cast without moving."},
-    {a: "Spearing Strike", w: "80 Rage or less", t: "Free Rage every 15 sec."},
-    {a: "Heroic Strike", w: "Above about 60 Rage", t: "Dump extra Rage, but never if it would delay Mortal Strike or Slam."}
+    {a: "Heroic Strike", w: "Extra Rage only", t: "Only with Rage to spare, and never if it would delay Mortal Strike or Slam."}
    ]},
    {id: "execute", t: "Execute Phase", type: "text", items: [
     {t: "Below 20% health, keep using [[Mortal Strike]] when you have the Rage, and use [[Execute]] with what is left. If Execute is all you can afford, press it instead of waiting."}
@@ -99,7 +99,7 @@ module.exports = {
    ]},
    {id: "rage", t: "Rage Management", type: "list", items: [
     {a: "Mortal Strike", t: "Save 30 Rage as Mortal Strike comes off cooldown. Holding Rage for it beats spending it on something weaker."},
-    {a: "Heroic Strike", t: "Only with Rage to spare, about 60 or more."},
+    {a: "Heroic Strike", t: "Only with Rage to spare, and never if it would delay Mortal Strike or Slam."},
     {a: "Improved Tactical Mastery", t: "Stance swaps keep up to 25 Rage. Don't swap back and forth more than the extra attack is worth."},
     {a: "Hamstring", t: "Some players use it with spare Rage to fish for procs. It is a low-value filler."}
    ]},
