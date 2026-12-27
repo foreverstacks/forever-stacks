@@ -181,3 +181,8 @@ ol.blist{counter-reset:bn calc(var(--st,2) - 1)}
 @media(max-width:600px){.bsv .bsvh h3,.bsva{font-size:16px}.bsvt{font-size:13.5px}.bsvc b{font-size:10.5px}}
 @media(max-width:380px){.bsvc{min-width:30px}.bsvc .bico{--s:28px}.bsvc b{font-size:10px}}
 .bhl+.bnote{margin:0 0 10px}
+/* PvP bonus under a slot: set apart from the ranking */
+.bpvp{margin-top:12px;padding:8px 8px 6px;border:1px dashed #5a3a3a;border-radius:9px;background:rgba(214,84,84,.05)}
+.bpvp .bhl{margin:0 2px 2px;color:#f0a0a0}
+.bpvpn{font-size:12.5px;line-height:1.4;color:#d8cfb6;margin:0 2px 6px}
+.brk.p{color:#f0a0a0;border-color:#7a3f3f}

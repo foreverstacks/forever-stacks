@@ -3,8 +3,8 @@ id: 51
 title: "PvP Gear or Pre-Raid BiS: What to Farm First in WoW Forever"
 slug: pvp-gear-vs-pre-raid-bis-wow-forever
 seo_title: "PvP Gear for PvE in WoW Forever: Is It Worth the Honor?"
-description: "Is WoW Forever PvP gear good for raiding? We checked every spec's pre-raid list. Two healers should buy it, a few specs can, and the rest should run dungeons."
-excerpt: "PvP gear is guaranteed and dungeon drops aren't, so it's tempting to buy your way into raids with Honor. We counted how often a PvP piece makes our pre-raid lists. For most specs the answer is almost never."
+description: "Is WoW Forever PvP gear good for raiding? Two healers should buy the Honor armor. For most other specs, only a few battleground reputation items are worth the time."
+excerpt: "PvP gear is guaranteed and dungeon drops aren't, so it's tempting to buy your way into raids with Honor. We checked which specs' best pre-raid sets wear a PvP piece. It's mostly battleground reputation items, and rarely the armor you buy with Honor."
 category: gear
 type: comparison
 tags: [pvp gear, honor, pre-raid bis, marks of honor, premier set, raiding]
@@ -12,8 +12,8 @@ classes: []
 roles: [tank, healer, melee, ranged]
 game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-24
-updated: 2026-12-24
-reviewed: 2026-12-24
+updated: 2026-12-27
+reviewed: 2026-12-27
 image: pvp-gear-vs-pre-raid-bis-wow-forever
 image_alt: An orc warrior in PvP armor facing a human paladin in dungeon gear in Alterac Valley
 image_focus: 50
@@ -27,17 +27,21 @@ tools:
   - /enchants/warrior/fury/ | Enchants | What to put on the piece you keep
   - /raids/barrow-deeps/ | The Barrow Deeps | What replaces your pre-raid gear
 sources:
+  - Icy Veins: WoW Forever gear guides | https://www.icy-veins.com/wow-forever/ | checked Dec 27, 2026
   - WoW Honor: PvP gear costs and item levels | https://wowhonor.com/guides/pvp-gear/ | checked Dec 23, 2026
   - Wowhead: Premier Mortarplate Boots | https://www.wowhead.com/forever/item=272477/premier-mortarplate-boots | checked Dec 23, 2026
   - Skill Capped: PvP gear guide | https://www.skill-capped.com/wowarticles/forever/general/how-to-get-bis-pvp-gear/ | checked Dec 23, 2026
   - AlmostGaming: December PvP gear buff | https://www.almostgaming.com/forever/pvp-gear-changes/ | checked Dec 23, 2026
 methodology: >
-  We searched all 28 of our pre-raid BiS lists for items sold for Honor, Marks or battleground reputation and noted where each one ranks. Those lists combine published Forever guides with Forever item stats. They are rankings, not simulations we ran.
+  We read Icy Veins' complete pre-raid gear set for all 28 specs on December 27, 2026 and noted every item sold for Honor or battleground reputation, or given by an Alterac Valley quest. These are rankings, not simulations we ran.
+  Our own BiS lists don't rank PvP gear. They show it as a bonus under the slot.
   Honor and Mark prices match in two independent guides. The epic pieces went from item level 65 to 68 in mid-December, after most guides ranked them, so their place in the lists could rise.
 ---
-**Farm dungeons first unless you're a Holy Paladin or a Restoration Shaman.** Those are the only two specs in our 28 pre-raid lists where a PvP vendor piece is the top pick in a slot. Everyone else gets more raid performance from dungeon drops, crafted gear and quests, with one or two PvP pieces as backup.
+**Farm dungeons first unless you're a Holy Paladin or a Restoration Shaman.** They're the only two specs whose best pre-raid set wears two pieces of the blue Honor armor. Everyone else gets more raid performance from dungeon drops, crafted gear and quests, plus a few battleground reputation items if you like PvP.
 
-The reason is on the tooltip. PvP gear spends a big part of its budget on **Stamina**, which keeps you alive in a battleground and adds nothing to your damage. Take plate boots for an Arms Warrior:
+Our [BiS lists](/bis/paladin/holy/) don't rank PvP gear at all. If a PvP item is good for a slot, the list shows it as a bonus under the ranking.
+
+The reason is on the tooltip. Honor armor spends a big part of its budget on **Stamina**, which keeps you alive in a battleground and adds nothing to your damage. Take plate boots for an Arms Warrior:
 
 Table: Two item level 60 plate boots for Warriors
 | Boots | Strength | Agility | Stamina | Hit |
@@ -49,21 +53,26 @@ They have the same item level and the same Stamina, but the dungeon pair has mor
 
 ## Which Specs Should Buy PvP Gear?
 
-Table: Best PvP placements in our pre-raid lists, by spec
-| Spec | PvP piece | Where it ranks |
+Table: PvP items in Icy Veins' complete pre-raid sets, December 27, 2026
+| Spec | PvP items it wears | How you get them |
 |---|---|---|
-| [Holy Paladin](/bis/paladin/holy/) | Premier shoulders and gloves | **First** in both slots |
-| [Restoration Shaman](/bis/shaman/restoration/) | Premier shoulders and boots | **First** in both slots |
-| [Feral Druid, cat](/bis/druid/feral-cat/) | Warsong Gulch reputation ring | Tied for best ring |
-| [Arms Warrior](/bis/warrior/arms/) | Arathi Basin girdle, Premier boots | Second |
-| [Rogue, all specs](/bis/rogue/combat/) | Arathi Basin girdle | Second |
-| [Elemental Shaman](/bis/shaman/elemental/) | Epic General's leggings | Third |
-| [Warlock, all specs](/bis/warlock/destruction/) | Arathi Basin girdle, epic boots | Third or lower |
-| [Hunter, all specs](/bis/hunter/beast-mastery/) | Arathi Basin girdle | Third or fourth |
-| [Mage, all specs](/bis/mage/frost/) | Alterac Valley girdle | Fourth or fifth |
-| Holy Priest, Balance, Bear, Enhancement | None listed | Not in the list |
+| [Holy Paladin](/bis/paladin/holy/) | Premier shoulders and gloves | Honor and Marks |
+| [Restoration Shaman](/bis/shaman/restoration/) | Premier shoulders and boots, Lei of the Lifegiver | Honor and Marks; Alterac Valley, Exalted |
+| [Enhancement Shaman](/bis/shaman/enhancement/) | Epic Premier boots, Don Julio's Band, The Unstoppable Force | Rank 9; Alterac Valley, Exalted |
+| [Hunter, all specs](/bis/hunter/beast-mastery/) | Don Julio's Band, Darkspear or Theramore Epaulets | Alterac Valley and Darkspear Islands, Exalted |
+| [Arms](/bis/warrior/arms/) and [Fury Warrior](/bis/warrior/fury/) | Don Julio's Band, Bloodseeker | Alterac Valley, Exalted and quest |
+| [Protection Warrior](/bis/warrior/protection/) | Don Julio's Band, The Immovable Object | Alterac Valley, Exalted |
+| [Feral Druid, cat](/bis/druid/feral-cat/) | Don Julio's Band, The Unstoppable Force | Alterac Valley, Exalted |
+| [Rogue, all specs](/bis/rogue/combat/) and [Retribution Paladin](/bis/paladin/retribution/) | Don Julio's Band | Alterac Valley, Exalted |
+| [Elemental Shaman](/bis/shaman/elemental/) and [Balance Druid](/bis/druid/balance/) | Sageclaw or Mindfang, Therazane's Touch | Arathi Basin and Alterac Valley, Exalted |
+| [Shadow Priest](/bis/priest/shadow/) | Don Rodrigo's Band | Alterac Valley, Exalted |
+| [Restoration Druid](/bis/druid/restoration/) | Lei of the Lifegiver | Alterac Valley, Exalted |
+| [Frost Mage](/bis/mage/frost/) | Wand of Biting Cold | Alterac Valley quest |
+| Protection Paladin, Discipline and Holy Priest, Arcane and Fire Mage, all Warlocks, Bear | None | Not needed |
 
-The **battleground reputation belts** show up more than anything else. They ask for Honored with the Arathi Basin or Alterac Valley faction and carry real damage stats. If you enjoy battlegrounds, the belt is the first reward a raider should look at.
+Beast Mastery and Marksmanship Hunters also use **Bloodseeker** from the Alterac Valley quest.
+
+**Alterac Valley** gives the most useful rewards for raiders. Most of them ask for Exalted, so they take a while. If you'd rather stay out of battlegrounds, the [pre-raid lists](/bis/warrior/arms/) give you the next best item in every one of these slots.
 
 ## What the Pieces Cost
 

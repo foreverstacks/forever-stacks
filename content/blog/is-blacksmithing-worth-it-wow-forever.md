@@ -50,11 +50,11 @@ Table: Bind on pickup pieces in our top three pre-raid choices
 |---|---|
 | Warder's Wristguards, Gloves, Waistguard and Sabatons | [Protection Paladin](/bis/paladin/protection/) |
 | Enriched Thorium Helm, Breastplate and Leggings | Protection Paladin |
-| Legionite Glaive | Beast Mastery and Marksmanship Hunter, Feral Druid (cat) |
+| Legionite Glaive | Beast Mastery and Marksmanship Hunter |
 
 The Warder's pieces are the bargain. The Waistguard needs only 250 skill and cost about **9.70g** in materials. Its plan comes from the Merchant's Favor vendors, Stondry Darkhammer in Redridge for the Alliance and Gor'mak outside the Crossroads for the Horde.
 
-The Legionite Glaive is the opposite. It's the best pick for those Hunters and a close second for cats, but its materials ran to about 469g, on top of the 600g to level. Only a Hunter or cat who's settled on their main should consider it.
+The Legionite Glaive is the opposite. It's the best pick for those Hunters, but its materials ran to about 469g, on top of the 600g to level. Only a Hunter who's settled on their main should consider it.
 
 ## What You Can Just Buy
 

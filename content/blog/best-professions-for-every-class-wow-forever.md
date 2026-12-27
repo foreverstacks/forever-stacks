@@ -67,7 +67,6 @@ Table: Bind on Pickup crafts ranked BiS, Close second or Great on our pre-raid l
 | [[class:paladin|Protection Paladin]] | Blacksmithing | [[item:Warder's Waistguard]] | Close second |
 | [[class:paladin|Protection Paladin]] | Blacksmithing | Warder's Wristguards, Gloves, Sabatons; Enriched Thorium Helm, Breastplate, Leggings | Great |
 | [[class:hunter|Beast Mastery and Marksmanship Hunter]] | Blacksmithing | [[item:Legionite Glaive]] (stat stick) | BiS |
-| [[class:druid|Feral Cat Druid]] | Blacksmithing | [[item:Legionite Glaive]] | Close second |
 | [[class:druid|Feral Cat Druid]] | Enchanting | [[item:Idol of the Dream]] | BiS |
 | [[class:druid|Feral Bear Druid]] | Leatherworking | Warden's Leather Gauntlets, Waistguard and Boots | Great |
 | [[class:druid|Restoration Druid]] | Enchanting | [[item:Mystic Mushroom]] | Great |
@@ -121,7 +120,7 @@ No BoP crafts. Rogue lists use several Leatherworking items, but all bind when e
 
 ### Druid
 
-Druids have the most spread-out answer. **Bears** want Leatherworking for the Warden's Leather pieces. **Cats** want Enchanting for the Idol of the Dream. Blacksmithing's Legionite Glaive is a close second to The Unstoppable Force. **Restoration** gets Mystic Mushroom from Enchanting. Balance has no BoP crafts.
+Druids have the most spread-out answer. **Bears** want Leatherworking for the Warden's Leather pieces. **Cats** want Enchanting for the Idol of the Dream. **Restoration** gets Mystic Mushroom from Enchanting. Balance has no BoP crafts.
 
 {{tier S | Mage, Warlock | A Best in slot item only you can make. Level the profession before your first raid.}}
 {{tier A | Restoration Shaman, Feral Druid, Beast Mastery and Marksmanship Hunter, Holy and Discipline Priest, Protection Paladin | One or two strong BoP crafts. Worth it if you plan to raid in that spec.}}

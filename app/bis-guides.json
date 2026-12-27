@@ -2,28 +2,51 @@
 "source":"Icy Veins WoW Forever gear pages (the complete pre-raid and full raid sets), read Dec 27, 2026",
 "pages":{"warrior/arms":"Dec 17","warrior/fury":"Dec 17","warrior/protection":"Dec 20","paladin/holy":"Dec 22","paladin/protection":"Dec 16","paladin/retribution":"Dec 18","hunter/beast-mastery":"Dec 16","hunter/marksmanship":"Dec 16","hunter/survival":"Dec 16","rogue/assassination":"Dec 18","rogue/combat":"Dec 18","rogue/subtlety":"Nov 7 in the header, but has raid items","priest/discipline":"Dec 14","priest/holy":"Dec 14","priest/shadow":"Dec 21","shaman/elemental":"Dec 17","shaman/enhancement":"Dec 17","shaman/restoration":"Dec 17","mage/arcane":"Dec 18","mage/fire":"Dec 18","mage/frost":"Dec 19","warlock/affliction":"Dec 17","warlock/demonology":"Dec 17","warlock/destruction":"Dec 17","druid/balance":"Dec 17","druid/restoration":"Dec 17","druid/feral-cat":"Dec 18","druid/feral":"Dec 18, defensive bear set"},
 "ok":{
- "warrior/arms t1 TwoHand": {
-  "use": [
-   647
-  ],
-  "why": "Icy Veins lists the PvP rank 14 greatsword, which we don't put first. Destiny is the next two-hander in its table."
- },
- "druid/restoration t1 MainHand": {
-  "use": [
-   278551
-  ],
-  "why": "Icy Veins' set has Taldramir, a legendary with a long quest line. It says to use a one-hander and off hand until then: Matron's Call and Lei of the Lifegiver."
- },
- "druid/restoration t1 OffHand": {
-  "use": [
-   19312
-  ],
-  "why": "Icy Veins' set has Taldramir, a legendary with a long quest line. It says to use a one-hander and off hand until then: Matron's Call and Lei of the Lifegiver."
- },
- "druid/restoration t1 TwoHand": {
-  "use": [],
-  "why": "Icy Veins' set has Taldramir, a legendary with a long quest line. It says to use a one-hander and off hand until then: Matron's Call and Lei of the Lifegiver."
- }
+ "warrior/arms t1 TwoHand":{"use": [647], "why": "Icy Veins lists the PvP rank 14 greatsword, and PvP gear isn't ranked. Destiny is the next two-hander in its table."},
+ "druid/restoration t1 MainHand":{"use": [278551], "why": "Icy Veins' set has Taldramir, a legendary with a long quest line. It says to use a one-hander and off hand until then: Matron's Call and Lei of the Lifegiver."},
+ "druid/restoration t1 OffHand":{"use": [15805], "why": "Icy Veins' set has Taldramir, a legendary with a long quest line. Until then it uses a one-hander and an off hand, and this is its next off hand that isn't PvP gear."},
+ "druid/restoration t1 TwoHand":{"use": [], "why": "Icy Veins' set has Taldramir, a legendary with a long quest line. It says to use a one-hander and off hand until then: Matron's Call and Lei of the Lifegiver."},
+ "warrior/arms s Rings":{"use": [272408, 13098], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "warrior/arms s Ranged":{"use": [18323], "why": "Icy Veins wears Bloodseeker, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "warrior/fury s Rings":{"use": [272408, 13098], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "warrior/fury s Ranged":{"use": [18323], "why": "Icy Veins wears Bloodseeker, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "warrior/protection s Rings":{"use": [272408, 17713], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is what Icy Veins wears in its easier pre-raid set."},
+ "warrior/protection s Shield":{"use": [18499], "why": "Icy Veins wears The Immovable Object, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "warrior/protection t1 Rings":{"use": [278426, 280212], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. Band of Fallen Ambition is what Icy Veins wears in its threat set."},
+ "paladin/holy s Shoulder":{"use": [226979], "why": "Icy Veins wears Premier Lamellar Shoulders, which is PvP gear, and that isn't ranked. Icy Veins has no other pick before raids, so this is Wowhead's best that isn't PvP gear."},
+ "paladin/holy s Hands":{"use": [18527], "why": "Icy Veins wears Premier Lamellar Gauntlets, which is PvP gear, and that isn't ranked. Icy Veins has no other pick before raids, so this is Wowhead's best that isn't PvP gear."},
+ "paladin/retribution s Rings":{"use": [22433, 272406], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. Icy Veins wears these two together in its other pre-raid set."},
+ "hunter/beast-mastery s Shoulder":{"use": [18742], "why": "Icy Veins wears Darkspear Epaulets, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/marksmanship s Shoulder":{"use": [18742], "why": "Icy Veins wears Darkspear Epaulets, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/survival s Shoulder":{"use": [12927], "why": "Icy Veins wears Darkspear Epaulets, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/beast-mastery s Ranged":{"use": [2099], "why": "Icy Veins wears Bloodseeker, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/marksmanship s Ranged":{"use": [2099], "why": "Icy Veins wears Bloodseeker, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/beast-mastery s Rings":{"use": [272408, 18500], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/beast-mastery t1 Rings":{"use": [278433, 278426], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/marksmanship s Rings":{"use": [272408, 18500], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/marksmanship t1 Rings":{"use": [278433, 278426], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/survival s Rings":{"use": [272408, 18500], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "hunter/survival t1 Rings":{"use": [278433, 278426], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "rogue/assassination s Rings":{"use": [272408, 17713], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is what Icy Veins wears in its easier pre-raid set."},
+ "rogue/combat s Rings":{"use": [272408, 17713], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is what Icy Veins wears in its easier pre-raid set."},
+ "rogue/subtlety s Rings":{"use": [272408, 18500], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "priest/shadow s Rings":{"use": [12543, 12545, 22339], "why": "Icy Veins wears Don Rodrigo's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "shaman/elemental s MainHand":{"use": [2243], "why": "Icy Veins wears Mindfang, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "shaman/elemental s OffHand":{"use": [18316], "why": "Icy Veins wears Therazane's Touch, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "shaman/enhancement s Feet":{"use": [14616], "why": "Icy Veins wears Premier Knight-Champion's Scalemail Boots, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "shaman/enhancement s Rings":{"use": [272406, 17713], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "shaman/enhancement s TwoHand":{"use": [279260], "why": "Icy Veins wears The Unstoppable Force, which is PvP gear, and that isn't ranked. It is the first pre-raid weapon in Icy Veins' table."},
+ "shaman/restoration s Shoulder":{"use": [227011], "why": "Icy Veins wears Premier Linkmail Pauldrons, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "shaman/restoration s Feet":{"use": [227015], "why": "Icy Veins wears Premier Linkmail Walkers, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "shaman/restoration s OffHand":{"use": [15805], "why": "Icy Veins wears Lei of the Lifegiver, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "mage/frost s Wand":{"use": [13938], "why": "Icy Veins wears Wand of Biting Cold, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "warlock/affliction t1 Wrist":{"use": [13409], "why": "Icy Veins wears Dryad's Wrist Bindings, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "druid/balance s MainHand":{"use": [13964], "why": "Icy Veins wears Mindfang, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "druid/balance s OffHand":{"use": [18316], "why": "Icy Veins wears Therazane's Touch, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "druid/feral-cat s Rings":{"use": [272408, 17713], "why": "Icy Veins wears Don Julio's Band, which is PvP gear, and that isn't ranked. It is what Icy Veins wears in its easier pre-raid set."},
+ "druid/feral-cat s TwoHand":{"use": [280059], "why": "Icy Veins wears The Unstoppable Force, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "druid/feral-cat t1 Shoulder":{"use": [278660], "why": "Icy Veins wears Darkspear Pauldrons, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."},
+ "druid/restoration s OffHand":{"use": [15805], "why": "Icy Veins wears Lei of the Lifegiver, which is PvP gear, and that isn't ranked. It is the next item in Icy Veins' table that isn't PvP gear."}
 },
 "few":{
  "paladin/holy s MainHand":"Healing maces: the three the guides name. The best setup is a two-hander.",

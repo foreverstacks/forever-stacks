@@ -12,6 +12,8 @@
 //    version of the same item. A slot that differs on purpose needs an entry under "ok" with the item we use and why.
 //    This is here because Ironfoe reached the top of the Protection Warrior list by sharing "Best in slot" with two other weapons.
 // 5. The set card (tv and pv in bis.json) must say the same number of pieces as the list really wears.
+// 6. PvP gear (rank vendors, battleground marks and battleground reputations) is never ranked. It only goes in a spec's "pvp" lists,
+//    which the page shows as a bonus under the slot, at most two per faction.
 // Run: node scripts/bischeck.js [bis.json] [bis-reviewed.json]
 const fs=require("fs"),path=require("path");
 const APP=path.join(__dirname,"..","app");
@@ -36,6 +38,7 @@ function misfit(k,it){
  if(!TANK.test(k)&&/Increased Defense/.test(t)&&!phys&&!mind&&!/chance to (hit|get a critical)/i.test(t))out.push("tank gear on a damage spec");
  return out;
 }
+const PVP=/PvP|Alterac Valley|Arathi|Warsong|Stormpike|Frostwolf|Silverwing|League of Arathor|Defilers|Theramore Expeditionary|Darkspear Raiders/;
 const bad=[];let n=0;
 for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]])for(const x of s[f]||[]){
  const seen=new Set();
@@ -45,8 +48,19 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]])fo
   if(seen.has(id))bad.push(w+" is listed twice");seen.add(id);
   if(!ok)bad.push(w+" was never reviewed for this spec. Check a guide for this exact spec, then add it to app/bis-reviewed.json");
   if(ok!=="o")for(const m of misfit(s.k,it))bad.push(w+" "+m);
+  if(PVP.test(it[3]))bad.push(w+' is PvP gear. Move it to the "pvp" list of this spec');
   if(rank==="X")bad.push(w+" can't be bought or found yet");
  }}
+for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]]){
+ if(s[f==="t1"?"tv":"pv"]&&/PvP/.test(s[f==="t1"?"tv":"pv"].w))bad.push(`${s.k} ${ph}: the set card talks about PvP gear`);
+ for(const [sl,,note] of s[f])if(/PvP|Premier/.test(note||""))bad.push(`${s.k} ${ph} ${sl}: the tip talks about PvP gear`);
+ for(const [sl,ids] of (s.pvp||{})[f]||[]){
+  if(!s[f].some(x=>x[0]===sl))bad.push(`${s.k} ${ph} ${sl}: PvP bonus on a slot the list doesn't have`);
+  for(const me of ["a","h"])if(ids.filter(id=>D.items[id]&&(!D.items[id][4]||D.items[id][4]===me)).length>2)bad.push(`${s.k} ${ph} ${sl}: more than two PvP bonus items`);
+  for(const id of ids){const it=D.items[id],w=`${s.k} ${ph} ${sl} PvP bonus: ${it?it[0]:"?"} (${id})`;
+   if(!it){bad.push(w+" has no item data");continue}
+   if(!PVP.test(it[3]))bad.push(w+" isn't PvP gear");
+   if(!(R[s.k]||{})[id])bad.push(w+" was never reviewed for this spec");else if(R[s.k][id]!=="o")for(const m of misfit(s.k,it))bad.push(w+" "+m)}}}
 const G=JSON.parse(fs.readFileSync(path.join(APP,"bis-guides.json"),"utf8"));
 const nm=id=>(D.items[id]||["item "+id])[0],WEAPON=/^(MainHand|OffHand|TwoHand|Shield)$/;
 for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]]){
