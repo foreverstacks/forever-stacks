@@ -12,12 +12,14 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
  const pa=JSON.parse(fs.readFileSync(path.join(D,"pa-data.json"),"utf8"));
  const fl=IP.readHouses(path.join(DATA,"fl"));
  if(!Object.keys(fl).length){console.log("items: no fl/*.json, skipped");return{S:{},names:{},icon:()=>`<span class="ii none"></span>`,qc:()=>"#fff",srch:{it:[],rc:[]}}}
+ const REG=JSON.parse(fs.readFileSync(path.join(D,"item-pages.json"),"utf8")),NOTES=require("./item-notes.js");
+ // Items flipmeta.json doesn't know: their notes can give the same row, so the page has an icon, quality and category
+ for(const [id,n] of Object.entries(NOTES))if(n.meta&&!meta[id])meta[id]=n.meta;
  const names={};for(const h of Object.values(fl))Object.assign(names,h.names||{});
  for(const [id,m] of Object.entries(meta))names[id]=m[0];
  // Rank by gold traded a day across every house (market price x sold a day)
  const vol={},seenIn={};
  for(const h of Object.values(fl))for(const r of h.rows||[]){if(!(r[1]>0))continue;vol[r[0]]=(vol[r[0]]||0)+r[1]*(r[3]||0);seenIn[r[0]]=(seenIn[r[0]]||0)+1}
- const REG=JSON.parse(fs.readFileSync(path.join(D,"item-pages.json"),"utf8")),NOTES=require("./item-notes.js");
  const S={},LV={},taken={};for(const [id,[s,n,lv]] of Object.entries(REG)){if(taken[s])throw new Error("item-pages.json: two items share the address /item/"+s+"/");taken[s]=1;S[id]=s;LV[id]=lv;if(!names[id])names[id]=n}
  const pick=Object.keys(REG).sort((a,b)=>(vol[b]||0)-(vol[a]||0));
  // Items worth a page that don't have one yet: only a hint in the build log, never added on their own

@@ -5,6 +5,7 @@
 //   makes = item id a recipe or blueprint teaches ("does the recipe pay for itself?")   recipe = item id of the recipe for a crafted item
 //   uses = item ids a material goes into, with today's profit on each   deck = the eight card ids of a Darkmoon deck
 //   gear = item id whose place on the gear lists to show, when that is not the item itself
+//   meta = the item's flipmeta.json row (name, quality, icon, stack, vendor price in copper, category...), only for items missing there
 // Live prices, crafting costs and gear lists are added by mkitems.js, so never write a price or a gear rank here.
 module.exports={
 252561:{title:"Living Crown in WoW Forever: Price, Craft Cost, Who Wants It",
@@ -184,7 +185,8 @@ module.exports={
   "A big part of its stats is Stamina, which helps you survive but adds no damage.",
   "If you are selling one, start near the week's usual price shown above instead of copying one very high or low listing.",
   "It binds when equipped, so you can't resell it after you put it on."]},
-15410:{title:"Scale of Onyxia in WoW Forever: Price, Source and Uses",
+15410:{meta:["Scale of Onyxia",3,572,20,5000,"Material","","",0,0,0,0,""],
+ title:"Scale of Onyxia in WoW Forever: Price, Source and Uses",
  desc:"Scale of Onyxia price today on every WoW Forever auction house, the Skinning skill you need to get one, and what Leatherworkers make with it.",
  what:"Scale of Onyxia is a rare crafting material that comes from one enemy only: Onyxia herself. Leatherworkers use it for the Onyxia Scale Cloak and the Onyxia Scale Breastplate. It doesn't bind, so raids can sell the ones they don't need.",
  getTitle:"How to get one",
@@ -195,7 +197,7 @@ module.exports={
  tips:["An <a href=\"/item/onyxia-scale-cloak/\">Onyxia Scale Cloak</a> takes one scale. The Onyxia Scale Breastplate takes 12.",
   "The cloak adds 16 Fire Resistance and protects the wearer from Shadow Flame. That makes it a raid item, so most buyers are raiders.",
   "Many auction houses have none listed. If yours shows no price, check the other faction and region in the table below before you guess what to ask.",
-  "It stacks to 20, and a vendor pays only 50c."]},
+  "It stacks to 20, and a vendor pays 50s for one."]},
 273141:{title:"Blueprint: Fishing Rack in WoW Forever: Price, Drop, Use",
  desc:"Blueprint: Fishing Rack price today on every WoW Forever auction house, which boss drops it, what the Fishing Rack does and who should buy it.",
  what:"Blueprint: Fishing Rack teaches you to place a Fishing Rack at a campsite. The rack lets you catch uncommon fish for 1 hour, hands out fishing lures and gives the same buff as a Fish Bowl. You need 140 Fishing.",
