@@ -90,7 +90,7 @@ function rotCards(){const L=typeof ROT_LIVE!=="undefined"?ROT_LIVE:{};
 function rotLanding(){const M=rMeta("rot",{CLASSES,CCLS,PROF,TRAIDS});
  return `<div class="chero"><h1>WoW Forever ${esc("Rotations and Talent Builds")}</h1><p class="chsub">Interactive talent trees and play guides for each class, spec and activity. Every talent, spell and number is checked against WoW Forever's own game data and the current Forever guides, and each guide shows the day it was last checked.</p></div>
  ${rotPick("","","")}
- <section class="card rsec"><h2 class="rsh">Guides You Can Read Now</h2>${rotCards()}<p class="rnote">These are the first four guides. More classes and specs are being written and checked the same way.</p></section>
+ <section class="card rsec"><h2 class="rsh">Guides You Can Read Now</h2>${rotCards()}</section>
  <section class="card rsec rhow"><h2 class="rsh">How These Guides Work</h2><ul class="rlist">
  <li><div><b>Talent trees you can explore</b> Tap or hover any talent to see what each rank does, why the build takes it and what to take instead.</div></li>
  <li><div><b>Level by level</b> Leveling and farming builds have a level slider: pick your level and the tree shows the points you have now, with the next ones in order.</div></li>
@@ -102,7 +102,21 @@ function rotClass(c,C,CI){const col=rotCol(c);
  ${rotPick(c,"","")}
  <div class="rspecs">${C.specs.map(s=>`<section class="card rspc" style="--cc:${col}"><div class="rspch">${rotSpIco(c,s.n)}<div><h2 style="color:${col}">${esc(s.n)} ${esc(CI.n)}</h2><span class="pill">${esc(s.role)}</span></div></div>
  ${s.blurb?`<p>${esc(s.blurb)}</p>`:""}
- ${s.acts.length?`<div class="rspa">${s.acts.map(a=>`<a data-nav data-rgo="rot/${c}/${s.k}/${a.k}" class="rbtnl" href="${rHref("rot/"+c+"/"+s.k+"/"+a.k)}"><b>${esc(a.n)}</b><small>${esc(ROT_FMT[a.fmt]||"Guide")} · Level ${esc(a.lv)}</small></a>`).join("")}</div>`:`<p class="rsoonp">This guide is being written and checked against the live game.</p>`}</section>`).join("")}</div>`}
+ ${s.acts.length?`<div class="rspa">${s.acts.map(a=>`<a data-nav data-rgo="rot/${c}/${s.k}/${a.k}" class="rbtnl" href="${rHref("rot/"+c+"/"+s.k+"/"+a.k)}"><b>${esc(a.n)}</b><small>${esc(ROT_FMT[a.fmt]||"Guide")} · Level ${esc(a.lv)}</small></a>`).join("")}</div>`:`<p class="rsoonp">This guide is being written and checked against the live game.</p>`}</section>`).join("")}</div>${rotHub(c,C,CI)}`}
+/* Class page sections. The text is in app/rot/hubs.js; the raid priorities are read from the guides, so the two can't disagree. */
+function rotHubPrio(c,s,a){const S=a.secs.find(x=>x.id==="st")||a.secs.find(x=>x.type==="prio")||a.secs.find(x=>x.id==="spells");if(!S)return "";
+ const it=S.items.filter(x=>x.a),top=it.slice(0,5),h="rot/"+c+"/"+s.k+"/"+a.k;const heal=S.type!=="prio";
+ return `<div class="rhp"><h3>${esc(s.acts.filter(x=>x.k==="raiding"||x.k==="tanking").length>1?s.n+" "+a.n.replace(/^Raid /,""):s.n)}</h3>${heal?`<p class="rhn">Main heals, in no fixed order</p>`:""}
+ <${heal?"ul":"ol"} class="${heal?"rhl":"rhl num"}">${top.map(x=>`<li>${[].concat(x.a).map(n=>rotAb(c,n)).join("")}${x.w?`<small>${rotTxt(c,x.w)}</small>`:""}</li>`).join("")}</${heal?"ul":"ol"}>
+ <a data-nav data-rgo="${h}" class="rhgo" href="${rHref(h)}">${it.length>5?`See all ${it.length} ${heal?"spells":"steps"}`:"Open the full guide"}</a></div>`}
+function rotHub(c,C,CI){const H=C.hub;if(!H)return "";const n=esc(CI.n);
+ const G=g=>{const [sk,ak]=g.split("/");const s=C.specs.find(x=>x.k===sk),a=s&&s.acts.find(x=>x.k===ak);return a?[s,a]:null};
+ const P=C.specs.flatMap(s=>s.acts.filter(a=>a.k==="raiding"||a.k==="tanking").map(a=>rotHubPrio(c,s,a))).filter(Boolean);
+ return `<section class="card rsec rhub"><h2 class="rsh">Which ${n} Spec Should You Play?</h2><ul class="rhpick">${H.pick.map(([t,g,x])=>{const [s,a]=G(g);const h="rot/"+c+"/"+g;return `<li><div class="rhpt"><h3>${esc(t)}</h3><a data-nav data-rgo="${h}" class="rhgo" href="${rHref(h)}">${rotSpIco(c,s.n)}<span>${esc(s.n)}: ${esc(a.n)}</span></a></div><p>${rotTxt(c,x)}</p></li>`}).join("")}</ul></section>
+ <section class="card rsec rhub"><h2 class="rsh">${n} Raid Priorities at a Glance</h2><p class="rsx">What to press first at level 60, from the top down. Tap a spell to see what it does.</p><div class="rhps n${P.length}">${P.join("")}</div></section>
+ <section class="card rsec rhub"><h2 class="rsh">Leveling a ${n}: The Levels That Matter</h2><p class="rsx">${rotTxt(c,H.lvl.x)}</p><ol class="rhlv">${H.lvl.rows.map(([l,a,x])=>`<li><b class="rhln">Level ${l}</b><div><span class="rabs">${rotAbs(c,a)}</span><p>${rotTxt(c,x)}</p></div></li>`).join("")}</ol></section>
+ <section class="card rsec rhub"><h2 class="rsh">What Is Different for ${n}s in WoW Forever</h2><ul class="rhnow">${H.now.map(([a,x])=>`<li><span class="rabs">${rotAbs(c,a)}</span><p>${rotTxt(c,x)}</p></li>`).join("")}</ul></section>
+ <nav class="card rsec rhub rhlk" aria-label="More for your ${n}"><h2 class="rsh">More for Your ${n}</h2><div class="rhlks">${[[bisH(c),"BiS Gear"],[enchH(c),"Enchants"],["cons/"+c,"Consumables"],["classes/"+c,"Gold Guide"]].map(([h,t])=>`<a data-nav class="rbtnl" href="${rHref(h)}"><b>${n} ${t}</b></a>`).join("")}</div></nav>`}
 
 /* ---------- guide page (Dec 21 overhaul: compact, rotation first) ---------- */
 /* Which rotation tab a section belongs to. Guides can set tab explicitly; older guides are mapped by section id. */
@@ -241,7 +255,7 @@ function rotLvSet(lvl){if(!ROTW)return;const {c,C,sp,A}=ROTW;const key=c+"/"+sp.
  const ph=A.secs.find(s=>s.type==="phases");const el=ph&&document.getElementById("rs-"+ph.id);if(el&&(rotMode()!=="quick"||ph.q))el.outerHTML=rotSec(c,ph,U.lvl)}
 
 /* ---------- tooltips: hover on desktop, tap anywhere ---------- */
-function rotTipHtml(d){const C=ROTC[rotS().c];if(!C||!ROTW)return "";const c=ROTW.c;let h="";
+function rotTipHtml(d){const hub=!rotS().s;const C=ROTC[rotS().c];if(!C||(!ROTW&&!hub))return "";const c=hub?rotS().c:ROTW.c;let h="";
  if(d.rtal){const [ti,k]=d.rtal.split(".").map(Number);const T=C.trees[ti],t=T.t[k];const key=c+"/"+ROTW.sp.k+"/"+ROTW.A.k;const U=rotU(key,ROTW.A);const B=ROTW.A.builds.find(b=>b.id===U.b)||ROTW.A.builds[0];
   const r=rotAlloc(B,B.seq?U.lvl:null)[ti][k],full=+B.tal[ti][k];const w=B.why[ti+"."+k];const tag=w&&ROT_TAG[w[0]];
   const req=[];if(t.p)req.push(`Requires ${t.p} points in ${esc(T.n)}`);(t.q||[]).forEach(([i,n])=>req.push(`Requires ${n} point${n>1?"s":""} in ${esc(T.t[i].n)}`));
@@ -251,7 +265,7 @@ function rotTipHtml(d){const C=ROTC[rotS().c];if(!C||!ROTW)return "";const c=ROT
   ${t.h&&t.h.length?`<div class="rtl hd">${t.h.map(esc).join(" · ")}</div>`:""}${req.map(x=>`<div class="rtl rq">${x}</div>`).join("")}
   ${cur?`<div class="rtl">${esc(cur)}</div>`:""}${nxt?`<div class="rtl nx"><b>${r?"Next rank":"Rank 1"}:</b> ${esc(nxt)}</div>`:""}${lv}
   ${w?`<div class="rtip-w"><span class="rtag g-${tag[1]}">${tag[0]}</span> ${rotTxt(c,w[1])}${w[2]?`<div class="ralt"><b>Instead:</b> ${rotTxt(c,w[2])}</div>`:""}</div>`:full?"":`<div class="rtip-w rno">Not taken in this build.</div>`}`}
- else if(d.rab){const a=rotFind(C,d.rab);if(!a)return "";if(a.tal)return rotTipHtml({rtal:a.tal.join(".")});
+ else if(d.rab){const a=rotFind(C,d.rab);if(!a)return "";if(a.tal&&hub)return `<div class="rtip-h">${rotIco(c,a.x,"big")}<div><b class="rtn">${esc(a.n)}</b><span class="rtr">${esc(C.trees[a.tal[0]].n)} talent</span></div></div>${a.h&&a.h.length?`<div class="rtl hd">${a.h.map(esc).join(" · ")}</div>`:""}<div class="rtl">${esc(a.d)}</div>${C.trees[a.tal[0]].t[a.tal[1]].m>1?`<div class="rtl rq">Numbers shown are for the highest rank.</div>`:""}`;if(a.tal)return rotTipHtml({rtal:a.tal.join(".")});
   h=`<div class="rtip-h">${rotIco(c,a.x,"big")}<div><b class="rtn">${esc(a.n)}</b><span class="rtr">Learned at level ${a.lvl}${a.rk>1?` · ${a.rk} ranks`:""}</span></div></div>
   ${a.h&&a.h.length?`<div class="rtl hd">${a.h.map(esc).join(" · ")}</div>`:""}<div class="rtl">${esc(a.d)}</div>${a.rk>1?`<div class="rtl rq">Numbers shown are for the highest rank.</div>`:""}`}
  return h}
