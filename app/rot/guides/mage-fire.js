@@ -35,17 +35,19 @@ module.exports = {
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
     {a: "Arcane Intellect", t: "On yourself and the group."},
     {a: "Mage Armor", t: "Mana regeneration while casting, or Ice Armor when you need to survive."},
-    {a: "Pyroblast", t: "Open with it."}
+    {a: "Pyroblast", t: "Open with it."},
+    {a: "Scorch", t: "Then Scorch until the target has 5 stacks."}
    ]},
    {id: "st", t: "Single-Target Priority (Fireball / Arcane)", type: "prio", q: 1, items: [
-    {a: "Conjure Mana Ruby", w: "Below 80% mana", t: "Evocation below 10%."},
-    {a: "Combustion", w: "5 Scorch stacks on target", t: "With racials, potions and Bloodlust."},
-    {a: "Arcane Blast", w: "3 Heating Up and buff under 1.5 sec", t: "Keep 1 Arcane Blast stack up (it lasts 18 sec)."},
-    {a: "Pyroblast", w: "3 Heating Up stacks"},
-    {a: "Scorch", w: "Under 5 stacks or under 5 sec left", t: "Improved Scorch: +3% Fire damage per stack, 30 sec."},
-    {a: "Fire Blast", w: "Ready"},
+    {a: "Pyroblast", w: "3 Heating Up stacks", t: "At 3 stacks it casts 75% faster."},
+    {a: "Fire Blast", w: "Under 3 Heating Up", t: "On cooldown, until you have 3 stacks. It always adds a stack."},
+    {a: "Arcane Blast", w: "Buff missing", t: "Once for its spell damage. Recast it when the 18 sec buff ends."},
     {a: "Arcane Missiles", w: "Missile Barrage"},
-    {a: "Fireball", w: "Filler", t: "Scorch Rank 1 instead when mana is low and you have no Clearcasting."}
+    {a: "Fireball", w: "Filler", t: "Scorch Rank 1 instead when mana is low and you have no Clearcasting."},
+    {a: "Scorch", w: "Under 5 stacks or about to drop", t: "Keep 5 Scorch stacks on the target. Each one is 3% more Fire damage."}
+   ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Combustion", a: ["Combustion"], x: "Use it once 5 Scorch stacks are up, with racials, potions and Bloodlust."}
    ]},
    {id: "st2", t: "Single-Target Priority (Frostfire + Shatter)", type: "prio", q: 1, items: [
     {a: "Scorch", w: "Under 5 stacks or about to drop", t: "Keep 5 stacks up."},
@@ -64,7 +66,7 @@ module.exports = {
    {id: "mana", t: "Mana", type: "list", items: [
     {a: "Master of Elements", t: "Crits refund 30% of base mana cost."},
     {a: "Conjure Mana Ruby", t: "1000 to 1200 mana. Plan gems before long fights."},
-    {a: "Evocation", t: "8 min cooldown, when nearly empty."}
+    {a: "Evocation", t: "8 min cooldown, below about 10% mana."}
    ]},
    {id: "utility", t: "Utility", type: "list", items: [
     {a: "Counterspell", t: "Your interrupt."},

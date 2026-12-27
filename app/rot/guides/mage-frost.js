@@ -62,11 +62,10 @@ module.exports = {
     {a: "Frostbolt", t: "Open with it."}
    ]},
    {id: "st", t: "Single-Target Priority (CoC + Meditation)", type: "prio", q: 1, items: [
-    {a: "Ice Barrier", w: "Dropped, 25+ sec left", t: "Recast it when the buff is nearly gone."},
-    {a: "Ice Lance", w: "2 Fingers of Frost", t: "Or 1 stack while a Frostbolt is flying to the target. 8 sec cooldown."},
-    {a: "Cone of Cold", w: "5 Winter's Chill stacks", t: "Each stack adds 20% damage and 7% spell damage to it."},
-    {a: "Fire Blast", w: "Fight ends before a Frostbolt would land", t: "Or Ice Lance."},
-    {a: "Frostbolt", w: "Filler"}
+    {a: "Cone of Cold", w: "5 Winter's Chill stacks", t: "Cast it right behind a Frostbolt, so they land together. Each stack makes Cone of Cold hit 20% harder."},
+    {a: "Ice Lance", w: "1 Fingers of Frost charge left", t: "Cast it right behind a Frostbolt. 8 sec cooldown."},
+    {a: "Ice Barrier", w: "Buff has 3 sec or less left", t: "Recast it. It gives 15% Frost damage for 1 min, plus 5% while the shield holds."},
+    {a: "Frostbolt", w: "Filler", t: "Builds Winter's Chill stacks."}
    ]},
    {id: "st2", t: "Single-Target Priority (Incineration)", type: "prio", items: [
     {a: "Ice Barrier", w: "Dropped, 25+ sec left"},

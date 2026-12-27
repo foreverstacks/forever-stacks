@@ -30,13 +30,13 @@ module.exports = {
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Curse of the Elements", w: "Your assigned curse"},
-    {a: "Bane of Doom", w: "Target lives 1 min+", t: "Otherwise Amplify Curse and Bane of Agony."},
+    {a: "Bane of Doom", w: "Target lives 1 min+", t: "If it won't, Bane of Agony instead."},
     {a: "Immolate", w: "Not on target"},
     {a: "Corruption", w: "Not on target"},
     {a: "Conflagrate", w: "Immolate up", t: "On cooldown. It no longer eats Immolate."},
     {a: "Shadowburn", w: "Ready", t: "On cooldown; Shadow and Flame refunds the shard."},
-    {a: "Life Tap", w: "Below 30% mana", t: "Not in the last minute."},
-    {a: "Incinerate", w: "Filler"}
+    {a: "Incinerate", w: "Filler", t: "Hits 25% harder on a target with Immolate."},
+    {a: "Life Tap", w: "You need mana", t: "Only if your health allows it. Not in the last minute."}
    ]},
    {id: "cleave", t: "Cleave (2 Targets)", type: "prio", items: [
     {a: "Bane of Havoc", w: "Second target", t: "It copies 15% of your damage on the main target."},

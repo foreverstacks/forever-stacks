@@ -14,36 +14,33 @@ module.exports = {
   id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-24", patch: "1.60.1", level: "60",
   title: "Subtlety Rogue Raid DPS Build and Rotation",
   desc: "The Subtlety Rogue raid build and rotation for WoW Forever: the 12/8/31 Death Mark build, the opener, Garrote uptime with Ghostly Strike and Vanish, Rupture, Death Mark, Boot Knife and Hemorrhage.",
-  intro: "Subtlety keeps bleeds on the target: Garrote (refreshed with Ghostly Strike or Vanish), Rupture and Hemorrhage's debuff. Slice and Dice stays up with as few combo points as possible, and 5 combo points go into Death Mark, the 31-point Subtlety talent.",
+  intro: "Subtlety keeps bleeds on the target: Garrote (refreshed with Ghostly Strike), Rupture and Hemorrhage's debuff. Rupture and Death Mark, the 31-point Subtlety talent, go out at 4 or more combo points, and Slice and Dice follows with 1 combo point once the bleeds are up.",
   builds: [],
   sections: [
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
     {t: "Apply Instant Poison and Deadly Poison before the pull."},
     {a: "Premeditation", t: "Pre-cast it, then Slice and Dice."},
-    {a: "Vanish", t: "Then Garrote."},
-    {a: "Preparation", t: "To get Vanish back."},
-    {a: "Death Mark", t: "Then Hemorrhage, Shank and Rupture."}
+    {a: "Garrote", t: "Open from Stealth."},
+    {t: "Then follow the single-target priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Garrote", w: "About to drop", t: "Reapply it after Ghostly Strike. If Ghostly Strike misses, Vanish instead."},
-    {a: "Slice and Dice", w: "Not active", t: "With as few combo points as possible."},
-    {a: "Rupture", w: "Not on the target", t: "With 3 combo points, so you can keep Slice and Dice up and cast more Death Marks."},
-    {a: "Death Mark", w: "5 combo points", t: "10 sec cooldown. Stores part of your damage and deals it 6 sec later. Garrote and Rupture are stored at twice the rate."},
-    {a: "Shank", w: "3 combo points or fewer", t: "On cooldown. Boot Knife adds 2 combo points and makes your next finisher cost 10 less Energy, so don't press it at 4 or 5."},
-    {a: "Premeditation", w: "3 combo points or fewer", t: "2 free combo points, 2 min cooldown."},
-    {a: "Hemorrhage", w: "Builder", t: "Your main combo point builder, and it raises your Rupture and Garrote damage by 40%."}
+    {a: "Ghostly Strike", w: "Ready", t: "On cooldown, then Garrote. Garrote adds 2 combo points, so don't go over 5.", x: "Ghostly Strike lets your next Garrote be used without stealth, so it is how you keep Garrote up."},
+    {a: "Rupture", w: "4+ combo points", t: "Keep it up all fight."},
+    {a: "Death Mark", w: "4+ combo points", t: "As often as you can. 10 sec cooldown. Stores part of your damage and deals it 6 sec later, with bleeds stored at twice the rate."},
+    {a: "Slice and Dice", w: "Bleeds and Death Mark up", t: "One combo point is enough."},
+    {a: "Shank", w: "3 combo points or fewer", t: "Boot Knife adds 2 combo points and makes your next finisher cost 10 less Energy, so don't press it at 4 or 5."},
+    {a: "Hemorrhage", w: "Builder", t: "Your combo point builder. It makes Rupture and Garrote hit 40% harder."}
    ]},
-   C.basics,
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Ghostly Strike", a: ["Ghostly Strike"], x: "20 sec cooldown. Lets your next Garrote be used without stealth, so it is how you keep Garrote up."},
-    {t: "Vanish", a: ["Vanish"], x: "Back into stealth for Garrote. Elusiveness makes it 90 sec shorter."},
-    {t: "Preparation", a: ["Preparation"], x: "Resets your other cooldowns, including Vanish."},
+    {t: "Vanish", a: ["Vanish"], x: "Save it for dangerous moments. Elusiveness makes its cooldown 90 sec shorter."},
+    {t: "Preparation", a: ["Preparation"], x: "Resets your other cooldowns, including Vanish. Save it for dangerous moments too."},
     {t: "Premeditation", a: ["Premeditation"], x: "2 free combo points from stealth before the pull."}
    ]},
    C.poisons, C.expose, C.stealth, C.utility, C.stats,
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Letting Garrote fall off", x: "Ghostly Strike, then Garrote. If it misses, Vanish."},
-    {t: "Rupture with 5 combo points", x: "Use 3, and save 5 for Death Mark."},
+    {t: "Letting Garrote fall off", x: "Ghostly Strike on cooldown, then Garrote."},
+    {t: "Going over 5 combo points", x: "Garrote adds 2 and Boot Knife adds 2. Spend first."},
     {t: "Shank at 4 or 5 combo points", x: "Boot Knife's 2 extra points are wasted."},
     {t: "Hemorrhage debuff dropping", x: "It raises your Rupture and Garrote damage by 40%."}
    ]}

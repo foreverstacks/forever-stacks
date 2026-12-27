@@ -13,7 +13,7 @@ module.exports = {
   id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
   title: "Arcane Mage Raid DPS Build and Rotation",
   desc: "The Arcane Mage raid build and rotation for WoW Forever: Arcane / Pyroblast and Pure Arcane builds explained, Arcane Blast stacks, Arcane Wrath, Missile Barrage, Arcane Power, Presence of Mind, AoE and mana.",
-  intro: "Arcane Blast is a stacking buff now: each cast adds spell damage (up to 4 stacks) but doubles its own cost. Build stacks, spend them on Arcane Wrath or Pyroblast, take every free Arcane Missiles from Missile Barrage, and watch your mana.",
+  intro: "Arcane weaves Fire spells into its rotation. Each Arcane Blast adds spell damage from your Intellect (up to 4 stacks) but makes the next one cost more mana. Pyroblast at 3 Heating Up, Fire Blast and Arcane Wrath on cooldown, every free Arcane Missiles from Missile Barrage, and Arcane Blast as the filler while your mana allows.",
   builds: [{
    id: "arcane-pyroblast", name: "Arcane / Pyroblast", def: true, levels: "60", diff: 4,
    summary: "32 Arcane, 16 Fire for Pyroblast, Heating Up, Ignite and Incineration, 3 Frost for Precision. Pyroblast at 3 Heating Up stacks and 4 Arcane Blast stacks is a huge hit.",
@@ -37,16 +37,14 @@ module.exports = {
     {a: "Arcane Intellect", t: "On yourself and the group."},
     {a: "Mage Armor", t: "Mana regeneration while casting. Use Ice Armor only when survival matters more."},
     {a: "Conjure Mana Ruby", t: "Have a gem ready before long fights."},
-    {a: "Pyroblast", t: "Arcane / Pyroblast build: open with a pre-cast Pyroblast."}
+    {a: "Pyroblast", t: "Open with Pyroblast."}
    ]},
    {id: "st", t: "Single-Target Priority (Arcane / Pyroblast)", type: "prio", q: 1, items: [
-    {a: "Arcane Power", w: "Enough mana and big spells ready", t: "Fit as many big spells inside its 15 sec as you can."},
-    {a: "Pyroblast", w: "3 Heating Up and 4 Arcane Blast stacks", t: "Also cast it at 3 Heating Up when Heating Up is about to expire."},
-    {a: "Fire Blast", w: "Under 3 Heating Up", t: "Builds Heating Up stacks."},
+    {a: "Pyroblast", w: "3 Heating Up stacks", t: "At 3 stacks it casts 75% faster."},
+    {a: "Fire Blast", w: "Under 3 Heating Up", t: "On cooldown, until you have 3 stacks."},
+    {a: "Arcane Wrath", w: "Ready", t: "On cooldown."},
     {a: "Arcane Missiles", w: "Missile Barrage", t: "Free and twice as fast."},
-    {a: "Presence of Mind", w: "4 Arcane Blast stacks", t: "Then an instant Pyroblast or Arcane Wrath."},
-    {a: "Arcane Wrath", w: "4 Arcane Blast stacks", t: "Or fewer if you lack mana to build more."},
-    {a: "Arcane Blast", w: "Filler", t: "If mana allows. Restore mana when needed, wand as a last resort."}
+    {a: "Arcane Blast", w: "Filler", t: "If your mana allows. Each stack gives spell damage from your Intellect, up to 4, but makes the next one cost more mana."}
    ]},
    {id: "st2", t: "Single-Target Priority (Pure Arcane)", type: "prio", items: [
     {a: "Arcane Power", w: "Enough mana and big spells ready"},
@@ -61,10 +59,11 @@ module.exports = {
     {a: "Presence of Mind", t: "For an instant Flamestrike once the first one ends (about 8 sec)."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
-    {a: "Conjure Mana Ruby", t: "1000 to 1200 mana, instant."},
+    {a: "Conjure Mana Ruby", t: "1000 to 1200 mana, instant. Use it first when mana runs low."},
     {a: "Evocation", t: "Below about 15% mana with 20+ sec of fight left. 8 min cooldown."},
     {a: "Arcane Concentration", t: "Free spells now and then."},
-    {t: "Arcane Blast doubles its cost each stack. Do not keep spamming it when your mana cannot keep up."}
+    {t: "Each Arcane Blast stack raises its mana cost. Do not keep spamming it when your mana cannot keep up."},
+    {a: "Arcane Power", t: "Spells cost 30% more inside it, so only use it with mana to spare."}
    ]},
    {id: "utility", t: "Utility", type: "list", items: [
     {a: "Counterspell", t: "Your interrupt."},
@@ -77,7 +76,7 @@ module.exports = {
     {t: "Spell damage", x: "Then critical chance, spell piercing, haste, Intellect and Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Spamming Arcane Blast until you are empty", x: "Its cost doubles each stack. Spend stacks on Arcane Wrath or Pyroblast."},
+    {t: "Spamming Arcane Blast until you are empty", x: "Its cost climbs with every stack."},
     {t: "Wasting Missile Barrage", x: "Free fast missiles are a large part of your damage."},
     {t: "Arcane Power with low mana", x: "Spells cost 30% more inside it."}
    ]}

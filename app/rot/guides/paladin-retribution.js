@@ -62,13 +62,13 @@ module.exports = {
   }],
   sections: [
    {id: "st", t: "Single-Target Priority (Deep Retribution)", type: "prio", q: 1, items: [
-    {a: "Seal of Command", w: "No seal up", t: "Your main seal. Never fight without a seal."},
-    {a: "Judgement", w: "Ready", t: "On cooldown."},
+    {a: "Seal of the Crusader", w: "No Judgement of the Crusader on the target", t: "Judge Seal of the Crusader, then go back to Seal of Command. Seal of Command is your main seal; never fight without a seal."},
+    {a: "Seal of Righteousness", w: "Slow weapon, 3 stacks of Unsealed Wrath", t: "Swap seals to cash in the stored Seal of Command copies, then swap back to Seal of Command."},
     {a: "Hammer of Wrath", w: "Target below 20%", t: "6 sec cooldown, usable only in the execute range."},
+    {a: "Consecration", w: "Ready", t: "On cooldown. Hold it only when mana runs low."},
+    {a: "Judgement", w: "Ready", t: "On cooldown."},
     {a: "Holy Strike", w: "Ready", t: "On cooldown. With Sacred Arbiter it also refreshes your Judgements."},
-    {a: "Exorcism", w: "Undead or Demon", t: "Only works on those targets."},
-    {a: "Seal of Righteousness", w: "3 stacks of Unsealed Wrath", t: "Swap seals to cash in the stored Seal of Command copies, then swap back to Seal of Command."},
-    {a: "Consecration", w: "Mana allows", t: "Your most expensive spell. Skip it when mana is tight."}
+    {a: "Exorcism", w: "Undead or Demon", t: "Only works on those targets."}
    ]},
    {id: "swap", t: "Seal Swapping With Unsealed Wrath", type: "text", items: [
     {t: "Every hit with a seal active stores a copy of it, up to 3. When you hit with a different seal, each stored copy gets its normal chance to fire. So: build 3 stacks with [[Seal of Command]], switch to [[Seal of Righteousness]] for a swing, then go back."},
@@ -84,14 +84,14 @@ module.exports = {
     {a: "Exorcism", w: "Undead or Demon", t: "Only those targets."}
    ]},
    {id: "aoe", t: "AoE", type: "list", items: [
-    {a: "Consecration", t: "Move it to the top. It is your only steady AoE damage."},
-    {a: "Holy Wrath", t: "Against several Undead or Demons only. Start the cast right after a melee swing."},
+    {a: "Consecration", t: "The priority stays the same: Consecration on cooldown is your only steady AoE damage."},
+    {a: "Holy Wrath", t: "Only hits Undead and Demons, so use it on cooldown against groups of them. Start the cast right after a melee swing."},
     {a: "Seal of the Crusader", t: "If your raid needs its Judgement debuff and no other paladin keeps it up, judge it on the main target only."}
    ]},
    {id: "mana", t: "Mana Management", type: "list", items: [
-    {a: "Sanctified Judgement", t: "Judgement returns some of your seal's mana, so never skip it."},
+    {a: "Sanctified Judgement", t: "Judgement gives back 60% of your seal's mana, so never skip it."},
     {a: "Seal of Wisdom", t: "Switch to it for a while if you are running dry."},
-    {a: "Consecration", t: "The first thing to drop when mana is low."}
+    {a: "Consecration", t: "Hold it when mana runs low."}
    ]},
    {id: "utility", t: "Utility", type: "list", items: [
     {a: "Greater Blessing of Might", t: "Attack power for melee classes."},

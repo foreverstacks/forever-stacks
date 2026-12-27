@@ -39,13 +39,13 @@ module.exports = {
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Curse of the Elements", w: "Your assigned curse", t: "Or whatever curse your group assigned you."},
-    {a: "Shadow Bolt", w: "Nightfall proc", t: "Instant."},
-    {a: "Amplify Curse", w: "Ready", t: "Right before Bane of Agony."},
-    {a: "Bane of Agony", w: "Not on target"},
     {a: "Corruption", w: "Not on target"},
+    {a: "Amplify Curse", w: "Ready", t: "Right before Bane of Agony."},
+    {a: "Bane of Agony", w: "Runs out"},
     {a: "Siphon Life", w: "Not on target"},
-    {a: "Wrack", w: "Filler", t: "Its channel makes all three dots tick twice as fast. Ruin build: Shadow Bolt as the filler."},
-    {a: "Life Tap", w: "Below 30% mana", t: "Only if you will use the mana. Skip it in the last minute: end the fight low on mana."}
+    {a: "Shadow Bolt", w: "Nightfall proc", t: "When Nightfall makes it instant."},
+    {a: "Life Tap", w: "You need mana", t: "Only when you need mana, while moving or after a full Wrack. Skip it in the last minute: end the fight low on mana."},
+    {a: "Wrack", w: "Filler", t: "Its channel makes Corruption, Bane of Agony and Siphon Life tick twice as fast. Ruin build: Shadow Bolt as the filler."}
    ]},
    {id: "aoe", t: "AoE", type: "steps", q: 1, items: [
     {t: "2 targets", x: "Corruption on the second target, plus Bane of Agony and Siphon Life if it lives 30+ sec."},
