@@ -33,12 +33,33 @@ function today(ip,id,h,n){const r=ip.p[id]&&ip.p[id][h],nm=hname(ip.houses[h]);i
  else{const k=d.length>>1,mid=d.length%2?d[k]:(d[k-1]+d[k])/2,p=Math.round((r[0]-mid)/mid*100);
   s=`${esc(n)} sells for about <b>${money(r[0])}</b> on ${nm}. `+(Math.abs(p)<5?`That is close to its usual price this week, ${money(mid)}.`:p<0?`That is <b class="up">${-p}% below</b> its usual price this week, ${money(mid)}, so it is a better day to buy than to sell.`:`That is <b class="dn">${p}% above</b> its usual price this week, ${money(mid)}, so it is a better day to sell than to buy.`)}
  return s+` About ${num(r[2])} sell a day and ${num(r[3])} ${r[3]===1?"is":"are"} listed now.`}
-// What one craft costs and pays. cr = {q: how many it makes, re: [[id, count, vendor price or 0, name]]}
-function craft(ip,id,h,cr,n){let sum=0;const miss=[];const rows=cr.re.map(([rid,q,v,rn])=>{const p=ip.p[rid]&&ip.p[rid][h],ah=p&&p[0]>0?p[0]:0,u=v&&(!ah||v<=ah)?v:ah;if(!u)miss.push(rn);sum+=u*q;return`<tr><td>${q}× ${esc(rn)}</td><td>${u?money(u)+(u===v?" <small>vendor</small>":""):"Not listed"}</td><td>${u?money(u*q):"–"}</td></tr>`});
- const r=ip.p[id]&&ip.p[id][h],sell=r&&r[0]>0?r[0]*cr.q:0,net=sell*.95,gain=net-sum;
- const say=miss.length?`We can't price this craft on ${hname(ip.houses[h])} right now, because nobody is selling ${esc(miss.join(" or "))}.`:!sell?`The materials cost <b>${money(sum)}</b>, but nobody is selling ${esc(n)} there right now, so there is no price to compare.`:`The materials cost <b>${money(sum)}</b> and the finished item brings <b>${money(net)}</b> after the 5% auction cut. That is a <b class="${gain>=0?"up":"dn"}">${gain>=0?"profit":"loss"} of ${money(Math.abs(gain))}</b> if you already know the recipe.`;
- return`<p class="iw-t">${say}</p><div class="tbl"><table class="iwc"><thead><tr><th>Material</th><th>Each</th><th>Total</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`}
-const api={money,num,chart,today,craft,week};
+// Shared by the crafting parts below. re = [[id, count, vendor price or 0, name, 1 if it can't be traded]].
+// Uses the cheaper of the vendor and the auction house. `own` = materials you have to collect yourself, `miss` = not for sale right now.
+function cost(ip,h,re){const o={sum:0,miss:[],own:[],rows:[]};
+ for(const [rid,q,v,rn,bop] of re){if(bop){o.own.push(`${q}× ${rn}`);o.rows.push([q,rn,0,0,1]);continue}
+  const p=ip.p[rid]&&ip.p[rid][h],ah=p&&p[0]>0?p[0]:0,u=v&&(!ah||v<=ah)?v:ah;if(!u)o.miss.push(rn);o.sum+=u*q;o.rows.push([q,rn,u,u&&u===v,0])}
+ return o}
+const price=(ip,id,h)=>{const r=ip.p[id]&&ip.p[id][h];return r&&r[0]>0?r[0]:0};
+// What one craft costs and pays. cr = {q: how many it makes, re}
+function craft(ip,id,h,cr,n){const c=cost(ip,h,cr.re);const rows=c.rows.map(([q,rn,u,vend,bop])=>`<tr><td>${q}× ${esc(rn)}</td><td>${bop?"Can't be bought":u?money(u)+(vend?" <small>vendor</small>":""):"Not listed"}</td><td>${u?money(u*q):"–"}</td></tr>`);
+ const sell=price(ip,id,h)*cr.q,net=sell*.95,gain=net-c.sum,own=c.own.length?` You also need ${esc(c.own.join(" and "))}, which can't be traded, so you have to collect ${c.own.length>1||!c.own[0].startsWith("1×")?"them":"it"} yourself.`:"";
+ const say=c.miss.length?`We can't price this craft on ${hname(ip.houses[h])} right now, because nobody is selling ${esc(c.miss.join(" or "))}.`:!sell?`The materials cost <b>${money(c.sum)}</b>, but nobody is selling ${esc(n)} there right now, so there is no price to compare.`:`The materials cost <b>${money(c.sum)}</b> and the finished item brings <b>${money(net)}</b> after the 5% auction cut. That is a <b class="${gain>=0?"up":"dn"}">${gain>=0?"profit":"loss"} of ${money(Math.abs(gain))}</b> if you already know the recipe.`;
+ return`<p class="iw-t">${say}${own}</p><div class="tbl"><table class="iwc"><thead><tr><th>Material</th><th>Each</th><th>Total</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`}
+// Does buying the recipe pay? x = {rid: recipe item, rn: its name, id: what it makes, n, cr}
+function payback(ip,h,x){const nm=hname(ip.houses[h]),r=price(ip,x.rid,h),c=cost(ip,h,x.cr.re),sell=price(ip,x.id,h)*x.cr.q,gain=sell*.95-c.sum,own=c.own.length?`, not counting ${esc(c.own.join(" and "))}, which you have to collect yourself`:"";
+ if(!r)return`Nobody is selling ${esc(x.rn)} on ${nm} right now.`;
+ if(c.miss.length||!sell)return`${esc(x.rn)} costs <b>${money(r)}</b> on ${nm}. We can't say how fast it pays for itself, because nobody is selling ${esc(c.miss.length?c.miss.join(" or "):x.n)} there right now.`;
+ if(gain<1)return`${esc(x.rn)} costs <b>${money(r)}</b> on ${nm}. At today's prices each ${esc(x.n)} <b class="dn">loses ${money(Math.max(1,-gain))}</b>${own}, so the recipe would not pay for itself.`;
+ const k=Math.ceil(r/gain);
+ return`${esc(x.rn)} costs <b>${money(r)}</b> on ${nm}. At today's prices each ${esc(x.n)} makes about <b class="up">${money(gain)}</b> after materials and the 5% auction cut${own}. ${k===1?"Selling one covers the cost of the recipe.":`You would need to sell <b>${k.toLocaleString("en-US")}</b> to earn back the recipe.`}`}
+// What a material goes into, best profit first. list = [{id, n, l: page or "", q, re}]
+function uses(ip,h,list){const R=list.map(x=>{const c=cost(ip,h,x.re),s=price(ip,x.id,h)*x.q;return{x,c,s,g:c.miss.length||!s?null:s*.95-c.sum}}).sort((a,b)=>(b.g==null?-1e15:b.g)-(a.g==null?-1e15:a.g));
+ return`<div class="tbl"><table class="iwc iwu"><thead><tr><th>Item</th><th>Materials</th><th>Sells for</th><th>Profit</th></tr></thead><tbody>${R.map(({x,c,s,g})=>`<tr><td>${x.l?`<a href="${x.l}">${esc(x.n)}</a>`:esc(x.n)}</td><td>${c.miss.length?"Not all listed":money(c.sum)}</td><td>${s?money(s):"Not listed"}</td><td${g==null?"":` class="${g>=0?"up":"dn"}"`}>${g==null?"–":(g<0?"-":"")+money(Math.abs(g))}</td></tr>`).join("")}</tbody></table></div>`}
+// A finished Darkmoon deck against its eight cards. cards = [[id, name, page or ""]]
+function deck(ip,id,h,cards,n){const nm=hname(ip.houses[h]),D=price(ip,id,h),P=cards.map(c=>price(ip,c[0],h)),miss=cards.filter((c,i)=>!P[i]).map(c=>c[1]),sum=P.reduce((a,b)=>a+b,0),d=D-sum;
+ const say=miss.length?`You can't build the deck from the auction house on ${nm} right now, because nobody is selling ${esc(miss.join(" or "))}.`:!D?`The eight cards cost <b>${money(sum)}</b> together on ${nm}. Nobody is selling the finished deck there right now.`:`The eight cards cost <b>${money(sum)}</b> together on ${nm} and the finished deck costs <b>${money(D)}</b>. `+(Math.abs(d)<D*.02?`That is about the same, so buy whichever is easier.`:d>0?`Buying the cards and combining them yourself <b class="up">saves ${money(d)}</b>.`:`The finished deck is <b class="up">${money(-d)} cheaper</b> than the eight cards.`);
+ return`<p class="iw-t">${say}</p><div class="tbl"><table class="iwc"><thead><tr><th>Card</th><th>Price</th></tr></thead><tbody>${cards.map((c,i)=>`<tr><td>${c[2]?`<a href="${c[2]}">${esc(c[1])}</a>`:esc(c[1])}</td><td>${P[i]?money(P[i]):"Not listed"}</td></tr>`).join("")}</tbody></table></div>`}
+const api={money,num,chart,today,craft,week,payback,uses,deck};
 if(typeof module!=="undefined"){module.exports=api;return}
 const live=document.querySelector(".ilive");if(!live)return;
 const RUL={normal:"Normal",pvp:"PvP",rp:"RP",rppvp:"RP-PvP"},FAC={alliance:"Alliance",horde:"Horde",blackwater:"Blackwater"};
@@ -58,7 +79,8 @@ function draw(){if(!IP)return;const h=`${sel.r}-${sel.f}-${sel.g}`,hi=IP.houses.
   const all=IP.p[id].filter(r=>r&&r[0]>0).map(r=>r[0]),lo=Math.min(...all),mx=Math.max(...all);
   $$("td[data-h]").forEach(td=>{const r=IP.p[id][IP.houses.indexOf(td.dataset.h)];td.className=(r&&r[0]===lo?"lo":r&&r[0]===mx&&mx>lo?"hi":"")+(td.dataset.h===h?" me":"");
    td.innerHTML=r&&r[0]>0?`<b>${money(r[0])}</b><small>${num(r[2])} sold a day</small>`:`<span class="na">Not listed</span>`})}
- const w2=$(".iworth");if(w2&&id&&IP.p[id]){const x=JSON.parse(w2.dataset.x);$(".iw-t",w2).innerHTML=today(week(IP,id,PH),id,hi,x.n);if(x.cr)$(".iw-c",w2).innerHTML=craft(IP,id,hi,x.cr,x.n)}
+ const w2=$(".iworth");if(w2&&id&&IP.p[id]){const x=JSON.parse(w2.dataset.x);$(".iw-t",w2).innerHTML=today(week(IP,id,PH),id,hi,x.n);const put=(c,f)=>{const e=$(c,w2);if(e)e.innerHTML=f()};
+  put(".iw-c",()=>craft(IP,x.mk?x.mk.id:id,hi,x.cr,x.mk?x.mk.n:x.n));put(".iw-p",()=>payback(IP,hi,x.pay));put(".iw-u",()=>uses(IP,hi,x.uses));put(".iw-d",()=>deck(IP,id,hi,x.deck,x.n))}
  $$(".irel a[data-id]").forEach(a=>{const r=IP.p[a.dataset.id]&&IP.p[a.dataset.id][hi];cell($(".rp",a),r?money(r[0]):"–")});
  $$("tr[data-id]").forEach(tr=>{const r=IP.p[tr.dataset.id]&&IP.p[tr.dataset.id][hi];cell($(".c-m",tr),r?money(r[0]):"–");cell($(".c-s",tr),r?num(r[2]):"–");cell($(".c-u",tr),r?num(r[3]):"–")});
  const u=$(".iupd");if(u&&IP.made){const m=Math.max(0,Math.round((Date.now()/1e3-IP.made)/60));u.textContent=`Prices from Blizzard's auction house data, updated ${m<2?"just now":m<90?m+" minutes ago":Math.round(m/60)+" hours ago"}.`}}
