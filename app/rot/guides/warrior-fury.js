@@ -107,6 +107,7 @@ module.exports = {
    ]},
    {id: "st", tab: "Single Target", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Battle Shout", w: "Missing", t: "Keep it up. It lasts 3 min."},
+    {a: "Sunder Armor", w: "Under 5 stacks", t: "Keep 5 stacks of Sunder Armor on the target. Build them at the start of the pull, unless another Warrior already keeps them up.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat."},
     {a: "Whirlwind", w: "Ready", t: "On cooldown, even on one target. It hits up to 4 enemies with both weapons.", x: "When Whirlwind and Bloodthirst are both ready, Icy Veins presses Whirlwind first; the open-source sim rotation presses Bloodthirst first. The difference is small. Never delay either."},
     {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
     {a: "Execute", w: "Target below 20%", t: "Use it while Whirlwind and Bloodthirst are on cooldown.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage."},
