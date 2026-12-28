@@ -71,7 +71,8 @@ module.exports = {
     {a: "Bloodrage", t: "Use it as the pull starts if you have room for the Rage. It costs 20% of your base health."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Sunder Armor, Demoralizing Shout or Thunder Clap up, those come first."},
+    {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Demoralizing Shout or Thunder Clap up, those come first."},
+    {a: "Sunder Armor", w: "Under 5 stacks", t: "Keep 5 stacks of Sunder Armor on the target. Build them at the start of the pull, unless another Warrior already keeps them up.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat."},
     {a: "Rend", w: "Not on the target", t: "Keep it up all fight. Without Rend there are no Bloodthrill procs."},
     {a: "Spearing Strike", w: "80 Rage or less", t: "At 80 Rage or less. It gives you 15 Rage."},
     {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},
