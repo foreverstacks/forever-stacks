@@ -114,6 +114,7 @@ module.exports = {
     {a: "Reckless Swings", w: "Low on Rage", t: "Your next 4 swings give extra Rage."},
     {a: "Berserker Rage", w: "Need Rage", t: "With its talent it gives you 10 Rage."},
     {a: "Overpower", w: "25 Rage or less", t: "With Whirlwind and Bloodthirst on cooldown, dip into Battle Stance. Use Overpower after a dodge, or Rend, then swap back.", x: "Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less."},
+    {a: "Hamstring", w: "Spare Rage", t: "With spare Rage and nothing better ready. It can trigger Windfury if a Shaman is in your group, and its crits refresh Flurry."},
     {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage, and keep enough for Whirlwind and Bloodthirst.", x: "The swing it replaces gives no Rage, so pressing it too early starves Whirlwind and Bloodthirst."},
     {a: "Bloodrage", w: "Below 90 Rage", t: "On cooldown, so its Rage is never wasted."}
    ]},
