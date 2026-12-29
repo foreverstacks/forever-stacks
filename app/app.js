@@ -500,6 +500,7 @@ $(".brand .title").insertAdjacentHTML("afterbegin",`<img class="logo" alt="Forev
 const VIEWS={today:vToday,raids:vRaids,flip:vFlip,prices:vPrices,ench:vEnch,profit:vProfit,classes:vClasses,prof:vProf,cons:vCons,bis:vBis,rot:vRot,atlas:vAtlas,passive:vPassive};
 function render(){const S=DATA.sellers[mkey()];$("#scanLine").textContent=hname(mkey())+(S&&S.read?" · sales read "+S.read:DATA.refreshed?" · prices read "+DATA.refreshed.slice(0,16).replace("T"," ")+" UTC":"");
  document.querySelectorAll("#tabs [data-tab]").forEach(b=>{b.setAttribute("aria-selected",b.dataset.tab===state.tab);if(!b.hasAttribute("data-ext"))b.setAttribute("href",rHref(tabH(b.dataset.tab)))});
+ $(".brand .title").setAttribute("href",rHref("today")); /* the logo opens Today */
  document.querySelectorAll(".view").forEach(v=>v.hidden=v.id!=="v-"+state.tab);
  document.querySelectorAll("#segFaction button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===state.fac));
  $("#selRule").value=state.rule;$("#selRegion").value=state.reg;setbarSync();
