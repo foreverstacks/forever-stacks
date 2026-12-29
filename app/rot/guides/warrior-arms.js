@@ -78,6 +78,7 @@ module.exports = {
     {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},
     {a: "Mortal Strike", w: "Ready", t: "On cooldown. Keep 30 Rage ready as it comes back."},
     {a: "Slam", w: "Ready", t: "Only when you can finish the cast without moving."},
+    {a: "Hamstring", w: "Extra Rage", t: "With extra Rage and nothing better ready. It can trigger extra attacks like Windfury, and its crits add Deep Wounds."},
     {a: "Heroic Strike", w: "Extra Rage only", t: "Only with Rage to spare, and never if it would delay Mortal Strike or Slam."}
    ]},
    {id: "execute", t: "Execute Phase", type: "text", items: [
@@ -102,7 +103,7 @@ module.exports = {
     {a: "Mortal Strike", t: "Save 30 Rage as Mortal Strike comes off cooldown. Holding Rage for it beats spending it on something weaker."},
     {a: "Heroic Strike", t: "Only with Rage to spare, and never if it would delay Mortal Strike or Slam."},
     {a: "Improved Tactical Mastery", t: "Stance swaps keep up to 25 Rage. Don't swap back and forth more than the extra attack is worth."},
-    {a: "Hamstring", t: "Some players use it with spare Rage to fish for procs. It is a low-value filler."}
+    {a: "Hamstring", t: "With extra Rage and nothing better ready, it fishes for extra-attack procs like Windfury. It comes just before Heroic Strike in the priority."}
    ]},
    {id: "procs", t: "Procs to Watch", type: "list", items: [
     {a: "Bloodthrill", t: "Your Overpower proc. Use it before the next one can land."},
