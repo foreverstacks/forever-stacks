@@ -14,6 +14,10 @@
 // 5. The set card (tv and pv in bis.json) must say the same number of pieces as the list really wears.
 // 6. PvP gear (rank vendors, battleground marks and battleground reputations) is never ranked. It only goes in a spec's "pvp" lists,
 //    which the page shows as a bonus under the slot, at most two per faction.
+// 7. Tanks only wear the heaviest armor their class can: plate for warriors and paladins, leather for druids. Nothing skips this,
+//    not even a guide. Rule 2 only looks at stats, so leather gloves with Strength and Defense got onto the Protection lists.
+//    The warrior tank also gets nothing with Intellect, spell power or healing on it, because a warrior can't use those.
+//    Paladin tanks can: spell power is part of their threat.
 // Run: node scripts/bischeck.js [bis.json] [bis-reviewed.json]
 const fs=require("fs"),path=require("path");
 const APP=path.join(__dirname,"..","app");
@@ -24,6 +28,18 @@ const CASTER=/^(mage|warlock|priest)\/|^(druid\/(balance|restoration)|shaman\/(e
 // These melee specs use spell damage too, so spell gear is fine on them
 const HYBRID=/^(paladin\/(retribution|protection)|shaman\/enhancement)$/;
 const TANK=/^(warrior\/protection|paladin\/protection|druid\/feral)$/;
+const ARMOR={"warrior/protection":"Plate","paladin/protection":"Plate","druid/feral":"Leather"};
+const WORN=/^(Head|Shoulder|Chest|Wrist|Hands|Waist|Legs|Feet)$/;
+function light(k,sl,it){
+ if(!ARMOR[k]||!WORN.test(sl))return "";
+ const type=(it[5]||[]).filter(l=>l[0]==="p").map(l=>l[2]).find(Boolean);
+ return type===ARMOR[k]?"":`is ${type?type.toLowerCase():"an unknown armor type"}. This tank only wears ${ARMOR[k].toLowerCase()}`;
+}
+function wasted(k,it){
+ if(k!=="warrior/protection")return "";
+ const t=(it[5]||[]).filter(l=>!["s","sn","fl"].includes(l[0])).map(l=>l.slice(1).join(" ")).join("\n");
+ return /\+\d+ Intellect|magical spells|healing done|spells and effects/i.test(t)?"has caster or healer stats a warrior can't use":"";
+}
 function misfit(k,it){
  const t=(it[5]||[]).filter(l=>!["s","sn","fl"].includes(l[0])).map(l=>l.slice(1).join(" ")).join("\n");
  const phys=/\+\d+ (Strength|Agility)|Attack Power|Dodged or Parried/.test(t);
@@ -48,6 +64,8 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]])fo
   if(seen.has(id))bad.push(w+" is listed twice");seen.add(id);
   if(!ok)bad.push(w+" was never reviewed for this spec. Check a guide for this exact spec, then add it to app/bis-reviewed.json");
   if(ok!=="o")for(const m of misfit(s.k,it))bad.push(w+" "+m);
+  if(light(s.k,x[0],it))bad.push(w+" "+light(s.k,x[0],it));
+  if(wasted(s.k,it))bad.push(w+" "+wasted(s.k,it));
   if(PVP.test(it[3]))bad.push(w+' is PvP gear. Move it to the "pvp" list of this spec');
   if(rank==="X")bad.push(w+" can't be bought or found yet");
  }}
@@ -59,6 +77,8 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]]){
   for(const me of ["a","h"])if(ids.filter(id=>D.items[id]&&(!D.items[id][4]||D.items[id][4]===me)).length>2)bad.push(`${s.k} ${ph} ${sl}: more than two PvP bonus items`);
   for(const id of ids){const it=D.items[id],w=`${s.k} ${ph} ${sl} PvP bonus: ${it?it[0]:"?"} (${id})`;
    if(!it){bad.push(w+" has no item data");continue}
+   if(light(s.k,sl,it))bad.push(w+" "+light(s.k,sl,it));
+   if(wasted(s.k,it))bad.push(w+" "+wasted(s.k,it));
    if(!PVP.test(it[3]))bad.push(w+" isn't PvP gear");
    if(!(R[s.k]||{})[id])bad.push(w+" was never reviewed for this spec");else if(R[s.k][id]!=="o")for(const m of misfit(s.k,it))bad.push(w+" "+m)}}}
 const G=JSON.parse(fs.readFileSync(path.join(APP,"bis-guides.json"),"utf8"));
