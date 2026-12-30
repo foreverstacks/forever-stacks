@@ -9,7 +9,7 @@ const BP_GL=["info","40%","Glancing blows","40% of your auto-attacks glance off 
 // Cat Form: no guide shows weapon skill changing glancing blows there, so the tile doesn't promise it
 const BP_GLC=["info","40%","Glancing blows","40% of your auto-attacks glance off raid bosses for less damage. No stat stops that."];
 const BP_POI=["hit","14%","Poison hit from gear","Poisons roll against spell hit, so they need 17% to never miss a raid boss. Precision gives the other 3%. Hit past the ability cap keeps making them land more often."];
-const BP_DEF=["tank","440","Defense (300 + 140 from gear)","Makes you immune to critical strikes from raid bosses. Each point past 300 cuts the boss's 5.6% crit chance by 0.04%. Defense keeps adding avoidance past 440."];
+const BP_DEF=["tank","440","Defense goal (120 from gear)","You start at 300, and the Anticipation talent (5/5) gives 20. That leaves 120 from gear and other sources, or 140 without the talent. 440 makes you immune to critical strikes from raid bosses. Each point past 300 cuts the boss's 5.6% crit chance by 0.04%. Defense keeps adding avoidance past 440."];
 const BP_DEFW=["tank","Optional","440 Defense","Shield Block adds 75% block chance for 7 sec or 2 blocks. While it's up, blocks take the place of normal melee crits. 440 Defense also covers you between uses and while stunned. Anticipation gives 20, so it takes 120 from gear. Save it for bosses that hit very hard."];
 const BP_DEFB=["tank","440","Defense goal (300 + 140 from gear)","Bears can't block, so Defense is how you stop critical strikes. Each point cuts the boss's 5.6% crit chance by 0.04%, helps you avoid hits and, with Thick Hide, adds 3 base armor that your bear form multiplies."];
 const BP_EXT=["exp","14%","Expertise","6.5% removes dodges; 14% also removes parries. Boss parries speed up its next swing, so tanks value the full 14%."];
@@ -22,7 +22,7 @@ const BISBP={
 "warrior/fury":["Get 8% hit for your abilities, then weigh more hit against Strength and crit.",[BP_MEL("8%","This covers abilities such as Bloodthirst and Whirlwind."),...BP_DWF,BP_EXD,BP_GL]],
 "warrior/protection":["Stamina and Armor to survive, hit and expertise for threat. Use Shield Block for crits; 440 Defense is optional.",[BP_DEFW,BP_MEL("8%","Missed Sunders and Shield Slams cost threat. Taunt rolls against spell hit, so it can still miss."),BP_EXT,BP_CR,BP_ARM]],
 "paladin/holy":["No caps to chase. Healing power and mana come first.",[BP_HEAL,["info","Intellect","Mana pool","Holy paladins run on Intellect and mp5 in long fights, so a bigger mana pool pays off on every boss."]]],
-"paladin/protection":["Reach 440 Defense, then 5% hit, then Stamina and block.",[BP_DEF,BP_MEL("5%","The Precision talent gives the other 3%, for attacks and spells."),["hit","17%","Holy spell hit","Consecration and Holy Shield damage are spells, so they miss more often than your weapon swings. Judgement uses the 8% cap."],BP_EXT,BP_CR]],
+"paladin/protection":["Reach 440 Defense (120 from gear with 5/5 Anticipation), then 5% hit, then Stamina and block.",[BP_DEF,BP_MEL("5%","The Precision talent gives the other 3%, for attacks and spells."),["hit","17%","Holy spell hit","Consecration and Holy Shield damage are spells, so they miss more often than your weapon swings. Judgement uses the 8% cap."],BP_EXT,BP_CR]],
 "paladin/retribution":["Get 5% hit from gear, then Strength and crit.",[BP_MEL("5%","Precision gives the other 3%. Judgement uses this same 8% cap."),["hit","17%","Other Holy spells","Only spells such as Consecration, Exorcism and Holy Wrath need 17%. Precision gives 3%, and Divine Precision adds 8% if you take it. Don't chase this with gear."],BP_EXD,BP_GL]],
 "hunter/beast-mastery":["Cap 8% ranged hit, then Agility and attack power.",[BP_MEL("8%","Ranged attacks use the same 8% cap."),["exp","Pets","Expertise helps your pet","Since Oct 15, your pet also gains from your Expertise."]]],
 "hunter/marksmanship":["Cap 8% ranged hit, then Agility, crit and attack power.",[BP_MEL("8%","Ranged attacks use the same 8% cap.")]],
@@ -43,7 +43,7 @@ const BISBP={
 "warlock/demonology":["Spell hit is your first goal, then spell damage.",[BP_SPL("17%","Suppression (5%) lowers this if you take it.")]],
 "warlock/destruction":["Spell hit is your first goal, then spell damage and crit.",[BP_SPL("17%","Suppression (5%) lowers this if you take it.")]],
 "druid/balance":["Get 13% spell hit from gear, then spell damage.",[BP_SPL("13%","Nature's Reach gives the other 4% for Balance spells.")]],
-"druid/feral-cat":["Cap 8% hit, then Agility and Strength.",[BP_MEL("8%"),BP_EXD,BP_GLC]],
+"druid/feral-cat":["Cap 8% hit (4% from gear with Nature's Reach), then Agility and Strength.",[BP_MEL("4%","The Nature's Reach talent gives up to 4% (2/2), so you only need the other 4% from gear. Without it, you need the full 8%."),BP_EXD,BP_GLC]],
 "druid/feral":["Armor first, then Defense up to 440, Stamina, Agility and dodge. Add hit and expertise for threat.",[BP_ARM,BP_DEFB,BP_CR,BP_MEL("4%","Nature's Reach gives the other 4%. Missed Mauls cost threat."),BP_EXT]],
 "druid/restoration":["No caps to chase. Healing power and Spirit come first.",[BP_HEAL,BP_HOT]]};
 function bisBP(sp){const b=BISBP[sp.k];if(!b)return "";const [sum,tiles]=b;
