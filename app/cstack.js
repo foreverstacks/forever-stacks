@@ -36,3 +36,21 @@ function csPanel(s){const L=csItems(s);const card=(h,r,items,note,vf)=>`<div cla
  const st=Object.keys(CSG).map(g=>{const I=L.filter(n=>CSV[n]&&CSV[n][g]).sort((a,b)=>CSV[b][g]-CSV[a][g]);return I.length<(/^(int|spi)$/.test(g)?1:2)?"":card(CSG[g][0],g==="crit"?"Counts once":I.length<2?"Class buff beats it":"Only the highest counts",I,CSG[g][1],n=>"+"+CSV[n][g].toLocaleString()+(CSU[g]||""))}).join("");
  const ex=Object.keys(CSX).map(k=>{const I=L.filter(n=>CSX[k][2].includes(n));return I.length<2?"":card(CSX[k][0],CSX[k][1],I)}).join("");
  return `<div class="csp"><h4 class="cfull">What Overlaps</h4><p class="cspi">Elixirs stack in Forever, but the same stat only counts once.</p><div class="csog">${st}${ex}</div><p class="cspi end">Always one at a time: one flask and one food buff. All potions share a 2 min cooldown. Everything else adds up.</p></div>`}
+/* ---------- One consumable row (priority tiers, full list, budget) ----------
+ Name and price on the first line, what it does in green, then how long it lasts, then warnings.
+ csEff splits the tooltip text: main effect, how long it lasts, anything extra. */
+function csEff(e){let dur="",S=String(e||"").replace(/^(Well fed|Weapon oil|Staff imbue|Rogue poison): /,"").split(/(?<=\.) (?=[A-Z0-9])/).map(x=>x.replace(/\.$/,"")).filter(Boolean);
+ S=S.filter((x,i)=>{if(i&&/^\d+ (hours?|min|sec)$/.test(x)){dur=x;return false}return true});
+ let m=S[0]||"";const d=m.match(/, (?:lasts )?(\d+ (?:hours?|min|sec))$/);if(d&&!dur){dur=d[1];m=m.slice(0,d.index)}
+ return{m:m.charAt(0).toUpperCase()+m.slice(1),dur,x:S.slice(1).map(x=>x+".").join(" ")}}
+function csRow(n,note,s){const V=window.COV||"a";const i=CI[n]||{},E=csEff(i.e),r=cprice(n),st=CSTK[n],click=TBY[n]||CID[n];
+ const price=r&&r.p!=null?coin(r.p)+ptag(r):`<span class="crn">${/^(Mana Ruby|Major Healthstone)$/.test(n)?"Conjured":"None listed"}</span>`;
+ const meta=[E.dur?"Lasts "+E.dur:"",st?"Stacks to "+st:""].filter(Boolean);
+ const warn=s?csLine(n,s):"",bad=/csl bad/.test(warn),part=/csl part/.test(warn);
+ const more=(x=>x?`<p class="crx">${esc(x)}</p>`:"")([note,E.x].filter(Boolean).join(" "));
+ const head=`<div class="crh"><b>${esc(n)}</b><span class="crp"${r&&r.src?` title="${esc(r.src)}"`:""}>${price}</span></div>`;
+ const eff=E.m?`<p class="cre">${esc(E.m)}</p>`:"";
+ const mt=meta.length?`<p class="crm">${meta.map(x=>`<span>${x}</span>`).join("")}</p>`:"";
+ const body=V==="c"?`${head}${eff}<details class="crd"${window.COPEN===n?" open":""}><summary class="${bad?"bad":part?"part":""}">${bad?"Don't mix":part?"Partly overlaps":"Details"}</summary>${warn}${more}${mt}</details>`:`${head}${eff}${V==="b"?more+mt:mt+more}${warn?`<div class="crw">${warn}</div>`:""}`;
+ if(V==="d")return `<li class="crow v-d${click?" click":""}"${click?` data-item="${esc(n)}"`:""}>${islot(n,"bag")}<div class="crb"><div class="crh"><b>${esc(n)}</b></div>${eff}${more}${warn?`<div class="crw">${warn}</div>`:""}</div><div class="crs"><span class="crp">${price}</span>${E.dur?`<span>${E.dur}</span>`:""}${st?`<span>Stack ${st}</span>`:""}</div></li>`;
+ return `<li class="crow v-${V}${click?" click":""}"${click?` data-item="${esc(n)}"`:""}>${islot(n,"bag")}<div class="crb">${body}</div></li>`}

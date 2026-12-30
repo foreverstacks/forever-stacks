@@ -16,3 +16,40 @@
 .cso li i{font-style:normal;font-weight:700;font-size:12.5px;white-space:nowrap}.cso li.top{color:#f3ecd6}.cso li.top i{color:#7fe39c}
 .cso p{margin:8px 0 1px;font-size:12px;line-height:1.45;color:#d6cfba}
 @media(max-width:600px){.csog{grid-template-columns:1fr}}
+/* One consumable row */
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;list-style:none}
+.crow.click{cursor:pointer}.crow.click:hover .crh b{color:var(--gold)}
+.crow p{margin:0}
+.crh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#v-cons .crh b{color:#fff;font-size:15.5px;font-weight:700;line-height:1.3;min-width:0}
+.crp{flex:none;font-size:14.5px;font-weight:600;white-space:nowrap}.crn{font-size:12.5px;font-weight:500;color:#d6cfba}
+#v-cons .cre{color:#7fe39c;font-size:14px;line-height:1.4;margin-top:2px}
+#v-cons .crm{font-size:12.5px;line-height:1.4;color:#c9c3b0;margin-top:3px}.crm span+span::before{content:"·";margin:0 7px;color:var(--gold2)}
+#v-cons .crx{font-size:13px;line-height:1.45;color:#d6cfba;margin-top:4px}
+.crow .csl{font-size:13px}
+#v-cons .ct ul,#v-cons .cg ul,#v-cons .cbud ul{display:block;margin:0;padding:0}
+/* A: open list, thin line between items */
+.crow.v-a{padding:14px 2px}.crow.v-a+.crow.v-a{border-top:1px solid rgba(245,197,66,.45)}
+.v-a .crw{margin-top:7px;display:grid;gap:5px}.v-a .csl{margin:0}
+/* B: every item its own card */
+.crow.v-b{padding:0;border:1px solid rgba(245,197,66,.42);border-radius:9px;background:#141b2b;overflow:hidden;grid-template-columns:auto minmax(0,1fr);gap:0}
+.crow.v-b+.crow.v-b{margin-top:10px}
+.v-b>.slot{margin:11px 0 11px 11px}.v-b .crb{display:contents}
+.v-b .crb>*{grid-column:2;padding:0 12px}.v-b .crb>.crh{padding-top:10px}.v-b>.slot{grid-row:1/span 5}
+.v-b .crb>:nth-last-child(1):not(.crw),.v-b .crb>:nth-last-child(2):has(+.crw){padding-bottom:11px}
+.v-b .crb>.crw{grid-column:1/-1;padding:0}
+.v-b .csl{margin:0;border:0;padding:7px 12px;border-top:1px solid}
+.v-b .csl.bad{background:rgba(226,96,74,.14);border-color:rgba(226,96,74,.4)}.v-b .csl.part{background:rgba(224,166,58,.12);border-color:rgba(224,166,58,.36)}.v-b .csl.one{background:rgba(77,120,171,.14);border-color:rgba(77,120,171,.4)}
+/* C: short rows, the rest folds open */
+.crow.v-c{padding:10px 2px}.crow.v-c+.crow.v-c{border-top:1px solid rgba(245,197,66,.45)}
+.crd summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;list-style:none;font-size:12.5px;font-weight:600;color:#a9c4e6;padding:4px 0}
+.crd summary::-webkit-details-marker{display:none}.crd summary::after{content:"";width:6px;height:6px;border:solid;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+.crd[open] summary::after{transform:translateY(1px) rotate(225deg)}
+.crd summary.bad{color:#ff8d76}.crd summary.part{color:#ffcf6b}
+.crd .csl{margin:3px 0 6px}
+/* D: price and duration in their own column */
+.crow.v-d{padding:14px 2px;grid-template-columns:auto minmax(0,1fr) 104px;position:relative}
+.crow.v-d+.crow.v-d::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(245,197,66,.75) 18%,rgba(245,197,66,.75) 82%,transparent)}
+.crs{display:flex;flex-direction:column;gap:3px;align-self:stretch;text-align:right;border-left:1px solid rgba(245,197,66,.3);font-size:12.5px;color:#d6cfba;line-height:1.35}
+.v-d .crw{margin-top:7px;display:grid;gap:5px}.v-d .csl{margin:0}
+#v-cons .ctd{color:#d6cfba}
