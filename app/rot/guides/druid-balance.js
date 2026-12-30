@@ -30,7 +30,7 @@ module.exports = {
     {a: "Wrath", t: "Cast it twice about 3 sec before the pull to start with Eclipse charges."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Faerie Fire", w: "Nobody uses Curse of Recklessness", t: "Both lower armor by the same amount, and only one counts."},
+    {a: "Faerie Fire", w: "Nobody uses Curse of Recklessness", t: "Both lower armor by the same amount, and only one counts. Works alongside Sunder Armor but does not replace it."},
     {a: "Insect Swarm", w: "Not on target", t: "If the target will live long enough."},
     {a: "Moonfire", w: "Not on target", t: "For the same reason."},
     {a: "Starfire", w: "Eclipse active"},

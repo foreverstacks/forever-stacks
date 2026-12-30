@@ -22,11 +22,13 @@ module.exports = {
     {a: "Premeditation", t: "From Stealth: 2 combo points."},
     {a: "Garrote", t: "2 more, so you are at 4."},
     {a: "Death Mark", t: "Right away, at 4 points."},
-    {a: "Shank", t: "Then Hemorrhage, then Rupture, and follow the priority."},
+    {a: "Shank", t: "Adds 2 points."},
+    {a: "Hemorrhage", t: "Build until you have at least 4 points. Don't count on a free point from Ruthlessness: it is only a 60% chance."},
+    {a: "Rupture", t: "At 4 or more points. Then follow the priority."},
     {t: "No Stealth? [[Ghostly Strike]] and Garrote give 3 points, so add Hemorrhage before Death Mark."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: ["Ghostly Strike", "Garrote"], w: "Before Garrote runs out", t: "Ghostly Strike first, which lets you use Garrote without Stealth for 7 sec. Start with 3 combo points or fewer."},
+    {a: ["Ghostly Strike", "Garrote"], w: "Before Garrote runs out", t: "Ghostly Strike first, which lets you use Garrote without Stealth for 7 sec. Together they add 3 points, so start with 2 or fewer. If Garrote is about to end, refresh it anyway: keeping it up matters more than one wasted point."},
     {a: "Death Mark", w: "4+ combo points", t: "While Garrote is running. It stores part of your physical damage, up to a limit, and deals it 6 sec later. Garrote and Rupture count double."},
     {a: "Rupture", w: "4+ combo points", t: "With your next points, when it is missing or about to run out."},
     {a: "Hemorrhage", w: "Its effect is missing", t: "Your bleeds hit 40% harder for 15 sec. It is also your builder, but at 5 points, spend first."},

@@ -34,7 +34,7 @@ module.exports = {
   }],
   sections: [
    {id: "st", t: "Single-Target Priority (Mono Cat)", type: "prio", q: 1, items: [
-    {a: "Faerie Fire", w: "Not on target", t: "Armor reduction, usable in all forms now."},
+    {a: "Faerie Fire", w: "Not on target", t: "Skip it if a Warlock uses Curse of Recklessness: only one of them counts. Works alongside Sunder Armor but does not replace it."},
     {a: "Ferocious Bite", w: "4-5 combo points, Rip 3+ sec left", t: "With 75 energy at 4 points or 70 at 5 (45 and 40 with Clearcasting)."},
     {a: "Shifting Power", w: "55 energy or less", t: "On cooldown when it will not overcap."},
     {a: "Shred", w: "Omen of Clarity proc"},
@@ -103,14 +103,14 @@ module.exports = {
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Lacerate", w: "5 stacks, 3 sec or less left", t: "Never let a 5-stack drop."},
-    {a: "Faerie Fire", w: "No armor reduction on target", t: "Or Curse of Recklessness or Sunder."},
+    {a: "Faerie Fire", w: "Not on target", t: "Skip it if a Warlock uses Curse of Recklessness: only one of them counts. Works alongside Sunder Armor but does not replace it."},
     {a: "Demoralizing Roar", w: "No attack power reduction", t: "Skip it if a Warrior or someone else already lowers the boss's attack power."},
     {a: "Primal Bite", w: "Ready", t: "Your highest damage ability. Do not miss a cooldown."},
     {a: "Lacerate", w: "Filler", t: "Stacks build naturally."},
     {a: "Maul", w: "Above 35 rage"}
    ]},
    {id: "aoe", t: "Packs", type: "prio", q: 1, items: [
-    {a: "Faerie Fire", w: "Main target without armor reduction"},
+    {a: "Faerie Fire", w: "Not on the main target"},
     {a: "Primal Bite", w: "Ready", t: "2 targets only."},
     {a: "Demoralizing Roar", w: "Not applied"},
     {a: "Lacerate", w: "2 targets", t: "Tab between them."},

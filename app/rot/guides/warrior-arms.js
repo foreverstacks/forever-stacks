@@ -72,7 +72,7 @@ module.exports = {
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Demoralizing Shout or Thunder Clap up, those come first."},
-    {a: "Sunder Armor", w: "If it is your job", t: "Build it to 5 stacks and keep them up. Skip it if someone else covers the armor debuff.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat."},
+    {a: "Sunder Armor", w: "If it is your job", t: "Build it to 5 stacks and keep them up. Skip it only if another player covers the same major armor debuff.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat. Faerie Fire and Curse of Recklessness are smaller armor debuffs that work alongside Sunder Armor. They do not replace it."},
     {a: "Rend", w: "Not on the target", t: "Keep it up all fight. Without Rend there are no Bloodthrill procs."},
     {a: "Spearing Strike", w: "80 Rage or less", t: "At 80 Rage or less. It gives you 15 Rage."},
     {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},

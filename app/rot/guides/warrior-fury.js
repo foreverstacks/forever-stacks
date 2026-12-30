@@ -112,14 +112,14 @@ module.exports = {
    ]},
    {id: "st", tab: "Single Target", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Battle Shout", w: "Missing", t: "Keep it up. It lasts 3 min."},
-    {a: "Sunder Armor", w: "If it is your job", t: "Build it to 5 stacks and keep them up. Skip it if someone else covers the armor debuff.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat."},
-    {a: "Whirlwind", w: "Ready", t: "On cooldown, even on one target. It hits up to 4 enemies with both weapons.", x: "When Whirlwind and Bloodthirst are both ready, Icy Veins presses Whirlwind first; the open-source sim rotation presses Bloodthirst first. The difference is small. Never delay either."},
-    {a: "Bloodthirst", w: "Ready", t: "On cooldown. Whirlwind goes first when both are ready."},
-    {a: "Execute", w: "Target at 20% or less", t: "After Whirlwind and before Bloodthirst. Can't afford Whirlwind? Execute right away.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage. See Execute Phase below for very high attack power."},
+    {a: "Sunder Armor", w: "If it is your job", t: "Build it to 5 stacks and keep them up. Skip it only if another player covers the same major armor debuff.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat. Faerie Fire and Curse of Recklessness are smaller armor debuffs that work alongside Sunder Armor. They do not replace it."},
+    {a: "Whirlwind", w: "Ready, at any target health", t: "Always first, even on one target. It hits up to 4 enemies with both weapons.", x: "When Whirlwind and Bloodthirst are both ready, Icy Veins presses Whirlwind first; the open-source sim rotation presses Bloodthirst first. The difference is small. Never delay either."},
+    {a: "Bloodthirst", w: "Target above 20%", t: "Right after Whirlwind. At 20% or less, Execute goes ahead of it."},
+    {a: "Execute", w: "Target at 20% or less", t: "Whirlwind, Execute, then Bloodthirst. Can't afford Whirlwind? Execute right away.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage. See Execute Phase below for very high attack power."},
     {a: "Reckless Swings", w: "Low on Rage", t: "Your next 4 swings give extra Rage."},
     {a: "Berserker Rage", w: "Need Rage", t: "With its talent it gives you 10 Rage."},
     {a: ["Overpower", "Rend"], w: "25 Rage or less", t: "With Whirlwind and Bloodthirst on cooldown, swap to Battle Stance. Use Overpower only if the target just dodged, or refresh Rend if it ran out, then go back to Berserker Stance.", x: "Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less. Be back before your big hits are ready."},
-    {a: "Hamstring", w: "Spare Rage", t: "With extra Rage and your big hits on cooldown. Near a Windfury Totem it can trigger a free attack, and its crits feed Flurry and Deep Wounds. Stop using it below 20% health."},
+    {a: "Hamstring", w: "Extra Rage, target above 20%", t: "With extra Rage and your big hits on cooldown. Near a Windfury Totem it can trigger a free attack, and its crits feed Flurry and Deep Wounds. Stop using it at 20% health or less, so it never gets in the way of Execute."},
     {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage, and keep enough for Whirlwind and Bloodthirst.", x: "The swing it replaces gives no Rage, so pressing it too early starves Whirlwind and Bloodthirst."},
     {a: "Bloodrage", w: "Below 90 Rage", t: "On cooldown, so its Rage is never wasted."}
    ]},
@@ -134,7 +134,7 @@ module.exports = {
     {a: "Bloodthirst", w: "Whirlwind on cooldown", t: "On the most dangerous target."}
    ]},
    {id: "execute", tab: "Execute", t: "Execute Phase", type: "text", items: [
-    {t: "Below 20% health, [[Execute]] turns your extra Rage into damage: 600 plus 15 for each extra point of Rage."},
+    {t: "At 20% health or less, [[Execute]] turns your extra Rage into damage: 600 plus 15 for each extra point of Rage."},
     {t: "Order: [[Whirlwind]], then Execute, then [[Bloodthirst]]. If you can't afford Whirlwind, press Execute right away."},
     {t: "With very high attack power, Bloodthirst can beat Execute. The guides don't agree on when: Icy Veins puts it at about 2,000 attack power, other guides keep Execute first."}
    ]},

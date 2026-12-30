@@ -84,20 +84,20 @@ module.exports = {
   sections: [
    prepull,
    {id: "opener", tab: "Opener", t: "Boss Opener: Your Job Decides", type: "list", q: 1, items: [
-    {a: ["Sunder Armor", "Thunder Clap", "Demoralizing Shout"], t: "You cover the armor debuff: build 5 stacks of Sunder Armor, then add Thunder Clap and Demoralizing Shout if nobody else has them."},
-    {a: "Shield Slam", t: "Others cover the debuffs, or you need threat fast: use Shield Slam right away."},
+    {a: ["Sunder Armor", "Thunder Clap", "Demoralizing Shout"], t: "You cover the major armor debuff: build 5 stacks of Sunder Armor, then add Thunder Clap and Demoralizing Shout if nobody else has them."},
+    {a: "Shield Slam", t: "Another player covers it, or you need threat fast: use Shield Slam right away."},
     {a: "Revenge", t: "In both cases, use it whenever it lights up, and press Shield Block on top because it is off the global cooldown."}
    ]},
    {id: "st", t: "Single-Target Threat Priority", type: "prio", q: 1, items: [
+    {a: "Battle Shout", w: "Under 5 sec left", t: "Keep it up."},
+    {a: "Sunder Armor", w: "Under 5 stacks", t: "Build 5 stacks, and refresh them when they have under 5 sec left. Skip this step only if another player covers the same major armor debuff. Faerie Fire and Curse of Recklessness are smaller ones and do not replace it."},
+    {a: "Demoralizing Shout", w: "Debuff under 5 sec", t: "If nobody else covers it."},
     {a: "Shield Block", w: "The boss is hitting you", t: "Off the global cooldown, so press it on top of your other attacks. Blocks give Rage and open Revenge. It only helps against attacks you can block."},
     {a: "Revenge", w: "Usable", t: "After a block, dodge or parry. Cheap and strong threat."},
     {a: "Shield Slam", w: "Ready", t: "Keep 20 Rage for it as it comes off cooldown."},
-    {a: "Sunder Armor", w: "Under 5 stacks", t: "Build 5 stacks, and refresh them when they have under 5 sec left. Skip this step if someone else covers the armor debuff."},
-    {a: "Battle Shout", w: "Under 5 sec left", t: "Keep it up."},
     {a: "Thunder Clap", w: "Debuff under 5 sec", t: "If your raid asks you to keep the attack speed slow on the boss."},
-    {a: "Demoralizing Shout", w: "Debuff under 5 sec", t: "If nobody else covers it."},
-    {a: "Sunder Armor", w: "Filler", t: "Press it between the attacks above. It still makes threat at 5 stacks. If another armor debuff blocks yours, use Heroic Strike instead."},
-    {a: "Heroic Strike", w: "Above about 40 Rage", t: "Dump extra Rage, but keep enough for Shield Block and Shield Slam."}
+    {a: "Sunder Armor", w: "Filler", t: "Press it between the attacks above. It still makes threat at 5 stacks. If you can't use it, Heroic Strike fills in, but only with extra Rage."},
+    {a: "Heroic Strike", w: "Above about 40 Rage", t: "Extra Rage only. Always keep enough for Shield Block, Revenge and Shield Slam."}
    ]},
    {id: "rend", t: "When Threat Is Safe", type: "text", items: [
     {t: "[[Rend]] does more damage than [[Sunder Armor]] but less threat per Rage. When you have a clear threat lead, keep Rend up in place of a filler Sunder."}

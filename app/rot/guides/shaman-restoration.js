@@ -66,7 +66,7 @@ module.exports = {
     {t: "Critical chance", x: "Ancestral Healing and Water Shield. Then Intellect, mana every 5 sec and Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Chain Heal without Riptide on the first target", x: "You miss out on the 50% bonus."},
+    {t: "Chain Heal without Riptide on the first target", x: "It still heals, but without the 50% bonus."},
     {t: "Max-rank heals on small damage", x: "Downrank to match the damage."},
     {t: "Mana Tide Totem at full mana", x: "Use it when you have room for the mana."}
    ]}

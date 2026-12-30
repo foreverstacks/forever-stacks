@@ -36,32 +36,32 @@ module.exports = {
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
     {a: "Windfury Weapon", t: "Your weapon imbue. Extra swings also build Maelstrom Weapon."},
     {a: "Lightning Shield", t: "Keep it up."},
-    {a: "Windfury Totem", t: "Your main air totem. Melee attackers in the raid within 30 yards get a 20% chance for a free extra attack on main-hand hits. Off-hand and ranged attacks don't count."},
-    {a: "Grace of Air Totem", t: "Only one air totem can be down. If another Shaman covers Windfury, use this or what your raid assigns."},
+    {a: "Windfury Totem", t: "Your main air totem. Melee attackers in the raid within 30 yards get a 20% chance for a free extra attack on main-hand swings and melee abilities. Off-hand swings and ranged attacks don't count. It is separate from your own Windfury Weapon."},
+    {a: "Grace of Air Totem", t: "Each Shaman can only have one air totem. If another Shaman covers Windfury, use this: since the October 15 notes the two buffs work together."},
     {a: ["Strength of Earth Totem", "Mana Spring Totem"], t: "Strength for the raid within 30 yards, mana for your party."}
    ]},
    {id: "opener", tab: "Opener", t: "Boss Opener", type: "steps", q: 1, items: [
     {a: "Flame Shock", t: "First, as the tank has the boss."},
     {a: "Stormstrike", t: "Once you are in melee."},
-    {a: "Rage of the Farseer", t: "With trinkets and racials, if you can keep hitting. Then follow the priority."}
+    {a: "Rage of the Farseer", t: "Once you can keep hitting for its full 25 sec, with trinkets and racials. If you are about to move, save it. Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Magma Totem", w: "No Fire totem", t: "While you stay within 8 yards of it. Searing Totem if the boss moves a lot or mana is short."},
+    {a: "Magma Totem", w: "No Fire totem", t: "While enemies stay within 8 yards of the totem. It lasts 40 sec with 2 points in Trial by Fire (20 sec without). Searing Totem if the boss moves a lot or mana is short."},
     {a: "Flame Shock", w: "Not on target", t: "If the target will live long enough. The shared shock cooldown goes to Flame Shock first."},
-    {a: "Rage of the Farseer", w: "Ready", t: "When you can keep hitting for its full 25 sec."},
+    {a: "Rage of the Farseer", w: "Ready", t: "When you can keep hitting for its full 25 sec. Save it if you are about to move."},
     {a: "Stormstrike", w: "Ready", t: "8 sec cooldown. It boosts your next Lightning Bolt or Earth Shock by 20%."},
     {a: "Lightning Bolt", w: "5 Maelstrom stacks", t: "Instant at 5 stacks. Never cast it with fewer: it resets your swing timer."},
     {a: "Earth Shock", w: "Shock ready", t: "When Flame Shock is up."},
     {a: "Fire Nova", w: "Fire totem down", t: "It explodes from your Fire totem."}
    ]},
    {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
-    {a: "Magma Totem", w: "Not down", t: "First."},
+    {a: "Magma Totem", w: "Not down", t: "First, in the middle of the pack. It hits enemies within 8 yards of the totem."},
     {a: "Fire Nova", w: "Ready", t: "Above Stormstrike on packs. 6 sec cooldown with Trial by Fire."},
     {a: "Flame Shock", w: "Ready", t: "Spread it across targets."},
     {a: "Stormstrike", w: "Ready", t: "Then Lightning Bolt at 5 stacks and Earth Shock."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
-    {t: "Rage of the Farseer", a: ["Rage of the Farseer"], x: "+30% attack speed for 25 sec, 3 min cooldown. Use it on cooldown or save it for burst."}
+    {t: "Rage of the Farseer", a: ["Rage of the Farseer"], x: "+30% attack speed for 25 sec, 3 min cooldown. Use it when you can keep hitting for all 25 sec."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
     {a: "Improved Stormstrike", t: "Stormstrike keeps 50% of your regeneration going while casting."},
@@ -84,7 +84,8 @@ module.exports = {
    ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/shaman", "2026-12-21"],
    ["Method: Enhancement Shaman talents", "https://www.method.gg/wow-forever/class-guides/enhancement-shaman/talents", "2026-12-03"],
    ["Method: Enhancement Shaman rotation", "https://www.method.gg/wow-forever/class-guides/enhancement-shaman/rotation-and-playstyle", "2026-12-03"],
-   ["Icy Veins: Enhancement Shaman rotation", "https://www.icy-veins.com/wow-forever/enhancement-shaman-melee-dps-pve-rotation-cooldowns-abilities", "2026-12-07"]
+   ["Icy Veins: Enhancement Shaman rotation", "https://www.icy-veins.com/wow-forever/enhancement-shaman-melee-dps-pve-rotation-cooldowns-abilities", "2026-12-07"],
+   ["Blizzard development notes, October 15 (Grace of Air Totem works with Windfury Totem)", "https://www.bluetracker.gg/wow/topic/us-en/2360696-wow-forever-beta-development-notes-updated-november-2/", "2026-10-15"]
   ]
  }]
 };
