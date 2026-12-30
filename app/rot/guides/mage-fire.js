@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Massive damage spikes from Pyroblast", "Ignite is your own now"],
  weaknesses: ["Gives up most utility and defense", "Leans on critical strikes"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Fire Mage Raid DPS Build and Rotation",
   desc: "The Fire Mage raid build and rotation for WoW Forever: Fireball / Arcane and Frostfire + Shatter builds explained, Improved Scorch stacks, Heating Up and Pyroblast, Combustion, Fingers of Frost, AoE and mana.",
   intro: "Keep 5 stacks of Improved Scorch on the target, crit with Fireball, Frostfire Bolt, Fire Blast and Scorch to build Heating Up, and cast Pyroblast at 3 stacks, when it becomes a quick, huge hit. Ignite adds damage to every Fire crit.",
@@ -41,10 +41,10 @@ module.exports = {
    {id: "st", t: "Single-Target Priority (Fireball / Arcane)", type: "prio", q: 1, items: [
     {a: "Pyroblast", w: "3 Heating Up stacks", t: "At 3 stacks it casts 75% faster."},
     {a: "Fire Blast", w: "Under 3 Heating Up", t: "On cooldown, until you have 3 stacks. It always adds a stack."},
+    {a: "Scorch", w: "Under 5 stacks, or 5 sec left", t: "Keep 5 Scorch stacks on the target. Each one is 3% more of your Fire damage, and one cast refreshes all 5."},
     {a: "Arcane Blast", w: "Buff missing", t: "Once for its spell damage. Recast it when the 18 sec buff ends."},
     {a: "Arcane Missiles", w: "Missile Barrage"},
-    {a: "Fireball", w: "Filler", t: "Scorch Rank 1 instead when mana is low and you have no Clearcasting."},
-    {a: "Scorch", w: "Under 5 stacks or about to drop", t: "Keep 5 Scorch stacks on the target. Each one is 3% more Fire damage."}
+    {a: "Fireball", w: "Filler", t: "Scorch Rank 1 instead when mana is low and you have no Clearcasting."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Combustion", a: ["Combustion"], x: "Use it once 5 Scorch stacks are up, with racials, potions and Bloodlust."}

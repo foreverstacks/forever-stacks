@@ -35,7 +35,7 @@ module.exports = {
  strengths: ["Proactive shields with no cooldown", "Penance for big single-target burst healing", "Power Infusion for a raid caster"],
  weaknesses: ["Chain-shielding everyone drains mana on long fights", "Poor mobility", "Fragile cloth wearer"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Discipline Priest Raid Healing Build and Guide",
   desc: "The Discipline Priest raid healing build for WoW Forever: Deep Disc talents explained, Power Word: Shield with Soul Warding, Penance, Weakened Soul cycling, Power Infusion and mana management.",
   intro: "Discipline heals before damage lands. Soul Warding removes the Power Word: Shield cooldown and most of its cost, Penance is your big heal on cooldown, and heals on shielded targets trigger Renewed Hope and Divine Aegis. Time Power Infusion with your best caster.",
@@ -66,14 +66,14 @@ module.exports = {
    ]},
    {id: "pull", t: "On the Pull", type: "steps", q: 1, items: [
     {a: "Power Word: Shield", t: "On the tank once it has taken the first swing."},
-    {a: "Penance", t: "Then follow the priority."}
+    {a: "Penance", t: "Then heal by situation, see below."}
    ]},
-   {id: "heals", t: "Raid Healing Priority", type: "prio", q: 1, items: [
-    {a: "Power Word: Shield", w: "Before damage", t: "No cooldown and 60% cheaper with Soul Warding. Shield people right before big raid damage, and during Power Infusion for bigger shields."},
-    {a: "Penance", w: "Ready", t: "On cooldown on the tank or a low raid member."},
-    {a: "Prayer of Healing", w: "Group about to take damage", t: "With Inner Focus for a free cast."},
-    {a: "Flash Heal", w: "Quick triage", t: "Holy Binding heals you for half of it."},
-    {a: "Greater Heal", w: "Target has Weakened Soul", t: "Downranked for mana, to cycle Renewed Hope and Divine Aegis."}
+   {id: "heals", t: "What to Cast When", type: "cards", q: 1, items: [
+    {t: "Someone is about to die", a: ["Power Word: Shield", "Penance", "Flash Heal"], x: "If the next hit would kill them, shield them. If they need health right now, Penance when it is ready, or Flash Heal."},
+    {t: "The tank takes steady damage", a: ["Power Word: Shield", "Penance", "Greater Heal"], x: "Shield them and use Penance often. While they have Weakened Soul, use a lower rank of Greater Heal: Renewed Hope gives it 10% more critical chance."},
+    {t: "A whole party is hurt", a: ["Prayer of Healing"], x: "With Inner Focus it costs no mana. Shield whoever is in the most danger."},
+    {t: "Damage is coming", a: ["Power Word: Shield"], x: "Shield the people it will hit. Start a heal before it lands, and cancel it if nobody needs it."},
+    {t: "Low on mana, or little damage", a: ["Greater Heal"], x: "Use lower ranks and take short breaks. Meditation keeps half your regeneration going while you cast."}
    ]},
    cycle, cds, mana, stats,
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [

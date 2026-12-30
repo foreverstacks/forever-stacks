@@ -123,7 +123,7 @@ module.exports = {
    ["Icy Veins: Beast Mastery Hunter leveling", "https://www.icy-veins.com/wow-forever/beast-mastery-hunter-leveling", "2026-11-16"]
   ]
  }, {
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Beast Mastery Hunter Raid DPS Build and Rotation",
   desc: "The Beast Mastery Hunter raid build and rotation for WoW Forever: the 31/20 talents explained, Serpent Sting, Summon Hawk, Aimed Shot and Multi-Shot priority, Bestial Wrath and Rapid Fire, and mana tips.",
   intro: "Beast Mastery has no fixed rotation: you press what is off cooldown while Auto Shot keeps firing. The real skill is mana, since a careless Beast Mastery hunter runs dry long before the boss dies. Your pet and two hawks do a big share of the damage.",
@@ -159,7 +159,7 @@ module.exports = {
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
     {a: "Aspect of the Hawk", t: "Your default aspect."},
     {a: "Hunter's Mark", t: "On the target before combat."},
-    {t: "Feed your pet, and send it in first with its abilities on auto-cast."}
+    {t: "Feed your pet, and send it in first with its abilities on auto-cast, but turn Growl off in raids so it does not pull the boss off the tank."}
    ]},
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
     {a: "Bestial Wrath", t: "With Rapid Fire and your racial once the pet is on the target."},

@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Damage comes from auto attacks, not poisons or bleeds", "Strong cleave with Blade Flurry", "Strong burst windows"],
  weaknesses: ["Loses damage on downtime", "Little raid utility beyond damage", "No real AoE"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Combat Rogue Raid DPS Build and Rotation",
   desc: "The Combat Rogue raid build and rotation for WoW Forever: Sinister Strike and Backstab builds explained, Hack and Slash weapon choices, the opener, Slice and Dice, Shank, Eviscerate, Blade Flurry, Adrenaline Rush and poisons.",
   intro: "Combat keeps Slice and Dice up all fight and spends extra combo points on Eviscerate. Pick your build by weapon: Sinister Strike if you don't use daggers, Backstab if you do. Blade Flurry and Adrenaline Rush are your big cooldowns.",
@@ -40,9 +40,9 @@ module.exports = {
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Slice and Dice", w: "Not active", t: "Keep it up at all times."},
-    {a: "Shank", w: "Ready", t: "On cooldown, unless it would push you over max Energy.", x: "Shank costs 5 Energy and gives back 25, so near full Energy that Energy goes to waste."},
-    {a: "Sinister Strike", w: "Building combo points", t: "Your builder (Backstab with a dagger)."},
-    {a: "Eviscerate", w: "5 combo points", t: "While Slice and Dice is up and Shank is on cooldown. 4 or more in the dagger build, so Puncturing Wounds doesn't waste points."}
+    {a: "Shank", w: "Ready", t: "On cooldown, unless it would push you over max Energy.", x: "Shank costs 5 Energy and gives back 40 with Flash of Steel, so near full Energy that Energy goes to waste."},
+    {a: "Eviscerate", w: "5 combo points", t: "While Slice and Dice is up and Shank is on cooldown. 4 or more in the dagger build, so Puncturing Wounds doesn't waste points."},
+    {a: "Sinister Strike", w: "Below 5 combo points", t: "Your builder. In the dagger build: Backstab, below 4 combo points."}
    ]},
    {id: "weapons", t: "Hack and Slash Weapon Choices", type: "list", items: [
     {a: "Hack and Slash", t: "Maces: the armor ignore works for both weapons with only one mace. Axes and swords: extra attacks always come from the main hand, even if the sword or axe is in the off hand. Daggers and fist weapons: the critical bonus only works for that slot."},

@@ -3,7 +3,7 @@
 // calculator; Fire Brand order re-sequenced so every level is legal. Method's "Shadow Brand" build is left out: as listed it
 // spends points in tier 3 with only 9 points above it, which the Forever client does not allow) and Icy Veins' Demonology guide (Dec 17).
 const pick = require("../why/warlock.js");
-const B0 = {"Agonizing Flames": 3, "Ruin": 5, "Aftermath": 5, "Bane": 5, "Demonic Pact": 1, "Master Demonologist": 5, "Soul Link": 1, "Demonic Knowledge": 3, "Fel Domination": 1, "Demonic Brand": 3, "Decimation": 2, "Master Summoner": 2, "Demonic Energies": 1, "Demonic Sacrifice": 1, "Fel Vitality": 3, "Unholy Power": 5, "Improved Imp": 3, "Suppression": 2}, B2 = {"Agonizing Flames": 3, "Ruin": 5, "Cataclysm": 2, "Bane": 5, "Improved Shadow Bolt": 5, "Demonic Pact": 1, "Master Demonologist": 5, "Soul Link": 1, "Demonic Knowledge": 3, "Fel Domination": 1, "Demonic Brand": 3, "Decimation": 2, "Master Summoner": 2, "Demonic Energies": 1, "Demonic Sacrifice": 1, "Fel Vitality": 3, "Unholy Power": 5, "Improved Imp": 3};
+const B0 = {"Agonizing Flames": 3, "Ruin": 5, "Aftermath": 5, "Bane": 5, "Demonic Pact": 1, "Master Demonologist": 5, "Soul Link": 1, "Demonic Knowledge": 3, "Fel Domination": 1, "Demonic Brand": 3, "Decimation": 2, "Master Summoner": 2, "Demonic Energies": 1, "Demonic Sacrifice": 1, "Fel Vitality": 3, "Unholy Power": 5, "Improved Imp": 3, "Suppression": 2}, B2 = {"Agonizing Flames": 3, "Ruin": 5, "Cataclysm": 2, "Bane": 5, "Improved Shadow Bolt": 5, "Demonic Pact": 1, "Master Demonologist": 5, "Soul Link": 1, "Demonic Knowledge": 3, "Fel Domination": 1, "Demonic Brand": 3, "Decimation": 2, "Master Summoner": 2, "Demonic Energies": 1, "Demonic Sacrifice": 1, "Fel Vitality": 3, "Unholy Power": 5, "Improved Imp": 3}, B3 = {"Suppression": 1, "Improved Corruption": 1, "Unholy Power": 5, "Fel Vitality": 3, "Demonic Energies": 2, "Improved Sayaad": 3, "Demonic Sacrifice": 1, "Master Summoner": 2, "Decimation": 2, "Demonic Brand": 3, "Soul Link": 1, "Demonic Knowledge": 3, "Master Demonologist": 5, "Demonic Pact": 1, "Improved Shadow Bolt": 5, "Bane": 5, "Ruin": 5, "Agonizing Flames": 3};
 module.exports = {
  cls: "warlock", spec: "Demonology", slug: "demonology", tree: 1, role: "Ranged DPS",
  blurb: "A pet-focused caster: Searing Pain brands the target so your demon hits harder, and Decimation turns Soul Fire into a free, fast execute.",
@@ -11,7 +11,7 @@ module.exports = {
  strengths: ["Strong execute with Decimation and Soul Fire", "Very safe with Soul Link", "Both Demonic Sacrifice and a pet with Demonic Pact"],
  weaknesses: ["Your demon must stay alive and attacking", "Pet threat with Demonic Brand"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Demonology Warlock Raid DPS Build and Rotation",
   desc: "The Demonology Warlock raid build and rotation for WoW Forever: Fire Brand and Execute builds explained, Demonic Sacrifice with Demonic Pact, Demonic Brand, Decimation and Soul Fire, Life Tap and pets.",
   intro: "Sacrifice one demon and fight with the other: Demonic Pact keeps the sacrifice buff. Keep Bane of Doom, Corruption and Immolate up, fill with Searing Pain (it brands the target for your demon), and below 35% cast Soul Fire on every Decimation proc.",
@@ -31,6 +31,30 @@ module.exports = {
    talents: B2,
    order: [["Improved Imp", 3], ["Unholy Power", 5], ["Fel Vitality", 3], ["Demonic Sacrifice", 1], ["Master Summoner", 2], ["Demonic Energies", 1], ["Decimation", 2], ["Demonic Brand", 3], ["Demonic Knowledge", 3], ["Soul Link", 1], ["Fel Domination", 1], ["Master Demonologist", 5], ["Demonic Pact", 1], ["Improved Shadow Bolt", 4], ["Bane", 5], ["Cataclysm", 2], ["Ruin", 5], ["Agonizing Flames", 3], ["Improved Shadow Bolt", 1]],
    why: pick(B2)
+  }, {
+   id: "shadow", name: "Shadow Raid Build", levels: "60", diff: 3, for: "Shadow Bolt with a Succubus or Incubus",
+   summary: "31 Demonology with the Imp sacrificed and the Succubus or Incubus out, 18 Destruction for Improved Shadow Bolt, Bane, Ruin and Agonizing Flames, 2 Affliction. Shadow Bolt is the filler all fight.",
+   pros: ["One filler from start to finish", "No demon swap at 35%"],
+   cons: ["You need a demon that stays alive in melee"],
+   talents: B3,
+   why: Object.assign(pick(B3), {
+    "Suppression": ["flex", "+1% hit and 4% less threat."],
+    "Improved Corruption": ["flex", "1 point: Corruption casts faster and deals 2% more."],
+    "Improved Sayaad": ["core", "Your Succubus's or Incubus's Lash of Pain hits 30% harder."]}),
+   note: "Point list published December 28. That page skips Immolate, Method keeps it. The order here follows Method, because Demonology has room for both damage over time spells.",
+   secs: [{id: "st", tab: "Single Target", t: "Shadow Build Priority", type: "prio", q: 1, items: [
+    {a: "Bane of Doom", w: "Target lives 1 more min", t: "If not, Bane of Agony."},
+    {a: "Curse of the Elements", w: "Assigned to you", t: "Or the curse your raid gives you."},
+    {a: "Searing Pain", w: "Demonic Brand missing", t: "Your demon's next 6 attacks deal extra damage."},
+    {a: "Immolate", w: "About to run out"},
+    {a: "Corruption", w: "Ran out"},
+    {a: "Life Tap", w: "You need mana"},
+    {a: "Shadow Bolt", w: "Filler", t: "Also below 35% health, where Decimation makes it hit 6% harder."}
+   ]}, {id: "prepull", tab: "Opener", t: "Shadow Build Before the Pull", type: "steps", q: 1, items: [
+    {a: "Demonic Sacrifice", t: "Summon your Imp and sacrifice it for 15% more Shadow damage."},
+    {t: "Summon your Succubus or Incubus. Demonic Pact keeps the bonus, as long as you don't bring the Imp back."},
+    {a: "Soul Link", t: "Then a Spellstone on your weapon."}
+   ]}]
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
@@ -39,16 +63,16 @@ module.exports = {
     {t: "Greater Firestone or Greater Spellstone, Soulstone on a healer, Healthstone ready, curses agreed."},
     {a: "Soul Fire", t: "Pre-cast it so it lands as the pull happens, and get Immolate out before it hits."}
    ]},
-   {id: "st", t: "Single-Target Priority (Fire Brand)", type: "prio", q: 1, items: [
+   {id: "st", t: "Single-Target Priority (Fire Brand)", type: "prio", q: 1, for: ["fire-brand"], items: [
     {a: "Bane of Doom", w: "Will last its full 1 min"},
     {a: "Searing Pain", w: "Demonic Brand missing", t: "Your demon's next 6 attacks deal extra damage."},
     {a: "Immolate", w: "Not on target"},
     {a: "Corruption", w: "Not on target"},
-    {a: "Soul Fire", w: "Decimation proc", t: "Below 35%: 40% faster and no Soul Shard."},
+    {a: "Soul Fire", w: "Below 35% health", t: "Searing Pain turns on Decimation for 10 sec: Soul Fire is 40% faster and needs no Soul Shard. It has a 6 sec cooldown then, so cast Searing Pain in between."},
     {a: "Life Tap", w: "You need mana", t: "When you need mana to keep casting. Not in the last minute of a fight."},
     {a: "Searing Pain", w: "Filler", t: "Also keeps Demonic Brand on the target."}
    ]},
-   {id: "st2", t: "Single-Target Priority (Execute)", type: "prio", q: 1, items: [
+   {id: "st2", t: "Single-Target Priority (Execute)", type: "prio", q: 1, for: ["execute"], items: [
     {a: "Bane of Doom", w: "Will last its full 1 min"},
     {a: "Corruption", w: "Not on target"},
     {a: "Immolate", w: "Not on target"},
@@ -80,6 +104,7 @@ module.exports = {
   ],
   links: [["bis/warlock/demonology", "Demonology Warlock BiS Gear"], ["ench/warlock/demonology", "Demonology Warlock Enchants"], ["cons/warlock", "Warlock Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
   sources: [
+   ["wowforever.be: Shadow Demonology talent list", "https://wowforever.be/talents/warlock/?t=011-0005003231220301351-0550005003", "2026-12-28"],
    ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/warlock", "2026-12-21"],
    ["Method: Demonology Warlock talents", "https://www.method.gg/wow-forever/class-guides/demonology-warlock/talents", "2026-11-29"],
    ["Method: Demonology Warlock rotation", "https://www.method.gg/wow-forever/class-guides/demonology-warlock/rotation-and-playstyle", "2026-11-29"],

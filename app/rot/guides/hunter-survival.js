@@ -33,7 +33,7 @@ module.exports = {
  strengths: ["Melee and ranged tools, so the dead zone matters less", "Strong self-sufficiency and mobility", "Pets cover many jobs"],
  weaknesses: ["Damage swings with Expose Prey luck", "Lots to manage: aspects, tracking, procs", "Mana runs out if you press everything", "Weak AoE"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Survival Hunter Raid DPS Build and Rotation",
   desc: "The Survival Hunter raid build and rotation for WoW Forever: ranged and melee weaving and full melee builds explained, Expose Prey and Mongoose Bite, Strider Kick, aspects, tracking, traps and Rapid Fire.",
   intro: "Survival fights in melee with Raptor Strike, Strider Kick and Mongoose Bite. Hunter's Mark on the target lets Expose Prey give you extra Mongoose Bites. The weaving build also steps out to fire ranged shots for more damage; full melee is easier and does a bit less.",
@@ -67,12 +67,14 @@ module.exports = {
     {a: "Serpent Sting", t: "As you run in, then Immolation Trap once in melee."}
    ]},
    {id: "st", t: "Melee Priority", type: "prio", q: 1, items: [
-    {a: "Mongoose Bite", w: "Usable", t: "Use every Expose Prey proc at once. A new proc doesn't stack, so a held one can be wasted."},
-    {a: "Counterattack", w: "After a parry", t: "Full Melee build. Use it whenever it lights up."},
-    {a: "Summon Hawk", w: "Ready", t: "Full Melee build, on cooldown."},
-    {a: "Strider Kick", w: "Ready", t: "On cooldown."},
+    {a: "Hunter's Mark", w: "Not on the target", t: "Expose Prey only works on a marked target."},
+    {a: "Immolation Trap", w: "Ready", t: "Place it where the target will stay. Explosive Trap on packs. Traps share one cooldown."},
+    {a: "Summon Hawk", w: "Ready", t: "Full Melee build, until you have 2 out."},
+    {a: "Mongoose Bite", w: "Usable", t: "As soon as it lights up. The unlock lasts 10 sec, and a new one does not stack."},
+    {a: "Strider Kick", w: "Ready", t: "On cooldown. It shares a cooldown with Aimed Shot and Multi-Shot."},
     {a: "Raptor Strike", w: "Ready", t: "On cooldown."},
-    {a: "Immolation Trap", w: "Single target", t: "Explosive Trap on packs. Traps share one cooldown, so keep one for emergencies if needed."}
+    {a: "Counterattack", w: "After a parry", t: "Full Melee build. Use it whenever it lights up."},
+    {a: "Serpent Sting", w: "Not on the target", t: "If the target will live."}
    ]},
    {id: "weave", t: "Weaving Ranged Shots", type: "text", items: [
     {t: "In the weaving build you step out of melee to fire [[Aimed Shot]] or [[Multi-Shot]] and swap to [[Aspect of the Hawk]], then go back in with [[Aspect of the Beast]]. Done well it is about 10 to 20% more damage; done badly it is less. Staying in melee is the safe default."},
@@ -103,6 +105,7 @@ module.exports = {
   ],
   links: [["bis/hunter/survival", "Survival Hunter BiS Gear"], ["ench/hunter/survival", "Survival Hunter Enchants"], ["cons/hunter", "Hunter Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
   sources: [
+   ["Blizzard: WoW Forever hotfixes", "https://worldofwarcraft.blizzard.com/en-us/news/24315281", "2026-12-04"],
    ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/hunter", "2026-12-21"],
    ["Method: Survival Hunter talents", "https://www.method.gg/wow-forever/class-guides/survival-hunter/talents", "2026-11-29"],
    ["Method: Survival Hunter rotation", "https://www.method.gg/wow-forever/class-guides/survival-hunter/rotation-and-playstyle", "2026-11-29"],

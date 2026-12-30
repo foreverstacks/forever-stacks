@@ -28,7 +28,7 @@ module.exports = {
  strengths: ["Steady single-target damage", "Strong burst cleave with Sweeping Strikes", "Good survivability for a melee DPS"],
  weaknesses: ["Depends a lot on weapon quality", "Slam is a cast, so you lose damage while moving", "Low mobility"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Arms Warrior Raid DPS Build and Rotation",
   desc: "The Arms Warrior raid build and rotation for WoW Forever: the two-handed talent build explained, Rend and Bloodthrill Overpower procs, Mortal Strike and Slam priority, Sweeping Strikes cleave, the execute phase and cooldowns.",
   intro: "Arms in WoW Forever is a Battle Stance spec built around a few big hits. Keep Rend on the target so Bloodthrill can give you Overpower procs, use Mortal Strike and Slam on cooldown, and spend leftover Rage on Heroic Strike. It is a priority list, not a fixed rotation.",
@@ -67,12 +67,12 @@ module.exports = {
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
     {a: "Battle Stance", t: "Arms plays most of the fight in Battle Stance, where Rend, Overpower, Spearing Strike and Sweeping Strikes all work."},
-    {a: "Battle Shout", t: "Attack power for your party for 3 min. Refresh it before it drops."},
+    {a: "Battle Shout", t: "Attack power for everyone in the raid within 20 yards, for 3 min. Refresh it before it drops."},
     {a: "Bloodrage", t: "Use it as the pull starts if you have room for the Rage. It costs 20% of your base health."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Demoralizing Shout or Thunder Clap up, those come first."},
-    {a: "Sunder Armor", w: "Under 5 stacks", t: "Keep 5 stacks of Sunder Armor on the target. Build them at the start of the pull, unless another Warrior already keeps them up.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat."},
+    {a: "Sunder Armor", w: "If it is your job", t: "Build it to 5 stacks and keep them up. Skip it if someone else covers the armor debuff.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat."},
     {a: "Rend", w: "Not on the target", t: "Keep it up all fight. Without Rend there are no Bloodthrill procs."},
     {a: "Spearing Strike", w: "80 Rage or less", t: "At 80 Rage or less. It gives you 15 Rage."},
     {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},

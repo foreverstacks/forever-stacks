@@ -2,7 +2,7 @@
 // Method's Balance guide (Nov 30, "Core" build, exact points and level order read from its talent calculator; it spends 44
 // points and leaves 7 flexible points, listed in the build note).
 const pick = require("../why/druid.js");
-const B0 = {"Reflection": 3, "Naturalist": 5, "Starlight Wrath": 5, "Genesis": 5, "Moonglow": 3, "Nature's Majesty": 2, "Nature's Splendor": 1, "Nature's Reach": 2, "Insect Swarm": 1, "Moon and Stars": 2, "Vengeance": 5, "Nature's Grace": 1, "Eclipse": 3, "Moonkin Form": 1, "Nature's Focus": 5};
+const B0 = {"Reflection": 3, "Naturalist": 5, "Starlight Wrath": 5, "Genesis": 5, "Moonglow": 3, "Nature's Majesty": 2, "Nature's Splendor": 1, "Nature's Reach": 2, "Insect Swarm": 1, "Moon and Stars": 2, "Vengeance": 5, "Nature's Grace": 1, "Eclipse": 3, "Moonkin Form": 1, "Nature's Focus": 5, "Heart of the Wild": 5, "Dreamstate": 2};
 module.exports = {
  cls: "druid", spec: "Balance", slug: "balance", tree: 0, role: "Ranged DPS",
  blurb: "A simple caster: keep Moonfire and Insect Swarm up, cast Wrath to build Eclipse charges, and spend them on faster Starfires, all from Moonkin Form.",
@@ -10,19 +10,19 @@ module.exports = {
  strengths: ["Simple rotation", "Rarely short on mana", "Moonkin Form crit aura and Rebirth for the raid"],
  weaknesses: ["Mostly stationary", "Hurricane is the only real AoE"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Balance Druid Raid DPS Build and Rotation",
   desc: "The Balance Druid raid build and rotation for WoW Forever: the Core build and its 7 flexible points explained, Moonfire, Insect Swarm, Eclipse with Wrath and Starfire, multi-target Hurricane and a mana-saving rotation.",
   intro: "Keep Moonfire and Insect Swarm on the target, cast Wrath to build Eclipse (each Wrath makes your next 2 Starfires 0.5 sec faster and Wrath gets +20% crit), and Starfire whenever Eclipse is active.",
   builds: [{
    id: "core", name: "Core", def: true, levels: "60", diff: 1,
-   summary: "31 Balance for Starlight Wrath, Vengeance, Eclipse and Moonkin Form, 13 Restoration for Nature's Focus, Reflection and Naturalist. 7 points are flexible.",
+   summary: "31 Balance for Starlight Wrath, Vengeance, Eclipse and Moonkin Form, 13 Restoration for Nature's Focus, Reflection and Naturalist. The last 7 points are flexible: this example puts them in Heart of the Wild and Dreamstate.",
    pros: ["Takes every damage talent", "Plenty of room for utility"],
    cons: ["The flexible points need a choice"],
    talents: B0,
-   order: [["Nature's Focus", 5], ["Naturalist", 5], ["Reflection", 3], ["Starlight Wrath", 3], ["Genesis", 1], ["Starlight Wrath", 1], ["Genesis", 2], ["Starlight Wrath", 1], ["Genesis", 2], ["Moonglow", 3], ["Moon and Stars", 2], ["Nature's Majesty", 2], ["Nature's Reach", 2], ["Nature's Splendor", 1], ["Vengeance", 5], ["Eclipse", 2], ["Nature's Grace", 1], ["Eclipse", 1], ["Insect Swarm", 1], ["Moonkin Form", 1]],
-   why: pick(B0),
-   note: "The 7 flexible points can go anywhere: Subtlety (threat), Heart of the Wild (about 0.5% damage), Dreamstate (Innervate someone else and still benefit, if you off-heal), Overgrowth (hold up to 3 targets; take 2 points from Genesis) or Improved Starfire (only on targets that can be stunned)."
+   order: [["Nature's Focus", 5], ["Naturalist", 5], ["Reflection", 3], ["Starlight Wrath", 3], ["Genesis", 1], ["Starlight Wrath", 1], ["Genesis", 2], ["Starlight Wrath", 1], ["Genesis", 2], ["Moonglow", 3], ["Moon and Stars", 2], ["Nature's Majesty", 2], ["Nature's Reach", 2], ["Nature's Splendor", 1], ["Vengeance", 5], ["Eclipse", 2], ["Nature's Grace", 1], ["Eclipse", 1], ["Insect Swarm", 1], ["Moonkin Form", 1], ["Heart of the Wild", 5], ["Dreamstate", 2]],
+   why: Object.assign(pick(B0), {"Heart of the Wild": ["flex", "+10% Intellect, so more mana and spell critical chance. Part of the 7 flexible points."], "Dreamstate": ["flex", "You keep 40% of an Innervate you give to someone else. Part of the 7 flexible points."]}),
+   note: "The core is 44 points. The other 7 (here Heart of the Wild and Dreamstate) can go anywhere: Subtlety (threat), Heart of the Wild (about 0.5% damage), Dreamstate (Innervate someone else and still benefit, if you off-heal), Overgrowth (hold up to 3 targets; take 2 points from Genesis) or Improved Starfire (only on targets that can be stunned)."
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
@@ -30,8 +30,9 @@ module.exports = {
     {a: "Wrath", t: "Cast it twice about 3 sec before the pull to start with Eclipse charges."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Moonfire", w: "Not on target"},
-    {a: "Insect Swarm", w: "Not on target"},
+    {a: "Faerie Fire", w: "Nobody uses Curse of Recklessness", t: "Both lower armor by the same amount, and only one counts."},
+    {a: "Insect Swarm", w: "Not on target", t: "If the target will live long enough."},
+    {a: "Moonfire", w: "Not on target", t: "For the same reason."},
     {a: "Starfire", w: "Eclipse active"},
     {a: "Wrath", w: "Filler", t: "Builds Eclipse charges (up to 4)."}
    ]},

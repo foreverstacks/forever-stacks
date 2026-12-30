@@ -73,7 +73,7 @@ module.exports = {
    ["Method: Feral Druid DPS rotation", "https://www.method.gg/wow-forever/class-guides/feral-dps-druid/rotation-and-playstyle", "2026-12-02"]
   ]
  }, {
-  id: "tanking", name: "Raid Tanking (Bear)", format: "tank", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "tanking", name: "Raid Tanking (Bear)", format: "tank", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Feral Druid Bear Tank Build and Rotation",
   desc: "The Feral Druid bear tank build and rotation for WoW Forever: Main Bear and Single Target builds explained, Primal Bite, Lacerate stacks, Maul, Swipe and defensive cooldowns.",
   intro: "Keep Primal Bite on cooldown, hold 5 Lacerate stacks, keep Faerie Fire and Demoralizing Roar on the boss, and dump extra rage into Maul. Rage is close to endless on raid bosses now.",
@@ -104,8 +104,8 @@ module.exports = {
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Lacerate", w: "5 stacks, 3 sec or less left", t: "Never let a 5-stack drop."},
     {a: "Faerie Fire", w: "No armor reduction on target", t: "Or Curse of Recklessness or Sunder."},
+    {a: "Demoralizing Roar", w: "No attack power reduction", t: "Skip it if a Warrior or someone else already lowers the boss's attack power."},
     {a: "Primal Bite", w: "Ready", t: "Your highest damage ability. Do not miss a cooldown."},
-    {a: "Demoralizing Roar", w: "No attack power reduction", t: "Or another class's shout, screech or hex."},
     {a: "Lacerate", w: "Filler", t: "Stacks build naturally."},
     {a: "Maul", w: "Above 35 rage"}
    ]},

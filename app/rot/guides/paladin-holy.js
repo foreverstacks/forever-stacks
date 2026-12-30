@@ -34,11 +34,12 @@ const prepull = {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items
  {a: "Seal of Wisdom", t: "Your usual seal for mana. Seal of Light when mana is not a worry."},
  {a: "Judgement", t: "Use your first global cooldown on Judgement to put the seal's effect on the boss."}
 ]};
-const heals = {id: "heals", t: "Healing Spell Priority", type: "prio", q: 1, items: [
- {a: "Flash of Light", w: "Default", t: "Your main heal. Small, cheap and quick. You will cast it most of the time."},
- {a: "Holy Light", w: "Infusion of Light active", t: "A big heal with a faster cast. Don't spend it on someone who only needs a little."},
- {a: "Holy Shock", w: "Moving or emergency", t: "Instant, so use it while moving, when you can't wait for a cast, or to trigger Light's Vigil."},
- {a: "Holy Light", w: "No Infusion", t: "Expensive and slow. Only when Flash of Light is not enough to keep someone alive."}
+const heals = {id: "heals", tab: "Healing", t: "What to Cast When", type: "cards", q: 1, items: [
+ {t: "Someone is about to die", a: ["Holy Shock", "Flash of Light", "Lay on Hands"], x: "Holy Shock is instant, if it is ready and they are within 40 yards. If not, Flash of Light. Lay on Hands when nothing else will save them, because it drains your mana."},
+ {t: "The tank takes steady damage", a: ["Flash of Light"], x: "Your default heal. Small, cheap and quick. You will cast it most of the time."},
+ {t: "Someone needs a bigger heal", a: ["Holy Light"], x: "Best with Infusion of Light, which makes it cast 1 sec faster. Without it, Holy Light is slow and expensive."},
+ {t: "A party is hurt, or about to be", a: ["Light's Vigil", "Holy Shock"], x: "Put Light's Vigil on one of them. It waits for 30 sec. Then use Holy Shock on that player to heal their whole party."},
+ {t: "Low on mana, or little damage", a: ["Flash of Light"], x: "Use lower ranks and take short breaks. Your regeneration drops for 5 sec after each spell that costs mana."}
 ]};
 const cds = {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
  {t: "Light's Vigil", a: ["Light's Vigil", "Holy Shock"], x: "Your only party-wide heal. 6 sec cooldown but it costs a lot of mana: save it for big party damage, then Holy Shock the Vigil target."},
@@ -81,7 +82,7 @@ module.exports = {
  strengths: ["Excellent single-target healing", "Strong defensive cooldowns", "Blessings and auras for the raid", "Easy to learn"],
  weaknesses: ["Only one group heal (Light's Vigil)", "Low mobility", "Low damage"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Holy Paladin Raid Healing Build and Guide",
   desc: "The Holy Paladin raid healing build for WoW Forever: talents explained, Oath of Light, Flash of Light and Holy Light with Infusion of Light, Light's Vigil, cooldowns, blessings and mana tips.",
   intro: "Holy Paladin has no set rotation. You react to damage as it comes, mostly with Flash of Light, and use your critical heals to get mana back through Illumination. Oath of Light goes on the tank.",

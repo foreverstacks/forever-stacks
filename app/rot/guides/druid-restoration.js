@@ -9,7 +9,7 @@ module.exports = {
  strengths: ["Strong heals over time on the move", "Rebirth and Innervate", "Tranquility every 2 min"],
  weaknesses: ["Healing Touch is weak and expensive", "Mana needs care"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Restoration Druid Raid Healing Build and Guide",
   desc: "The Restoration Druid raid and dungeon healing build for WoW Forever: the Suggested Resto build explained, Rejuvenation, Regrowth, Bloom, Swiftmend, Wild Growth, Tranquility, Omen of Clarity and downranking.",
   intro: "There is no fixed rotation: blanket Rejuvenation before damage lands, Regrowth for quick spot heals, Swiftmend in emergencies, and Wild Growth or Tranquility for group damage. Spend Omen of Clarity procs on your expensive spells.",
@@ -24,6 +24,13 @@ module.exports = {
    note: "You can move the 2 Improved Tranquility points into Improved Wrath, so Rank 1 Wrath is cheaper when fishing for Omen of Clarity."
   }],
   sections: [
+   {id: "situations", tab: "Healing", t: "What to Cast When", type: "cards", q: 1, items: [
+    {t: "Someone is about to die", a: ["Swiftmend", "Nature's Swiftness", "Healing Touch", "Regrowth"], x: "With your Rejuvenation or Regrowth on them: Swiftmend. Without one: Nature's Swiftness, then a full-rank Healing Touch. Neither is ready: Regrowth."},
+    {t: "The tank takes steady damage", a: ["Regrowth", "Rejuvenation"], x: "Keep both on them. Let Rejuvenation run out so it blooms, then cast it again right away."},
+    {t: "Three or more are hurt in one party", a: ["Wild Growth"], x: "It has a 3 sec cast, so stand still. Regrowth for single players who need a quick heal."},
+    {t: "Damage is coming", a: ["Rejuvenation"], x: "On the people it will hit. It is instant, so it also works while you move."},
+    {t: "Low on mana", a: ["Rejuvenation", "Wrath"], x: "Rank 1 Rejuvenation is cheap and still gives the full Bloom, because Bloom depends on your Spirit. Use full rank for heavy damage. Rank 1 Wrath in quiet moments can trigger Clearcasting and does not use it up."}
+   ]},
    {id: "spells", t: "Healing Spells", type: "list", q: 1, items: [
     {a: "Rejuvenation", t: "Blanket the raid before damage. Max rank on tanks under heavy damage, Rank 8 as the efficient choice, Rank 1 when low on mana (Bloom still heals at the end)."},
     {a: "Regrowth", t: "Max rank for spot healing; it is mana-efficient too."},

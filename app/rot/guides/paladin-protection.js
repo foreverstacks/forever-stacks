@@ -147,7 +147,7 @@ module.exports = {
    ["Wowhead: Protection Paladin talent builds", "https://www.wowhead.com/forever/guide/classes/paladin/protection/talent-builds-pve-tank", "2026-12"]
   ]
  }, {
-  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Protection Paladin Raid Tank Build and Rotation",
   desc: "The Protection Paladin raid tank build and threat rotation for WoW Forever: Shieldsworn builds explained, Seal of Fury, Holy Shield, Judgement taunts, Consecration, Reckoning and bubble tricks.",
   intro: "Protection Paladin builds threat mostly through passive and reflected Holy damage: your seal on every swing, Holy Shield and Reckoning on blocks, and Consecration. There is no proc chain to track, just a short priority list with plenty of free time for blessings and Cleanse.",
@@ -186,12 +186,13 @@ module.exports = {
     {a: "Holy Strike", t: "On the pull, then Consecration, then the priority below."}
    ]},
    {id: "st", t: "Single-Target Threat Priority", type: "prio", q: 1, items: [
-    {a: "Holy Shield", w: "Ready", t: "On cooldown."},
     {a: "Seal of Fury", w: "About to drop", t: "Seals last 30 sec. Never let it fall off."},
+    {a: "Consecration", w: "Mana allows", t: "Early for threat. If you are taking heavy damage, Holy Shield and Holy Strike go before it."},
     {a: "Holy Shock", w: "Shock Prot only", t: "On cooldown."},
-    {a: "Judgement", w: "Ready", t: "On cooldown."},
+    {a: "Judgement", w: "Ready", t: "With Seal of Fury it taunts, so only use it when the target should be on you."},
+    {a: "Holy Shield", w: "Ready", t: "On cooldown. 30% more block, but only 4 charges."},
     {a: "Holy Strike", w: "Ready", t: "Every 6 sec with Shieldsworn, and it triggers Holy Shield without using a charge."},
-    {a: "Consecration", w: "Ready", t: "Cut it back if mana gets tight."}
+    {a: "Exorcism", w: "Undead and Demons", t: "When nothing above is ready."}
    ]},
    {id: "aoe", t: "AoE Threat Priority", type: "prio", q: 1, items: [
     {a: "Consecration", w: "Ready", t: "Top priority. Its full damage hits the first 4 enemies (they show the Consecration debuff)."},

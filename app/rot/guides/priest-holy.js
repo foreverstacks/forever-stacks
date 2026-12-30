@@ -9,7 +9,7 @@ module.exports = {
  strengths: ["Heals for the right amount with ranks of Greater Heal", "Prayer of Mending heals whoever gets hit next, five times", "Fear Ward, Dispel Magic and Abolish Disease for the raid"],
  weaknesses: ["Big heals have long casts", "Group healing costs a lot of mana", "Needs to plan mana on long fights"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Holy Priest Raid Healing Build and Guide",
   desc: "The Holy Priest raid healing build for WoW Forever: talents explained, which heal to cast in every situation, mana control with Litany of Light and downranked Greater Heal, dispels and cooldowns.",
   intro: "Healing is not a rotation. You watch health bars and incoming damage and pick the cheapest spell that saves the player in time. This guide teaches which spell fits which situation, so you stay useful and keep mana for the end of the fight.",
@@ -76,7 +76,7 @@ module.exports = {
    {id: "situations", t: "What to Cast When", type: "cards", q: 1, items: [
     {t: "One player takes a little damage", a: ["Renew"], x: "Or nothing at all: another healer or a bounce of Prayer of Mending may cover it."},
     {t: "The tank takes steady damage", a: ["Greater Heal", "Heal", "Prayer of Mending"], x: "Alternate Greater Heal and Heal so Litany of Light refunds mana, and keep Prayer of Mending on the tank."},
-    {t: "A player is about to die", a: ["Power Word: Shield", "Flash Heal"], x: "Shield first, it is instant. Then Flash Heal if the shield is not enough."},
+    {t: "A player is about to die", a: ["Power Word: Shield", "Flash Heal"], x: "If the next hit would kill them, shield them. If they need health now, use Flash Heal, because a shield does not bring health back."},
     {t: "Several players in one group are hurt", a: ["Prayer of Healing"], x: "Target someone in that group. It heals the target and their party within 40 yards of them."},
     {t: "The whole raid takes damage", a: ["Prayer of Mending", "Prayer of Healing", "Renew"], x: "Prayer of Mending first, then Prayer of Healing on your assigned group. Renew the players who keep taking damage."},
     {t: "Heavy damage is coming", a: ["Power Word: Shield", "Inner Focus"], x: "Shield the targets before the hit. Save Inner Focus for a free Greater Heal or Prayer of Healing right after it."},

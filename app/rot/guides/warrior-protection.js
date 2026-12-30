@@ -60,7 +60,7 @@ module.exports = {
  strengths: ["Shield Wall on a 4 min cooldown", "Strong single-target threat", "Steady, predictable damage taken"],
  weaknesses: ["Thunder Clap only hits 4 enemies, so AoE threat is weak", "Low damage when not tanking", "Rage-starved when not being hit"],
  activities: [{
-  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Protection Warrior Raid Tank Build and Rotation",
   desc: "The Protection Warrior raid tank build and threat rotation for WoW Forever: talents explained, Shield Block and Revenge, Shield Slam priority, Sunder Armor, cooldowns and stats.",
   intro: "Protection is a priority list, not a fixed rotation. Shield Block keeps Revenge available, Shield Slam is your biggest threat, and Sunder Armor fills the gaps. In raids, buffs raise your critical chance, so this build takes Deep Wounds and Impale from Arms.",
@@ -83,15 +83,20 @@ module.exports = {
   }],
   sections: [
    prepull,
+   {id: "opener", tab: "Opener", t: "Boss Opener: Your Job Decides", type: "list", q: 1, items: [
+    {a: ["Sunder Armor", "Thunder Clap", "Demoralizing Shout"], t: "You cover the armor debuff: build 5 stacks of Sunder Armor, then add Thunder Clap and Demoralizing Shout if nobody else has them."},
+    {a: "Shield Slam", t: "Others cover the debuffs, or you need threat fast: use Shield Slam right away."},
+    {a: "Revenge", t: "In both cases, use it whenever it lights up, and press Shield Block on top because it is off the global cooldown."}
+   ]},
    {id: "st", t: "Single-Target Threat Priority", type: "prio", q: 1, items: [
-    {a: "Shield Block", w: "Ready", t: "Off the global cooldown, so press it whenever it is up. Blocks give Rage and open Revenge."},
+    {a: "Shield Block", w: "The boss is hitting you", t: "Off the global cooldown, so press it on top of your other attacks. Blocks give Rage and open Revenge. It only helps against attacks you can block."},
     {a: "Revenge", w: "Usable", t: "After a block, dodge or parry. Cheap and strong threat."},
     {a: "Shield Slam", w: "Ready", t: "Keep 20 Rage for it as it comes off cooldown."},
-    {a: "Sunder Armor", w: "Under 5 stacks", t: "Build 5 stacks fast, and refresh it when it has under 5 sec left."},
+    {a: "Sunder Armor", w: "Under 5 stacks", t: "Build 5 stacks, and refresh them when they have under 5 sec left. Skip this step if someone else covers the armor debuff."},
     {a: "Battle Shout", w: "Under 5 sec left", t: "Keep it up."},
     {a: "Thunder Clap", w: "Debuff under 5 sec", t: "If your raid asks you to keep the attack speed slow on the boss."},
     {a: "Demoralizing Shout", w: "Debuff under 5 sec", t: "If nobody else covers it."},
-    {a: "Sunder Armor", w: "Filler", t: "Keep pressing it between the attacks above, even at 5 stacks."},
+    {a: "Sunder Armor", w: "Filler", t: "Press it between the attacks above. It still makes threat at 5 stacks. If another armor debuff blocks yours, use Heroic Strike instead."},
     {a: "Heroic Strike", w: "Above about 40 Rage", t: "Dump extra Rage, but keep enough for Shield Block and Shield Slam."}
    ]},
    {id: "rend", t: "When Threat Is Safe", type: "text", items: [
@@ -109,7 +114,8 @@ module.exports = {
    {id: "taunt", t: "Taunts and Tank Swaps", type: "list", items: [
     {a: "Taunt", t: "Forces the target to attack you. Defensive Stance, 8 sec cooldown."},
     {a: "Mocking Blow", t: "A backup taunt for 6 sec in Battle Stance, 2 min cooldown."},
-    {a: "Challenging Shout", t: "All enemies within 10 yards attack you for 6 sec. 10 min cooldown, for emergencies."}
+    {a: "Challenging Shout", t: "All enemies within 10 yards attack you for 6 sec. 10 min cooldown, for emergencies."},
+    {a: "Shield Slam", t: "As the off-tank, save Rage for it after your Taunt. Hold back if you get close to the other tank's threat, but some bosses need you second."}
    ]},
    stats,
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [

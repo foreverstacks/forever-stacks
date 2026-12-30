@@ -9,7 +9,7 @@ module.exports = {
  strengths: ["Poison damage ignores armor", "Loses the least from using Expose Armor", "Evasion, Vanish and Feint to survive"],
  weaknesses: ["Loses damage on downtime", "Weak against nature-immune enemies", "Little raid utility beyond damage"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Assassination Rogue Raid DPS Build and Rotation",
   desc: "The Assassination Rogue raid build and rotation for WoW Forever: Mutilate and Combat Venom builds explained, the opener, Slice and Dice, Shank with Venom, Mutilate and Eviscerate, poisons and cooldowns.",
   intro: "Assassination builds combo points with Mutilate (or Sinister Strike in Combat Venom), keeps Slice and Dice up all fight, and spends the rest on Eviscerates at 3 or more combo points. Shank with Venom boosts your poisons, so press it often without overcapping Energy.",
@@ -39,12 +39,18 @@ module.exports = {
    {id: "st", t: "Single-Target Priority (Mutilate)", type: "prio", q: 1, items: [
     {a: "Slice and Dice", w: "Not active", t: "Keep it up. Refresh it whenever it falls off."},
     {a: "Shank", w: "Ready", t: "On cooldown, for Venom. Skip it when your Energy is nearly full.", x: "Shank costs 5 Energy and gives back 25. With Venom it also makes your poisons hit 30% harder for 6 sec."},
-    {a: "Mutilate", w: "Building combo points", t: "Your builder. It hits 50% harder when the target is poisoned."},
-    {a: "Eviscerate", w: "3+ combo points", t: "While Slice and Dice is up and Shank is on cooldown."}
+    {a: "Eviscerate", w: "3+ combo points", t: "While Slice and Dice is up and Shank is on cooldown."},
+    {a: "Mutilate", w: "Below 3 combo points", t: "Your builder. It hits 50% harder when the target is poisoned."}
    ]},
-   {id: "venom", t: "Combat Venom Opener and Priority", type: "steps", items: [
+   {id: "st2", tab: "Single Target", t: "Single-Target Priority (Combat Venom)", type: "prio", q: 1, for: ["combat-venom"], items: [
+    {a: "Slice and Dice", w: "Not active", t: "Keep it up, with as few combo points as you can."},
+    {a: "Shank", w: "Ready", t: "On cooldown, for Venom. Skip it when your Energy is nearly full."},
+    {a: "Eviscerate", w: "5 combo points", t: "While Slice and Dice is up."},
+    {a: "Sinister Strike", w: "Below 5 combo points", t: "Your builder in this build."}
+   ]},
+   {id: "venom", t: "Combat Venom Opener", type: "steps", items: [
     {a: "Blade Flurry", t: "Open with it, then Sinister Strike, Vanish into Garrote, Shank, Slice and Dice, and Cold Blood into Eviscerate."},
-    {a: "Sinister Strike", t: "Your builder in this build. Keep Slice and Dice up with as few combo points as possible and Eviscerate at 5."}
+    {t: "Then follow the single-target priority."}
    ]},
    C.basics,
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [

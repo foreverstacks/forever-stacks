@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["High burst damage", "Melee and spell damage together", "Totems for the group"],
  weaknesses: ["Mana can run short", "Depends on a good weapon", "Needs to stay in melee"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Enhancement Shaman Raid DPS Build and Rotation",
   desc: "The Enhancement Shaman raid build and rotation for WoW Forever: Recommended and Extra Hit builds explained, Windfury Weapon, Stormstrike, Maelstrom Weapon Lightning Bolts, shocks, Fire Nova, Rage of the Farseer and mana.",
   intro: "Enhancement stays in melee with a two-handed weapon and Windfury Weapon, keeps a Fire totem and Flame Shock up, uses Stormstrike on cooldown and throws an instant Lightning Bolt each time Maelstrom Weapon reaches 5 stacks.",
@@ -36,12 +36,19 @@ module.exports = {
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
     {a: "Windfury Weapon", t: "Your weapon imbue. Extra swings also build Maelstrom Weapon."},
     {a: "Lightning Shield", t: "Keep it up."},
-    {a: "Strength of Earth Totem", t: "Plus Grace of Air Totem or whatever your group needs."}
+    {a: "Windfury Totem", t: "Your main air totem. Melee attackers in the raid within 30 yards get a 20% chance for a free extra attack on main-hand hits. Off-hand and ranged attacks don't count."},
+    {a: "Grace of Air Totem", t: "Only one air totem can be down. If another Shaman covers Windfury, use this or what your raid assigns."},
+    {a: ["Strength of Earth Totem", "Mana Spring Totem"], t: "Strength for the raid within 30 yards, mana for your party."}
+   ]},
+   {id: "opener", tab: "Opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Flame Shock", t: "First, as the tank has the boss."},
+    {a: "Stormstrike", t: "Once you are in melee."},
+    {a: "Rage of the Farseer", t: "With trinkets and racials, if you can keep hitting. Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Magma Totem", w: "No Fire totem", t: "Searing Totem if mana is short."},
-    {a: "Flame Shock", w: "Not on target", t: "The shared shock cooldown goes to Flame Shock first."},
-    {a: "Rage of the Farseer", w: "Ready", t: "With trinkets and racials."},
+    {a: "Magma Totem", w: "No Fire totem", t: "While you stay within 8 yards of it. Searing Totem if the boss moves a lot or mana is short."},
+    {a: "Flame Shock", w: "Not on target", t: "If the target will live long enough. The shared shock cooldown goes to Flame Shock first."},
+    {a: "Rage of the Farseer", w: "Ready", t: "When you can keep hitting for its full 25 sec."},
     {a: "Stormstrike", w: "Ready", t: "8 sec cooldown. It boosts your next Lightning Bolt or Earth Shock by 20%."},
     {a: "Lightning Bolt", w: "5 Maelstrom stacks", t: "Instant at 5 stacks. Never cast it with fewer: it resets your swing timer."},
     {a: "Earth Shock", w: "Shock ready", t: "When Flame Shock is up."},

@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Strong AoE with Chain Lightning and Fire Nova", "Totems for the group"],
  weaknesses: ["Mana is tight", "High threat"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
   title: "Elemental Shaman Raid DPS Build and Rotation",
   desc: "The Elemental Shaman raid build and rotation for WoW Forever: Standard and Fire Nova builds explained, Flame Shock, Lightning Bolt, Chain Lightning and Lightning Mastery, AoE with Fire Nova and Magma Totem, totems and mana.",
   intro: "Most of your time is Lightning Bolt, with short breaks to keep Flame Shock up. Lightning Mastery is your burst: faster Bolts and no Chain Lightning cooldown for 15 sec. On packs, Fire Nova around your Fire totem and Chain Lightning do the work.",
@@ -39,8 +39,8 @@ module.exports = {
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Flame Shock", w: "About to drop", t: "Keep it up on the main target."},
     {a: "Lightning Mastery", w: "Ready", t: "With racials, trinkets and potions."},
-    {a: "Chain Lightning", w: "During Lightning Mastery", t: "No cooldown while it lasts. Outside it, Chain Lightning on cooldown is more damage but usually too much mana; use Clearcasting procs on it in long fights."},
-    {a: "Lightning Bolt", w: "Filler", t: "Your main spell."}
+    {a: "Lightning Bolt", w: "Filler", t: "Your main spell, also during Lightning Mastery on one target. Chain Lightning during Lightning Mastery is for 3 or more enemies."},
+    {a: "Chain Lightning", w: "Clearcasting, long fights", t: "On cooldown it is more damage, but usually too much mana."}
    ]},
    {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
     {a: "Magma Totem", w: "Not down", t: "Placed last right before the pull."},
@@ -65,7 +65,7 @@ module.exports = {
     {t: "Spell power", x: "Then haste, critical chance, Intellect, mana every 5 sec and Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Chain Lightning on cooldown all fight", x: "You will run dry. Save it for Lightning Mastery and Clearcasting."},
+    {t: "Chain Lightning on cooldown all fight", x: "You will run dry. Save it for Clearcasting and for packs."},
     {t: "Fire Nova with no Fire totem", x: "It explodes from your totem."},
     {t: "Pulling threat", x: "Elemental makes a lot of threat. Give the tank a moment."}
    ]}
