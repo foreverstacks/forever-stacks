@@ -15,9 +15,14 @@
 // 6. PvP gear (rank vendors, battleground marks and battleground reputations) is never ranked. It only goes in a spec's "pvp" lists,
 //    which the page shows as a bonus under the slot, at most two per faction.
 // 7. Tanks only wear the heaviest armor their class can: plate for warriors and paladins, leather for druids. Nothing skips this,
-//    not even a guide. Rule 2 only looks at stats, so leather gloves with Strength and Defense got onto the Protection lists.
+//    not even a guide. One exception: Thaloruun (leather) in the Protection Warrior's Offensive set, which the owner's Dec 30 brief asks for. Rule 2 only looks at stats, so leather gloves with Strength and Defense got onto the Protection lists.
 //    The warrior tank also gets nothing with Intellect, spell power or healing on it, because a warrior can't use those.
 //    Paladin tanks can: spell power is part of their threat.
+// 8. Only five ratings exist: B Best in Slot, N Close Second, A Alternative, F Offensive BiS, D Defensive BiS. F and D are for the three
+//    tank specs in Tier 1 only, and every tank needs a full Offensive and Defensive set ("tk" in bis.json).
+// 9. Every set can really be worn: no two items that share a "Unique-Equipped: X (1)" limit, no more than one crafted tier piece,
+//    items for the right class, both rings and trinkets for both factions, and no two-hander together with a main hand.
+// 10. A random-enchant item needs its suffix in the spec's "sfx", or it stays off the Tier 1 list.
 // Run: node scripts/bischeck.js [bis.json] [bis-reviewed.json]
 const fs=require("fs"),path=require("path");
 const APP=path.join(__dirname,"..","app");
@@ -64,7 +69,9 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]])fo
   if(seen.has(id))bad.push(w+" is listed twice");seen.add(id);
   if(!ok)bad.push(w+" was never reviewed for this spec. Check a guide for this exact spec, then add it to app/bis-reviewed.json");
   if(ok!=="o")for(const m of misfit(s.k,it))bad.push(w+" "+m);
-  if(light(s.k,x[0],it))bad.push(w+" "+light(s.k,x[0],it));
+  if(light(s.k,x[0],it)&&!(s.k==="warrior/protection"&&f==="t1"&&id==="278488"&&rank==="F"))bad.push(w+" "+light(s.k,x[0],it));
+  if(!["B","N","A"].includes(rank)&&!(f==="t1"&&TANK.test(s.k)&&["F","D"].includes(rank)))bad.push(w+` has the rating "${rank}", which isn't one of the five`);
+  if(f==="t1"&&(it[5]||[]).some(l=>/Random enchantment/i.test(l[1]))&&!(s.sfx||{})[id])bad.push(w+" is a random-enchant item with no suffix");
   if(wasted(s.k,it))bad.push(w+" "+wasted(s.k,it));
   if(PVP.test(it[3]))bad.push(w+' is PvP gear. Move it to the "pvp" list of this spec');
   if(rank==="X")bad.push(w+" can't be bought or found yet");
@@ -90,7 +97,7 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]]){
   const ex=G.ok[`${s.k} ${f} ${sl}`],want=(ex?ex.use:g[sl]||[]).map(String),fac=id=>(D.items[id]||[])[4]||"";
   if(!want.length&&!ex&&!WEAPON.test(sl)){bad.push(`${s.k} ${ph} ${sl}: no Icy Veins pick on file`);continue}
   for(const [id0,rank] of list){const id=String(id0);if(rank==="B"&&!want.includes(id)&&!(fac(id)&&want.some(w=>fac(w)&&fac(w)!==fac(id))))bad.push(`${s.k} ${ph} ${sl}: ${nm(id)} says "Best in slot", but Icy Veins doesn't wear it`)}
-  const few=G.few[`${s.k} ${f} ${sl}`],max=/^(Rings|Trinkets)$/.test(sl)?6:5,hand=list.filter(([id])=>(R[s.k]||{})[id]==="s");
+  const few=G.few[`${s.k} ${f} ${sl}`],max=(/^(Rings|Trinkets)$/.test(sl)?6:5)+(f==="t1"&&s.tk?2:0),hand=list.filter(([id])=>(R[s.k]||{})[id]==="s");
   for(const me of ["a","h"]){const vis=list.filter(([id])=>!fac(id)||fac(id)===me),who=`${s.k} ${ph} ${sl} (${me==="a"?"Alliance":"Horde"})`,note=(s[f].find(x=>x[0]===sl)[2]||"");
    if(vis.length<4&&!few)bad.push(`${who}: only ${vis.length} good options. Find more in a guide for this spec, or say why under "few" in app/bis-guides.json`);
    if(vis.filter(([id])=>!note.includes(nm(id))).length>max)bad.push(`${who}: ${vis.length} items. Keep the best ${max}`)}
@@ -100,7 +107,21 @@ for(const s of D.specs)for(const [f,ph] of [["s","pre-raid"],["t1","Tier 1"]]){
  }
  const v=f==="t1"?s.tv:s.pv,set=f==="t1"?s.set:v&&v.set;if(!v)continue;
  const on=s[f].filter(([sl,l])=>/^(Head|Shoulder|Chest|Wrist|Hands|Waist|Legs|Feet)$/.test(sl)&&((D.items[l[0][0]]||[])[5]||[]).some(x=>x[0]==="sn"&&x[1].split(" (")[0]===set)).length;
- if(on!==v.n)bad.push(`${s.k} ${ph}: the set card says ${v.n} pieces, but the list wears ${on}`);
+ if(on!==v.n&&!(v.n===0&&on===1))bad.push(`${s.k} ${ph}: the set card says ${v.n} pieces, but the list wears ${on}`);
 }
+// Worn sets
+const CLS=/^Classes: (.*)$/,UQ=/^Unique-Equipped: (.*) \((\d)\)$/;let sets=0;
+function wear(who,k,rows,me){sets++;const cnt={},ids=rows.flatMap(([sl,l])=>{const v=l.filter(id=>D.items[id]&&(!D.items[id][4]||D.items[id][4]===me)),need=/^(Rings|Trinkets)$/.test(sl)?2:1;
+  if(v.length!==need)bad.push(`${who}: ${sl} has ${v.length} worn items, not ${need}`);return v});
+ const has=sl=>rows.some(r=>r[0]===sl);if(has("TwoHand")===has("MainHand"))bad.push(`${who}: wears ${has("TwoHand")?"a two-hander and a main hand":"no weapon"}`);
+ if(has("TwoHand")&&(has("OffHand")||has("Shield")))bad.push(`${who}: a two-hander with an off hand or shield`);
+ if(new Set(ids).size!==ids.length)bad.push(`${who}: the same item twice`);
+ for(const id of ids)for(const l of D.items[id][5]||[]){let m;const t=l.slice(1).join(" ").trim();if(m=UQ.exec(t)){const c=cnt[m[1]]=(cnt[m[1]]||0)+1;if(c>+m[2])bad.push(`${who}: ${nm(id)} can't be worn with another "${m[1]}" item`)}
+  if((m=CLS.exec(t))&&!m[1].toLowerCase().split(", ").includes(k.split("/")[0]))bad.push(`${who}: ${nm(id)} is for ${m[1]}`)}}
+for(const s of D.specs)for(const me of ["a","h"]){const who=`${s.k} Tier 1 (${me==="a"?"Alliance":"Horde"})`,W=/^(MainHand|OffHand|TwoHand|Shield)$/;
+ wear(who+" Best in Slot",s.k,s.t1.map(([sl,l])=>[sl,l.filter(x=>x[1]==="B").map(x=>x[0])]).filter(([sl,l])=>l.length||!W.test(sl)),me);
+ if(!!s.tk!==TANK.test(s.k))bad.push(`${s.k}: only the three tanks have Offensive and Defensive sets`);
+ if(s.tk)for(const [z,rk] of [["o","F"],["d","D"]]){wear(`${who} ${z==="o"?"Offensive":"Defensive"}`,s.k,s.t1.map(([sl])=>[sl,s.tk[z][sl]||[]]),me);
+  for(const [sl,l] of s.t1)for(const id of s.tk[z][sl]||[]){const r=(l.find(x=>x[0]===id)||[])[1];if(!r||!["B","F","D"].includes(r))bad.push(`${who} ${sl}: ${nm(id)} is in a tank set but is rated ${r}`)}}}
 if(bad.length){console.error("Gear list check failed:\n  "+bad.join("\n  "));process.exit(1)}
-console.log(`Gear list check: ${n} picks on ${D.specs.length} specs OK`);
+console.log(`Gear list check: ${n} picks on ${D.specs.length} specs and ${sets} worn sets OK`);

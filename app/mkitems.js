@@ -57,7 +57,7 @@ module.exports=function({D,OUT,SITE,page,write,esc,slug,FARMS,PJ,ogs}){
  // Farm spots whose (Classic) loot table has the item
  const drops={};for(const f of FARMS){const p=PJ[f.id];if(!p)continue;for(const part of [p,p.s].filter(Boolean))for(const [id,rate] of part.it||[]){if(rate<.005)continue;(drops[id]=drops[id]||[]).push({f,rate,skin:part!==p,u:p.u})}}
  // Which specs' gear lists have the item (bis.json): spec -> best rank, pre-raid and Tier 1
- const BRK={B:["Best in slot",0],N:["Close second",1],G:["Great",2],g:["Good",3],O:["Solid option",4],S:["Situational",5],A:["Also used",6]};
+ const BRK={B:["Best in Slot",0],F:["Offensive BiS",1],D:["Defensive BiS",2],N:["Close Second",3],A:["Alternative",4]};
  const BSLOT={MainHand:"main hand",OffHand:"off hand",TwoHand:"two-hander"};
  const bis=JSON.parse(fs.readFileSync(path.join(D,"bis.json"),"utf8")),wants={};
  for(const sp of bis.specs)for(const ph of ["s","t1"])for(const [slot,list] of sp[ph]||[])for(const [iid,rk] of list||[]){if(!gearIds.has(String(iid))||!BRK[rk])continue;const w=(wants[iid]=wants[iid]||{});const e=(w[sp.k]=w[sp.k]||{k:sp.k,n:sp.n,slot});if(!e[ph]||BRK[rk][1]<BRK[e[ph]][1])e[ph]=rk}
