@@ -80,7 +80,7 @@ function bisSlotCard(c,sp,sl,list,note,best,pvp){const all=list.filter(([id])=>b
  ${best?`<div class="bhl">Backup Setup</div><p class="bnote">Your best setup is ${best.map(esc).join(" with ")}. Wear this slot if you don't have ${best.length>1?"them":"it"}.</p>`:`<div class="bhl">${tk!=="b"?BIS_TK.find(x=>x[0]===tk)[1]+" Set":multi?"Best in Slot Pair (Wear Both)":"Best in Slot"}</div>`}${top.length?`<ul class="blist">${top.map(x=>li(x,1)).join("")}</ul>`:""}
  ${alts.length?`${best?"":`<div class="bhl alt">Other Choices</div>`}<ol class="blist" start="${top.length+1}">${alts.map(x=>li(x,0)).join("")}</ol>`:""}
  ${all.length<want?`<p class="bfew">Only ${all.length} item${all.length===1?" is":"s are"} worth wearing here for ${esc(sp.n)}${all.length<2?"":", so the list stops there"}.</p>`:""}
- ${hid?`<p class="bhid">${hid} ${state.fac==="horde"?"Alliance":"Horde"}-only item${hid>1?"s":""} hidden. Switch faction at the top to see ${hid>1?"them":"it"}.</p>`:""}
+ ${hid?`<p class="bhid">For ${state.fac==="horde"?"Alliance":"Horde"} players: ${list.filter(([id])=>!bisFac(id)).map(([id])=>esc(bisNm(id))).join(", ")}. Switch faction at the top to see ${hid>1?"them":"it"}.</p>`:""}
  ${note?`<p class="bnote"><b>Tip:</b> ${esc(note)}</p>`:""}${bisPvp(pvp)}</section>`}
 function bisTier(c,sp,cl){const set=BISD.sets[sp.set]||{};const col=cl[2]==="#FFFFFF"?"#f3f3f3":cl[2];
  const PAT={Legs:"Reach Friendly with the Guardians of Hyjal and finish the quest “Friendly Advice”.",Hands:"Raise your Guardians of Hyjal reputation further and choose to specialize in Gloves.",Shoulder:"Raise your Guardians of Hyjal reputation further and choose to specialize in Shoulders.",Feet:"Raise your Guardians of Hyjal reputation further and choose to specialize in Boots."};
