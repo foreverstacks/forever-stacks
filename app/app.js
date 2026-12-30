@@ -427,7 +427,7 @@ function openMap(id){const f=locById(id);if(!f)return;let lb=$("#mapbox");
  lb.innerHTML=`<div class="mbx"><div class="mbx-h"><div><b>${esc(f.n)}</b><span>${esc(f.zone)} · ${f.pins.length?f.pins.map(p=>p[0]+", "+p[1]).join(" / "):(f.area||[]).map(a=>"around "+a[0]+", "+a[1]).join(" / ")}</span></div><button class="mbx-close" aria-label="Close">✕</button></div>${zoneMap(f,true)}<div class="coords mbx-way">${wayList(f).map(w=>`<button class="way" data-way="${esc(w.cmd)}"><code>${esc(w.cmd)}</code><span class="cp">${CPI}Copy</span></button>`).join("")}</div><p class="note">${esc(f.at)}</p></div>`;lb.hidden=false;lb.querySelector(".mbx-close").focus()}
 
 /* ---------- Consumables by class and raid ---------- */
-function citem(x,s){const [n,note]=Array.isArray(x)?x:[x,""];return csRow(n,note,s)}
+function citem(x,s){const [n,note]=Array.isArray(x)?x:[x,""];return csRow(n,note,s,1)}
 function cprice(n){if(TBY[n])return price(TBY[n]);if(!CID[n])return{p:null};return livePrice(CID[n])||price({id:CID[n],n})}
 function ctier(s){const t=CTIER[s.c+"|"+s.s];if(!t)return "";const L=[["must","Must have","Bring to every raid boss"],["high","Highly recommended","Clear gain; use on progression"],["lux","Luxury","Small gain for the gold; for speed runs and rich raiders"]];
  const row=([n,note])=>csRow(n,note,s);
@@ -506,7 +506,7 @@ function render(){const S=DATA.sellers[mkey()];$("#scanLine").textContent=hname(
  VIEWS[state.tab]();growAfter();hdrSync();try{blogRecs()}catch(e){}}
 
 document.addEventListener("click",e=>{const fr=e.target.closest("[data-flip]");if(fr&&!e.target.closest("button,a,input")){openFlip(fr.dataset.flip);return}
- const t=e.target.closest("button,a[data-nav],tr,th");if(!t)return;
+ const t=e.target.closest("button,a[data-nav],tr,th,#v-cons li[data-item]");if(!t)return;
  if(t.dataset.way){copyText(t.dataset.way,t);return}
  if(t.dataset.fside){state.fside=t.dataset.fside;state.fshow=100;vFlip();return}
  if(t.dataset.fcat){state.fcat=t.dataset.fcat;state.fshow=100;vFlip();return}

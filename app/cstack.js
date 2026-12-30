@@ -43,14 +43,7 @@ function csEff(e){let dur="",S=String(e||"").replace(/^(Well fed|Weapon oil|Staf
  S=S.filter((x,i)=>{if(i&&/^\d+ (hours?|min|sec)$/.test(x)){dur=x;return false}return true});
  let m=S[0]||"";const d=m.match(/, (?:lasts )?(\d+ (?:hours?|min|sec))$/);if(d&&!dur){dur=d[1];m=m.slice(0,d.index)}
  return{m:m.charAt(0).toUpperCase()+m.slice(1),dur,x:S.slice(1).map(x=>x+".").join(" ")}}
-function csRow(n,note,s){const V=window.COV||"a";const i=CI[n]||{},E=csEff(i.e),r=cprice(n),st=CSTK[n],click=TBY[n]||CID[n];
+function csRow(n,note,s,fv){const i=CI[n]||{},E=csEff(i.e),r=cprice(n),st=CSTK[n],click=TBY[n]||CID[n],warn=s?csLine(n,s):"";
  const price=r&&r.p!=null?coin(r.p)+ptag(r):`<span class="crn">${/^(Mana Ruby|Major Healthstone)$/.test(n)?"Conjured":"None listed"}</span>`;
- const meta=[E.dur?"Lasts "+E.dur:"",st?"Stacks to "+st:""].filter(Boolean);
- const warn=s?csLine(n,s):"",bad=/csl bad/.test(warn),part=/csl part/.test(warn);
- const more=(x=>x?`<p class="crx">${esc(x)}</p>`:"")([note,E.x].filter(Boolean).join(" "));
- const head=`<div class="crh"><b>${esc(n)}</b><span class="crp"${r&&r.src?` title="${esc(r.src)}"`:""}>${price}</span></div>`;
- const eff=E.m?`<p class="cre">${esc(E.m)}</p>`:"";
- const mt=meta.length?`<p class="crm">${meta.map(x=>`<span>${x}</span>`).join("")}</p>`:"";
- const body=V==="c"?`${head}${eff}<details class="crd"${window.COPEN===n?" open":""}><summary class="${bad?"bad":part?"part":""}">${bad?"Don't mix":part?"Partly overlaps":"Details"}</summary>${warn}${more}${mt}</details>`:`${head}${eff}${V==="b"?more+mt:mt+more}${warn?`<div class="crw">${warn}</div>`:""}`;
- if(V==="d")return `<li class="crow v-d${click?" click":""}"${click?` data-item="${esc(n)}"`:""}>${islot(n,"bag")}<div class="crb"><div class="crh"><b>${esc(n)}</b></div>${eff}${more}${warn?`<div class="crw">${warn}</div>`:""}</div><div class="crs"><span class="crp">${price}</span>${E.dur?`<span>${E.dur}</span>`:""}${st?`<span>Stack ${st}</span>`:""}</div></li>`;
- return `<li class="crow v-${V}${click?" click":""}"${click?` data-item="${esc(n)}"`:""}>${islot(n,"bag")}<div class="crb">${body}</div></li>`}
+ const meta=[E.dur?"Lasts "+E.dur:"",st?"Stacks to "+st:""].filter(Boolean),more=[note,E.x].filter(Boolean).join(" ");
+ return `<li class="crow${click?" click":""}"${click?` data-item="${esc(n)}"`:""}>${islot(n,"bag")}<div class="crb"><div class="crh"><b>${esc(n)}${fv&&i.f?' <span class="fv" title="New or changed in WoW Forever">Forever</span>':""}</b><span class="crp"${r&&r.src?` title="${esc(r.src)}"`:""}>${price}</span></div>${E.m?`<p class="cre">${esc(E.m)}</p>`:""}${meta.length?`<p class="crm">${meta.map(x=>`<span>${x}</span>`).join("")}</p>`:""}${more?`<p class="crx">${esc(more)}</p>`:""}${warn?`<div class="crw">${warn}</div>`:""}</div></li>`}
