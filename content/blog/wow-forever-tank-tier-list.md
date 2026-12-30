@@ -91,7 +91,7 @@ This is Forever's new tank. **Spirit Weapons lets shamans parry, and Rockbiter W
 
 ## What Every Tank Needs
 
-- **Defense:** 440 Defense (300 base plus 140 from gear) makes you immune to critical strikes from raid bosses. Protection Warriors can treat it as optional, because Shield Block's blocks take the place of normal crits while it's up. Our [BiS lists](/bis/warrior/protection/) show it for each tank. For talents and threat rotations, see [Protection Warrior](/rotations/warrior/protection/raiding/), [Protection Paladin](/rotations/paladin/protection/raiding/) and [Feral Druid](/rotations/druid/feral/tanking/).
+- **Defense:** 440 Defense (300 base plus 140 from gear, or 120 for a Paladin or Warrior with 5/5 Anticipation) makes you immune to critical strikes from raid bosses. Protection Warriors can treat it as optional, because Shield Block's blocks take the place of normal crits while it's up. Our [BiS lists](/bis/warrior/protection/) show it for each tank. For talents and threat rotations, see [Protection Warrior](/rotations/warrior/protection/raiding/), [Protection Paladin](/rotations/paladin/protection/raiding/) and [Feral Druid](/rotations/druid/feral/tanking/).
 - **Stamina:** since the December 1 hotfix, each point of Stamina above 20 gives 15 health (was 10), so Stamina is worth more than in Classic.
 - **Consumables:** see [Raid Consumables Cost](/blog/wow-forever-raid-consumables-cost/) for what a night of flasks and elixirs runs.
 

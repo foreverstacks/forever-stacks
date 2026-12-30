@@ -97,10 +97,10 @@ Table: Raid priority for tanks
 | Spec | First | Then | After that |
 |---|---|---|---|
 | [Protection Warrior](/rotations/warrior/protection/raiding/) | Stamina, armor | Expertise to 6.5%, hit to 8% | Defense, for bosses that hit very hard |
-| [Protection Paladin](/rotations/paladin/protection/raiding/) | 440 Defense | 5% hit (Precision gives 3%) | Stamina, block |
+| [Protection Paladin](/rotations/paladin/protection/raiding/) | 440 Defense (120 from gear with 5/5 Anticipation) | 5% hit (Precision gives 3%) | Stamina, block |
 | [Feral Druid (bear)](/rotations/druid/feral/tanking/) | Armor | Defense up to 440, Stamina | Agility, dodge, then hit and expertise for threat |
 
-At **440 Defense**, a raid boss can't land a critical strike on you. That's 140 above your base of 300. Protection Warriors don't have to reach it: Shield Block adds 75% block chance for 7 seconds or 2 blocks, and while it's up, blocks take the place of normal melee crits. In dungeons every tank can drop below 440 for more threat.
+At **440 Defense**, a raid boss can't land a critical strike on you. That's 140 above your base of 300. Paladins and Warriors with 5/5 Anticipation get 20 of it from the talent, so they need 120 from gear and other sources. Protection Warriors don't have to reach it: Shield Block adds 75% block chance for 7 seconds or 2 blocks, and while it's up, blocks take the place of normal melee crits. In dungeons every tank can drop below 440 for more threat.
 
 ## The Caps on One Card
 
