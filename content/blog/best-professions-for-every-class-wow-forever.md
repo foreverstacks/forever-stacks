@@ -32,7 +32,7 @@ sources:
   - Warcraft Wiki: WoW Forever (professions, camping) | https://warcraft.wiki.gg/wiki/WoW_Forever | checked Dec 18, 2026
   - Blizzard: WoW Forever hotfixes (December 11 alchemy changes, December 17 herbs) | https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-16-2026 | checked Dec 18, 2026
 methodology: >
-  For every spec we listed the crafted items ranked Best in slot, Close second or Great on our pre-raid BiS lists, and checked how each one binds. A Bind on Pickup craft can only be worn by someone with the profession, so it's the strongest reason to pick that profession. Bind on Equip crafts, including all of Forever's crafted tier sets, can be bought from another player, so they don't tie you to the profession.
+  For every spec we listed the crafted items labeled Best in Slot or Close Second on our pre-raid BiS lists, plus the stronger Alternatives, and checked how each one binds. A Bind on Pickup craft can only be worn by someone with the profession, so it's the strongest reason to pick that profession. Bind on Equip crafts, including all of Forever's crafted tier sets, can be bought from another player, so they don't tie you to the profession.
   Gold advice comes from our auction data and the Best Professions for Gold guide. We don't rank professions by combat value beyond the gear itself, because we have no Forever logs.
 ---
 **For most WoW Forever classes, the best profession is the one that makes a Bind on Pickup item in your pre-raid best-in-slot list. Everything else you can buy.** On Forever that points to **Tailoring for mages and warlocks**, **Blacksmithing for hunters who want the Legionite Glaive**, **Leatherworking for bear druids** and **Enchanting for restoration shamans and feral cat druids**. Holy and discipline priests (Tailoring) and protection paladins (Blacksmithing) have strong second choices, but their best pieces can be had without a profession. Warriors, rogues, retribution paladins and shadow priests have no Bind on Pickup craft near the top of their lists, so they should pick for gold or utility instead.
@@ -59,28 +59,28 @@ On Forever this matters more than in Classic, because **every crafted tier set b
 
 ## Bind on Pickup Crafts in Pre-Raid BiS Lists
 
-These are the crafted items that our pre-raid lists rank Best in slot (BiS), Close second or Great **and** that bind on pickup.
+These are the crafted items that our pre-raid lists label Best in Slot (BiS) or Close Second, plus the stronger Alternatives, **and** that bind on pickup.
 
-Table: Bind on Pickup crafts ranked BiS, Close second or Great on our pre-raid lists, December 27, 2026.
+Table: Bind on Pickup crafts ranked BiS, Close Second or a stronger Alternative on our pre-raid lists, December 27, 2026.
 | Class and spec | Profession | BoP craft | Rank on our list |
 |---|---|---|---|
-| [[class:paladin|Protection Paladin]] | Blacksmithing | [[item:Warder's Waistguard]] | Close second |
-| [[class:paladin|Protection Paladin]] | Blacksmithing | Warder's Wristguards, Gloves, Sabatons; Enriched Thorium Helm, Breastplate, Leggings | Great |
+| [[class:paladin|Protection Paladin]] | Blacksmithing | [[item:Warder's Waistguard]] | Close Second |
+| [[class:paladin|Protection Paladin]] | Blacksmithing | Warder's Wristguards, Gloves, Sabatons; Enriched Thorium Helm, Breastplate, Leggings | Alternative |
 | [[class:hunter|Beast Mastery and Marksmanship Hunter]] | Blacksmithing | [[item:Legionite Glaive]] (stat stick) | BiS |
 | [[class:druid|Feral Cat Druid]] | Enchanting | [[item:Idol of the Dream]] | BiS |
-| [[class:druid|Feral Bear Druid]] | Leatherworking | Warden's Leather Gauntlets, Waistguard and Boots | Great |
-| [[class:druid|Restoration Druid]] | Enchanting | [[item:Mystic Mushroom]] | Great |
-| [[class:priest|Holy and Discipline Priest]] | Tailoring | [[item:Truefaith Vestments]] | Close second |
+| [[class:druid|Feral Bear Druid]] | Leatherworking | Warden's Leather Gauntlets, Waistguard and Boots | Alternative |
+| [[class:druid|Restoration Druid]] | Enchanting | [[item:Mystic Mushroom]] | Alternative |
+| [[class:priest|Holy and Discipline Priest]] | Tailoring | [[item:Truefaith Vestments]] | Close Second |
 | [[class:shaman|Restoration Shaman]] | Enchanting | [[item:Polished Driftwood Icon]] | BiS |
-| [[class:shaman|Restoration Shaman]] | Enchanting | [[item:Dormant Heart of the Mountain]] | Great |
-| [[class:shaman|Restoration Shaman]] | Leatherworking | [[item:Mender's Mail Gauntlets]] | Great |
-| [[class:shaman|Elemental Shaman]] | Enchanting | [[item:Frozen Heart of the Mountain]] | Great |
+| [[class:shaman|Restoration Shaman]] | Enchanting | [[item:Dormant Heart of the Mountain]] | Alternative |
+| [[class:shaman|Restoration Shaman]] | Leatherworking | [[item:Mender's Mail Gauntlets]] | Alternative |
+| [[class:shaman|Elemental Shaman]] | Enchanting | [[item:Frozen Heart of the Mountain]] | Alternative |
 | [[class:mage|All Mage specs]] | Tailoring | [[item:Robe of the Archmage]] | BiS |
-| [[class:mage|Arcane and Frost Mage]] | Enchanting | [[item:Brilliant Wand]] | Great |
+| [[class:mage|Arcane and Frost Mage]] | Enchanting | [[item:Brilliant Wand]] | Alternative |
 | [[class:warlock|All Warlock specs]] | Tailoring | [[item:Robe of the Void]] | BiS |
-| [[class:warlock|Affliction Warlock]] | Tailoring | [[item:Netherpearl Cuffs]], [[item:Black Sandals]] | Close second |
-| [[class:warlock|Demonology and Destruction Warlock]] | Tailoring | [[item:Runecloth Cuffs]] | Great |
-| [[class:warlock|All Warlock specs]] | Enchanting | [[item:Brilliant Wand]] | Great |
+| [[class:warlock|Affliction Warlock]] | Tailoring | [[item:Netherpearl Cuffs]], [[item:Black Sandals]] | Close Second |
+| [[class:warlock|Demonology and Destruction Warlock]] | Tailoring | [[item:Runecloth Cuffs]] | Alternative |
+| [[class:warlock|All Warlock specs]] | Enchanting | [[item:Brilliant Wand]] | Alternative |
 
 Warriors, rogues, retribution and holy paladins, survival hunters, shadow priests, enhancement shamans and balance druids have **no** BoP craft at those ranks. Their crafted options all bind when equipped.
 
