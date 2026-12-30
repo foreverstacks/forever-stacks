@@ -29,8 +29,8 @@ module.exports = {
     {a: "Incinerate", t: "Pre-cast it from range so it lands on the pull, send your pet in, and Immolate just before the tank pulls."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Curse of the Elements", w: "Your assigned curse"},
     {a: "Bane of Doom", w: "Target lives 1 min+", t: "If it won't, Bane of Agony instead."},
+    {a: "Curse of the Elements", w: "Your assigned curse"},
     {a: "Immolate", w: "Not on target"},
     {a: "Corruption", w: "Not on target"},
     {a: "Conflagrate", w: "Immolate up", t: "On cooldown. It no longer eats Immolate."},

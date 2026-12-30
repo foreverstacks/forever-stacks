@@ -192,8 +192,8 @@ module.exports = {
    ]},
    {id: "st", tab: "Single Target", t: "Bosses", type: "prio", q: 1, items: [
     {a: "Whirlwind", w: "Ready", t: "On cooldown."},
-    {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
     {a: "Execute", w: "Target at 20% or less", t: "After Whirlwind and before Bloodthirst."},
+    {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
     {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage."}
    ]},
    CDS,

@@ -39,8 +39,8 @@ module.exports = {
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Flame Shock", w: "About to drop", t: "Keep it up on the main target."},
     {a: "Lightning Mastery", w: "Ready", t: "With racials, trinkets and potions."},
-    {a: "Lightning Bolt", w: "Filler", t: "Your main spell, also during Lightning Mastery on one target. Chain Lightning during Lightning Mastery is for 3 or more enemies."},
-    {a: "Chain Lightning", w: "Clearcasting, long fights", t: "On cooldown it is more damage, but usually too much mana."}
+    {a: "Chain Lightning", w: "Clearcasting", t: "When Clearcasting makes it free. On cooldown it is more damage, but usually too much mana."},
+    {a: "Lightning Bolt", w: "Filler", t: "Your main spell, also during Lightning Mastery on one target. Chain Lightning during Lightning Mastery is for 3 or more enemies."}
    ]},
    {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
     {a: "Magma Totem", w: "Not down", t: "Placed last right before the pull."},

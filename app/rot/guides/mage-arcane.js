@@ -47,7 +47,7 @@ module.exports = {
     {a: "Arcane Blast", w: "Filler", t: "Builds stacks, as long as your mana lasts. Each stack gives spell damage, up to 4, but makes the next one cost more mana."}
    ]},
    {id: "adv", t: "Advanced: Once the Basics Feel Easy", type: "list", for: ["arcane-pyroblast"], items: [
-    {a: "Pyroblast", t: "With time left on Heating Up, build to 4 Arcane Blast stacks before you cast that Pyroblast. Don't wait if Fire Blast is almost ready again."},
+    {a: "Pyroblast", t: "With time left on Heating Up, build to 4 Arcane Blast stacks before you cast that Pyroblast. Don't wait if Fire Blast is almost ready again, or if Heating Up is about to end."},
     {a: "Arcane Wrath", t: "If you can't afford 4 stacks, casting it with fewer is fine."}
    ]},
    {id: "st2", t: "Single-Target Priority (Pure Arcane)", type: "prio", for: ["pure-arcane"], items: [

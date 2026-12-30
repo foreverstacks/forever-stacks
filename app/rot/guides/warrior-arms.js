@@ -49,7 +49,7 @@ module.exports = {
     "Deep Wounds": ["core", "Your critical hits make the target bleed for 60% of your weapon's average damage over 12 sec."],
     "Two-Handed Weapon Specialization": ["core", "+6% damage with two-handed weapons."],
     "Impale": ["core", "+20% critical damage on your abilities."],
-    "Spearing Strike": ["core", "A Battle Stance attack that generates 15 Rage, 15 sec cooldown. Use it when you are at 80 Rage or less."],
+    "Spearing Strike": ["core", "A Battle Stance attack that generates 15 Rage, 15 sec cooldown. Use it when you are at 85 Rage or less."],
     "Sweeping Strikes": ["core", "Your next 5 melee attacks also hit a nearby enemy. Your burst cleave on 2 targets."],
     "Bloodthrill": ["core", "Main-hand hits on a target with your Rend have a 20% chance to let you use Overpower. This is the heart of the spec."],
     "Weaponmaster": ["core", "A bonus for your weapon type: 5% critical chance with axes and polearms, 15% armor ignored with maces and staves, and a sword bonus."],
@@ -58,7 +58,7 @@ module.exports = {
     "Cruelty": ["core", "+5% critical chance. Critical hits feed Deep Wounds and Impale."],
     "Unbridled Wrath": ["core", "60% chance for 1 extra Rage when you hit with a weapon."],
     "Enrage": ["flex", "After being hit, a 30% chance of 10% more physical damage (100% chance and 25% after a critical hit) for 12 sec. Raid damage can trigger it."],
-    "Reckless Swings": ["core", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown. Costs 25% of base health. Use it when you are short on Rage."],
+    "Reckless Swings": ["core", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown. Costs 25% of your maximum health. Use it when you are short on Rage."],
     "Improved Execute": ["core", "Execute costs 5 less Rage."],
     "Lingering Rage": ["flex", "One leftover point: your Rage waits 2 sec longer before it starts to decay after combat."]
    },
@@ -74,12 +74,12 @@ module.exports = {
     {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Demoralizing Shout or Thunder Clap up, those come first."},
     {a: "Sunder Armor", w: "If it is your job", t: "Build it to 5 stacks and keep them up. Skip it only if another player covers the same major armor debuff.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat. Faerie Fire and Curse of Recklessness are smaller armor debuffs that work alongside Sunder Armor. They do not replace it."},
     {a: "Rend", w: "Not on the target", t: "Keep it up all fight. Without Rend there are no Bloodthrill procs."},
-    {a: "Spearing Strike", w: "80 Rage or less", t: "At 80 Rage or less. It gives you 15 Rage."},
+    {a: "Spearing Strike", w: "85 Rage or less", t: "It gives you 15 Rage, so use it when there is room for all of it."},
     {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},
     {a: "Mortal Strike", w: "Ready", t: "On cooldown. Keep 30 Rage ready as it comes back."},
     {a: "Slam", w: "Ready", t: "Only when you can finish the cast without moving."},
     {a: "Hamstring", w: "Extra Rage", t: "With extra Rage and nothing better ready. It can trigger extra attacks like Windfury, and its crits add Deep Wounds."},
-    {a: "Heroic Strike", w: "Extra Rage only", t: "Only with Rage to spare, and never if it would delay Mortal Strike or Slam."}
+    {a: "Heroic Strike", w: "Extra Rage only", t: "At about 70 Rage or more, and never if it would delay Mortal Strike or Slam."}
    ]},
    {id: "execute", t: "Execute Phase", type: "text", items: [
     {t: "Below 20% health, keep using [[Mortal Strike]] when you have the Rage, and use [[Execute]] with what is left. If Execute is all you can afford, press it instead of waiting."}
@@ -101,7 +101,7 @@ module.exports = {
    ]},
    {id: "rage", t: "Rage Management", type: "list", items: [
     {a: "Mortal Strike", t: "Save 30 Rage as Mortal Strike comes off cooldown. Holding Rage for it beats spending it on something weaker."},
-    {a: "Heroic Strike", t: "Only with Rage to spare, and never if it would delay Mortal Strike or Slam."},
+    {a: "Heroic Strike", t: "At about 70 Rage or more, and never if it would delay Mortal Strike or Slam."},
     {a: "Improved Tactical Mastery", t: "Stance swaps keep up to 25 Rage. Don't swap back and forth more than the extra attack is worth."},
     {a: "Hamstring", t: "With extra Rage and nothing better ready, it fishes for extra-attack procs like Windfury. It comes just before Heroic Strike in the priority."}
    ]},

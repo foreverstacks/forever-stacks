@@ -12,7 +12,7 @@ const why = {
  "Unbridled Wrath": ["core", "60% chance for 1 extra Rage when you hit with your weapon. Helps a lot when Rage is tight in dungeons."],
  "Enrage": ["core", "After being hit, a 30% chance of 10% more physical damage (25% after a critical hit) for 12 sec. Dungeon packs hit you constantly, so it is nearly always up."],
  "Piercing Howl": ["situational", "Dazes all enemies within 10 yards. Useful for runners and kiting in dungeons."],
- "Reckless Swings": ["flex", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown, for 25% of base health. A Rage boost on a fresh pull."],
+ "Reckless Swings": ["flex", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown, for 25% of your maximum health. A Rage boost on a fresh pull."],
  "Shield Specialization": ["core", "+5% block chance and 5 Rage every time you block. Your main Rage source while tanking."],
  "Improved Revenge": ["core", "Revenge does 60% more damage, and so more threat."],
  "Anticipation": ["core", "+20 Defense. Defense lowers how often you are hit and critically hit."],

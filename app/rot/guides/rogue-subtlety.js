@@ -25,7 +25,7 @@ module.exports = {
     {a: "Shank", t: "Adds 2 points."},
     {a: "Hemorrhage", t: "Build until you have at least 4 points. Don't count on a free point from Ruthlessness: it is only a 60% chance."},
     {a: "Rupture", t: "At 4 or more points. Then follow the priority."},
-    {t: "No Stealth? [[Ghostly Strike]] and Garrote give 3 points, so add Hemorrhage before Death Mark."}
+    {t: "No Stealth? Use [[Premeditation]], then [[Ghostly Strike]] and Garrote. That is 5 points, so use Death Mark."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: ["Ghostly Strike", "Garrote"], w: "Before Garrote runs out", t: "Ghostly Strike first, which lets you use Garrote without Stealth for 7 sec. Together they add 3 points, so start with 2 or fewer. If Garrote is about to end, refresh it anyway: keeping it up matters more than one wasted point."},

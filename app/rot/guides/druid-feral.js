@@ -35,8 +35,8 @@ module.exports = {
   sections: [
    {id: "st", t: "Single-Target Priority (Mono Cat)", type: "prio", q: 1, items: [
     {a: "Faerie Fire", w: "Not on target", t: "Skip it if a Warlock uses Curse of Recklessness: only one of them counts. Works alongside Sunder Armor but does not replace it."},
-    {a: "Ferocious Bite", w: "4-5 combo points, Rip 3+ sec left", t: "With 75 energy at 4 points or 70 at 5 (45 and 40 with Clearcasting)."},
-    {a: "Shifting Power", w: "55 energy or less", t: "On cooldown when it will not overcap."},
+    {a: "Ferocious Bite", w: "5 combo points, Rip 3+ sec left", t: "With about 70 energy, or 40 with Clearcasting. One guide also uses it at 4 points with 75."},
+    {a: "Shifting Power", w: "About 50 energy or less", t: "On cooldown, so none of the 40 energy goes to waste."},
     {a: "Shred", w: "Omen of Clarity proc"},
     {a: "Rip", w: "Not on target", t: "Ideally 5 points, but a 4-point Rip gets the same attack power scaling, so do not lose uptime."},
     {a: "Rake", w: "Not on target", t: "Never overwrite one that is still running."},
@@ -44,14 +44,14 @@ module.exports = {
    ]},
    {id: "st2", t: "Single-Target Priority (Hybrid)", type: "prio", items: [
     {a: "Faerie Fire", w: "Not on target"},
-    {a: "Shifting Power", w: "55 energy or less"},
+    {a: "Shifting Power", w: "About 50 energy or less"},
     {a: "Shred", w: "Omen of Clarity proc"},
     {a: "Rip", w: "Not on target"},
     {a: "Rake", w: "Not on target"},
-    {a: "Claw", w: "Spare energy", t: "Ferocious Bite only at 5 points with 70 energy (35 with Clearcasting), or 4 points with 90."}
+    {a: "Claw", w: "Spare energy", t: "Ferocious Bite only at 5 points with 70 energy (35 with Clearcasting) and at least 4 sec left on Rip."}
    ]},
    {id: "aoe", t: "AoE", type: "prio", q: 1, items: [
-    {a: "Shifting Power", w: "Below 55 energy"},
+    {a: "Shifting Power", w: "About 50 energy or less"},
     {a: "Rip", w: "Priority kill target", t: "5 combo points."},
     {a: "Rake", w: "Targets without it", t: "On as many targets as you can."},
     {a: "Shred", w: "Rake on everything", t: "Claw for the Hybrid build. Rip when you reach 5 points while waiting on Rake."}
@@ -63,7 +63,7 @@ module.exports = {
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Overwriting Rake", x: "Let it run out first."},
     {t: "Standing in front of the boss", x: "You get cleaved and parries speed up the boss's attacks on the tank."},
-    {t: "Overcapping energy with Shifting Power", x: "Use it at 55 energy or less."}
+    {t: "Overcapping energy with Shifting Power", x: "Use it at about 50 energy or less."}
    ]}
   ],
   links: [["bis/druid/feral-cat", "Feral Cat Druid BiS Gear"], ["ench/druid/feral-cat", "Feral Cat Druid Enchants"], ["cons/druid", "Druid Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
