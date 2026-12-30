@@ -16,3 +16,22 @@
 .cso li i{font-style:normal;font-weight:700;font-size:12.5px;white-space:nowrap}.cso li.top{color:#f3ecd6}.cso li.top i{color:#7fe39c}
 .cso p{margin:8px 0 1px;font-size:12px;line-height:1.45;color:#d6cfba}
 @media(max-width:600px){.csog{grid-template-columns:1fr}}
+/* One consumable row */
+.crow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 12px;align-items:start;list-style:none}
+.crow.click{cursor:pointer}.crow.click:hover .crh b{color:var(--gold)}
+.crow p{margin:0}
+.crh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#v-cons .crh b{color:#fff;font-size:15.5px;font-weight:700;line-height:1.3;min-width:0}
+.crp{flex:none;font-size:14.5px;font-weight:600;white-space:nowrap}.crn{font-size:12.5px;font-weight:500;color:#d6cfba}
+#v-cons .cre{color:#7fe39c;font-size:14px;line-height:1.4;margin-top:2px}
+#v-cons .crm{font-size:12.5px;line-height:1.4;color:#c9c3b0;margin-top:3px}.crm span+span::before{content:"·";margin:0 7px;color:var(--gold2)}
+#v-cons .crx{font-size:13px;line-height:1.45;color:#d6cfba;margin-top:4px}
+.crow .csl{font-size:13px}
+#v-cons .ct ul,#v-cons .cg ul,#v-cons .cbud ul{display:block;margin:0;padding:0}
+/* thin gold line between items */
+.crow{padding:14px 2px}.crow+.crow{border-top:1px solid rgba(245,197,66,.45)}
+.crw{margin-top:7px;display:grid;gap:5px}.crw .csl{margin:0}
+.crh .fv{vertical-align:1px;white-space:nowrap}
+#v-cons .ctd{color:#d6cfba}
+.crm span{display:inline-block}
+@media(max-width:1000px){#v-cons .ctier{grid-template-columns:1fr}}
