@@ -12,7 +12,7 @@ classes: []
 roles: [tank, healer, melee, ranged]
 game_version: "1.60.1 (hotfixes to Dec 18, 2026)"
 published: 2026-12-24
-updated: 2026-12-24
+updated: 2026-12-30
 reviewed: 2026-12-24
 image: stat-priority-wow-forever
 image_alt: A hunter, a mage and a warrior studying their gear in Ironforge, with stat icons
@@ -34,7 +34,7 @@ methodology: >
   Orders come from our Rotations & Talents guides, which were checked against published Forever guides and Forever talent data on December 21, 2026. Hit from talents was read from the talent text.
   These are priority orders. They aren't stat weights, and we didn't simulate them. Exact weights change with your gear, so use a simulator when two items are close.
 ---
-**Almost every damage spec in WoW Forever starts with hit: 8% for weapon attacks and 17% for spells against a raid boss.** After that, melee stack Strength, Agility or crit, casters stack spell damage, and healers stack healing power. Tanks reach 440 Defense first.
+**Almost every damage spec in WoW Forever starts with hit: 8% for weapon attacks and 17% for spells against a raid boss.** After that, melee stack Strength, Agility or crit, casters stack spell damage, and healers stack healing power. Tanks want Stamina and Armor. Druid and Paladin tanks also work toward 440 Defense.
 
 Several talents give you part of that hit, so the tables show what you need **from gear**. Tap a spec for its full rotation and talents.
 
@@ -44,12 +44,12 @@ Table: Raid priority for physical damage specs
 | Spec | Hit from gear | Then stack | After that |
 |---|---|---|---|
 | [Arms Warrior](/rotations/warrior/arms/raiding/) | 8% | Crit | Haste, Strength |
-| [Fury Warrior](/rotations/warrior/fury/raiding/) | 8%, more if dual wielding | Strength, attack power | Crit |
-| [Retribution Paladin](/rotations/paladin/retribution/raiding/) | 8% | Expertise to 6.5%, spell power | Strength, Intellect, crit |
-| [Assassination Rogue](/rotations/rogue/assassination/raiding/) | 8% | Agility | Crit |
+| [Fury Warrior](/rotations/warrior/fury/raiding/) | 8%, more if dual wielding (see below) | Strength, attack power | Crit |
+| [Retribution Paladin](/rotations/paladin/retribution/raiding/) | 5% (Precision gives 3%) | Expertise to 6.5%, spell power | Strength, Intellect, crit |
+| [Assassination Rogue](/rotations/rogue/assassination/raiding/) | 5% (Precision gives 3%) | Agility | Crit |
 | [Combat Rogue](/rotations/rogue/combat/raiding/) | 5% (Precision gives 3%) | More hit or Agility | Attack power |
-| [Subtlety Rogue](/rotations/rogue/subtlety/raiding/) | 8% | Agility | Attack power |
-| [Enhancement Shaman](/rotations/shaman/enhancement/raiding/) | 8% | Strength | Intellect, crit, Agility |
+| [Subtlety Rogue](/rotations/rogue/subtlety/raiding/) | 5% (Precision gives 3%) | Agility | Attack power |
+| [Enhancement Shaman](/rotations/shaman/enhancement/raiding/) | 8% (also caps spells with Maelstrom Weapon) | Strength | Intellect, crit, Agility |
 | [Feral Druid (cat)](/rotations/druid/feral/raiding/) | 8%, or 4% with Nature's Reach | Weapon damage, Strength | Agility, crit, haste |
 | [Beast Mastery Hunter](/rotations/hunter/beast-mastery/raiding/) | 8% | Agility and Intellect | Strength |
 | [Marksmanship Hunter](/rotations/hunter/marksmanship/raiding/) | 8% | Agility and Intellect | Strength |
@@ -57,7 +57,7 @@ Table: Raid priority for physical damage specs
 
 **Hunters, that Intellect isn't a typo.** With the Careful Aim talent, Intellect turns into attack power, so it's worth about as much as Agility. It's one of the biggest differences from Classic lists.
 
-**Dual wielders** miss far more with white swings. Your abilities are safe at 8%, but auto-attacks keep improving up to roughly 27 to 29%. Treat hit past 8% as a good stat rather than a goal.
+**Dual wielders** miss far more with white swings. Your abilities are safe at 8%, but auto-attacks keep improving up to 27%, counting talents. Rogues get 3% from Precision, so that's 24% from gear. Fury's Furious Precision gives 10% to the off-hand only, so the off-hand needs 17% from gear and the main hand still needs 27%. Treat hit past the ability cap as a good stat rather than a goal.
 
 ## Caster Stat Priority
 
@@ -71,7 +71,7 @@ Table: Raid priority for spell damage specs
 | [Demonology Warlock](/rotations/warlock/demonology/raiding/) | 17%, or 12% with Suppression | Spell damage | Spell piercing, crit, haste |
 | [Destruction Warlock](/rotations/warlock/destruction/raiding/) | 12% (Suppression gives 5%) | Spell piercing, spell damage | Haste, crit |
 | [Shadow Priest](/rotations/priest/shadow/raiding/) | 12% (Shadow Focus gives 5%) | Spell damage | Crit, Intellect, Spirit |
-| [Elemental Shaman](/rotations/shaman/elemental/raiding/) | 17%, minus any hit talents | Spell damage | Haste, crit |
+| [Elemental Shaman](/rotations/shaman/elemental/raiding/) | 12% (Tidal Focus gives 5%) | Spell damage | Haste, crit |
 | [Balance Druid](/rotations/druid/balance/raiding/) | 13% (Nature's Reach gives 4%) | Haste, spell damage | Crit |
 
 Nobody reaches 17% in a first raid set, and you don't have to. Take hit when it's on an item you wanted anyway, and don't wear a green with hit over a strong blue.
@@ -96,11 +96,11 @@ Crit is worth more to healers here than in Classic, because **heals over time ca
 Table: Raid priority for tanks
 | Spec | First | Then | After that |
 |---|---|---|---|
-| [Protection Warrior](/rotations/warrior/protection/raiding/) | 440 Defense | Stamina, armor | Expertise to 6.5%, hit to 8% |
+| [Protection Warrior](/rotations/warrior/protection/raiding/) | Stamina, armor | Expertise to 6.5%, hit to 8% | Defense, for bosses that hit very hard |
 | [Protection Paladin](/rotations/paladin/protection/raiding/) | 440 Defense | 5% hit (Precision gives 3%) | Stamina, block |
-| [Feral Druid (bear)](/rotations/druid/feral/tanking/) | 440 Defense | Stamina, armor | Hit, expertise |
+| [Feral Druid (bear)](/rotations/druid/feral/tanking/) | Armor | Defense up to 440, Stamina | Agility, dodge, then hit and expertise for threat |
 
-At **440 Defense**, a raid boss can't land a critical strike on you. That's 140 above your base of 300. In dungeons you can drop below it for more threat.
+At **440 Defense**, a raid boss can't land a critical strike on you. That's 140 above your base of 300. Protection Warriors don't have to reach it: Shield Block adds 75% block chance for 7 seconds or 2 blocks, and while it's up, blocks take the place of normal melee crits. In dungeons every tank can drop below 440 for more threat.
 
 ## The Caps on One Card
 
@@ -109,7 +109,7 @@ At **440 Defense**, a raid boss can't land a critical strike on you. That's 140 
 > - **17% hit:** spells stop missing.
 > - **6.5% expertise:** the boss stops dodging you. Attack from behind and you don't face parries.
 > - **14% expertise:** bosses stop parrying too, which only tanks care about.
-> - **440 Defense:** tanks can't be crit.
+> - **440 Defense:** tanks can't be crit. Optional for Protection Warriors, who have Shield Block.
 
 Hit past the cap does nothing for abilities. If a new item pushes you two points over, you can drop hit from another slot.
 

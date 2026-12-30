@@ -78,7 +78,7 @@ The two-handed build heals you as you fight. In a raid that helps a little. When
 
 ## Hit Is the Quiet Advantage
 
-A two-handed weapon needs **8% hit** from gear against a raid boss, and then your swings stop missing. With two weapons, your abilities still need only 8%, but white swings keep missing until about **27 to 29%**. Nobody reaches that in early gear.
+A two-handed weapon needs **8% hit** from gear against a raid boss, and then your swings stop missing. With two weapons, your abilities still need only 8%, but white swings miss **27%** of the time. Furious Precision gives your off-hand 10%, so the off-hand needs 17% from gear and the main hand still needs 27%. Nobody reaches that in early gear.
 
 Missed swings also give no Rage. That's why a new level 60 with two green weapons can feel worse than the simulations suggest: the build is starved of Rage. Reaching 8% with a two-hander is a realistic first goal, and it frees gear slots for Strength and critical strike. [Stat Priority for Every Spec](/blog/stat-priority-wow-forever/) has the same targets for other specs.
 
@@ -125,7 +125,7 @@ Yes, with Windfury Totem and a very good two-hander. Simulations place it 2 to 4
 
 ### How much hit does Fury need in WoW Forever?
 
-8% from gear for abilities and for two-handed swings. Dual-wield white swings keep gaining from hit until about 27 to 29%.
+8% from gear for abilities and for two-handed swings. Dual-wield white swings keep gaining from hit up to 17% from gear for the off-hand (with Furious Precision) and 27% for the main hand.
 
 ### Is Arms better than two-handed Fury?
 
