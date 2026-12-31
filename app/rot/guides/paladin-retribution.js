@@ -71,7 +71,7 @@ module.exports = {
    ]},
    {id: "st", t: "Single-Target Priority (Deep Retribution)", type: "prio", q: 1, items: [
     {a: "Seal of the Crusader", w: "If assigned", t: "Judge it and keep Judgement of the Crusader up. Your melee swings refresh it. Then go back to Seal of Command."},
-    {a: ["Seal of Command", "Seal of Righteousness"], w: "3 stacks", t: "With a slow weapon: land 3 hits with Seal of Command, switch to Seal of Righteousness and land one melee hit to release the stacks. Then go back to Seal of Command. Do this alongside the rest of the list."},
+    {a: "Seal of Command", w: "3 stacks", t: "With a slow weapon: land 3 hits with Seal of Command, switch to Seal of Righteousness and land one melee hit to release the stacks. Then go back to Seal of Command. Do this alongside the rest of the list."},
     {a: "Hammer of Wrath", w: "Target at 20% or less", t: "Your talents make it instant."},
     {a: "Consecration", w: "Ready", t: "If your mana allows. Only the first 4 enemies take full damage."},
     {a: "Judgement", w: "Ready", t: "On cooldown. It releases your seal's extra effect, but the seal stays on you."},
