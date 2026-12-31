@@ -123,7 +123,7 @@ module.exports = {
    ["Icy Veins: Beast Mastery Hunter leveling", "https://www.icy-veins.com/wow-forever/beast-mastery-hunter-leveling", "2026-11-16"]
   ]
  }, {
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Beast Mastery Hunter Raid DPS Build and Rotation",
   desc: "The Beast Mastery Hunter raid build and rotation for WoW Forever: the 31/20 talents explained, Serpent Sting, Summon Hawk, Aimed Shot and Multi-Shot priority, Bestial Wrath and Rapid Fire, and mana tips.",
   intro: "Beast Mastery has no fixed rotation: you press what is off cooldown while Auto Shot keeps firing. The real skill is mana, since a careless Beast Mastery hunter runs dry long before the boss dies. Your pet and two hawks do a big share of the damage.",
@@ -157,38 +157,42 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {t: "Feed your pet so it does full damage. Turn Growl off in raids so it doesn't pull the boss off the tank."},
     {a: "Aspect of the Hawk", t: "Your default aspect."},
-    {a: "Hunter's Mark", t: "On the target before combat."},
-    {t: "Feed your pet, and send it in first with its abilities on auto-cast, but turn Growl off in raids so it does not pull the boss off the tank."}
+    {a: "Trueshot Aura", t: "Turn it on."}
    ]},
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
-    {a: "Bestial Wrath", t: "With Rapid Fire and your racial once the pet is on the target."},
-    {a: "Aimed Shot", t: "Then Summon Hawk and Multi-Shot, and follow the priority."}
+    {a: "Hunter's Mark", t: "Then send your pet in."},
+    {a: ["Bestial Wrath", "Rapid Fire"], t: "Together, with your racial and trinkets, once the pet is on the target."},
+    {a: "Aimed Shot", t: "Then Summon Hawk, and follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Serpent Sting", w: "Not on the boss", t: "Keep it up on bosses. Skip it on enemies that die fast."},
-    {a: "Summon Hawk", w: "Ready", t: "Keep 2 hawks up at all times."},
-    {a: "Aimed Shot", w: "Ready", t: "On cooldown. Shares its cooldown with Multi-Shot."},
-    {a: "Arcane Shot", w: "2 hawks will last 6+ sec", t: "It shares a cooldown with Summon Hawk, so only use it when your hawks won't drop."},
-    {a: "Immolation Trap", w: "Enemy in melee range", t: "When something reaches you."}
+    {a: "Hunter's Mark", w: "Not on the target", t: "Keep it up."},
+    {a: "Serpent Sting", w: "Not on the target", t: "On targets that will live at least 15 sec."},
+    {a: "Summon Hawk", w: "Fewer than 2 hawks", t: "Keep 2 hawks out. Each one lasts 18 sec."},
+    {a: "Aimed Shot", w: "Ready", t: "On cooldown. A 2 sec cast, so stand still. Shares its cooldown with Multi-Shot."},
+    {a: "Arcane Shot", w: "Both hawks last 6+ sec", t: "Only with mana to spare. It shares a cooldown with Summon Hawk, so otherwise it blocks your next hawk."}
    ]},
    {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
-    {a: "Multi-Shot", w: "2 to 7 enemies", t: "Hits 3 targets, on cooldown."},
-    {a: "Explosive Trap", w: "Ready", t: "On cooldown."},
-    {a: "Summon Hawk", w: "Ready", t: "Keep hawks up."},
-    {a: "Volley", w: "8 or more enemies", t: "Channel it, and Multi-Shot while moving."}
+    {a: "Multi-Shot", w: "2 or more enemies", t: "Replaces Aimed Shot, as they share a cooldown."},
+    {a: "Summon Hawk", w: "Fewer than 2 hawks", t: "Keep 2 hawks out."},
+    {a: "Explosive Trap", w: "8 or more enemies", t: "Place it first."},
+    {a: "Volley", w: "8 or more enemies", t: "Then channel it."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Bestial Wrath", a: ["Bestial Wrath"], x: "Pet deals 50% more damage for 18 sec, 2 min cooldown. Use it every time it is ready."},
     {t: "Rapid Fire", a: ["Rapid Fire"], x: "40% attack speed for 15 sec, 3 min with Rapid Killing. Stack it with Bestial Wrath, racials and trinkets."},
-    {t: "Intimidation", a: ["Intimidation"], x: "If you pull threat, this stun puts big threat on your pet."}
+    {t: "Intimidation", a: ["Intimidation"], x: "Your pet's next successful attack is a sure crit, 1 min cooldown. It causes high threat, so give your tank a head start."}
    ]},
    {id: "mana", t: "Managing Mana", type: "list", items: [
+    {a: "Arcane Shot", t: "The first shot to stop when mana runs low."},
+    {a: "Aimed Shot", t: "A lower rank also saves mana."},
     {a: "Serpent Sting", t: "Only on targets that live long enough to pay for it."},
     {a: "Bestial Discipline", t: "Keeps some regeneration going while you cast."},
     {t: "On trash your pet, hawks and Auto Shot do plenty. Use gaps to move or wait instead of spending mana."}
    ]},
    {id: "safety", t: "Staying Safe", type: "list", items: [
+    {a: "Mend Pet", t: "Keep your pet alive. Call it back from bad ground and heal it when it is hurt."},
     {a: "Feign Death", t: "Drops threat, but your pet keeps attacking."},
     {a: "Frost Trap", t: "Slows enemies around it. All traps share a cooldown."},
     {a: "Disengage", t: "Lowers threat in melee range."}
@@ -198,6 +202,7 @@ module.exports = {
     {t: "Strength", x: "After both."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Moving when you don't have to", x: "Auto Shot stops while you move, so stand still when you can."},
     {t: "Running out of mana by mid-fight", x: "Skip Serpent Sting on short-lived targets and don't spam every shot."},
     {t: "Letting hawks drop", x: "Keep 2 up; only Arcane Shot when they will last."},
     {t: "Holding Bestial Wrath", x: "It is a 2 min cooldown. Use it on cooldown."}

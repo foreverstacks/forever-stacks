@@ -12,21 +12,20 @@ const SRC = [
 const LINKS = [["bis/mage/frost", "Frost Mage BiS Gear"], ["ench/mage/frost", "Frost Mage Enchants"], ["cons/mage", "Mage Consumables"]];
 const MANA = {id: "mana", t: "Mana", type: "list", items: [
  {a: "Conjure Mana Ruby", t: "Below about 80% mana."},
- {a: "Evocation", t: "Below about 20% mana with 25+ sec of fight left. 8 min cooldown."},
+ {a: "Evocation", t: "When you are almost out of mana and can channel all 8 sec. 8 min cooldown."},
  {a: "Mage Armor", t: "Mana regeneration while casting in groups."},
  {a: "Arcane Concentration", t: "Free spells now and then."}
 ]};
 const STATS = {id: "stats", t: "Stats", type: "stats", items: [
- {t: "Spell hit to 17%", x: "Missed spells are a huge loss."},
+ {t: "11% spell hit from gear", x: "Talents give the other 6%. Missed spells are a huge loss."},
  {t: "Spell damage, then critical chance", x: "Ice Shards doubles Frost crit damage. Then haste, Intellect, spell piercing and Spirit."}
 ]};
 const AOE = {id: "aoe", t: "AoE", type: "prio", q: 1, items: [
- {a: "Flamestrike", w: "Safe to use", t: "It makes a lot of threat."},
- {a: "Blizzard", w: "Packs"},
- {a: "Cone of Cold", w: "Ready", t: "Ideally with Winter's Chill stacks. Cold Snap can reset it."},
- {a: "Arcane Explosion", w: "Filler"},
- {a: "Frost Nova", w: "Positioning", t: "Freezes the pack for Shatter and Ice Lance, and keeps melee off you."}
-]};
+    {a: "Cone of Cold", w: "Ready", t: "On 3 or more enemies, first."},
+    {a: "Ice Lance", w: "Fingers of Frost up", t: "When it is ready."},
+    {a: "Blizzard", w: "In between", t: "Your filler on packs."},
+    {a: "Frost Nova", w: "Your tank agrees", t: "It stops enemies from moving with the tank."}
+   ]};
 module.exports = {
  cls: "mage", spec: "Frost", slug: "frost", tree: 2, role: "Ranged DPS",
  blurb: "A freeze-and-shatter caster: Frostbolt to fish for Fingers of Frost, huge Ice Lances on frozen targets, Winter's Chill into Cone of Cold, and Ice Barrier always up.",
@@ -34,7 +33,7 @@ module.exports = {
  strengths: ["The safest Mage spec", "Great AoE in dungeons", "Ice Barrier boosts damage and survival"],
  weaknesses: ["Best on targets that can be frozen", "Lower damage on bosses that cannot be frozen"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Frost Mage Raid DPS Build and Rotation",
   desc: "The Frost Mage raid build and rotation for WoW Forever: CoC + Meditation and Incineration Pure ST builds explained, Ice Barrier, Fingers of Frost and Ice Lance, Winter's Chill into Cone of Cold, cooldowns and mana.",
   intro: "Frostbolt is your main spell: it chills, which procs Fingers of Frost, and it adds Winter's Chill stacks. Spend Fingers of Frost on Ice Lance (300% more damage), cast Cone of Cold at 5 Winter's Chill stacks, and keep Ice Barrier up for its 15% Frost damage.",
@@ -57,14 +56,14 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {a: "Arcane Intellect", t: "And an armor: Mage Armor for mana."},
-    {a: "Ice Barrier", t: "Cast it right before the pull."},
-    {a: "Frostbolt", t: "Open with it."}
+    {a: "Arcane Intellect", t: "On yourself and the group, with Mage Armor on yourself."},
+    {a: "Ice Barrier", t: "Right before the pull. It gives 15% Frost damage for 1 min, and 5% more while the shield holds."},
+    {a: "Frostbolt", t: "Cast it so it lands as the tank pulls, and keep casting it to 5 Winter's Chill stacks."}
    ]},
    {id: "st", t: "Single-Target Priority (CoC + Meditation)", type: "prio", q: 1, items: [
-    {a: "Cone of Cold", w: "5 Winter's Chill stacks", t: "Cast it right behind a Frostbolt, so they land together. Each stack makes Cone of Cold hit 20% harder."},
-    {a: "Ice Lance", w: "1 Fingers of Frost charge left", t: "Cast it right behind a Frostbolt. 8 sec cooldown."},
-    {a: "Ice Barrier", w: "Buff has 3 sec or less left", t: "Recast it. It gives 15% Frost damage for 1 min, plus 5% while the shield holds."},
+    {a: "Cone of Cold", w: "5 Winter's Chill stacks", t: "Just as a Frostbolt finishes, so both land together. It is short range, so step in early, but only if it is safe. Otherwise keep casting Frostbolt."},
+    {a: "Ice Lance", w: "Fingers of Frost up", t: "Whenever it is ready. It has an 8 sec cooldown, so Frostbolt can use the other charge. Press the last charge just as a Frostbolt finishes, so both get the bonus."},
+    {a: "Ice Barrier", w: "Buff has 3 sec or less left", t: "Recast it on time, even when nothing hits you."},
     {a: "Frostbolt", w: "Filler", t: "Builds Winter's Chill stacks."}
    ]},
    {id: "st2", t: "Single-Target Priority (Incineration)", type: "prio", items: [
@@ -75,8 +74,8 @@ module.exports = {
    ]},
    AOE,
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
-    {t: "Cold Snap", a: ["Cold Snap"], x: "Save it for what the fight needs: a second Ice Barrier or Ice Block, or a missed Cone of Cold."},
-    {t: "Ice Block", a: ["Ice Block"], x: "10 sec immunity to skip a mechanic or fix a mistake."},
+    {t: "Cold Snap", a: ["Cold Snap"], x: "Resets your Frost cooldowns, 10 min cooldown. On a dangerous boss, save it for a second Ice Block. Otherwise use it right after Cone of Cold to cast it again."},
+    {t: "Ice Block", a: ["Ice Block"], x: "Protects you from everything for 10 sec. Use it when you are about to die."},
     {t: "Trinkets and racials", x: "In group burst windows, right after a Fingers of Frost proc."}
    ]},
    MANA,

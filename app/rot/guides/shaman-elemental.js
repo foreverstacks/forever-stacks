@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Strong AoE with Chain Lightning and Fire Nova", "Totems for the group"],
  weaknesses: ["Mana is tight", "High threat"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Elemental Shaman Raid DPS Build and Rotation",
   desc: "The Elemental Shaman raid build and rotation for WoW Forever: Standard and Fire Nova builds explained, Flame Shock, Lightning Bolt, Chain Lightning and Lightning Mastery, AoE with Fire Nova and Magma Totem, totems and mana.",
   intro: "Most of your time is Lightning Bolt, with short breaks to keep Flame Shock up. Lightning Mastery is your burst: faster Bolts and no Chain Lightning cooldown for 15 sec. On packs, Fire Nova around your Fire totem and Chain Lightning do the work.",
@@ -33,14 +33,24 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {a: "Call of the Elements", t: "Drop all your totems at once, with Searing Totem placed last right before the pull (Magma Totem for packs), because they last less long."},
+    {a: ["Windfury Totem", "Strength of Earth Totem"], t: "Place them near the melee."},
+    {a: ["Mana Spring Totem", "Searing Totem"], t: "Place the Fire totem last, because it doesn't last as long. Magma Totem for packs."},
     {a: "Lightning Shield", t: "Keep it up."}
    ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Lightning Bolt", t: "Start casting just before the pull, with your totems down."},
+    {a: "Flame Shock", t: "Right after it."},
+    {a: "Lightning Mastery", t: "With your trinkets and racial. Keep casting Lightning Bolt, then follow the priority."}
+   ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Flame Shock", w: "About to drop", t: "Keep it up on the main target."},
-    {a: "Lightning Mastery", w: "Ready", t: "With racials, trinkets and potions."},
-    {a: "Chain Lightning", w: "Clearcasting", t: "When Clearcasting makes it free. On cooldown it is more damage, but usually too much mana."},
-    {a: "Lightning Bolt", w: "Filler", t: "Your main spell, also during Lightning Mastery on one target. Chain Lightning during Lightning Mastery is for 3 or more enemies."}
+    {a: "Flame Shock", w: "Missing or running out", t: "Keep it up. It lasts 21 sec with your talents."},
+    {a: "Lightning Mastery", w: "Ready", t: "For 15 sec Lightning Bolt casts half a second faster, so keep casting it."},
+    {a: "Chain Lightning", w: "Clearcasting", t: "When it is free, but not during Lightning Mastery. In a short fight where your mana will last you can also use it whenever it is ready."},
+    {a: "Lightning Bolt", w: "Filler", t: "For everything else."}
+   ]},
+   {id: "moving", t: "When You Have to Move", type: "list", q: 1, items: [
+    {a: "Flame Shock", t: "If it is running out."},
+    {a: "Earth Shock", t: "Otherwise, unless you need it to interrupt. They share a cooldown."}
    ]},
    {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
     {a: "Magma Totem", w: "Not down", t: "Placed last right before the pull."},
@@ -61,11 +71,11 @@ module.exports = {
     {a: "Tremor Totem", t: "Removes fear, charm and sleep from your party."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Spell hit to 17%", x: "Your top stat until capped."},
+    {t: "12% spell hit from gear", x: "Tidal Focus gives the other 5%. Your top stat until capped."},
     {t: "Spell power", x: "Then haste, critical chance, Intellect, mana every 5 sec and Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Chain Lightning on cooldown all fight", x: "You will run dry. Save it for Clearcasting and for packs."},
+    {t: "Chain Lightning on cooldown all fight", x: "It costs more than twice as much mana as Lightning Bolt. On one target, save it for Clearcasting."},
     {t: "Fire Nova with no Fire totem", x: "It explodes from your totem."},
     {t: "Pulling threat", x: "Elemental makes a lot of threat. Give the tank a moment."}
    ]}

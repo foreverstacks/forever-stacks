@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Simple rotation", "Rarely short on mana", "Moonkin Form crit aura and Rebirth for the raid"],
  weaknesses: ["Mostly stationary", "Hurricane is the only real AoE"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Balance Druid Raid DPS Build and Rotation",
   desc: "The Balance Druid raid build and rotation for WoW Forever: the Core build and its 7 flexible points explained, Moonfire, Insect Swarm, Eclipse with Wrath and Starfire, multi-target Hurricane and a mana-saving rotation.",
   intro: "Keep Moonfire and Insect Swarm on the target, cast Wrath to build Eclipse (each Wrath makes your next 2 Starfires 0.5 sec faster and Wrath gets +20% crit), and Starfire whenever Eclipse is active.",
@@ -26,23 +26,29 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {a: "Moonkin Form", t: "Stay in it while dealing damage."},
-    {a: "Wrath", t: "Cast it twice about 3 sec before the pull to start with Eclipse charges."}
+    {a: "Mark of the Wild", t: "On the raid."},
+    {a: "Moonkin Form", t: "10% more Arcane and Nature damage. Stay in it while dealing damage."}
+   ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Wrath", t: "One, timed so it lands as the tank pulls."},
+    {a: "Insect Swarm", t: "Right after."},
+    {a: "Moonfire", t: "Then your faster Starfires, and follow the priority."},
+    {a: "Starfire", t: "Two of them for each Wrath."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Faerie Fire", w: "Nobody uses Curse of Recklessness", t: "Both lower armor by the same amount, and only one counts. Works alongside Sunder Armor but does not replace it."},
-    {a: "Insect Swarm", w: "Not on target", t: "If the target will live long enough."},
-    {a: "Moonfire", w: "Not on target", t: "For the same reason."},
-    {a: "Starfire", w: "Eclipse active"},
-    {a: "Wrath", w: "Filler", t: "Builds Eclipse charges (up to 4)."}
+    {a: "Faerie Fire", w: "If assigned", t: "Keep it up."},
+    {a: "Insect Swarm", w: "Runs out", t: "If the target will live long enough. It also lowers the boss's chance to hit by 2%."},
+    {a: "Moonfire", w: "Runs out", t: "For the same reason."},
+    {a: "Starfire", w: "Eclipse charges up", t: "Also spend Clearcasting on it."},
+    {a: "Wrath", w: "No Eclipse charges", t: "So the loop is one Wrath, then two Starfires."}
    ]},
    {id: "multi", t: "Multiple Targets", type: "list", q: 1, items: [
     {t: "2 to 4 targets", x: "Keep Insect Swarm and Moonfire on all of them and use your normal rotation on the priority target."},
-    {a: "Hurricane", t: "5 or more targets: channel Hurricane."}
+    {a: "Hurricane", t: "About 5 or more that will live a while. Don't spend it on enemies that are almost dead."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
-    {t: "Mana-saving rotation", x: "Only Starfire with an Omen of Clarity proc. About 10% less damage, for long fights or when Rebirth will cost a lot of mana."},
-    {a: "Innervate", t: "On yourself or a healer."}
+    {t: "Mana-saving rotation", x: "Cast more Wraths, which cost very little, and save Starfire for Clearcasting. Go back to the normal loop when you have recovered."},
+    {a: "Innervate", t: "On yourself when you are low, unless it is assigned to someone else."}
    ]},
    {id: "utility", t: "Utility", type: "list", items: [
     {a: "Rebirth", t: "Combat resurrection."},
@@ -50,10 +56,11 @@ module.exports = {
     {a: "Dash", t: "In Cat Form, to get back into position faster."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Spell piercing, then hit to 17%", x: "The core stats are close; simming your character is best."},
+    {t: "Spell piercing, then 13% hit from gear", x: "Your talents give the other 4%."},
     {t: "Haste, spell damage", x: "Then critical chance, Arcane and Nature damage, Intellect, mana every 5 sec, Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Wrath with 3 or 4 Eclipse charges left", x: "You can only store 4 and each Wrath gives 2, so the extra ones are lost. Fine only when you are saving mana."},
     {t: "Starfire without Eclipse", x: "It is a slow cast without the charges."},
     {t: "Letting dots drop", x: "Moonfire and Insect Swarm are cheap, steady damage."},
     {t: "Moving too much", x: "Apply dots while you move, then stand and cast."}

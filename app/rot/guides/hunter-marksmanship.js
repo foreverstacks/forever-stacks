@@ -34,7 +34,7 @@ module.exports = {
  strengths: ["Few buttons, big hits", "Great range with Hawk Eye and Sniper Shot", "Can play with or without a pet"],
  weaknesses: ["The 5 to 8 yard dead zone", "Mana runs out if you press everything", "Easy to pull threat in good gear"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Marksmanship Hunter Raid DPS Build and Rotation",
   desc: "The Marksmanship Hunter raid build and rotation for WoW Forever: Lone Wolf and pet builds explained, Auto Shot, Sniper Shot, Aimed Shot and Arcane Shot priority, AoE, Rapid Fire and mana tips.",
   intro: "Marksmanship has no fixed rotation: you keep Auto Shot firing and press the strongest shot that is off cooldown. Aimed Shot and Multi-Shot share one cooldown, so on one target that slot is Aimed Shot and on packs it is Multi-Shot.",
@@ -58,29 +58,34 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {a: "Aspect of the Hawk", t: "Your default aspect: more ranged attack power, and Deadly Aspects procs."},
-    {a: "Trueshot Aura", t: "Make sure it is on if you took it."},
-    {a: "Hunter's Mark", t: "On the target before combat."}
+    {t: "Dismiss your pet. Lone Wolf gives you 15% more damage while you don't have one."},
+    {a: ["Aspect of the Hawk", "Trueshot Aura"], t: "Turn both on."},
+    {t: "Track the boss's creature type. Improved Tracking gives you 5% more damage to it."}
    ]},
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
+    {a: "Hunter's Mark", t: "On the target."},
+    {a: "Sniper Shot", t: "A 4 sec cast. Time it so it lands as the tank pulls."},
+    {a: "Serpent Sting", t: "Right after it."},
     {a: "Rapid Fire", t: "With your racial and trinkets."},
-    {a: "Sniper Shot", t: "A 4 sec cast, so open with it while nothing is on you."},
-    {a: "Arcane Shot", t: "Then Aimed Shot, and follow the priority."}
+    {a: "Aimed Shot", t: "Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Auto Shot", w: "Always", t: "Stand still for at least half a second when an Auto Shot is ready. You won't press a button 100% of the time."},
-    {a: "Sniper Shot", w: "Ready", t: "On cooldown, 15 sec."},
+    {a: "Hunter's Mark", w: "Not on the target", t: "Keep it up."},
+    {a: "Auto Shot", w: "Always", t: "Keep it firing. Don't start a long cast right as it is about to shoot."},
+    {a: "Sniper Shot", w: "Ready", t: "On cooldown. A 4 sec cast on a 15 sec cooldown."},
     {a: "Aimed Shot", w: "Ready", t: "On cooldown. Shares its cooldown with Multi-Shot."},
-    {a: "Serpent Sting", w: "Boss, not on target", t: "Keep it up on long fights; it also powers Rapid Recuperation. Skip it on enemies that die fast."},
-    {a: "Arcane Shot", w: "Ready", t: "On cooldown."},
-    {a: "Immolation Trap", w: "Enemy in melee range", t: "A fire trap when something reaches you."}
+    {a: "Serpent Sting", w: "Boss, not on target", t: "Keep it up on bosses. With Rapid Recuperation it also keeps half your mana regeneration going for 15 sec."},
+    {a: "Arcane Shot", w: "Nothing above is ready", t: "If your mana allows."}
    ]},
    {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
-    {a: "Multi-Shot", w: "2 to 7 enemies", t: "Hits 3 targets. Takes Aimed Shot's place, as they share a cooldown."},
-    {a: "Explosive Trap", w: "Ready", t: "Fire damage to everything within 10 yards."},
-    {a: "Sniper Shot", w: "Ready", t: "Still on cooldown."},
-    {a: "Arcane Shot", w: "3 targets or fewer", t: "On cooldown."},
-    {a: "Volley", w: "8 or more enemies", t: "Channel it. On very large packs: Explosive Trap, Volley, and Multi-Shot while moving."}
+    {a: "Multi-Shot", w: "2 or more enemies", t: "Replaces Aimed Shot, as they share a cooldown."},
+    {a: "Sniper Shot", w: "Ready", t: "Still on cooldown on small packs."},
+    {a: "Explosive Trap", w: "8 or more enemies", t: "Place it first."},
+    {a: "Volley", w: "8 or more enemies", t: "Then channel it."}
+   ]},
+   {id: "moving", t: "When You Have to Move", type: "list", q: 1, items: [
+    {a: ["Arcane Shot", "Serpent Sting"], t: "Both work while you move."},
+    {a: "Multi-Shot", t: "It looks instant, but it has a half-second cast, so stop for it."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Rapid Fire", a: ["Rapid Fire"], x: "40% attack speed for 15 sec. 5 min base cooldown, 3 min with Rapid Killing. Stack it with your racial and trinkets."},
@@ -102,6 +107,7 @@ module.exports = {
     {t: "Strength", x: "Comes after both."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Leaving your pet out", x: "Lone Wolf turns off, and you lose 15% on every shot."},
     {t: "Moving when an Auto Shot is ready", x: "You lose a shot. Stop for half a second."},
     {t: "Forgetting Aimed Shot and Multi-Shot share a cooldown", x: "Pick one per cooldown: Aimed Shot on one target, Multi-Shot on packs."},
     {t: "Standing in the dead zone", x: "5 to 8 yards: you can neither shoot nor melee. Step back."},

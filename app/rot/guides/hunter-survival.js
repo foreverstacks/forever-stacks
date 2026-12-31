@@ -33,26 +33,26 @@ module.exports = {
  strengths: ["Melee and ranged tools, so the dead zone matters less", "Strong self-sufficiency and mobility", "Pets cover many jobs"],
  weaknesses: ["Damage swings with Expose Prey luck", "Lots to manage: aspects, tracking, procs", "Mana runs out if you press everything", "Weak AoE"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Survival Hunter Raid DPS Build and Rotation",
-  desc: "The Survival Hunter raid build and rotation for WoW Forever: ranged and melee weaving and full melee builds explained, Expose Prey and Mongoose Bite, Strider Kick, aspects, tracking, traps and Rapid Fire.",
-  intro: "Survival fights in melee with Raptor Strike, Strider Kick and Mongoose Bite. Hunter's Mark on the target lets Expose Prey give you extra Mongoose Bites. The weaving build also steps out to fire ranged shots for more damage; full melee is easier and does a bit less.",
+  desc: "The Survival Hunter raid build and rotation for WoW Forever: full melee and weaving builds explained, Expose Prey and Mongoose Bite, Strider Kick, aspects, tracking, traps and Rapid Fire.",
+  intro: "Survival fights in melee with Raptor Strike, Strider Kick and Mongoose Bite. Hunter's Mark on the target lets Expose Prey give you extra Mongoose Bites. The standard build stays in melee. The weaving build also steps out to fire ranged shots: more damage when played well, but much harder.",
   builds: [{
-   id: "weaving", name: "Ranged / Melee Weaving", def: true, levels: "60", diff: 4,
+   id: "full-melee", name: "Full Melee", def: true, levels: "60", diff: 3,
+   summary: "26 points in Survival for Predator's Edge, Strider Kick, Expose Prey and Counterattack, 16 in Beast Mastery for Deadly Aspects and Summon Hawk, 10 in Marksmanship for Lethal Attacks and Careful Aim. You stay in melee the whole fight.",
+   pros: ["Much easier: no running in and out", "Summon Hawk works at any range"],
+   cons: ["A bit less damage than weaving"],
+   talents: meleeTal,
+   order: [["Improved Tracking",5],["Savage Strikes",2],["Deflection",3],["Deterrence",1],["Surefooted",3],["Deflection",1],["Counterattack",1],["Predator's Edge",4],["Strider Kick",1],["Expose Prey",2],["Resourcefulness",2],["Deadly Aspects",5],["Focused Fire",2],["Improved Revive Pet",2],["Endurance Training",1],["Unleashed Fury",5],["Summon Hawk",1],["Lethal Attacks",5],["Careful Aim",5]],
+   why: pick(meleeTal)
+  }, {
+   id: "weaving", name: "Ranged / Melee Weaving", levels: "60", diff: 4,
    summary: "26 points in Survival for Predator's Edge, Strider Kick, Expose Prey and Resourcefulness, 15 in Beast Mastery for Deadly Aspects and pet damage, 10 in Marksmanship for Lethal Attacks and Careful Aim.",
    pros: ["The highest Survival damage when played well", "Clever Traps for trap damage"],
    cons: ["Hard: aspects, tracking, procs and positioning all at once", "Needs your pet to hold threat while you step out"],
    talents: weaveTal,
    order: [["Improved Tracking",5],["Savage Strikes",2],["Survivalist",3],["Deterrence",1],["Surefooted",3],["Clever Traps",1],["Predator's Edge",5],["Strider Kick",1],["Expose Prey",2],["Resourcefulness",2],["Lethal Attacks",5],["Careful Aim",5],["Deadly Aspects",5],["Focused Fire",2],["Improved Revive Pet",2],["Endurance Training",1],["Unleashed Fury",5],["Clever Traps",1]],
    why: pick(weaveTal)
-  }, {
-   id: "full-melee", name: "Full Melee", levels: "60", diff: 3,
-   summary: "The same core plus Counterattack and Summon Hawk, so you can stay in melee the whole fight.",
-   pros: ["Much easier: no running in and out", "Summon Hawk works at any range"],
-   cons: ["A bit less damage than weaving"],
-   talents: meleeTal,
-   order: [["Improved Tracking",5],["Savage Strikes",2],["Deflection",3],["Deterrence",1],["Surefooted",3],["Deflection",1],["Counterattack",1],["Predator's Edge",4],["Strider Kick",1],["Expose Prey",2],["Resourcefulness",2],["Deadly Aspects",5],["Focused Fire",2],["Improved Revive Pet",2],["Endurance Training",1],["Unleashed Fury",5],["Summon Hawk",1],["Lethal Attacks",5],["Careful Aim",5]],
-   why: pick(meleeTal)
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
@@ -61,19 +61,18 @@ module.exports = {
     {a: "Aspect of the Beast", t: "For melee (Aspect of the Hawk when you are shooting)."}
    ]},
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
-    {t: "Send in your pet."},
-    {a: "Rapid Fire", t: "With your racial. In Forever it speeds up melee attacks too, so it is your biggest cooldown."},
-    {a: "Aimed Shot", t: "Pre-cast it before running in (it shares a cooldown with Strider Kick)."},
-    {a: "Serpent Sting", t: "As you run in, then Immolation Trap once in melee."}
+    {a: "Hunter's Mark", t: "Then send your pet in."},
+    {a: "Rapid Fire", t: "With your racial and trinkets. In Forever it speeds up melee attacks too."},
+    {a: "Aimed Shot", t: "From range, before you run in."},
+    {a: "Serpent Sting", t: "As you run in. Your first Strider Kick comes about 6 sec after that Aimed Shot, because they share a cooldown."}
    ]},
    {id: "st", t: "Melee Priority", type: "prio", q: 1, items: [
-    {a: "Hunter's Mark", w: "Not on the target", t: "Expose Prey only works on a marked target."},
-    {a: "Immolation Trap", w: "Ready", t: "Place it where the target will stay. Explosive Trap on packs. Traps share one cooldown."},
-    {a: "Summon Hawk", w: "Ready", t: "Full Melee build, until you have 2 out."},
+    {a: "Hunter's Mark", w: "Not on the target", t: "It lasts 2 min, and Expose Prey needs it."},
+    {a: "Immolation Trap", w: "Ready", t: "It needs about 1 sec to arm, so place it where the target will stay."},
+    {a: "Summon Hawk", w: "Fewer than 2 hawks", t: "Until you have 2 out. Each one lasts 18 sec. The weaving build doesn't have it."},
     {a: "Mongoose Bite", w: "Usable", t: "As soon as it lights up. The unlock lasts 10 sec, and a new one does not stack."},
     {a: "Strider Kick", w: "Ready", t: "On cooldown. It shares a cooldown with Aimed Shot and Multi-Shot."},
     {a: "Raptor Strike", w: "Ready", t: "On cooldown."},
-    {a: "Counterattack", w: "After a parry", t: "Full Melee build. Use it whenever it lights up."},
     {a: "Serpent Sting", w: "Not on the target", t: "If the target will live."}
    ]},
    {id: "weave", t: "Weaving Ranged Shots", type: "text", items: [
@@ -81,22 +80,25 @@ module.exports = {
     {t: "Your pet has to hold threat while you step out. If it can't, use [[Frost Trap]] or stay in melee."}
    ]},
    {id: "aoe", t: "AoE", type: "list", items: [
-    {a: "Multi-Shot", t: "Survival is one of the weakest specs at AoE. Step out for Multi-Shot."},
-    {a: "Explosive Trap", t: "On cooldown in packs."},
-    {a: "Volley", t: "On big packs."}
+    {a: "Explosive Trap", t: "Use it instead of Immolation Trap, because only one Fire trap can be active."},
+    {a: ["Multi-Shot", "Volley"], t: "They only work from range, so step out for them only when it is safe."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Rapid Fire", a: ["Rapid Fire"], x: "40% ranged and melee attack speed for 15 sec, 5 min cooldown. Stack it with racials and trinkets."},
-    {t: "Deterrence", a: ["Deterrence"], x: "+25% dodge and parry for 10 sec, 5 min cooldown. A defensive, and more dodges and parries mean more Mongoose Bite and Counterattack."}
+    {t: "Deterrence", a: ["Deterrence"], x: "+25% dodge and parry for 10 sec, 5 min cooldown. Use it when you take too much melee damage."},
+    {t: "Counterattack", a: ["Counterattack"], x: "Lights up when you parry. Full Melee build."},
+    {t: "Feign Death", a: ["Feign Death"], x: "Drops your threat."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
     {a: "Resourcefulness", t: "Cheaper traps and melee abilities. Survival still runs dry if you spam everything, so check your mana before a pull."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
+    {t: "5% hit from gear", x: "Surefooted gives the other 3%."},
     {t: "Agility and Intellect", x: "About equal with Careful Aim."},
     {t: "Strength", x: "After both."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Aimed Shot or Multi-Shot just before you go back into melee", x: "They put Strider Kick on cooldown too."},
     {t: "No Hunter's Mark on the target", x: "No mark, no Expose Prey procs."},
     {t: "Sitting on a Mongoose Bite proc", x: "Another proc can land and the first is lost."},
     {t: "Wrong tracking", x: "Improved Tracking only works on the type you track."},

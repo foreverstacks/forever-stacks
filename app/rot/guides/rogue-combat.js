@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Damage comes from auto attacks, not poisons or bleeds", "Strong cleave with Blade Flurry", "Strong burst windows"],
  weaknesses: ["Loses damage on downtime", "Little raid utility beyond damage", "No real AoE"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Combat Rogue Raid DPS Build and Rotation",
   desc: "The Combat Rogue raid build and rotation for WoW Forever: Sinister Strike and Backstab builds explained, Hack and Slash weapon choices, the opener, Slice and Dice, Shank, Eviscerate, Blade Flurry, Adrenaline Rush and poisons.",
   intro: "Combat keeps Slice and Dice up all fight and spends extra combo points on Eviscerate. Pick your build by weapon: Sinister Strike if you don't use daggers, Backstab if you do. Blade Flurry and Adrenaline Rush are your big cooldowns.",
@@ -34,13 +34,14 @@ module.exports = {
   sections: [
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
     {t: "Put Instant Poison on your main hand and Deadly Poison on your off hand before the pull."},
-    {a: "Garrote", t: "Open from Stealth with Garrote."},
-    {a: "Adrenaline Rush", t: "Once your opening Energy is spent."},
-    {t: "Then follow the single-target priority."}
+    {a: "Garrote", t: "From Stealth, behind the boss."},
+    {a: "Shank", t: "Then Slice and Dice."},
+    {a: "Blade Flurry", t: "Unless a second enemy is about to arrive."},
+    {a: "Adrenaline Rush", t: "Once your Energy is down to about 50. Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Slice and Dice", w: "Not active", t: "Keep it up at all times."},
-    {a: "Shank", w: "Ready", t: "On cooldown, unless it would push you over max Energy.", x: "Shank costs 5 Energy and gives back 40 with Flash of Steel, so near full Energy that Energy goes to waste."},
+    {a: "Shank", w: "About 75 Energy or less", t: "Costs 5 Energy and gives back 40 with Flash of Steel, every 8 sec.", x: "The raid build holds 110 Energy, so any higher wastes part of the 40."},
     {a: "Eviscerate", w: "5 combo points", t: "While Slice and Dice is up and Shank is on cooldown. 4 or more in the dagger build, so Puncturing Wounds doesn't waste points."},
     {a: "Sinister Strike", w: "Below 5 combo points", t: "Your builder. In the dagger build: Backstab, below 4 combo points."}
    ]},
@@ -50,10 +51,10 @@ module.exports = {
    ]},
    C.basics,
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
-    {t: "Blade Flurry", a: ["Blade Flurry"], x: "+20% attack speed and cleave for 15 sec, 2 min cooldown. Use it whenever a second enemy is close; on pure single target, use it early for the speed."},
-    {t: "Adrenaline Rush", a: ["Adrenaline Rush"], x: "Double Energy for 15 sec, 5 min cooldown. Use it once your opening Energy is spent."},
+    {t: "Blade Flurry", a: ["Blade Flurry"], x: "+20% attack speed and cleave for 15 sec, 2 min cooldown. Use it on a single boss too, for the speed. Only hold it if a second enemy is about to arrive."},
+    {t: "Adrenaline Rush", a: ["Adrenaline Rush"], x: "Doubles your Energy regeneration for 15 sec, 5 min cooldown. Use it at low Energy, about 50 or less."},
     {t: "Cold Blood", a: ["Cold Blood"], x: "Pair it with a 5 combo point Eviscerate."},
-    {t: "Vanish", a: ["Vanish"], x: "Skip a mechanic or drop threat."}
+    {t: "Vanish", a: ["Vanish"], x: "Open with Garrote again in the middle of a fight, once the tank has solid threat. Or drop threat."}
    ]},
    {id: "aoe", t: "AoE", type: "text", items: [
     {t: "Combat has no real AoE. [[Blade Flurry]] is your cleave: use it whenever a second enemy is in reach."}

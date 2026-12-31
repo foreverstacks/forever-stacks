@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Very high burst inside Arcane Power", "Steady damage that does not lean on procs", "High skill ceiling"],
  weaknesses: ["Very mana-hungry", "Mostly hard casts, so you stand still", "Weaker defensives than Frost"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Arcane Mage Raid DPS Build and Rotation",
   desc: "The Arcane Mage raid build and rotation for WoW Forever: Arcane / Pyroblast and Pure Arcane builds explained, Arcane Blast stacks, Arcane Wrath, Missile Barrage, Arcane Power, Presence of Mind, AoE and mana.",
   intro: "Arcane weaves Fire spells into its rotation. Each Arcane Blast adds spell damage from your Intellect (up to 4 stacks) but makes the next one cost more mana. Pyroblast at 3 Heating Up, Fire Blast and Arcane Wrath on cooldown, every free Arcane Missiles from Missile Barrage, and Arcane Blast as the filler while your mana allows.",
@@ -35,9 +35,13 @@ module.exports = {
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
     {a: "Arcane Intellect", t: "On yourself and the group."},
-    {a: "Mage Armor", t: "Mana regeneration while casting. Use Ice Armor only when survival matters more."},
-    {a: "Conjure Mana Ruby", t: "Have a gem ready before long fights."},
-    {a: "Pyroblast", t: "Open with it in the Arcane / Pyroblast build. Pure Arcane opens with Arcane Wrath."}
+    {a: "Mage Armor", t: "Keeps half your mana regeneration going while you cast. Ice Armor only when survival matters more."},
+    {a: "Conjure Mana Ruby", t: "Have a gem ready."}
+   ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Pyroblast", t: "Cast it so it lands as the tank pulls. Pure Arcane opens with Arcane Wrath instead."},
+    {a: "Arcane Blast", t: "Build to 4 stacks."},
+    {a: "Arcane Power", t: "With your trinkets. Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority (Arcane / Pyroblast)", type: "prio", q: 1, for: ["arcane-pyroblast"], items: [
     {a: "Pyroblast", w: "3 Heating Up stacks", t: "At 3 stacks it casts 75% faster."},
@@ -57,16 +61,20 @@ module.exports = {
     {a: "Arcane Missiles", w: "Missile Barrage"},
     {a: "Arcane Blast", w: "Filler", t: "If mana allows, otherwise wand."}
    ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Arcane Power", a: ["Arcane Power"], x: "30% more damage for 15 sec, but spells cost 30% more mana. Use it at 4 Arcane Blast stacks, when you can stand still."},
+    {t: "Presence of Mind", a: ["Presence of Mind", "Arcane Wrath"], x: "Makes your next spell instant. Use it on Arcane Wrath at 4 stacks."}
+   ]},
    {id: "aoe", t: "AoE", type: "steps", q: 1, items: [
     {a: "Flamestrike", t: "Pre-cast it when it is safe, then Blink into range. It makes a lot of threat."},
     {a: "Arcane Explosion", t: "Spam it."},
     {a: "Presence of Mind", t: "For an instant Flamestrike once the first one ends (about 8 sec)."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
-    {a: "Conjure Mana Ruby", t: "1000 to 1200 mana, instant. Use it first when mana runs low."},
-    {a: "Evocation", t: "Below about 15% mana with 20+ sec of fight left. 8 min cooldown."},
+    {a: "Conjure Mana Ruby", t: "1000 to 1200 mana, instant. Use it once you are below 80% mana."},
+    {a: "Evocation", t: "At about 15% mana, when you can channel all 8 sec. 8 min cooldown."},
     {a: "Arcane Concentration", t: "Free spells now and then."},
-    {t: "Each Arcane Blast stack raises its mana cost. Do not keep spamming it when your mana cannot keep up."},
+    {a: "Fireball", t: "Short on mana in a long fight? Let your Arcane Blast stacks run out and cast Rank 1 Fireball while you wait."},
     {a: "Arcane Power", t: "Spells cost 30% more inside it, so only use it with mana to spare."}
    ]},
    {id: "utility", t: "Utility", type: "list", items: [
@@ -76,7 +84,7 @@ module.exports = {
     {a: "Frost Nova", t: "Roots nearby enemies so you can Blink away."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Spell hit to 17%", x: "Missed spells are a huge loss."},
+    {t: "17% spell hit from gear", x: "Missed spells are a huge loss."},
     {t: "Spell damage", x: "Then critical chance, spell piercing, haste, Intellect and Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [

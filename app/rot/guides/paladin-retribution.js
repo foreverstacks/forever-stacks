@@ -39,7 +39,7 @@ module.exports = {
  strengths: ["Simple priority with strong single-target damage", "Blessings, Cleanse and auras for the raid", "Easy to swap into tank or healer builds"],
  weaknesses: ["No interrupt", "Low mobility", "Wants both spell power and attack power", "Mana runs out without care"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Retribution Paladin Raid DPS Build and Rotation",
   desc: "The Retribution Paladin raid build and rotation for WoW Forever: deep Retribution and Holy Shock builds explained, Seal of Command and Unsealed Wrath seal swapping, Judgement, Holy Strike, Consecration and mana tips.",
   intro: "Most Retribution damage comes from your seal firing on auto attacks. Seal of Command is the main seal, Unsealed Wrath stores up to 3 copies of it, and swapping to Seal of Righteousness cashes them in. Judgement, Holy Strike and Consecration fill the gaps.",
@@ -61,18 +61,27 @@ module.exports = {
    why: pick(shockTal)
   }],
   sections: [
+   {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {a: "Greater Blessing of Might", t: "Give out your blessings."},
+    {a: ["Retribution Aura", "Devotion Aura"], t: "Pick one. Both only reach your party."}
+   ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Seal of the Crusader", t: "If assigned, judge it first."},
+    {a: "Seal of Command", t: "Then switch to it and start building your 3 stacks."}
+   ]},
    {id: "st", t: "Single-Target Priority (Deep Retribution)", type: "prio", q: 1, items: [
-    {a: "Seal of the Crusader", w: "No Judgement of the Crusader on the target", t: "Judge Seal of the Crusader, then go back to Seal of Command. Seal of Command is your main seal; never fight without a seal."},
-    {a: "Seal of Righteousness", w: "Slow weapon, 3 stacks of Unsealed Wrath", t: "Swap seals to cash in the stored Seal of Command copies, then swap back to Seal of Command."},
-    {a: "Hammer of Wrath", w: "Target below 20%", t: "6 sec cooldown, usable only in the execute range."},
-    {a: "Consecration", w: "Ready", t: "On cooldown. Hold it only when mana runs low."},
-    {a: "Judgement", w: "Ready", t: "On cooldown."},
-    {a: "Holy Strike", w: "Ready", t: "On cooldown. With Sacred Arbiter it also refreshes your Judgements."},
+    {a: "Seal of the Crusader", w: "If assigned", t: "Judge it and keep Judgement of the Crusader up. Your melee swings refresh it. Then go back to Seal of Command."},
+    {a: ["Seal of Command", "Seal of Righteousness"], w: "3 stacks", t: "With a slow weapon: land 3 hits with Seal of Command, switch to Seal of Righteousness and land one melee hit to release the stacks. Then go back to Seal of Command. Do this alongside the rest of the list."},
+    {a: "Hammer of Wrath", w: "Target at 20% or less", t: "Your talents make it instant."},
+    {a: "Consecration", w: "Ready", t: "If your mana allows. Only the first 4 enemies take full damage."},
+    {a: "Judgement", w: "Ready", t: "On cooldown. It releases your seal's extra effect, but the seal stays on you."},
+    {a: "Holy Strike", w: "Ready", t: "On cooldown."},
     {a: "Exorcism", w: "Undead or Demon", t: "Only works on those targets."}
    ]},
    {id: "swap", t: "Seal Swapping With Unsealed Wrath", type: "text", items: [
-    {t: "Every hit with a seal active stores a copy of it, up to 3. When you hit with a different seal, each stored copy gets its normal chance to fire. So: build 3 stacks with [[Seal of Command]], switch to [[Seal of Righteousness]] for a swing, then go back."},
-    {t: "Weapon speed changes the best pattern. With a slow weapon (slower than 3.0) build Command and cash in with Righteousness. With a fast weapon (2.9 or faster) some guides reverse it. Delay a Judgement by at most about a second for a swap."}
+    {t: "Every melee hit with a seal active stores a copy of it, up to 3. When you hit with a different seal, each stored copy gets its normal chance to fire. Windfury Totem attacks don't count."},
+    {t: "Slow weapon (speed of about 3.0 or more): build with [[Seal of Command]], release with [[Seal of Righteousness]]. Don't switch back before that one hit lands."},
+    {t: "Faster weapon: reverse it. Build with [[Seal of Righteousness]] and release with [[Seal of Command]]."}
    ]},
    {id: "shock", t: "Holy Shock DPS Priority", type: "prio", items: [
     {a: "Seal of Righteousness", w: "No seal up", t: "Keep it up; no swapping in this build."},
@@ -90,22 +99,24 @@ module.exports = {
    ]},
    {id: "mana", t: "Mana Management", type: "list", items: [
     {a: "Sanctified Judgement", t: "Judgement gives back 60% of your seal's mana, so never skip it."},
-    {a: "Seal of Wisdom", t: "Switch to it for a while if you are running dry."},
+    {a: "Vengeance", t: "Your crits build up to 15% more damage for 30 sec. Keep hitting something during downtime so it doesn't fall off."},
+    {a: "Seal of Wisdom", t: "Switch to it for a while if you are running dry, after you stop casting Consecration."},
     {a: "Consecration", t: "Hold it when mana runs low."}
    ]},
    {id: "utility", t: "Utility", type: "list", items: [
     {a: "Greater Blessing of Might", t: "Attack power for melee classes."},
     {a: "Divine Shield", t: "12 sec immune to everything for emergencies, such as pulling the boss."},
-    {a: "Blessing of Protection", t: "Immune to physical attacks and drops you or an ally from threat."},
+    {a: "Blessing of Protection", t: "Stops physical attacks on someone for 10 sec, but they can't attack."},
     {a: "Lay on Hands", t: "A full heal that costs all your mana."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Hit to 8%, then expertise to 6.5%", x: "Missed and dodged swings lose seal procs."},
+    {t: "5% hit from gear, then expertise to 6.5%", x: "Precision gives the other 3%. Judgement uses the same 8% cap. Missed and dodged swings lose seal procs."},
     {t: "Spell power", x: "Seals, Judgement, Consecration and Holy Shock all scale with it."},
     {t: "Strength and attack power", x: "Then Intellect (Champion of the Light) and critical chance."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Fighting without a seal", x: "Seals are most of your damage. Refresh them before they drop."},
+    {t: "Swapping seals before 3 stacks", x: "You release fewer copies and waste mana."},
     {t: "Never swapping seals with Unsealed Wrath", x: "Stored stacks only fire when you hit with a different seal."},
     {t: "Running out of mana by minute two", x: "Cut Consecration first and never skip Judgement."},
     {t: "Exorcism on the wrong target", x: "It only works on Undead and Demons."}

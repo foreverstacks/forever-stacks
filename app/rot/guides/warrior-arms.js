@@ -28,7 +28,7 @@ module.exports = {
  strengths: ["Steady single-target damage", "Strong burst cleave with Sweeping Strikes", "Good survivability for a melee DPS"],
  weaknesses: ["Depends a lot on weapon quality", "Slam is a cast, so you lose damage while moving", "Low mobility"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Arms Warrior Raid DPS Build and Rotation",
   desc: "The Arms Warrior raid build and rotation for WoW Forever: the two-handed talent build explained, Rend and Bloodthrill Overpower procs, Mortal Strike and Slam priority, Sweeping Strikes cleave, the execute phase and cooldowns.",
   intro: "Arms in WoW Forever is a Battle Stance spec built around a few big hits. Keep Rend on the target so Bloodthrill can give you Overpower procs, use Mortal Strike and Slam on cooldown, and spend leftover Rage on Heroic Strike. It is a priority list, not a fixed rotation.",
@@ -58,7 +58,7 @@ module.exports = {
     "Cruelty": ["core", "+5% critical chance. Critical hits feed Deep Wounds and Impale."],
     "Unbridled Wrath": ["core", "60% chance for 1 extra Rage when you hit with a weapon."],
     "Enrage": ["flex", "After being hit, a 30% chance of 10% more physical damage (100% chance and 25% after a critical hit) for 12 sec. Raid damage can trigger it."],
-    "Reckless Swings": ["core", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown. Costs 25% of your maximum health. Use it when you are short on Rage."],
+    "Reckless Swings": ["core", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown. Costs 25% of your base health. Use it when you are short on Rage."],
     "Improved Execute": ["core", "Execute costs 5 less Rage."],
     "Lingering Rage": ["flex", "One leftover point: your Rage waits 2 sec longer before it starts to decay after combat."]
    },
@@ -67,26 +67,33 @@ module.exports = {
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
     {a: "Battle Stance", t: "Arms plays most of the fight in Battle Stance, where Rend, Overpower, Spearing Strike and Sweeping Strikes all work."},
-    {a: "Battle Shout", t: "Attack power for everyone in the raid within 20 yards, for 3 min. Refresh it before it drops."},
-    {a: "Bloodrage", t: "Use it as the pull starts if you have room for the Rage. It costs 20% of your base health."}
+    {a: "Bloodrage", t: "Just before the pull, for starting Rage. It costs 20% of your base health."},
+    {a: "Battle Shout", t: "Attack power for everyone in the raid within 20 yards, for 3 min."}
+   ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Reckless Swings", t: "Before you go in, if you are healthy."},
+    {a: "Charge", t: "While you are still out of combat. Can't Charge? Walk in and start with Rend."},
+    {a: "Rend", t: "First on the boss, so your swings can start unlocking Overpower."},
+    {a: "Spearing Strike", t: "For more Rage. Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Battle Shout", w: "About to drop", t: "Never let it fall off. If you are asked to keep Demoralizing Shout or Thunder Clap up, those come first."},
-    {a: "Sunder Armor", w: "If it is your job", t: "Build it to 5 stacks and keep them up. Skip it only if another player covers the same major armor debuff.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat. Faerie Fire and Curse of Recklessness are smaller armor debuffs that work alongside Sunder Armor. They do not replace it."},
-    {a: "Rend", w: "Not on the target", t: "Keep it up all fight. Without Rend there are no Bloodthrill procs."},
-    {a: "Spearing Strike", w: "85 Rage or less", t: "It gives you 15 Rage, so use it when there is room for all of it."},
-    {a: "Overpower", w: "Proc ready", t: "Use every proc right away. A new proc does not stack, so a proc you sit on is a wasted Overpower."},
+    {a: "Battle Shout", w: "About to drop", t: "Keep it up. It lasts 3 min."},
+    {a: "Sunder Armor", w: "If assigned", t: "Build it to 5 stacks and keep them up.", x: "All Warriors share the same 5 stacks. Faerie Fire and Curse of Recklessness are smaller armor debuffs that work alongside Sunder Armor. They do not replace it."},
+    {a: "Rend", w: "Ran out", t: "If the target will live long enough. It lasts 21 sec and you can't cast it in Berserker Stance. Without Rend there are no Bloodthrill procs."},
+    {a: "Spearing Strike", w: "85 Rage or less", t: "It gives you 15 Rage, so use it when there is room for all of it. It needs Battle Stance."},
+    {a: "Overpower", w: "Proc ready", t: "As soon as it lights up, in Battle Stance. A new proc does not stack, so a proc you sit on is a wasted Overpower."},
     {a: "Mortal Strike", w: "Ready", t: "On cooldown. Keep 30 Rage ready as it comes back."},
-    {a: "Slam", w: "Ready", t: "Only when you can finish the cast without moving."},
-    {a: "Hamstring", w: "Extra Rage", t: "With extra Rage and nothing better ready. It can trigger extra attacks like Windfury, and its crits add Deep Wounds."},
-    {a: "Heroic Strike", w: "Extra Rage only", t: "At about 70 Rage or more, and never if it would delay Mortal Strike or Slam."}
+    {a: "Slam", w: "Ready", t: "On cooldown. With Improved Slam it doesn't delay your swing, but you have to stand still."},
+    {a: "Reckless Swings", w: "Low on Rage", t: "Best right after a Slam, and only if you are healthy. It costs 25% of your base health."},
+    {a: "Hamstring", w: "Extra Rage, Windfury active", t: "With nothing better ready. It can trigger a free Windfury attack, and its crits add Deep Wounds."},
+    {a: "Heroic Strike", w: "About 70 Rage or more", t: "Extra Rage only. It replaces your next swing, so keep enough for Mortal Strike and Slam."}
    ]},
    {id: "execute", t: "Execute Phase", type: "text", items: [
     {t: "Below 20% health, keep using [[Mortal Strike]] when you have the Rage, and use [[Execute]] with what is left. If Execute is all you can afford, press it instead of waiting."}
    ]},
    {id: "aoe", t: "Cleave and AoE", type: "prio", q: 1, items: [
-    {a: "Rend", w: "Main target", t: "Keep Bloodthrill procs coming. Rend a second target too if it will live a while."},
-    {a: "Sweeping Strikes", w: "2 or more enemies", t: "Only when a second enemy will live through its 5 hits. Line up Mortal Strike and Overpower inside it, because white swings use up charges too."},
+    {a: "Rend", w: "Main target", t: "Keep Bloodthrill procs coming. Rend the second target too if it will live long enough."},
+    {a: "Sweeping Strikes", w: "2 or more enemies", t: "In Battle Stance, and only when a second enemy will live through its 5 hits. Line up Mortal Strike and Overpower inside it, because white swings use up charges too."},
     {a: "Overpower", w: "Proc ready", t: "Still a top button."},
     {a: "Mortal Strike", w: "Ready", t: "On the main target."},
     {a: "Cleave", w: "Above about 60 Rage", t: "Replaces Heroic Strike when a second enemy is close."},
@@ -97,7 +104,7 @@ module.exports = {
     {t: "Sweeping Strikes", a: ["Sweeping Strikes"], x: "30 Rage, 30 sec cooldown. Burst cleave on 2 targets: do not use it on a target about to die."},
     {t: "Recklessness", a: ["Recklessness"], x: "+100% critical chance for 15 sec and immune to fear, but you take 20% more damage. Berserker Stance only, 30 min cooldown: save it for a boss when you can stay in melee."},
     {t: "Bloodrage", a: ["Bloodrage"], x: "10 Rage now and 10 more over 10 sec for 20% of base health, 1 min cooldown."},
-    {t: "Reckless Swings", a: ["Reckless Swings"], x: "When you are short on Rage, ideally right after a Slam. 15 sec cooldown."}
+    {t: "Reckless Swings", a: ["Reckless Swings"], x: "When you are short on Rage, ideally right after a Slam. 15 sec cooldown, and it costs 25% of your base health."}
    ]},
    {id: "rage", t: "Rage Management", type: "list", items: [
     {a: "Mortal Strike", t: "Save 30 Rage as Mortal Strike comes off cooldown. Holding Rage for it beats spending it on something weaker."},
@@ -111,7 +118,7 @@ module.exports = {
     {a: "Enrage", t: "Extra damage after you are hit."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Hit chance", x: "Up to 8% first. See the BiS page for gear."},
+    {t: "Hit chance", x: "8% from gear first. See the BiS page for gear."},
     {t: "Critical chance", x: "Feeds Impale, Deep Wounds and Improved Overpower."},
     {t: "Haste, then Strength", x: "Then Agility and Stamina. A better two-handed weapon is a big upgrade for every hit."}
    ]},

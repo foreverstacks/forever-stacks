@@ -11,7 +11,7 @@ module.exports = {
  strengths: ["Strong execute with Decimation and Soul Fire", "Very safe with Soul Link", "Both Demonic Sacrifice and a pet with Demonic Pact"],
  weaknesses: ["Your demon must stay alive and attacking", "Pet threat with Demonic Brand"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Demonology Warlock Raid DPS Build and Rotation",
   desc: "The Demonology Warlock raid build and rotation for WoW Forever: Fire Brand and Execute builds explained, Demonic Sacrifice with Demonic Pact, Demonic Brand, Decimation and Soul Fire, Life Tap and pets.",
   intro: "Sacrifice one demon and fight with the other: Demonic Pact keeps the sacrifice buff. Keep Bane of Doom, Corruption and Immolate up, fill with Searing Pain (it brands the target for your demon), and below 35% cast Soul Fire on every Decimation proc.",
@@ -61,16 +61,23 @@ module.exports = {
     {a: "Demonic Sacrifice", t: "Summon the demon you will sacrifice (Fire Brand: Succubus for +15% Fire; Execute: Imp for +15% Shadow), sacrifice it, then summon your fighting demon. Demonic Pact keeps the buff."},
     {a: "Soul Link", t: "Then Demon Armor."},
     {t: "Greater Firestone or Greater Spellstone, Soulstone on a healer, Healthstone ready, curses agreed."},
-    {a: "Soul Fire", t: "Pre-cast it so it lands as the pull happens, and get Immolate out before it hits."}
+    {t: "Don't bring the sacrificed demon back. That cancels the bonus."}
+   ]},
+   {id: "opener", for: ["fire-brand"], t: "Boss Opener (Fire Brand)", type: "steps", q: 1, items: [
+    {a: "Soul Fire", t: "Cast it so it lands as the tank pulls, and send your Imp in."},
+    {a: "Searing Pain", t: "For Demonic Brand."},
+    {a: "Bane of Doom", t: "Then your curse."},
+    {a: "Immolate", t: "Then Corruption, and follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority (Fire Brand)", type: "prio", q: 1, for: ["fire-brand"], items: [
-    {a: "Bane of Doom", w: "Will last its full 1 min"},
-    {a: "Searing Pain", w: "Demonic Brand missing", t: "Your demon's next 6 attacks deal extra damage."},
-    {a: "Immolate", w: "Not on target"},
-    {a: "Corruption", w: "Not on target"},
-    {a: "Soul Fire", w: "Below 35% health", t: "Searing Pain turns on Decimation for 10 sec: Soul Fire is 40% faster and needs no Soul Shard. It has a 6 sec cooldown then, so cast Searing Pain in between."},
-    {a: "Life Tap", w: "You need mana", t: "When you need mana to keep casting. Not in the last minute of a fight."},
-    {a: "Searing Pain", w: "Filler", t: "Also keeps Demonic Brand on the target."}
+    {a: "Searing Pain", w: "Demonic Brand missing", t: "The brand makes your Imp hit harder."},
+    {a: "Bane of Doom", w: "Target lives 1 min+", t: "If it won't, Bane of Agony instead."},
+    {a: "Curse of the Elements", w: "Your assigned curse", t: "Or whatever curse your group assigned you."},
+    {a: "Immolate", w: "Runs out", t: "Start the cast so it lands right after the old one ends."},
+    {a: "Corruption", w: "Runs out", t: "If the target will live long enough."},
+    {a: "Life Tap", w: "You need mana", t: "If your health allows it. Even near the end of a fight, tap if you need the mana to keep casting."},
+    {a: "Soul Fire", w: "Below 35% health", t: "Whenever it is ready. Each Searing Pain turns on Decimation for 10 sec: Soul Fire casts 40% faster and costs no Soul Shard. It has a 6 sec cooldown then, so cast Searing Pain in between. Skip a Soul Fire that can't land in time."},
+    {a: "Searing Pain", w: "Filler", t: "The talent halves its threat."}
    ]},
    {id: "st2", t: "Single-Target Priority (Execute)", type: "prio", q: 1, for: ["execute"], items: [
     {a: "Bane of Doom", w: "Will last its full 1 min"},
@@ -88,16 +95,18 @@ module.exports = {
     {a: "Hellfire", t: "Once the tank has threat and you are healthy, or Rain of Fire from range."}
    ]},
    {id: "pet", t: "Demons", type: "list", items: [
+    {a: "Fel Domination", t: "If your Imp dies, it makes the next summon 5.5 sec faster."},
     {t: "Send your demon to each new target and re-brand it with Searing Pain."},
     {t: "Move your demon out of bad ground by hand."},
     {t: "Demonic Brand adds pet threat when you deal Shadow damage. Watch your demon's threat in the Execute build."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Spell hit to 17%"},
+    {t: "17% spell hit from gear", x: "Suppression (5%) lowers this if you take it."},
     {t: "Spell damage", x: "Then Fire or Shadow damage (by build), spell piercing (to 0 resistance), critical chance, haste, Intellect, mana every 5 sec, Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Wasting Decimation procs", x: "Free, fast Soul Fires are your execute damage."},
+    {t: "Summoning the sacrificed demon again", x: "Bringing the Succubus back in the middle of a raid cancels your Fire bonus."},
     {t: "Letting your demon die", x: "You lose its damage and Soul Link's protection."},
     {t: "Refreshing dots early", x: "The remaining damage is lost."}
    ]}

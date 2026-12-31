@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Very strong group healing with Chain Heal", "Totems for the whole group", "Flexible healing"],
  weaknesses: ["Long cast times", "Weak solo"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Restoration Shaman Raid Healing Build and Guide",
   desc: "The Restoration Shaman raid healing build for WoW Forever: Deep Resto talents explained, Riptide, Chain Heal, Healing Wave and downranking, Ancestral Healing on tanks, Nature's Swiftness, totems and mana.",
   intro: "Keep Riptide on whoever takes steady damage, Chain Heal targets that have Riptide for 50% more healing, and use Healing Wave (downranked when you can) for single targets. Match the rank to the damage to save mana.",
@@ -25,8 +25,9 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {a: "Call of the Elements", t: "Drop your totems. Pick what the group needs: Windfury Totem and Strength of Earth Totem for melee, Mana Spring Totem, resistance totems on fire fights."},
-    {a: "Water Shield", t: "Keep it up all fight."}
+    {a: "Call of the Elements", t: "Place your totems where the melee are in range. Pick what the group needs: Windfury Totem and Strength of Earth Totem for melee, Mana Spring Totem, resistance totems on fire fights."},
+    {a: "Water Shield", t: "Your crits use its globes, and each one gives back 2% of your mana. Cast it again when they are gone."},
+    {a: "Riptide", t: "On the tank as the boss engages."}
    ]},
    {id: "st", tab: "Healing", t: "What to Cast When", type: "cards", q: 1, items: [
     {t: "Someone is about to die", a: ["Nature's Swiftness", "Healing Wave", "Lesser Healing Wave"], x: "Nature's Swiftness, then a full-rank Healing Wave, which is instant. If it is on cooldown, Lesser Healing Wave."},

@@ -11,27 +11,27 @@ module.exports = {
  strengths: ["Bleeds keep ticking through downtime", "Evasion, Vanish and Feint to survive"],
  weaknesses: ["Weak against bleed-immune enemies", "Little raid utility beyond damage", "Lots of debuffs to track"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Subtlety Rogue Raid DPS Build and Rotation",
   desc: "The Subtlety Rogue raid build and rotation for WoW Forever: the 12/8/31 Death Mark build, the opener, Garrote uptime with Ghostly Strike and Vanish, Rupture, Death Mark, Boot Knife and Hemorrhage.",
-  intro: "Subtlety keeps bleeds on the target: Garrote (refreshed with Ghostly Strike), Rupture and Hemorrhage's debuff. Death Mark, the 31-point Subtlety talent, goes out first at 4 or more combo points while Garrote is running, and your next 4 or more points go into Rupture.",
+  intro: "Subtlety keeps bleeds on the target: Garrote (refreshed with Ghostly Strike), Rupture and Hemorrhage's debuff. Death Mark, the 31-point Subtlety talent, goes out at 5 combo points while Garrote and Rupture are both running.",
   builds: [],
   sections: [
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
-    {t: "Apply Instant Poison and Deadly Poison before the pull."},
+    {t: "Use a dagger in your main hand. Put Instant Poison on it and Deadly Poison on your off hand."},
     {a: "Premeditation", t: "From Stealth: 2 combo points."},
     {a: "Garrote", t: "2 more, so you are at 4."},
-    {a: "Death Mark", t: "Right away, at 4 points."},
-    {a: "Shank", t: "Adds 2 points."},
-    {a: "Hemorrhage", t: "Build until you have at least 4 points. Don't count on a free point from Ruthlessness: it is only a 60% chance."},
-    {a: "Rupture", t: "At 4 or more points. Then follow the priority."},
-    {t: "No Stealth? Use [[Premeditation]], then [[Ghostly Strike]] and Garrote. That is 5 points, so use Death Mark."}
+    {a: "Hemorrhage", t: "One more point makes 5."},
+    {a: "Rupture", t: "At 5 points."},
+    {a: "Shank", t: "Adds 2 points. Build back to 5."},
+    {a: "Death Mark", t: "At 5 points, with both bleeds running. Then follow the priority."},
+    {t: "No Stealth? Use [[Premeditation]], then [[Ghostly Strike]] and Garrote. That is 5 points, so use Rupture."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: ["Ghostly Strike", "Garrote"], w: "Before Garrote runs out", t: "Ghostly Strike first, which lets you use Garrote without Stealth for 7 sec. Together they add 3 points, so start with 2 or fewer. If Garrote is about to end, refresh it anyway: keeping it up matters more than one wasted point."},
-    {a: "Death Mark", w: "4+ combo points", t: "While Garrote is running. It stores part of your physical damage, up to a limit, and deals it 6 sec later. Garrote and Rupture count double."},
-    {a: "Rupture", w: "4+ combo points", t: "With your next points, when it is missing or about to run out."},
-    {a: "Hemorrhage", w: "Its effect is missing", t: "Your bleeds hit 40% harder for 15 sec. It is also your builder, but at 5 points, spend first."},
+    {a: ["Ghostly Strike", "Garrote"], w: "Garrote ending", t: "Ghostly Strike first, which lets you use Garrote without Stealth. Together they add 3 points, so start with 2 or fewer. If Garrote is about to end, refresh it anyway: that matters more than one wasted point."},
+    {a: "Rupture", w: "5 combo points", t: "When it is missing or about to run out. If it still has time left, don't overwrite it."},
+    {a: "Death Mark", w: "5 combo points", t: "While Garrote and Rupture are both running. It stores part of your physical damage, up to a limit, and deals it 6 sec later. Garrote and Rupture count double, poisons don't count."},
+    {a: "Hemorrhage", w: "Its effect is missing", t: "Your bleeds hit 40% harder for 15 sec. It is also your builder. At 5 points, save them for Rupture or Death Mark."},
     {a: "Shank", w: "3 combo points or fewer", t: "Boot Knife adds 2 combo points and makes your next finisher cost 10 less Energy."},
     {a: "Premeditation", w: "3 combo points or fewer", t: "When it is ready."}
    ]},
@@ -39,10 +39,10 @@ module.exports = {
     {t: "[[Slice and Dice]] is not part of the list. One combo point is fine, but only when Death Mark and both bleeds are covered."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
-    {t: "Ghostly Strike", a: ["Ghostly Strike"], x: "20 sec cooldown. Lets your next Garrote be used without stealth, so it is how you keep Garrote up."},
-    {t: "Vanish", a: ["Vanish"], x: "Save it for dangerous moments. Elusiveness makes its cooldown 90 sec shorter."},
-    {t: "Preparation", a: ["Preparation"], x: "Resets your other cooldowns, including Vanish. Save it for dangerous moments too."},
-    {t: "Premeditation", a: ["Premeditation"], x: "2 free combo points from stealth before the pull."}
+    {t: "Ghostly Strike", a: ["Ghostly Strike"], x: "20 sec cooldown. Lets your next Garrote be used without Stealth, so it is how you keep Garrote up."},
+    {t: "Vanish", a: ["Vanish"], x: "Also lets you use Garrote again. On a risky boss, keep it for danger. Elusiveness makes its cooldown 90 sec shorter."},
+    {t: "Preparation", a: ["Preparation"], x: "Resets your other Rogue cooldowns. On a safe fight, use it after Vanish and Premeditation. On a risky one, save it."},
+    {t: "Premeditation", a: ["Premeditation"], x: "2 combo points. Use it before the pull, then whenever it is ready and you have 3 points or fewer."}
    ]},
    {id: "poisons", t: "Poisons", type: "text", items: [
     {t: "Put Instant Poison on your main hand and Deadly Poison on your off hand before every fight. If Deadly Poison keeps falling off, swap the two."}

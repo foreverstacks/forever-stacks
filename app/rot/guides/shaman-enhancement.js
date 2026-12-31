@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["High burst damage", "Melee and spell damage together", "Totems for the group"],
  weaknesses: ["Mana can run short", "Depends on a good weapon", "Needs to stay in melee"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Enhancement Shaman Raid DPS Build and Rotation",
   desc: "The Enhancement Shaman raid build and rotation for WoW Forever: Recommended and Extra Hit builds explained, Windfury Weapon, Stormstrike, Maelstrom Weapon Lightning Bolts, shocks, Fire Nova, Rage of the Farseer and mana.",
   intro: "Enhancement stays in melee with a two-handed weapon and Windfury Weapon, keeps a Fire totem and Flame Shock up, uses Stormstrike on cooldown and throws an instant Lightning Bolt each time Maelstrom Weapon reaches 5 stacks.",
@@ -38,7 +38,8 @@ module.exports = {
     {a: "Lightning Shield", t: "Keep it up."},
     {a: "Windfury Totem", t: "Your main air totem. Melee attackers in the raid within 30 yards get a 20% chance for a free extra attack on main-hand swings and melee abilities. Off-hand swings and ranged attacks don't count. It is separate from your own Windfury Weapon."},
     {a: "Grace of Air Totem", t: "Each Shaman can only have one air totem. If another Shaman covers Windfury, use this: since the October 15 notes the two buffs work together."},
-    {a: ["Strength of Earth Totem", "Mana Spring Totem"], t: "Strength for the raid within 30 yards, mana for your party."}
+    {a: ["Strength of Earth Totem", "Mana Spring Totem"], t: "Strength for the raid within 30 yards, mana for your party."},
+    {a: "Totemic Call", t: "If the fight moves, it brings your totems with you."}
    ]},
    {id: "opener", tab: "Opener", t: "Boss Opener", type: "steps", q: 1, items: [
     {a: "Flame Shock", t: "First, as the tank has the boss."},
@@ -49,7 +50,7 @@ module.exports = {
     {a: "Magma Totem", w: "No Fire totem", t: "While enemies stay within 8 yards of the totem. It lasts 40 sec with 2 points in Trial by Fire (20 sec without). Searing Totem if the boss moves a lot or mana is short."},
     {a: "Flame Shock", w: "Not on target", t: "If the target will live long enough. The shared shock cooldown goes to Flame Shock first."},
     {a: "Rage of the Farseer", w: "Ready", t: "When you can keep hitting for its full 25 sec. Save it if you are about to move."},
-    {a: "Stormstrike", w: "Ready", t: "8 sec cooldown. It boosts your next Lightning Bolt or Earth Shock by 20%."},
+    {a: "Stormstrike", w: "Ready", t: "8 sec cooldown. Your next Lightning Bolt, Chain Lightning or Earth Shock on that target hits 20% harder."},
     {a: "Lightning Bolt", w: "5 Maelstrom stacks", t: "Instant at 5 stacks. Never cast it with fewer: it resets your swing timer."},
     {a: "Earth Shock", w: "Shock ready", t: "When Flame Shock is up."},
     {a: "Fire Nova", w: "Fire totem down", t: "It explodes from your Fire totem."}
@@ -57,7 +58,7 @@ module.exports = {
    {id: "aoe", t: "AoE Priority", type: "prio", q: 1, items: [
     {a: "Magma Totem", w: "Not down", t: "First, in the middle of the pack. It hits enemies within 8 yards of the totem."},
     {a: "Fire Nova", w: "Ready", t: "Above Stormstrike on packs. 6 sec cooldown with Trial by Fire."},
-    {a: "Flame Shock", w: "Ready", t: "Spread it across targets."},
+    {a: "Flame Shock", w: "Ready", t: "Only on enemies that will live about 12 sec."},
     {a: "Stormstrike", w: "Ready", t: "Then Lightning Bolt at 5 stacks and Earth Shock."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
@@ -66,11 +67,16 @@ module.exports = {
    {id: "mana", t: "Mana", type: "list", items: [
     {a: "Improved Stormstrike", t: "Stormstrike keeps 50% of your regeneration going while casting."},
     {a: "Mana Spring Totem", t: "Your go-to when mana runs short."},
-    {a: "Searing Totem", t: "A cheaper Fire totem than Magma Totem."},
+    {t: "Running low? Swap to Searing Totem first, then stop casting Fire Nova, then Earth Shock."},
     {a: "Elemental Focus", t: "Free damage spells now and then."}
    ]},
+   {id: "utility", t: "Utility", type: "list", items: [
+    {a: "Earth Shock", t: "Interrupts, so save it if that is your job."},
+    {a: "Purge", t: "Removes magic buffs from an enemy."},
+    {a: "Tremor Totem", t: "On bosses that Fear your party."}
+   ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Hit to 8% (spells up to 17%)", x: "Maelstrom Weapon gives 9% spell hit."},
+    {t: "8% hit from gear", x: "Caps your melee and your spells: Maelstrom Weapon gives the other 9% spell hit."},
     {t: "Strength", x: "Then Intellect (Mental Dexterity turns it into attack power), critical chance and Agility."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [

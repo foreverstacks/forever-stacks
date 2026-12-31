@@ -12,7 +12,7 @@ const why = {
  "Unbridled Wrath": ["core", "60% chance for 1 extra Rage when you hit with your weapon. Helps a lot when Rage is tight in dungeons."],
  "Enrage": ["core", "After being hit, a 30% chance of 10% more physical damage (25% after a critical hit) for 12 sec. Dungeon packs hit you constantly, so it is nearly always up."],
  "Piercing Howl": ["situational", "Dazes all enemies within 10 yards. Useful for runners and kiting in dungeons."],
- "Reckless Swings": ["flex", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown, for 25% of your maximum health. A Rage boost on a fresh pull."],
+ "Reckless Swings": ["flex", "Your next 4 swings give 5 extra Rage each, 15 sec cooldown, for 25% of your base health. A Rage boost on a fresh pull."],
  "Shield Specialization": ["core", "+5% block chance and 5 Rage every time you block. Your main Rage source while tanking."],
  "Improved Revenge": ["core", "Revenge does 60% more damage, and so more threat."],
  "Anticipation": ["core", "+20 Defense. Defense lowers how often you are hit and critically hit."],
@@ -37,22 +37,22 @@ const dunTal = {"Cruelty":5,"Unbridled Wrath":5,"Enrage":5,"Piercing Howl":1,"Re
 const altTal = {"Deflection":4,"Cruelty":5,"Unbridled Wrath":5,"Enrage":5,"Shield Specialization":5,"Anticipation":5,"Improved Revenge":3,"Last Stand":1,"Master of Defense":2,"Defiance":3,"Vanguard":1,"Improved Shield Wall":2,"Concussion Blow":1,"Focused Rage":3,"Bastion":5,"Shield Slam":1};
 const lvlTal = {"Cruelty":5,"Unbridled Wrath":5,"Enrage":5,"Deflection":5,"Shield Specialization":5,"Improved Revenge":3,"Improved Thunder Clap":3,"Master of Defense":2,"Last Stand":1,"Improved Bloodrage":2,"Vanguard":1,"Anticipation":4,"Concussion Blow":1,"Focused Rage":3,"Bastion":5,"Shield Slam":1};
 const prepull = {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
- {a: "Defensive Stance", t: "10% less damage taken and 80% more threat. You tank in it all fight."},
- {a: "Bloodrage", t: "At about 10 sec before the pull: 10 Rage now and 10 more over 10 sec."},
- {a: "Battle Shout", t: "Cast it just before the pull so you go in with the buff. If it still has a long time left, skip it and keep the Rage."},
- {a: "Charge", t: "With Vanguard you can Charge in Defensive Stance to open (out of combat only)."}
-]};
+    {a: "Bloodrage", t: "About 10 sec before the pull: 10 Rage now and 10 more over 10 sec."},
+    {a: "Battle Shout", t: "Cast it just before the pull so you go in with the buff."},
+    {a: "Defensive Stance", t: "10% less damage taken and 80% more threat. You tank in it all fight."},
+    {a: "Charge", t: "With Vanguard you can Charge in Defensive Stance to open (out of combat only)."}
+   ]};
 const cds = {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
  {t: "Shield Wall", a: ["Shield Wall"], x: "60% less damage taken for 12 sec. Defensive Stance with a shield. 4 min cooldown with Improved Shield Wall: plan it for the boss's hardest-hitting moments."},
- {t: "Last Stand", a: ["Last Stand"], x: "30% extra maximum health for 20 sec, 3 min cooldown. It doesn't reduce damage, it buys healers time. Use it freely."},
+ {t: "Last Stand", a: ["Last Stand"], x: "30% extra maximum health for 20 sec, 3 min cooldown. It doesn't reduce damage, it buys healers time. Use Shield Wall or Last Stand before a big hit, or both if you would die."},
  {t: "Retaliation", a: ["Retaliation"], x: "15 min cooldown. For a fast threat lead: swap to Battle Stance as you run in, cast it, swap back to Defensive Stance. The buff stays."},
  {t: "Recklessness", a: ["Recklessness"], x: "Big damage and threat, but you take 20% more damage. Berserker Stance, 30 min cooldown. Warn your healers first."}
 ]};
 const stats = {id: "stats", t: "Stats", type: "stats", items: [
- {t: "Stamina", x: "Your top stat in balanced tank gear."},
- {t: "Expertise to 6.5%, hit to 8%", x: "Fewer dodged, parried and missed attacks means steadier threat."},
- {t: "Defense to 440", x: "Then armor, critical chance, Agility and Strength. Harder content wants more defensive stats."}
-]};
+    {t: "Stamina and armor", x: "Your top stats in balanced tank gear."},
+    {t: "Expertise to 6.5%, hit to 8%", x: "Fewer dodged, parried and missed attacks means steadier threat."},
+    {t: "440 Defense is optional", x: "Shield Block takes care of most critical hits while it is up. 440 also covers you between uses, so save it for bosses that hit very hard. Then critical chance, Agility and Strength."}
+   ]};
 module.exports = {
  cls: "warrior", spec: "Protection", slug: "protection", tree: 2, role: "Tank",
  blurb: "A shield tank with the strongest defensive cooldowns in the game, built on Shield Slam, Revenge and Shield Block.",
@@ -60,7 +60,7 @@ module.exports = {
  strengths: ["Shield Wall on a 4 min cooldown", "Strong single-target threat", "Steady, predictable damage taken"],
  weaknesses: ["Thunder Clap only hits 4 enemies, so AoE threat is weak", "Low damage when not tanking", "Rage-starved when not being hit"],
  activities: [{
-  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-30", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Protection Warrior Raid Tank Build and Rotation",
   desc: "The Protection Warrior raid tank build and threat rotation for WoW Forever: talents explained, Shield Block and Revenge, Shield Slam priority, Sunder Armor, cooldowns and stats.",
   intro: "Protection is a priority list, not a fixed rotation. Shield Block keeps Revenge available, Shield Slam is your biggest threat, and Sunder Armor fills the gaps. In raids, buffs raise your critical chance, so this build takes Deep Wounds and Impale from Arms.",
@@ -83,28 +83,30 @@ module.exports = {
   }],
   sections: [
    prepull,
-   {id: "opener", tab: "Opener", t: "Boss Opener: Your Job Decides", type: "list", q: 1, items: [
-    {a: ["Sunder Armor", "Thunder Clap", "Demoralizing Shout"], t: "You cover the major armor debuff: build 5 stacks of Sunder Armor, then add Thunder Clap and Demoralizing Shout if nobody else has them."},
-    {a: "Shield Slam", t: "Another player covers it, or you need threat fast: use Shield Slam right away."},
-    {a: "Revenge", t: "In both cases, use it whenever it lights up, and press Shield Block on top because it is off the global cooldown."}
+   {id: "opener", tab: "Opener", t: "Boss Opener: Threat First", type: "steps", q: 1, items: [
+    {a: "Shield Slam", t: "Right away, for fast threat."},
+    {a: "Revenge", t: "Whenever it lights up."},
+    {a: "Shield Block", t: "On top of your other attacks once the boss hits you. It is off the global cooldown."},
+    {a: "Sunder Armor", t: "If assigned: build 5 stacks in between."},
+    {a: ["Thunder Clap", "Demoralizing Shout"], t: "If assigned: add them once the 5 stacks are up."}
    ]},
    {id: "st", t: "Single-Target Threat Priority", type: "prio", q: 1, items: [
     {a: "Battle Shout", w: "Under 5 sec left", t: "Keep it up."},
-    {a: "Sunder Armor", w: "Under 5 stacks", t: "Build 5 stacks, and refresh them when they have under 5 sec left. Skip this step only if another player covers the same major armor debuff. Faerie Fire and Curse of Recklessness are smaller ones and do not replace it."},
-    {a: "Demoralizing Shout", w: "Debuff under 5 sec", t: "If nobody else covers it."},
+    {a: "Sunder Armor", w: "If assigned", t: "Keep 5 stacks up, and refresh them when they have under 5 sec left. It lowers armor and makes threat.", x: "All Warriors share the same 5 stacks. Faerie Fire and Curse of Recklessness are smaller armor debuffs that work alongside Sunder Armor. They do not replace it."},
+    {a: "Demoralizing Shout", w: "If assigned", t: "Keep it up on the boss."},
     {a: "Shield Block", w: "The boss is hitting you", t: "Off the global cooldown, so press it on top of your other attacks. Blocks give Rage and open Revenge. It only helps against attacks you can block."},
     {a: "Revenge", w: "Usable", t: "After a block, dodge or parry. Cheap and strong threat."},
-    {a: "Shield Slam", w: "Ready", t: "Keep 20 Rage for it as it comes off cooldown."},
-    {a: "Thunder Clap", w: "Debuff under 5 sec", t: "If your raid asks you to keep the attack speed slow on the boss."},
-    {a: "Sunder Armor", w: "Filler", t: "Press it between the attacks above. It still makes threat at 5 stacks. If you can't use it, Heroic Strike fills in, but only with extra Rage."},
+    {a: "Shield Slam", w: "Ready", t: "On cooldown. Keep 20 Rage for it as it comes back."},
+    {a: "Thunder Clap", w: "If assigned", t: "Keep it on the boss. It slows attacks by 20%."},
+    {a: "Sunder Armor", w: "Filler", t: "Press it between the attacks above. It still makes threat at 5 stacks."},
     {a: "Heroic Strike", w: "Above about 40 Rage", t: "Extra Rage only. Always keep enough for Shield Block, Revenge and Shield Slam."}
    ]},
    {id: "rend", t: "When Threat Is Safe", type: "text", items: [
     {t: "[[Rend]] does more damage than [[Sunder Armor]] but less threat per Rage. When you have a clear threat lead, keep Rend up in place of a filler Sunder."}
    ]},
    {id: "aoe", t: "Adds and Multiple Targets", type: "prio", q: 1, items: [
-    {a: "Shield Block", w: "Ready", t: "Still first."},
-    {a: "Thunder Clap", w: "Ready", t: "Hits up to 4 enemies. One Clap won't pick up everything, so tab-target the rest."},
+    {a: "Thunder Clap", w: "Ready", t: "Use it early. It hits up to 4 enemies, so spread your other attacks over the rest."},
+    {a: "Shield Block", w: "Enemies are hitting you", t: "On top of your attacks. Blocks give Rage and open Revenge."},
     {a: "Revenge", w: "Usable", t: "On the enemy that needs threat."},
     {a: "Shield Slam", w: "Ready", t: "On the main target or the enemy you are about to lose."},
     {a: "Demoralizing Shout", w: "Not on the pack", t: "Less damage from every enemy in 10 yards."},
@@ -112,7 +114,7 @@ module.exports = {
    ]},
    cds,
    {id: "taunt", t: "Taunts and Tank Swaps", type: "list", items: [
-    {a: "Taunt", t: "Forces the target to attack you. Defensive Stance, 8 sec cooldown."},
+    {a: "Taunt", t: "Pulls a target back to you, unless it is already on you. 8 sec cooldown. It can miss, so follow it with Shield Slam."},
     {a: "Mocking Blow", t: "A backup taunt for 6 sec in Battle Stance, 2 min cooldown."},
     {a: "Challenging Shout", t: "All enemies within 10 yards attack you for 6 sec. 10 min cooldown, for emergencies."},
     {a: "Shield Slam", t: "As the off-tank, save Rage for it after your Taunt. Hold back if you get close to the other tank's threat, but some bosses need you second."}
@@ -120,7 +122,7 @@ module.exports = {
    stats,
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Forgetting Shield Block", x: "It is off the global cooldown. Without it you get less Rage and fewer Revenges."},
-    {t: "Heroic Strike with no Rage left for Shield Slam", x: "Keep 20 Rage for Shield Slam and 10 for Shield Block."},
+    {t: "Heroic Strike with no Rage left for Shield Block", x: "Fewer blocks means less Rage and more damage taken. Keep 10 Rage for Shield Block and 20 for Shield Slam."},
     {t: "Saving Shield Wall all night", x: "It is a 4 min cooldown with the talent. Use it on every big hit window."},
     {t: "Thinking Last Stand reduces damage", x: "It only adds health. Use Shield Wall for damage reduction."}
    ]}
