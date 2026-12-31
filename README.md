@@ -30,6 +30,7 @@ Never edit files on Hostinger directly; the next deploy overwrites them.
 | `data/` | Price data the app reads: `data.json`, `history.json`, `meta.json`, `flips.json`, `fl/<house>.json`, `fp.json`, `flipmeta.json`, `fsprite.webp` |
 | `static/` | `.htaccess` (https, no www, caching) and `404.html` |
 | `scripts/assemble.sh` | Builds the public site into `public/` |
+| `scripts/profcheck.js` | Profession guide check, runs in every build. Compares each crafting step with `app/prof-facts.json` (read from the WoW Forever client): recipe exists, materials, skill range, and that recipes players start with are never sent to a trainer |
 | `scripts/bischeck.js` | Gear list check, runs first in every build. Stops it if a pick doesn't fit its spec or isn't in `app/bis-reviewed.json` (add a pick there only after a guide for that exact spec names it) |
 
 ## Page addresses
