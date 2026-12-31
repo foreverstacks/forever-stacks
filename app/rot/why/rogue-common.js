@@ -19,7 +19,7 @@ exports.expose = {id: "expose", t: "Expose Armor", type: "text", items: [
 ]};
 exports.stats = {id: "stats", t: "Stats", type: "stats", items: [
  {t: "Weapon damage", x: "By far the biggest upgrade: most of your abilities scale with it."},
- {t: "Hit and expertise", x: "Fewer missed and dodged attacks. Then Agility."},
+ {t: "5% hit from gear, then expertise", x: "Precision gives the other 3%. Fewer missed and dodged attacks. Then Agility."},
  {t: "Critical chance", x: "Then Strength and Stamina."}
 ]};
 exports.basics = {id: "basics", t: "Resource Rules", type: "list", items: [

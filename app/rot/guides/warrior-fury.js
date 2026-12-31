@@ -35,10 +35,10 @@ const SRC = [
 ];
 const LINKS = [["bis/warrior/fury", "Fury Warrior BiS Gear"], ["ench/warrior/fury", "Fury Warrior Enchants"], ["cons/warrior", "Warrior Consumables"]];
 const PREPULL = {id: "prepull", tab: "Opener", t: "Before the Pull", type: "steps", q: 1, items: [
- {a: "Berserker Stance", t: "+3% critical chance, but you take 10% more damage. Stay in it for the fight."},
- {a: "Battle Shout", t: "Attack power for your party for 3 min. Refresh it before it drops."},
- {t: "Give the tank a few seconds before your first big hit."}
-]};
+    {a: "Bloodrage", t: "10 Rage now, 10 more over 10 sec."},
+    {a: "Battle Shout", t: "Attack power for everyone in the raid within 20 yards, for 3 min."},
+    {a: "Berserker Stance", t: "+3% critical chance, but you take 10% more damage. Stay in it for the fight."}
+   ]};
 const CDS = {id: "cds", tab: "Cooldowns", t: "Cooldowns", type: "cards", q: 1, items: [
  {t: "Death Wish", a: ["Death Wish"], x: "+20% physical damage for 30 sec, 3 min cooldown, but you take 5% more damage. Use it at the pull or in the last 30 sec of a fight, when you can stay on the target for all of it."},
  {t: "Recklessness", a: ["Recklessness"], x: "+100% critical chance for 15 sec, but you take 20% more damage. It has a 30 min cooldown, so save it for a boss and use it inside Death Wish."},
@@ -52,7 +52,7 @@ module.exports = {
  strengths: ["Top melee damage with good gear", "Whirlwind hits 4 targets", "Death Wish and Recklessness for burst"],
  weaknesses: ["Rage starved in weak gear", "Takes more damage in Berserker Stance", "Needs hit chance to stop wasting swings"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Fury Warrior Raid DPS Builds and Rotation",
   desc: "Fury Warrior raid builds for WoW Forever: the dual-wield build most top players use, the Spearing Strike and two-handed versions, and the Bloodthirst and Whirlwind rotation.",
   intro: "Fury is a priority list, not a fixed rotation: press the most valuable button that is ready and that your Rage allows. Rage comes from your swings, so the spec is about never wasting it and never running dry.",
@@ -66,8 +66,8 @@ module.exports = {
    why: Object.assign({}, RAID_WHY, {"Enrage": ["flex", "4 points: after you are hit, a 30% chance of +8% physical damage for 12 sec, +20% after a critical hit taken. The Spearing Strike build moves the 4th point there."]}),
    note: "Method, two calculator builds and a log site that counts the top 100 Fury parses all use this exact build."
   }, {
-   id: "spearing-strike", name: "Dual-Wield Fury with Spearing Strike", levels: "60", diff: 3, for: "Giant and Dragonkin bosses",
-   summary: "The same build with the 4th Enrage point moved to Spearing Strike, a Battle Stance attack that gives 15 Rage and hits Giants and Dragonkin much harder.",
+   id: "spearing-strike", name: "Dual-Wield Fury with Spearing Strike", levels: "60", diff: 4, for: "Advanced: extra stance swaps",
+   summary: "An advanced version at 18/33/0: the 4th Enrage point moves to Spearing Strike, a Battle Stance attack that gives 15 Rage and hits Giants and Dragonkin much harder.",
    pros: ["15 Rage and a big hit on Giants and Dragonkin", "More Rage in early gear"],
    cons: ["Needs Battle Stance dips", "Slightly less Enrage damage on other bosses"],
    talents: {"Improved Heroic Strike":3,"Improved Rend":3,"Improved Tactical Mastery":3,"Improved Overpower":2,"Anger Management":1,"Deep Wounds":3,"Spearing Strike":1,"Impale":2,
@@ -75,7 +75,12 @@ module.exports = {
    why: Object.assign({}, RAID_WHY, {
     "Enrage": ["flex", "3 points: after you are hit, a 30% chance of +6% physical damage for 12 sec, +15% after a critical hit taken."],
     "Spearing Strike": ["situational", "Battle Stance attack: 15 Rage and 75% weapon damage, another 75% against Giants, Dragonkin, mounted targets and targets with a physical absorb.", "On other bosses the 4th Enrage point is the usual choice."]}),
-   note: "Icy Veins and Warcraft Tavern list this version. Warcraft Tavern says to keep Spearing Strike for Giant and Dragonkin fights."
+   note: "Icy Veins and Warcraft Tavern list this version. Wowhead takes Spearing Strike too, and says you can trade it for one more Enrage point, which gives the 17/34/0 build above.",
+   secs: [{id: "spear", tab: "Single Target", t: "How Spearing Strike Fits In", type: "list", q: 1, items: [
+    {a: "Spearing Strike", t: "Battle Stance only, 15 sec cooldown. Use it when you are already in Battle Stance and Whirlwind and Bloodthirst are more than 1.5 sec away."},
+    {a: "Improved Tactical Mastery", t: "You keep up to 25 Rage when you swap. Spearing Strike gives 15, so press it at 10 Rage or less if you want to bring all of it back to Berserker Stance."},
+    {t: "Everything else follows the normal priority list. If the extra stance swaps make you late on Whirlwind, use the standard build."}
+   ]}]
   }, {
    id: "two-handed", name: "Two-Handed Fury", levels: "60", diff: 2, for: "A top two-handed weapon and Windfury Totem",
    summary: "20 points in Arms with Two-Handed Weapon Specialization, 31 in Fury with Blood Craze and Gore Drinker instead of the dual-wield talents.",
@@ -99,24 +104,22 @@ module.exports = {
   sections: [
    PREPULL,
    {id: "opener", tab: "Opener", t: "Opener", type: "steps", q: 1, items: [
-    {a: "Bloodrage", t: "As the tank engages: 10 Rage now, 10 more over 10 sec."},
-    {a: "Bloodthirst", t: "First attack once you are in melee."},
-    {a: "Whirlwind", t: "As soon as you have the Rage."},
-    {a: "Death Wish", t: "Once you know you can stay on the boss for 30 sec. Use a potion and trinkets with it."},
-    {t: "Then follow the single-target priority."}
+    {a: "Sunder Armor", t: "Only if it is assigned to you: get 5 stacks up first."},
+    {a: "Death Wish", t: "Once you can hit freely for 30 sec. Use a potion and trinkets with it."},
+    {a: "Whirlwind", t: "First big hit once you are in melee and have the Rage."},
+    {a: "Bloodthirst", t: "Right after it. Then follow the single-target priority."}
    ]},
    {id: "st", tab: "Single Target", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Battle Shout", w: "Missing", t: "Keep it up. It lasts 3 min."},
-    {a: "Sunder Armor", w: "Under 5 stacks", t: "Keep 5 stacks of Sunder Armor on the target. Build them at the start of the pull, unless another Warrior already keeps them up.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat."},
-    {a: "Whirlwind", w: "Ready", t: "On cooldown, even on one target. It hits up to 4 enemies with both weapons.", x: "When Whirlwind and Bloodthirst are both ready, Icy Veins presses Whirlwind first; the open-source sim rotation presses Bloodthirst first. The difference is small. Never delay either."},
-    {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
-    {a: "Execute", w: "Target below 20%", t: "Use it while Whirlwind and Bloodthirst are on cooldown.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage."},
-    {a: "Reckless Swings", w: "Low on Rage", t: "Your next 4 swings give extra Rage."},
-    {a: "Berserker Rage", w: "Need Rage", t: "With its talent it gives you 10 Rage."},
-    {a: "Overpower", w: "25 Rage or less", t: "With Whirlwind and Bloodthirst on cooldown, dip into Battle Stance. Use Overpower after a dodge, or Rend, then swap back.", x: "Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less."},
-    {a: "Hamstring", w: "Spare Rage", t: "With spare Rage and nothing better ready. It can trigger Windfury if a Shaman is in your group, and its crits refresh Flurry."},
-    {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage, and keep enough for Whirlwind and Bloodthirst.", x: "The swing it replaces gives no Rage, so pressing it too early starves Whirlwind and Bloodthirst."},
-    {a: "Bloodrage", w: "Below 90 Rage", t: "On cooldown, so its Rage is never wasted."}
+    {a: "Sunder Armor", w: "If assigned", t: "Build it to 5 stacks and keep them up.", x: "All Warriors share the same 5 stacks, so once another Warrior (usually the tank) keeps them up, more Sunders only add threat. Faerie Fire and Curse of Recklessness are smaller armor debuffs that work alongside Sunder Armor. They do not replace it."},
+    {a: "Whirlwind", w: "Ready, at any target health", t: "Always first, even on one target. It hits up to 4 enemies with both weapons.", x: "When Whirlwind and Bloodthirst are both ready, Icy Veins presses Whirlwind first; the open-source sim rotation presses Bloodthirst first. The difference is small. Never delay either."},
+    {a: "Bloodthirst", w: "Target above 20%", t: "Right after Whirlwind. At 20% or less, Execute goes ahead of it."},
+    {a: "Execute", w: "Target at 20% or less", t: "Whirlwind, Execute, then Bloodthirst. Can't afford Whirlwind? Execute right away.", x: "Execute costs 10 Rage with Improved Execute and turns every extra point of Rage into 15 more damage. See Execute Phase below for very high attack power."},
+    {a: "Reckless Swings", w: "Low on Rage, and healthy", t: "Your next 4 swings give extra Rage. It costs 25% of your base health."},
+    {a: "Berserker Rage", w: "Still low on Rage", t: "With its talent it gives you 10 Rage. Save it if the boss uses Fear."},
+    {a: ["Overpower", "Rend"], w: "25 Rage or less", t: "With Whirlwind and Bloodthirst on cooldown, swap to Battle Stance. Use Overpower only if the target just dodged, or refresh Rend if it ran out, then go back to Berserker Stance.", x: "Improved Tactical Mastery keeps up to 25 Rage, so swap at 25 or less. Be back before your big hits are ready."},
+    {a: "Hamstring", w: "Extra Rage, target above 20%", t: "With extra Rage and your big hits on cooldown. Near a Windfury Totem it can trigger a free attack, and its crits feed Flurry and Deep Wounds. Stop using it at 20% health or less, so it never gets in the way of Execute."},
+    {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage, and keep enough for Whirlwind and Bloodthirst.", x: "The swing it replaces gives no Rage, so pressing it too early starves Whirlwind and Bloodthirst."}
    ]},
    {id: "cleave", tab: "Cleave", t: "Two Targets", type: "prio", q: 1, items: [
     {a: "Whirlwind", w: "Ready", t: "Hits both targets with both weapons."},
@@ -129,8 +132,9 @@ module.exports = {
     {a: "Bloodthirst", w: "Whirlwind on cooldown", t: "On the most dangerous target."}
    ]},
    {id: "execute", tab: "Execute", t: "Execute Phase", type: "text", items: [
-    {t: "Below 20% health, [[Execute]] turns your extra Rage into damage: 600 plus 15 for each extra point of Rage."},
-    {t: "Icy Veins keeps [[Whirlwind]] and [[Bloodthirst]] on cooldown first and spends the Rage left over on Execute. That is the order this guide and its video use."}
+    {t: "At 20% health or less, [[Execute]] turns your extra Rage into damage: 600 plus 15 for each extra point of Rage."},
+    {t: "Order: [[Whirlwind]], then Execute, then [[Bloodthirst]]. If you can't afford Whirlwind, press Execute right away."},
+    {t: "With very high attack power, Bloodthirst can beat Execute. The guides don't agree on when: Icy Veins puts it at about 2,000 attack power, other guides keep Execute first."}
    ]},
    CDS,
    {id: "rage", t: "Rage Management", type: "list", items: [
@@ -139,12 +143,12 @@ module.exports = {
     {a: "Heroic Strike", t: "Hold it when low: every white swing counts."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Hit chance", x: "Dual wield: your off-hand misses often, see the hit numbers on the BiS page. Two-handed: 8% is the cap."},
+    {t: "Hit chance from gear", x: "8% covers your abilities, dual wield or two-handed. With two weapons your swings miss more: the off-hand needs 17% and the main hand 27% to never miss. You don't need to reach those, but hit past 8% still helps."},
     {t: "Strength and attack power", x: "Bloodthirst scales with attack power."},
     {t: "Critical chance", x: "Feeds Flurry, Deep Wounds and Impale."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Heroic Strike at low Rage", x: "The replaced swing gives no Rage."},
+    {t: "Spending on Heroic Strike or Hamstring too early", x: "Then you have no Rage for Whirlwind or Bloodthirst. The swing Heroic Strike replaces also gives no Rage."},
     {t: "Delaying Bloodthirst or Whirlwind for a stance swap", x: "Dip only when both are on cooldown."},
     {t: "Swapping stance above 25 Rage", x: "Rage over 25 is lost."},
     {t: "Using Recklessness on trash", x: "It has a 30 min cooldown. Save it for a boss."}
@@ -158,7 +162,7 @@ module.exports = {
    v: {"dual-wield": [961, 798], "spearing-strike": [980, 822], "two-handed": [920, 668]}
   },
   links: LINKS.concat([["raids/bd", "Barrow Deeps Raid Guide"]]),
-  sources: SRC
+  sources: [["Wowhead: Fury Warrior rotation", "https://www.wowhead.com/forever/guide/classes/warrior/fury/rotation-cooldowns-pve-dps", "2026-12-25"], ["Method: Fury Warrior rotation", "https://www.method.gg/wow-forever/class-guides/fury-warrior/rotation-and-playstyle", "2026-12-26"]].concat(SRC)
  }, {
   id: "dungeons", name: "Dungeons", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
   title: "Fury Warrior Dungeon Build and Rotation",
@@ -186,8 +190,8 @@ module.exports = {
    ]},
    {id: "st", tab: "Single Target", t: "Bosses", type: "prio", q: 1, items: [
     {a: "Whirlwind", w: "Ready", t: "On cooldown."},
+    {a: "Execute", w: "Target at 20% or less", t: "After Whirlwind and before Bloodthirst."},
     {a: "Bloodthirst", w: "Ready", t: "On cooldown."},
-    {a: "Execute", w: "Target below 20%", t: "With Whirlwind and Bloodthirst on cooldown."},
     {a: "Heroic Strike", w: "Above 65 Rage", t: "Only with spare Rage."}
    ]},
    CDS,

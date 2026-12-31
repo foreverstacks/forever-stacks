@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Excellent cleave and AoE", "Lots of free crit", "Works in raids and dungeons"],
  weaknesses: ["A bit behind Affliction and Demonology on one target", "Needs Soul Shards for Shadowburn"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Destruction Warlock Raid DPS Build and Rotation",
   desc: "The Destruction Warlock raid build and rotation for WoW Forever: the General build explained, Immolate, Conflagrate, Shadowburn and Incinerate, Bane of Doom, Bane of Havoc cleave, AoE and Life Tap.",
   intro: "Keep Immolate up so Incinerate hits 25% harder, Conflagrate and Shadowburn on cooldown (Shadow and Flame keeps Immolate and refunds the shard, and each gives a 20% damage buff), and Incinerate the rest of the time.",
@@ -25,18 +25,24 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {t: "Summon your Succubus, Greater Firestone on your weapon, Soulstone on a healer, Healthstone ready, curses agreed."},
-    {a: "Incinerate", t: "Pre-cast it from range so it lands on the pull, send your pet in, and Immolate just before the tank pulls."}
+    {t: "Summon your Succubus, Greater Firestone on your weapon, Soulstone on a healer, Healthstone ready, curses agreed."}
+   ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Soul Fire", t: "Cast it so it lands as the tank pulls."},
+    {a: "Immolate", t: "Right after."},
+    {a: "Bane of Doom", t: "Then your curse."},
+    {a: "Conflagrate", t: "20% more Shadow damage for 20 sec."},
+    {a: "Shadowburn", t: "20% more Fire damage for 20 sec. Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Curse of the Elements", w: "Your assigned curse"},
-    {a: "Bane of Doom", w: "Target lives 1 min+", t: "If it won't, Bane of Agony instead."},
-    {a: "Immolate", w: "Not on target"},
-    {a: "Corruption", w: "Not on target"},
-    {a: "Conflagrate", w: "Immolate up", t: "On cooldown. It no longer eats Immolate."},
-    {a: "Shadowburn", w: "Ready", t: "On cooldown; Shadow and Flame refunds the shard."},
-    {a: "Incinerate", w: "Filler", t: "Hits 25% harder on a target with Immolate."},
-    {a: "Life Tap", w: "You need mana", t: "Only if your health allows it. Not in the last minute."}
+    {a: "Bane of Doom", w: "Target lives 1 min+", t: "If it won't, use Amplify Curse and Bane of Agony. Doom uses the stats you have when it lands, so use Conflagrate and your trinkets before that."},
+    {a: "Curse of the Elements", w: "Your assigned curse", t: "Or whatever curse your group assigned you."},
+    {a: "Immolate", w: "Runs out", t: "Start the cast so it lands right after the old one ends."},
+    {a: "Corruption", w: "Runs out", t: "If the target will live long enough."},
+    {a: "Conflagrate", w: "Immolate up", t: "On cooldown. With Shadow and Flame it doesn't use up Immolate."},
+    {a: "Shadowburn", w: "Ready", t: "On cooldown. You need a Soul Shard to cast it, but Shadow and Flame gives it back."},
+    {a: "Life Tap", w: "You need mana", t: "If your health allows it, before you run out and best while moving. Even near the end of a fight, tap if you need the mana to keep casting."},
+    {a: "Incinerate", w: "Filler", t: "Hits 25% harder on a target with Immolate."}
    ]},
    {id: "cleave", t: "Cleave (2 Targets)", type: "prio", items: [
     {a: "Bane of Havoc", w: "Second target", t: "It copies 15% of your damage on the main target."},
@@ -56,7 +62,7 @@ module.exports = {
     {t: "Racials and Power Infusion", x: "Line them up with Bane of Doom detonating. Without Doom, use them on the pull."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Spell hit to 17%", x: "Suppression gives 5%."},
+    {t: "17% spell hit from gear", x: "Suppression (5%) lowers this if you take it."},
     {t: "Spell piercing (to 0 resistance), then spell damage", x: "Then haste, Fire and Shadow damage, critical chance (talents already give a lot), Intellect, mana every 5 sec, Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [

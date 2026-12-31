@@ -33,7 +33,7 @@ const PW = {
  "Sanctified Judgement": ["core", "Judgement returns 60% of the seal's mana cost."],
  "Shield Specialization": ["core", "Your shield absorbs 30% more, and blocks restore 4% of your maximum mana (once every 3 sec)."],
  "Shieldsworn": ["core", "The Protection capstone: Holy Strike every 6 sec, it triggers Holy Shield and Shield Specialization without using charges, and lets you block spells for 6 sec."],
- "Swift Judgement": ["core", "A second Judgement on its own 1 min cooldown. A backup taunt and the key to the bubble taunt trick."],
+ "Swift Judgement": ["core", "A second Judgement on its own 1 min cooldown. A backup taunt if Judgement of Fury is resisted."],
  "Templar's Bulwark": ["core", "An absorb equal to your full health for 8 sec. Your big defensive cooldown."],
  "Toughness": ["core", "+10% armor from items."]
 };
@@ -147,9 +147,9 @@ module.exports = {
    ["Wowhead: Protection Paladin talent builds", "https://www.wowhead.com/forever/guide/classes/paladin/protection/talent-builds-pve-tank", "2026-12"]
   ]
  }, {
-  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Tanking", format: "tank", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Protection Paladin Raid Tank Build and Rotation",
-  desc: "The Protection Paladin raid tank build and threat rotation for WoW Forever: Shieldsworn builds explained, Seal of Fury, Holy Shield, Judgement taunts, Consecration, Reckoning and bubble tricks.",
+  desc: "The Protection Paladin raid tank build and threat rotation for WoW Forever: Shieldsworn builds explained, Seal of Fury, Holy Shield, Judgement taunts, Consecration, Reckoning and cooldowns.",
   intro: "Protection Paladin builds threat mostly through passive and reflected Holy damage: your seal on every swing, Holy Shield and Reckoning on blocks, and Consecration. There is no proc chain to track, just a short priority list with plenty of free time for blessings and Cleanse.",
   builds: [{
    id: "sacred-arbiter", name: "Standard Prot: Sacred Arbiter", def: true, levels: "60", diff: 2,
@@ -186,12 +186,13 @@ module.exports = {
     {a: "Holy Strike", t: "On the pull, then Consecration, then the priority below."}
    ]},
    {id: "st", t: "Single-Target Threat Priority", type: "prio", q: 1, items: [
-    {a: "Holy Shield", w: "Ready", t: "On cooldown."},
     {a: "Seal of Fury", w: "About to drop", t: "Seals last 30 sec. Never let it fall off."},
+    {a: "Holy Shield", w: "Ready", t: "On cooldown. 30% more block, but only 4 charges."},
     {a: "Holy Shock", w: "Shock Prot only", t: "On cooldown."},
-    {a: "Judgement", w: "Ready", t: "On cooldown."},
-    {a: "Holy Strike", w: "Ready", t: "Every 6 sec with Shieldsworn, and it triggers Holy Shield without using a charge."},
-    {a: "Consecration", w: "Ready", t: "Cut it back if mana gets tight."}
+    {a: "Judgement", w: "Ready", t: "With Seal of Fury it taunts, so only use it when the target should be on you."},
+    {a: "Holy Strike", w: "Ready", t: "For 6 sec you take 6% less damage and can block spells. It also triggers Holy Shield without using a charge."},
+    {a: "Consecration", w: "Mana allows", t: "When mana is short, only use it if you need threat on several enemies."},
+    {a: "Exorcism", w: "Undead and Demons", t: "When nothing above is ready."}
    ]},
    {id: "aoe", t: "AoE Threat Priority", type: "prio", q: 1, items: [
     {a: "Consecration", w: "Ready", t: "Top priority. Its full damage hits the first 4 enemies (they show the Consecration debuff)."},
@@ -201,19 +202,18 @@ module.exports = {
     {a: "Holy Strike", w: "Ready", t: "Also on enemies Consecration isn't fully hitting."}
    ]},
    {id: "offtank", t: "When You Are Not the Active Tank", type: "list", items: [
-    {a: "Seal of Wisdom", t: "In raids with two tanks, use Seal of Wisdom or Seal of Light when you're not the active tank, so your Judgements don't taunt the boss off them."},
+    {a: "Seal of Righteousness", t: "Switch to it, or to Seal of Wisdom, when you are not the active tank. With Seal of Fury up, your Judgement would taunt the boss and break the tank swap."},
     {a: "Seal of Wisdom", t: "If no other paladin keeps Judgement of Wisdom up, judge it for the raid's mana."},
     {a: "Consecration", t: "Limit it when mana gets low."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
-    {t: "Templar's Bulwark", a: ["Templar's Bulwark"], x: "An absorb equal to 100% of your maximum health for 8 sec. Shares Forbearance with Divine Shield, and Sacred Duty shortens both."},
-    {t: "Swift Judgement", a: ["Swift Judgement"], x: "A second Judgement on its own 1 min cooldown. Your backup taunt if Judgement of Fury is resisted."},
-    {t: "Divine Shield", a: ["Divine Shield"], x: "12 sec immune and removes debuffs, but drops threat. See the bubble taunt trick below."},
+    {t: "Templar's Bulwark", a: ["Templar's Bulwark"], x: "An absorb equal to 100% of your maximum health for 8 sec. Use it before the big hit. It shares Forbearance with Divine Shield, Divine Protection and Blessing of Protection: 50 sec with your talent."},
+    {t: "Swift Judgement", a: ["Swift Judgement"], x: "A second Judgement on its own 1 min cooldown. With Seal of Fury up it is a second taunt. Follow it with Holy Strike."},
+    {t: "Divine Shield", a: ["Divine Shield"], x: "12 sec immune and removes debuffs, but the boss can turn to someone else. Have another tank ready, or save it for certain death."},
     {t: "Blessing of Protection", a: ["Blessing of Protection"], x: "Save someone who pulled threat from a physical enemy."}
    ]},
    {id: "tech", t: "Protection Paladin Tricks", type: "list", items: [
     {a: "Reckoning", t: "Reckoning stores up to 4 extra attacks, and each one also triggers your seal. Build stacks on trash before a boss, then unload them on the pull for big opening threat."},
-    {a: "Swift Judgement", t: "Bubble taunt: cast Divine Shield, then Judgement of Fury; its 3 sec fixate holds the boss. Swift Judgement refreshes it, so you can tank about 6 sec fully immune."},
     {a: "Divine Shield", t: "Bubble also clears stacking debuffs from a boss. Cancel it right after to keep threat."}
    ]},
    {id: "utility", t: "Utility in Free Globals", type: "list", items: [
@@ -221,12 +221,12 @@ module.exports = {
     {a: "Cleanse", t: "Removes 1 poison, 1 disease and 1 magic effect."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Defense to 440", x: "Removes critical hits against you."},
-    {t: "Stamina, then hit to 8%", x: "Precision gives 3%."},
+    {t: "440 Defense", x: "120 from gear with 5/5 Anticipation. Bosses can't critically hit you anymore."},
+    {t: "Stamina, then 5% hit from gear", x: "Precision gives the other 3%."},
     {t: "Expertise and spell power", x: "Then block chance and critical chance."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Seal of Fury while off-tanking", x: "Judgement of Fury taunts. Use Seal of Wisdom or Seal of Light."},
+    {t: "Seal of Fury while off-tanking", x: "Judgement of Fury taunts. Use Seal of Righteousness or Seal of Wisdom."},
     {t: "Letting Righteous Fury expire", x: "Threat and the 12% damage reduction go with it."},
     {t: "Consecration with no mana plan", x: "It is your most expensive spell. Watch your mana on long fights."},
     {t: "Thinking one Consecration holds 10 enemies", x: "Full damage only hits 4. Judge and Holy Strike the rest."}

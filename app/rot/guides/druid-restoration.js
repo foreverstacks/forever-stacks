@@ -9,7 +9,7 @@ module.exports = {
  strengths: ["Strong heals over time on the move", "Rebirth and Innervate", "Tranquility every 2 min"],
  weaknesses: ["Healing Touch is weak and expensive", "Mana needs care"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Restoration Druid Raid Healing Build and Guide",
   desc: "The Restoration Druid raid and dungeon healing build for WoW Forever: the Suggested Resto build explained, Rejuvenation, Regrowth, Bloom, Swiftmend, Wild Growth, Tranquility, Omen of Clarity and downranking.",
   intro: "There is no fixed rotation: blanket Rejuvenation before damage lands, Regrowth for quick spot heals, Swiftmend in emergencies, and Wild Growth or Tranquility for group damage. Spend Omen of Clarity procs on your expensive spells.",
@@ -24,17 +24,28 @@ module.exports = {
    note: "You can move the 2 Improved Tranquility points into Improved Wrath, so Rank 1 Wrath is cheaper when fishing for Omen of Clarity."
   }],
   sections: [
+   {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
+    {a: "Mark of the Wild", t: "On the raid."},
+    {a: ["Rejuvenation", "Regrowth"], t: "On the tank as the boss engages."}
+   ]},
+   {id: "situations", tab: "Healing", t: "What to Cast When", type: "cards", q: 1, items: [
+    {t: "Someone is about to die", a: ["Swiftmend", "Nature's Swiftness", "Healing Touch", "Regrowth"], x: "With your Rejuvenation or Regrowth on them: Swiftmend. Without one: Nature's Swiftness, then a full-rank Healing Touch. Neither is ready: Regrowth."},
+    {t: "The tank takes steady damage", a: ["Regrowth", "Rejuvenation"], x: "Keep both on them. Let Rejuvenation run out so it blooms, then cast it again right away."},
+    {t: "Three or more are hurt in one party", a: ["Wild Growth"], x: "It has a 2.5 sec cast with Naturalist, so stand still. Regrowth for single players who need a quick heal."},
+    {t: "Damage is coming", a: ["Rejuvenation"], x: "On the people it will hit. It is instant, so it also works while you move."},
+    {t: "Low on mana", a: ["Rejuvenation", "Wrath"], x: "Rank 1 Rejuvenation is cheap and still gives the full Bloom, because Bloom depends on your Spirit. Use full rank for heavy damage. Rank 1 Wrath in quiet moments can trigger Clearcasting and does not use it up."}
+   ]},
    {id: "spells", t: "Healing Spells", type: "list", q: 1, items: [
     {a: "Rejuvenation", t: "Blanket the raid before damage. Max rank on tanks under heavy damage, Rank 8 as the efficient choice, Rank 1 when low on mana (Bloom still heals at the end)."},
-    {a: "Regrowth", t: "Max rank for spot healing; it is mana-efficient too."},
+    {a: "Regrowth", t: "Full rank is expensive. Keep it for the tank, or for when Clearcasting makes it free."},
     {a: "Swiftmend", t: "An instant emergency heal on a target with your Rejuvenation or Regrowth."},
     {a: "Wild Growth", t: "Group heal over time. Best with Omen of Clarity because it is expensive."},
-    {a: "Tranquility", t: "In dungeons, when your whole group needs healing. With Improved Tranquility it is back every 2 min."},
+    {a: "Tranquility", t: "Heals your party for 10 sec, if you can stand still. With Improved Tranquility it makes no threat and is back every 2 min."},
     {a: "Healing Touch", t: "A big heal, but too slow and expensive to spam. Save it for emergencies, when Nature's Swiftness makes it instant."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Nature's Swiftness", a: ["Nature's Swiftness", "Healing Touch"], x: "An instant Healing Touch for an emergency, or an instant Wild Growth."},
-    {t: "Innervate", a: ["Innervate"], x: "Use it when it will give the most mana over long fights."}
+    {t: "Innervate", a: ["Innervate"], x: "On yourself when you are low, unless it is assigned to someone else."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
     {a: "Omen of Clarity", t: "Spend procs on max-rank Regrowth, Wild Growth and Tranquility."},
@@ -52,6 +63,7 @@ module.exports = {
     {t: "Intellect, Spirit", x: "Then mana every 5 sec, critical chance (heals over time can crit now) and haste. Living Spirit and Bloom make Spirit better."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Leaving the tank without a heal over time", x: "You can't use Swiftmend without one."},
     {t: "Spamming Healing Touch", x: "It is expensive for its healing. Lean on your heals over time."},
     {t: "Wasting Omen of Clarity on cheap spells", x: "Use it on Regrowth, Wild Growth or Tranquility."},
     {t: "Holding Tranquility", x: "It comes back every 2 min with the talent."}

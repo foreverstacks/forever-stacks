@@ -11,42 +11,52 @@ module.exports = {
  strengths: ["Bleeds keep ticking through downtime", "Evasion, Vanish and Feint to survive"],
  weaknesses: ["Weak against bleed-immune enemies", "Little raid utility beyond damage", "Lots of debuffs to track"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-24", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Subtlety Rogue Raid DPS Build and Rotation",
   desc: "The Subtlety Rogue raid build and rotation for WoW Forever: the 12/8/31 Death Mark build, the opener, Garrote uptime with Ghostly Strike and Vanish, Rupture, Death Mark, Boot Knife and Hemorrhage.",
-  intro: "Subtlety keeps bleeds on the target: Garrote (refreshed with Ghostly Strike), Rupture and Hemorrhage's debuff. Rupture and Death Mark, the 31-point Subtlety talent, go out at 4 or more combo points, and Slice and Dice follows with 1 combo point once the bleeds are up.",
+  intro: "Subtlety keeps bleeds on the target: Garrote (refreshed with Ghostly Strike), Rupture and Hemorrhage's debuff. Death Mark, the 31-point Subtlety talent, goes out at 5 combo points while Garrote and Rupture are both running.",
   builds: [],
   sections: [
    {id: "opener", t: "Opener", type: "steps", q: 1, items: [
-    {t: "Apply Instant Poison and Deadly Poison before the pull."},
-    {a: "Premeditation", t: "Pre-cast it, then Slice and Dice."},
-    {a: "Garrote", t: "Open from Stealth."},
-    {t: "Then follow the single-target priority."}
+    {t: "Use a dagger in your main hand. Put Instant Poison on it and Deadly Poison on your off hand."},
+    {a: "Premeditation", t: "From Stealth: 2 combo points."},
+    {a: "Garrote", t: "2 more, so you are at 4."},
+    {a: "Hemorrhage", t: "One more point makes 5."},
+    {a: "Rupture", t: "At 5 points."},
+    {a: "Shank", t: "Adds 2 points. Build back to 5."},
+    {a: "Death Mark", t: "At 5 points, with both bleeds running. Then follow the priority."},
+    {t: "No Stealth? Use [[Premeditation]], then [[Ghostly Strike]] and Garrote. That is 5 points, so use Rupture."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Ghostly Strike", w: "Ready", t: "On cooldown, then Garrote. Garrote adds 2 combo points, so don't go over 5.", x: "Ghostly Strike lets your next Garrote be used without stealth, so it is how you keep Garrote up."},
-    {a: "Rupture", w: "4+ combo points", t: "Keep it up all fight."},
-    {a: "Death Mark", w: "4+ combo points", t: "As often as you can. 10 sec cooldown. Stores part of your damage and deals it 6 sec later, with bleeds stored at twice the rate."},
-    {a: "Slice and Dice", w: "Bleeds and Death Mark up", t: "One combo point is enough."},
-    {a: "Shank", w: "3 combo points or fewer", t: "Boot Knife adds 2 combo points and makes your next finisher cost 10 less Energy, so don't press it at 4 or 5."},
-    {a: "Hemorrhage", w: "Builder", t: "Your combo point builder. It makes Rupture and Garrote hit 40% harder."}
+    {a: ["Ghostly Strike", "Garrote"], w: "Garrote ending", t: "Ghostly Strike first, which lets you use Garrote without Stealth. Together they add 3 points, so start with 2 or fewer. If Garrote is about to end, refresh it anyway: that matters more than one wasted point."},
+    {a: "Rupture", w: "5 combo points", t: "When it is missing or about to run out. If it still has time left, don't overwrite it."},
+    {a: "Death Mark", w: "5 combo points", t: "While Garrote and Rupture are both running. It stores part of your physical damage, up to a limit, and deals it 6 sec later. Garrote and Rupture count double, poisons don't count."},
+    {a: "Hemorrhage", w: "Its effect is missing", t: "Your bleeds hit 40% harder for 15 sec. It is also your builder. At 5 points, save them for Rupture or Death Mark."},
+    {a: "Shank", w: "3 combo points or fewer", t: "Boot Knife adds 2 combo points and makes your next finisher cost 10 less Energy."},
+    {a: "Premeditation", w: "3 combo points or fewer", t: "When it is ready."}
+   ]},
+   {id: "snd", t: "Slice and Dice Is Optional", type: "text", for: ["12-8-31"], items: [
+    {t: "[[Slice and Dice]] is not part of the list. One combo point is fine, but only when Death Mark and both bleeds are covered."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
-    {t: "Ghostly Strike", a: ["Ghostly Strike"], x: "20 sec cooldown. Lets your next Garrote be used without stealth, so it is how you keep Garrote up."},
-    {t: "Vanish", a: ["Vanish"], x: "Save it for dangerous moments. Elusiveness makes its cooldown 90 sec shorter."},
-    {t: "Preparation", a: ["Preparation"], x: "Resets your other cooldowns, including Vanish. Save it for dangerous moments too."},
-    {t: "Premeditation", a: ["Premeditation"], x: "2 free combo points from stealth before the pull."}
+    {t: "Ghostly Strike", a: ["Ghostly Strike"], x: "20 sec cooldown. Lets your next Garrote be used without Stealth, so it is how you keep Garrote up."},
+    {t: "Vanish", a: ["Vanish"], x: "Also lets you use Garrote again. On a risky boss, keep it for danger. Elusiveness makes its cooldown 90 sec shorter."},
+    {t: "Preparation", a: ["Preparation"], x: "Resets your other Rogue cooldowns. On a safe fight, use it after Vanish and Premeditation. On a risky one, save it."},
+    {t: "Premeditation", a: ["Premeditation"], x: "2 combo points. Use it before the pull, then whenever it is ready and you have 3 points or fewer."}
    ]},
-   C.poisons, C.expose, C.stealth, C.utility, C.stats,
+   {id: "poisons", t: "Poisons", type: "text", items: [
+    {t: "Put Instant Poison on your main hand and Deadly Poison on your off hand before every fight. If Deadly Poison keeps falling off, swap the two."}
+   ]}, C.expose, C.stealth, C.utility, C.stats,
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Letting Garrote fall off", x: "Ghostly Strike on cooldown, then Garrote."},
     {t: "Going over 5 combo points", x: "Garrote adds 2 and Boot Knife adds 2. Spend first."},
-    {t: "Shank at 4 or 5 combo points", x: "Boot Knife's 2 extra points are wasted."},
+    {t: "Shank at 4 or 5 combo points", x: "It adds 2 points. At 4 points one is wasted, at 5 both are."},
     {t: "Hemorrhage debuff dropping", x: "It raises your Rupture and Garrote damage by 40%."}
    ]}
   ],
   links: [["bis/rogue/subtlety", "Subtlety Rogue BiS Gear"], ["ench/rogue/subtlety", "Subtlety Rogue Enchants"], ["cons/rogue", "Rogue Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
   sources: [
+   ["Wowhead: Subtlety Rogue rotation", "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/rotation-cooldowns-pve-dps", "2026-12-27"], ["wowforever.be: Hemorrhage and Seal Fate talent list", "https://wowforever.be/talents/rogue/?t=0053031121135102-02-0052030313210001", "2026-12-28"],
    ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/rogue", "2026-12-21"],
    ["Icy Veins: Subtlety Rogue talents (12/8/31)", "https://www.icy-veins.com/wow-forever/subtlety-rogue-melee-dps-pve-spec-builds-talents", "2026-11-04"],
    ["Icy Veins: Subtlety Rogue rotation", "https://www.icy-veins.com/wow-forever/subtlety-rogue-melee-dps-pve-rotation-cooldowns-abilities", "2026-11-04"],
@@ -87,5 +97,31 @@ module.exports = {
    summary: "31 points in Subtlety for Boot Knife, Death Mark, Preparation, Dirty Deeds and Hemorrhage, 12 in Assassination for Malice and Ruthlessness, 8 in Combat for Precision and Coup de Grace.",
    pros: ["Boot Knife and Death Mark", "Preparation for a second Vanish"], cons: ["Many buttons to track"],
    talents: {"Malice": 5, "Ruthlessness": 3, "Improved Slice and Dice": 3, "Blood Splatter": 1, "Coup de Grace": 3, "Efficient Strikes": 2, "Precision": 3, "Opportunity": 5, "Dirty Deeds": 2, "Camouflage": 3, "Improved Ambush": 3, "Initiative": 3, "Premeditation": 1, "Serrated Blades": 3, "Elusiveness": 2, "Ghostly Strike": 1, "Preparation": 1, "Hemorrhage": 1, "Boot Knife": 5, "Death Mark": 1},
-   why: null}; b.why = pk(b.talents); A.builds.unshift(b); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
+   why: null}; b.why = pk(b.talents); A.builds.unshift(b);
+  const h = {id: "hemorrhage-seal-fate", name: "Hemorrhage and Seal Fate Build", levels: "60", diff: 2, for: "Raids, without Death Mark",
+   summary: "28 points in Assassination for Seal Fate, Relentless Strikes and Cold Blood, 2 in Combat for Efficient Strikes, 21 in Subtlety for Hemorrhage and Ghostly Strike.",
+   pros: ["Critical hits can add combo points", "Fewer buttons than the Death Mark build"], cons: ["No Death Mark, Boot Knife or Preparation"],
+   talents: {"Malice": 5, "Ruthlessness": 3, "Improved Slice and Dice": 3, "Vigor": 1, "Blood Splatter": 1, "Lethality": 2, "Vile Poisons": 1, "Cold Blood": 1, "Improved Poisons": 3, "Relentless Strikes": 5, "Venom": 1, "Seal Fate": 2, "Efficient Strikes": 2, "Opportunity": 5, "Dirty Deeds": 2, "Improved Ambush": 3, "Initiative": 3, "Premeditation": 1, "Serrated Blades": 3, "Elusiveness": 2, "Ghostly Strike": 1, "Hemorrhage": 1},
+   why: null, note: "Point list published December 28. The order follows Wowhead (December 27). The priority list above is for the Death Mark build, so don't mix the two.", secs: [{id: "opener", tab: "Opener", t: "Opener", type: "steps", q: 1, items: [
+    {t: "Apply Instant Poison and Deadly Poison before the pull."},
+    {a: ["Premeditation", "Slice and Dice"], t: "In Stealth, before the pull."},
+    {a: ["Vanish", "Garrote"], t: "Vanish, then open with Garrote from behind the boss."},
+    {a: "Hemorrhage", t: "Then Shank and Rupture, and follow the priority."}
+   ]}, {id: "st", tab: "Single Target", t: "Single-Target Priority", type: "prio", q: 1, items: [
+    {a: ["Ghostly Strike", "Garrote"], w: "Garrote ran out", t: "Ghostly Strike first, so you can use Garrote without Stealth. Start low on points."},
+    {a: "Slice and Dice", w: "Not active", t: "Unlike the Death Mark build, this one needs it."},
+    {a: "Rupture", w: "Ran out"},
+    {a: "Shank", w: "Ready", t: "Unless you are nearly full on Energy."},
+    {a: "Eviscerate", w: "4 to 5 combo points", t: "When Slice and Dice and Rupture both have time left."},
+    {a: "Hemorrhage", w: "Builder", t: "At 5 points, spend first. At 4, a critical hit can waste the extra point."}
+   ]}, {id: "cds", tab: "Cooldowns", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Cold Blood", a: ["Cold Blood"], x: "Makes your next attack a sure critical hit. Save it for a 5-point Eviscerate."},
+    {t: "Premeditation", a: ["Premeditation"], x: "Adds 2 combo points. Use it when you have 3 or fewer."},
+    {t: "Vanish", a: ["Vanish"], x: "Back into Stealth for another Garrote. On a risky boss, keep it for danger."}
+   ]}, {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
+    {t: "Using the Death Mark list", x: "That list is built around Death Mark, and this build does not have it."},
+    {t: "Letting Slice and Dice run out", x: "This build needs it up."},
+    {t: "Hemorrhage at 5 combo points", x: "Spend first."}
+   ]}]};
+  h.why = pk(h.talents, {"Seal Fate": ["core", "2 of 3 points: critical hits from combo point builders have a 66% chance to add an extra combo point."]}); A.builds.push(h); if (!A.sources.some(s => s[0] === GS[0])) A.sources = A.sources.concat([GS]);}
 })();

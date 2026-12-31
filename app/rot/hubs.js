@@ -193,7 +193,7 @@ module.exports = {
   pick: [
    ["Casting from range", "elemental/raiding", "Elemental is mostly Lightning Bolt, with Flame Shock kept up and a burst window from Lightning Mastery. It is strong on packs. Mana is tight and you make a lot of threat, so give the tank a moment."],
    ["Melee and spells together", "enhancement/raiding", "Enhancement has the most going on. You swing a two-hander, watch for 5 stacks of Maelstrom Weapon and throw instant Lightning Bolts. A good weapon matters a lot, and so does staying in melee range."],
-   ["Healing groups", "restoration/raiding", "Restoration is the one to pick if you like healing several people at once. Chain Heal jumps between injured players and gets stronger when the first one has Riptide. Cast times are long, and it is weak on its own."],
+   ["Healing groups", "restoration/raiding", "Restoration is the one to pick if you like healing several people at once. Chain Heal jumps between injured players and gets 50% stronger when you cast it on a player with Riptide. It is weak on its own."],
    ["Running dungeons", "enhancement/dungeons", "The dungeon build gives up some burst for mana, because dungeon runs are long. You bring totems for the group and Fire Nova for packs."],
    ["Leveling", "enhancement/leveling", "Enhancement is the strongest leveling spec for a Shaman. You hit hard, interrupt with Earth Shock and can heal yourself or a friend when you need to."]
   ],
@@ -207,7 +207,7 @@ module.exports = {
   ]},
   now: [
    [["Maelstrom Weapon"], "Melee hits make your next Lightning Bolt faster, cheaper and stronger. At 5 stacks it is instant."],
-   [["Riptide"], "Heals over time and makes Chain Heal 50% stronger on that target. Restoration uses it on cooldown."],
+   [["Riptide"], "Heals over time and makes Chain Heal 50% stronger on that target. It has an 8 sec cooldown."],
    [["Lightning Mastery"], "For 15 seconds Chain Lightning has no cooldown and Lightning Bolt casts faster."],
    [["Fire Nova"], "Explodes around your Fire totem. No totem means no explosion, so place one first."],
    [["Rage of the Farseer"], "30% attack speed for 25 seconds, only for you. Enhancement uses it as its main cooldown."],

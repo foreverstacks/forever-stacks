@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Some of the strongest single-target damage with Wrack", "Easy to keep dots on several targets", "Low threat with Suppression"],
  weaknesses: ["Ramps up slowly", "Dots must run their full length (no early refresh)"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Affliction Warlock Raid DPS Build and Rotation",
   desc: "The Affliction Warlock raid build and rotation for WoW Forever: Wrack and Shadow Mastery / Ruin builds explained, dot priority, Wrack channel, Nightfall, Amplify Curse, Life Tap, pets and AoE.",
   intro: "Keep your dots up, fill with Wrack (or Shadow Bolt in the Ruin build) and spend Nightfall procs on instant Shadow Bolts. There is no early-refresh window in WoW Forever, so let a dot finish before you reapply it.",
@@ -37,6 +37,13 @@ module.exports = {
     {t: "Greater Spellstone on your weapon, Soulstone on a healer, a Healthstone in your bags."},
     {t: "Agree on curses with the other Warlocks."}
    ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Shadow Bolt", t: "Cast it so it lands as the tank pulls."},
+    {a: "Curse of the Elements", t: "Or your assigned curse."},
+    {a: "Corruption", t: "Right after."},
+    {a: ["Amplify Curse", "Bane of Agony"], t: "Amplify Curse first."},
+    {a: "Siphon Life", t: "Then follow the priority."}
+   ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
     {a: "Curse of the Elements", w: "Your assigned curse", t: "Or whatever curse your group assigned you."},
     {a: "Corruption", w: "Not on target"},
@@ -44,8 +51,8 @@ module.exports = {
     {a: "Bane of Agony", w: "Runs out"},
     {a: "Siphon Life", w: "Not on target"},
     {a: "Shadow Bolt", w: "Nightfall proc", t: "When Nightfall makes it instant."},
-    {a: "Life Tap", w: "You need mana", t: "Only when you need mana, while moving or after a full Wrack. Skip it in the last minute: end the fight low on mana."},
-    {a: "Wrack", w: "Filler", t: "Its channel makes Corruption, Bane of Agony and Siphon Life tick twice as fast. Ruin build: Shadow Bolt as the filler."}
+    {a: "Life Tap", w: "You need mana", t: "If your health allows it, best while moving or right after a Wrack ends. Even near the end of a fight, tap if you need the mana to keep casting."},
+    {a: "Wrack", w: "Filler", t: "Its channel makes Corruption, Bane of Agony and Siphon Life tick twice as often. If one of them runs out during Wrack, stop right after a tick and recast it. Ruin build: Shadow Bolt as the filler."}
    ]},
    {id: "aoe", t: "AoE", type: "steps", q: 1, items: [
     {t: "2 targets", x: "Corruption on the second target, plus Bane of Agony and Siphon Life if it lives 30+ sec."},
@@ -58,13 +65,12 @@ module.exports = {
     {t: "One Curse and one Bane per Warlock per target. Curse of the Elements for casters, Curse of Recklessness for physical groups if no one else has it."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Spell hit to 17%", x: "Suppression gives 5%."},
-    {t: "Spell damage, Shadow damage", x: "Then spell piercing (to 0 resistance), critical chance, Intellect, haste (dots do not gain from it), mana every 5 sec, Spirit."}
+    {t: "12% spell hit from gear", x: "Suppression gives the other 5%."},
+    {t: "Spell damage, Shadow damage", x: "Then spell piercing (to 0 resistance), critical chance, Intellect, haste (damage over time does not gain from it), mana every 5 sec, Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Refreshing dots early", x: "There is no pandemic window: the remaining damage is lost."},
-    {t: "Summoning a demon after sacrificing", x: "It cancels Demonic Sacrifice's 15% Shadow damage."},
-    {t: "Life Tap at the end of a fight", x: "Mana left over at the end is wasted health."}
+    {t: "Summoning a demon after sacrificing", x: "It cancels Demonic Sacrifice's 15% Shadow damage."}
    ]}
   ],
   links: [["bis/warlock/affliction", "Affliction Warlock BiS Gear"], ["ench/warlock/affliction", "Affliction Warlock Enchants"], ["cons/warlock", "Warlock Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],

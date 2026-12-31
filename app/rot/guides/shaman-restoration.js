@@ -10,7 +10,7 @@ module.exports = {
  strengths: ["Very strong group healing with Chain Heal", "Totems for the whole group", "Flexible healing"],
  weaknesses: ["Long cast times", "Weak solo"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Restoration Shaman Raid Healing Build and Guide",
   desc: "The Restoration Shaman raid healing build for WoW Forever: Deep Resto talents explained, Riptide, Chain Heal, Healing Wave and downranking, Ancestral Healing on tanks, Nature's Swiftness, totems and mana.",
   intro: "Keep Riptide on whoever takes steady damage, Chain Heal targets that have Riptide for 50% more healing, and use Healing Wave (downranked when you can) for single targets. Match the rank to the damage to save mana.",
@@ -25,22 +25,32 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {a: "Call of the Elements", t: "Drop your totems. Pick what the group needs: Windfury Totem and Strength of Earth Totem for melee, Mana Spring Totem, resistance totems on fire fights."},
-    {a: "Water Shield", t: "Keep it up all fight."}
+    {a: "Call of the Elements", t: "Place your totems where the melee are in range. Pick what the group needs: Windfury Totem and Strength of Earth Totem for melee, Mana Spring Totem, resistance totems on fire fights."},
+    {a: "Water Shield", t: "Your crits use its globes, and each one gives back 2% of your mana. Cast it again when they are gone."},
+    {a: "Riptide", t: "On the tank as the boss engages."}
    ]},
-   {id: "st", t: "Single-Target Healing", type: "prio", q: 1, items: [
-    {a: "Riptide", w: "Ready", t: "On cooldown, on the most injured target."},
-    {a: "Healing Wave", w: "Big damage", t: "Your efficient single-target heal. Downrank it when max rank would overheal."},
-    {a: "Lesser Healing Wave", w: "Fast heal needed", t: "Quick but less efficient."},
-    {a: "Healing Wave", w: "Tank without Ancestral Healing", t: "Low ranks (2 or 3) on the main tank to fish for Ancestral Healing's 25% armor."}
+   {id: "st", tab: "Healing", t: "What to Cast When", type: "cards", q: 1, items: [
+    {t: "Someone is about to die", a: ["Nature's Swiftness", "Healing Wave", "Lesser Healing Wave"], x: "Nature's Swiftness, then a full-rank Healing Wave, which is instant. If it is on cooldown, Lesser Healing Wave."},
+    {t: "The tank takes steady damage", a: ["Riptide", "Healing Wave"], x: "Keep Riptide on them: it heals right away, then for 15 sec, with an 8 sec cooldown. Add Healing Wave, in a lower rank when the full rank would overheal."},
+    {t: "A group is hurt", a: ["Chain Heal"], x: "Cast it directly on a player with Riptide and it is 50% stronger. Don't delay an urgent heal just to set this up."},
+    {t: "A big hit is coming", a: ["Riptide", "Healing Wave"], x: "Riptide on the target early, and start Healing Wave before the hit lands. Canceling it costs nothing."},
+    {t: "Low on mana, or little damage", a: ["Healing Wave"], x: "Use lower ranks and take short breaks. Low ranks between big hits also help the main tank: with Ancestral Healing, a critical heal gives 25% more armor for 15 sec."}
    ]},
-   {id: "aoe", t: "Group Healing", type: "prio", q: 1, items: [
-    {a: "Riptide", w: "Ready", t: "On cooldown, on the most injured target."},
-    {a: "Chain Heal", w: "Group damage", t: "Start it on an injured target with Riptide for 50% more healing. Downrank when damage is light."}
+   {id: "aoe", tab: "Group", t: "Where to Start Chain Heal", type: "list", q: 1, items: [
+    {a: "Chain Heal", t: "On someone in your own party, it only jumps to other members of that party."},
+    {a: "Chain Heal", t: "On someone in another party, it can jump to any player nearby."},
+    {t: "It heals 3 players, and each jump heals half as much as the one before."}
+   ]},
+   {id: "dec15", t: "Why Healing Feels Different Since December 15", type: "list", items: [
+    {a: "Riptide", t: "8 sec cooldown (was 12), twice the bonus from your healing power per tick, and it now also heals the moment you cast it."},
+    {a: "Chain Heal", t: "50% stronger on a target with Riptide (was 25%)."},
+    {a: "Purification", t: "At 5 points it also takes 0.5 sec off Healing Wave and Chain Heal, on top of 10% more healing."},
+    {a: "Tidal Focus", t: "Healing spells cost 10% less mana at 5 points (was 5%)."},
+    {a: "Mana Tide Totem", t: "Gives 25% more mana."}
    ]},
    {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
     {t: "Nature's Swiftness", a: ["Nature's Swiftness", "Healing Wave"], x: "An instant max-rank Healing Wave or Chain Heal, 3 min cooldown. Keep it for the tank dropping suddenly."},
-    {t: "Mana Tide Totem", a: ["Mana Tide Totem"], x: "Mana for your group for 12 sec, 5 min cooldown. Use it around 80% mana so none is wasted."}
+    {t: "Mana Tide Totem", a: ["Mana Tide Totem"], x: "Mana for your party for 12 sec, 5 min cooldown. Use it early, when your party is missing about 20% mana, so you can use it again. It replaces Mana Spring Totem while it is out."}
    ]},
    {id: "mana", t: "Mana", type: "list", items: [
     {a: "Water Shield", t: "2% of your maximum mana per globe when you are hit or land a critical spell."},
@@ -57,13 +67,14 @@ module.exports = {
     {t: "Critical chance", x: "Ancestral Healing and Water Shield. Then Intellect, mana every 5 sec and Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Chain Heal without Riptide on the first target", x: "You lose 50% on the biggest bounce."},
+    {t: "Chain Heal without Riptide on the first target", x: "It still heals, but without the 50% bonus."},
     {t: "Max-rank heals on small damage", x: "Downrank to match the damage."},
     {t: "Mana Tide Totem at full mana", x: "Use it when you have room for the mana."}
    ]}
   ],
   links: [["bis/shaman/restoration", "Restoration Shaman BiS Gear"], ["ench/shaman/restoration", "Restoration Shaman Enchants"], ["cons/shaman", "Shaman Consumables"], ["raids/bd", "Barrow Deeps Raid Guide"], ["raids/hs", "Hyjal Summit Raid Guide"]],
   sources: [
+   ["Blizzard: WoW Forever hotfixes", "https://worldofwarcraft.blizzard.com/en-us/news/24315281", "2026-12-15"],
    ["WoW Forever talent and spell data (Wowhead database)", "https://www.wowhead.com/forever/talent-calc/shaman", "2026-12-21"],
    ["Method: Restoration Shaman talents", "https://www.method.gg/wow-forever/class-guides/restoration-shaman/talents", "2026-12-03"],
    ["Method: Restoration Shaman rotation", "https://www.method.gg/wow-forever/class-guides/restoration-shaman/rotation-and-playstyle", "2026-12-03"],

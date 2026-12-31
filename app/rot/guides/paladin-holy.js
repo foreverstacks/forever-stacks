@@ -29,23 +29,27 @@ const raidTal = {"Spiritual Focus":5,"Reverence":2,"Healing Light":3,"Illuminati
 const dunTal = {"Spiritual Focus":5,"Reverence":2,"Healing Light":3,"Illumination":5,"Infusion of Light":2,"Oath of Light":1,"Divine Favor":1,"Divine Intellect":5,"Benediction":5,"Conviction":3,"Improved Judgement":2,"Pursuit of Justice":2,
  "Sanctified Judgement":2,"Holy Conduit":2,"Holy Shock":1,"Boundless Light":2,"Consecrated Ground":2,"Holy Power":5,"Light's Vigil":1};
 const prepull = {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
- {a: "Devotion Aura", t: "Your default aura, best when you share a party with the tank. Pick a resistance aura when the boss calls for it."},
- {a: "Oath of Light", t: "On the tank. It lasts 1 hour and only one Oath can be active."},
- {a: "Seal of Wisdom", t: "Your usual seal for mana. Seal of Light when mana is not a worry."},
- {a: "Judgement", t: "Use your first global cooldown on Judgement to put the seal's effect on the boss."}
-]};
-const heals = {id: "heals", t: "Healing Spell Priority", type: "prio", q: 1, items: [
- {a: "Flash of Light", w: "Default", t: "Your main heal. Small, cheap and quick. You will cast it most of the time."},
- {a: "Holy Light", w: "Infusion of Light active", t: "A big heal with a faster cast. Don't spend it on someone who only needs a little."},
- {a: "Holy Shock", w: "Moving or emergency", t: "Instant, so use it while moving, when you can't wait for a cast, or to trigger Light's Vigil."},
- {a: "Holy Light", w: "No Infusion", t: "Expensive and slow. Only when Flash of Light is not enough to keep someone alive."}
+    {a: "Oath of Light", t: "On your main tank. It boosts your heals on them, lasts 1 hour, and only one Oath can be active."},
+    {a: "Greater Blessing of Kings", t: "Give out your blessings. The list is further down."},
+    {a: "Devotion Aura", t: "Your default aura, best when you share a party with the tank. Pick a resistance aura when the boss calls for it."},
+    {a: "Seal of Wisdom", t: "Your usual seal for mana. Seal of Light when mana is not a worry."},
+    {a: "Judgement", t: "Use your first global cooldown on Judgement to put the seal's effect on the boss."}
+   ]};
+const heals = {id: "heals", tab: "Healing", t: "What to Cast When", type: "cards", q: 1, items: [
+ {t: "Someone is about to die", a: ["Holy Shock", "Flash of Light", "Lay on Hands"], x: "Holy Shock is instant, if it is ready and they are within 40 yards. If not, Flash of Light. Lay on Hands when nothing else will save them, because it drains your mana."},
+ {t: "The tank takes steady damage", a: ["Flash of Light"], x: "Your default heal. Small, cheap and quick. You will cast it most of the time."},
+ {t: "Someone needs a bigger heal", a: ["Holy Light"], x: "Best with Infusion of Light, which makes it cast 1 sec faster. Crits from Flash of Light and Holy Shock give you that for 15 sec. Without it, Holy Light is slow and expensive."},
+ {t: "A party is hurt, or about to be", a: ["Light's Vigil", "Holy Shock"], x: "Put Light's Vigil on one of them. It waits for 30 sec. Then use Holy Shock on that player to heal their whole party. That Holy Shock doesn't start its cooldown."},
+ {t: "A big hit is coming", a: ["Holy Light"], x: "Start a heal before the hit lands, and cancel it if the tank stays healthy."},
+ {t: "Hurt players without your Oath", a: ["Holy Shock"], x: "Boundless Light gives Holy Shock 30% more critical chance on them. A crit starts Infusion of Light, so your next Holy Light on the tank is faster."},
+ {t: "Low on mana, or little damage", a: ["Flash of Light"], x: "Use lower ranks and take short breaks. Your regeneration drops to 30% for 5 sec after each spell that costs mana."}
 ]};
 const cds = {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
  {t: "Light's Vigil", a: ["Light's Vigil", "Holy Shock"], x: "Your only party-wide heal. 6 sec cooldown but it costs a lot of mana: save it for big party damage, then Holy Shock the Vigil target."},
- {t: "Divine Favor", a: ["Divine Favor"], x: "A guaranteed critical heal, 2 min cooldown. Best on a Holy Light when someone needs a big heal; the crit also gives Illumination mana."},
+ {t: "Divine Favor", a: ["Divine Favor"], x: "A guaranteed critical heal, 2 min cooldown. Best on a Holy Light when someone needs a big heal; the crit then gives back 70% of its base mana cost through Illumination."},
  {t: "Divine Shield", a: ["Divine Shield"], x: "12 sec immune to all damage, 5 min cooldown. Save yourself, skip a mechanic, or bubble and keep healing through heavy damage."},
  {t: "Lay on Hands", a: ["Lay on Hands"], x: "Heals for your maximum health, 20 min cooldown, but drains all your mana. A last resort."},
- {t: "Blessing of Protection", a: ["Blessing of Protection"], x: "Immune to physical attacks for 10 sec, but they can't attack. Use it on a non-tank about to die to physical damage."}
+ {t: "Blessing of Protection", a: ["Blessing of Protection"], x: "Immune to physical attacks for 10 sec, but they can't attack. Use it on a healer who gets hit, never on the active tank. It doesn't stop spells."}
 ]};
 const blessings = {id: "utility", t: "Blessings and Auras", type: "list", items: [
  {a: "Greater Blessing of Kings", t: "+10% stats. A safe pick for every class; with 2 paladins, everyone gets Kings plus one more."},
@@ -54,7 +58,7 @@ const blessings = {id: "utility", t: "Blessings and Auras", type: "list", items:
  {a: "Cleanse", t: "Removes 1 poison, 1 disease and 1 magic effect."}
 ]};
 const mana = {id: "mana", t: "Mana and Efficiency", type: "list", items: [
- {t: "Spirit regeneration stops for 5 sec after you spend mana. In quiet moments, stop casting and let it come back."},
+ {t: "Your regeneration drops to 30% for 5 sec after you spend mana. In quiet moments, stop casting and let it come back."},
  {t: "Aim to end each fight with little mana left but without running dry. Ending at 50% means you could have healed more."},
  {t: "Some overhealing is fine. A heal that is too small is worse than one that is a bit too big."}
 ]};
@@ -81,7 +85,7 @@ module.exports = {
  strengths: ["Excellent single-target healing", "Strong defensive cooldowns", "Blessings and auras for the raid", "Easy to learn"],
  weaknesses: ["Only one group heal (Light's Vigil)", "Low mobility", "Low damage"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Holy Paladin Raid Healing Build and Guide",
   desc: "The Holy Paladin raid healing build for WoW Forever: talents explained, Oath of Light, Flash of Light and Holy Light with Infusion of Light, Light's Vigil, cooldowns, blessings and mana tips.",
   intro: "Holy Paladin has no set rotation. You react to damage as it comes, mostly with Flash of Light, and use your critical heals to get mana back through Illumination. Oath of Light goes on the tank.",

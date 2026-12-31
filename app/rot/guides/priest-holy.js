@@ -9,7 +9,7 @@ module.exports = {
  strengths: ["Heals for the right amount with ranks of Greater Heal", "Prayer of Mending heals whoever gets hit next, five times", "Fear Ward, Dispel Magic and Abolish Disease for the raid"],
  weaknesses: ["Big heals have long casts", "Group healing costs a lot of mana", "Needs to plan mana on long fights"],
  activities: [{
-  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid Healing", format: "heal", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Holy Priest Raid Healing Build and Guide",
   desc: "The Holy Priest raid healing build for WoW Forever: talents explained, which heal to cast in every situation, mana control with Litany of Light and downranked Greater Heal, dispels and cooldowns.",
   intro: "Healing is not a rotation. You watch health bars and incoming damage and pick the cheapest spell that saves the player in time. This guide teaches which spell fits which situation, so you stay useful and keep mana for the end of the fight.",
@@ -63,7 +63,7 @@ module.exports = {
     {a: "Flash Heal", t: "Fast but the least healing per mana. Emergencies only."},
     {a: "Power Word: Shield", t: "Instant absorb, and a shielded target is not pushed back by damage. The target cannot be shielded again for 15 sec."},
     {a: "Renew", t: "Healing over 15 sec. For steady damage and for when you have to move."},
-    {a: "Prayer of Mending", t: "Every 10 sec, on the tank or whoever is about to be hit. It heals and jumps up to 5 times."},
+    {a: "Prayer of Mending", t: "On the tank or whoever is about to be hit, when the last one is used up. It heals and jumps up to 5 times. 10 sec cooldown."},
     {a: "Prayer of Healing", t: "Heals the target and their whole party. Worth its high cost when most of that party is hurt."}
    ]},
    {id: "prepull", t: "Before the Pull", type: "steps", items: [
@@ -71,17 +71,16 @@ module.exports = {
     {a: "Divine Spirit", t: "Spirit for the casters and healers."},
     {a: "Inner Fire", t: "Extra armor for you."},
     {a: "Fear Ward", t: "On the tank before a fear. Every Forever priest has it; it lasts 3 min and has a 3 min cooldown."},
+    {a: "Prayer of Mending", t: "On the tank, about 2 sec before the pull."},
     {t: "Do not put Renew on the tank before the pull. Its ticks can pull the boss onto you."}
    ]},
    {id: "situations", t: "What to Cast When", type: "cards", q: 1, items: [
-    {t: "One player takes a little damage", a: ["Renew"], x: "Or nothing at all: another healer or a bounce of Prayer of Mending may cover it."},
-    {t: "The tank takes steady damage", a: ["Greater Heal", "Heal", "Prayer of Mending"], x: "Alternate Greater Heal and Heal so Litany of Light refunds mana, and keep Prayer of Mending on the tank."},
-    {t: "A player is about to die", a: ["Power Word: Shield", "Flash Heal"], x: "Shield first, it is instant. Then Flash Heal if the shield is not enough."},
-    {t: "Several players in one group are hurt", a: ["Prayer of Healing"], x: "Target someone in that group. It heals the target and their party within 40 yards of them."},
-    {t: "The whole raid takes damage", a: ["Prayer of Mending", "Prayer of Healing", "Renew"], x: "Prayer of Mending first, then Prayer of Healing on your assigned group. Renew the players who keep taking damage."},
-    {t: "Heavy damage is coming", a: ["Power Word: Shield", "Inner Focus"], x: "Shield the targets before the hit. Save Inner Focus for a free Greater Heal or Prayer of Healing right after it."},
-    {t: "Mana is running low", a: ["Greater Heal", "Prayer of Mending"], x: "Low-rank Greater Heal and Prayer of Mending. Stop using Flash Heal and Renew. Let other healers cover top-ups."},
-    {t: "Little or no damage", a: ["Prayer of Mending"], x: "Stop casting and let your mana regenerate. Prayer of Mending on the tank is enough."}
+    {t: "Someone is about to die", a: ["Flash Heal"], x: "Fast, but it costs a lot. Don't start with Prayer of Mending here, because it only heals after the next hit or direct heal."},
+    {t: "The tank takes steady damage", a: ["Renew", "Greater Heal", "Prayer of Mending"], x: "Keep Renew on them and use Greater Heal, in a lower rank when the full rank would overheal. Add Prayer of Mending when the last one is used up. A new one replaces the old one."},
+    {t: "A whole party is hurt", a: ["Prayer of Healing", "Prayer of Mending"], x: "Prayer of Healing heals your target's party, not only your own. With Inner Focus it costs no mana. Prayer of Mending jumps up to 5 times, to players within 20 yards."},
+    {t: "A big hit is coming", a: ["Power Word: Shield", "Greater Heal"], x: "Shield right before it. Start Greater Heal early too, and cancel it if nobody needs it."},
+    {t: "Low on mana, or little damage", a: ["Renew", "Greater Heal", "Heal"], x: "Use Renew and lower ranks, and switch between two different heals when both would help. Litany of Light then gives back 10% of the base cost."},
+    {t: "Prayer of Mending is stuck", a: ["Prayer of Mending", "Heal"], x: "If it sits on someone who isn't getting hit, a cheap direct heal makes it jump. Renew won't."}
    ]},
    {id: "mana", t: "Mana Management", type: "list", q: 1, items: [
     {a: "Meditation", t: "Half your regeneration keeps going while you cast, so Spirit and mana regeneration on gear count all fight."},
@@ -123,7 +122,8 @@ module.exports = {
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
     {t: "Casting Flash Heal as your main heal", x: "It heals the least per mana. Save it for emergencies."},
     {t: "Casting the same heal twice in a row", x: "Litany of Light only refunds when the spell changes."},
-    {t: "Holding Prayer of Mending", x: "It has a 10 sec cooldown and only heals when someone is hit. Keep it rolling."},
+    {t: "Prayer of Mending while someone is about to die", x: "Save that player first with Flash Heal."},
+    {t: "Holding Prayer of Mending", x: "It has a 10 sec cooldown and only heals after a hit or a direct heal. Cast it again when the last one is used up."},
     {t: "Renew on the tank before the pull", x: "The healing ticks can pull the boss onto you."},
     {t: "Always casting max rank", x: "Downranked Greater Heal saves mana when the tank only needs part of a heal."}
    ]}

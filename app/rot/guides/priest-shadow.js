@@ -9,7 +9,7 @@ module.exports = {
  strengths: ["Fortitude, Divine Spirit, Shadow Protection and Fear Ward for the raid", "Dark Inspiration Spirit for your party", "Cleave by keeping damage over time on several targets"],
  weaknesses: ["Loses damage when moving", "Damage depends on tuning"],
  activities: [{
-  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-21", patch: "1.60.1", level: "60",
+  id: "raiding", name: "Raid DPS", format: "dps", verified: "2026-12-31", patch: "1.60.1", level: "60",
   title: "Shadow Priest Raid DPS Build and Rotation",
   desc: "The Shadow Priest raid build and rotation for WoW Forever: talents explained, Shadowform, Shadow Word: Pain, Devouring Plague, Mind Blast, Shadow Word: Death and Mind Flay priority, cleave and raid buffs.",
   intro: "Shadow keeps two damage-over-time spells up, Shadow Word: Pain and Devouring Plague, and fills with Mind Blast and Shadow Word: Death on cooldown and Mind Flay. Shadowform halves the mana cost of all Shadow spells.",
@@ -25,19 +25,29 @@ module.exports = {
   }],
   sections: [
    {id: "prepull", t: "Before the Pull", type: "steps", q: 1, items: [
-    {a: "Shadowform", t: "Stay in it all fight. You can still cast Power Word: Shield in Shadowform."},
     {t: "Power Word: Fortitude on everyone and Divine Spirit on everyone with mana."},
-    {a: "Mind Blast", t: "Pre-cast it, unless threat is a problem."}
+    {a: "Inner Fire", t: "Keep it up."},
+    {a: "Shadowform", t: "Stay in it all fight: 10% more Shadow damage and Shadow spells cost half the mana. You can still cast Power Word: Shield in it."}
+   ]},
+   {id: "opener", t: "Boss Opener", type: "steps", q: 1, items: [
+    {a: "Mind Blast", t: "Cast it so it lands as the tank pulls, once your tank is ready."},
+    {a: "Shadow Word: Pain", t: "If the target will live long enough."},
+    {a: "Devouring Plague", t: "Right after."},
+    {a: "Shadow Word: Death", t: "If you are healthy. Then follow the priority."}
    ]},
    {id: "st", t: "Single-Target Priority", type: "prio", q: 1, items: [
-    {a: "Shadow Word: Pain", w: "Under 3 sec left", t: "Keep it up."},
-    {a: "Devouring Plague", w: "Ready", t: "24 sec cooldown. It also heals you."},
+    {a: "Shadow Word: Pain", w: "Runs out", t: "If the target will live long enough. If you recast it early, you lose the ticks that were left."},
+    {a: "Devouring Plague", w: "Ready", t: "If the target will live for most of its 24 sec. It also heals you."},
     {a: "Mind Blast", w: "Ready", t: "On cooldown."},
-    {a: "Shadow Word: Death", w: "Ready", t: "On cooldown, but see the backlash warning below."},
-    {a: "Mind Flay", w: "Filler", t: "Let it finish: each tick hits harder with Improved Mind Flay."}
+    {a: "Shadow Word: Death", w: "Ready, and you are healthy", t: "If the target survives, it hits you back for 30% of your maximum health."},
+    {a: "Vampiric Embrace", w: "Your party needs healing", t: "Heals your party for 10% of your Shadow damage, for 30 sec."},
+    {a: "Mind Flay", w: "Filler", t: "Each tick hits harder than the last one, so let it finish unless you have to move or save yourself."}
    ]},
    {id: "death", t: "Shadow Word: Death Backlash", type: "text", items: [
-    {t: "If [[Shadow Word: Death]] doesn't kill the target, you take damage equal to 30% of your maximum health. Watch your health and the raid damage before pressing it."}
+    {t: "If [[Shadow Word: Death]] doesn't kill the target, you take damage equal to 30% of your maximum health. Watch your health and the raid damage before pressing it. At 20% health or less on the target it has 30% more critical chance, so keep it for the finishing hit if the damage to you is risky."}
+   ]},
+   {id: "cds", t: "Cooldowns", type: "cards", q: 1, items: [
+    {t: "Inner Focus", a: ["Inner Focus", "Mind Blast"], x: "Makes your next spell free with 25% more critical chance. Use it with Mind Blast."}
    ]},
    {id: "cleave", t: "Cleave", type: "prio", q: 1, items: [
     {a: "Shadow Word: Pain", w: "Each target that will live", t: "Main target first, then the others. Skip targets that die before the damage pays off."},
@@ -45,18 +55,18 @@ module.exports = {
     {a: "Mind Blast", w: "Ready", t: "Then Shadow Word: Death and Mind Flay."}
    ]},
    {id: "ve", t: "Vampiric Embrace", type: "list", items: [
-    {a: "Vampiric Embrace", t: "When the healing matters. Ideally after your damage over time is up and Mind Blast and Shadow Word: Death are on cooldown, or earlier if the group needs it."}
+    {a: "Vampiric Embrace", t: "Use it when your party needs healing. When there is a choice, cast it after your damage over time is up."}
    ]},
    {id: "buffs", t: "Raid Buffs", type: "list", items: [
-    {a: "Fear Ward", t: "On main tanks, or on a shaman so they can drop Tremor Totem, on fear fights."},
+    {a: "Fear Ward", t: "On main tanks, or on a shaman so they can place Tremor Totem, on fear fights."},
     {t: "Shadow Protection for anyone taking Shadow damage."}
    ]},
    {id: "stats", t: "Stats", type: "stats", items: [
-    {t: "Hit to the cap", x: "Shadow Focus gives 5%."},
+    {t: "12% hit from gear", x: "Shadow Focus gives the other 5%."},
     {t: "Spell damage", x: "Then critical chance, Intellect and Spirit."}
    ]},
    {id: "mistakes", t: "Common Mistakes", type: "mistakes", q: 1, items: [
-    {t: "Clipping Mind Flay", x: "The last ticks hit hardest. Let it finish unless Mind Blast or a damage spell needs refreshing."},
+    {t: "Clipping Mind Flay", x: "The last ticks hit hardest. Let it finish unless you have to move or save yourself."},
     {t: "Shadow Word: Death at low health", x: "The backlash is 30% of your maximum health."},
     {t: "Damage over time on dying targets", x: "Use Mind Blast, Death and Flay instead."},
     {t: "Leaving Shadowform", x: "You lose 50% cheaper Shadow spells and the damage bonus."}
