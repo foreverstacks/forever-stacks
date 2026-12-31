@@ -35,12 +35,12 @@ methodology: >
   We took every slot where a top pre-raid item on our BiS Gear lists is Bind on Equip and sells for 150 gold or more, then listed the highest-ranked items in the same list that bind on pickup or come from quests, reputation or vendors. Prices are the median across the faction auction houses that had a listing on December 18, 2026 (Blizzard's API). Rare BoEs are listed on few houses, so expect wide swings.
   We don't have combat logs for Forever, so we don't put a number on how much damage or healing a swap costs. The ranking letters come from our BiS lists, which rank items by their stats for the spec.
 ---
-**You don't need the expensive BoEs to raid in WoW Forever.** On December 18, the pricey pre-raid pieces cost between about 150 and 660 gold each: Lionheart Helm about 435g, Sageblade about 495g, Belt of the Archmage about 450g, Destiny about 480g. For almost every one of them, our [BiS Gear](/bis/paladin/holy/) lists rank a free dungeon drop, quest reward or **Tarnished Undermine Reals** vendor item as "Great", one step below. Get those first, then spend gold on the one or two slots where the BoE is a big jump for your spec.
+**You don't need the expensive BoEs to raid in WoW Forever.** On December 18, the pricey pre-raid pieces cost between about 150 and 660 gold each: Lionheart Helm about 435g, Sageblade about 495g, Belt of the Archmage about 450g, Destiny about 480g. For almost every one of them, our [BiS Gear](/bis/paladin/holy/) lists rank a free dungeon drop, quest reward or **Tarnished Undermine Reals** vendor item as a **Close Second** or an **Alternative** right behind it. Get those first, then spend gold on the one or two slots where the BoE is a big jump for your spec.
 
 > [!ANSWER] The budget rule in three steps
 > 1. **Farm the free items first:** dungeon drops, quest rewards and the Undermine vendor Pix Xizzix, who sells pre-raid pieces for Tarnished Undermine Reals.
 > 2. **Buy cheap crafted BoEs** that sell in big volume, such as Black Dragonscale Helm (about 110g) or Hide of the Wild (about 160g), when no free item comes close.
-> 3. **Save the 400g+ BoEs for last.** Buy one only for your weapon or a slot where nothing free is ranked "Great".
+> 3. **Save the 400g+ BoEs for last.** Buy one only for your weapon or a slot where our list shows nothing free worth wearing.
 
 ## The Expensive Pre-Raid BoEs
 
@@ -68,7 +68,7 @@ Table: Median price across the auction houses with a listing, December 18, 2026.
 
 ## Free Swaps by Role
 
-These alternatives come from the same BiS list as the BoE, ranked by our lists as **Great** (one step below Best in slot) or **Good**. They cost time, not gold. Honor gear is another free route: [PvP Gear vs Pre-Raid BiS](/blog/pvp-gear-vs-pre-raid-bis-wow-forever/) shows which pieces earn a place.
+These alternatives come from the same BiS list as the BoE, labeled **Close Second** or **Alternative** on our lists. They cost time, not gold. Honor gear is another free route: [PvP Gear vs Pre-Raid BiS](/blog/pvp-gear-vs-pre-raid-bis-wow-forever/) shows which pieces earn a place.
 
 ### Tanks
 
@@ -124,7 +124,7 @@ These alternatives come from the same BiS list as the BoE, ranked by our lists a
 If you have gold for one BoE, put it where the jump is biggest and the item lasts longest.
 
 1. **Your weapon.** Weapons stay longest. Destiny, Sageblade and Elemental Mage Staff are each ranked Best in slot pre-raid for at least one spec, and a weapon carries over into early raids more often than armor.
-2. **A slot with no "Great" free item.** Some lists only show "Good" or "Solid option" behind the BoE. Hunters, for example, have only "Good" or lower free options for chest behind Dawn Armor, so Dawn Armor (about 200g) is better value for them than a 435g helm is for a Warrior with Eye of Rend available.
+2. **A slot with weak free items.** In some slots the free Alternatives are a clear step down from the BoE. Hunters, for example, have only weaker free options for chest behind Dawn Armor, so Dawn Armor (about 200g) is better value for them than a 435g helm is for a Warrior with Eye of Rend available.
 3. **Crafted BoEs with deep markets.** Black Dragonscale Helm, Hide of the Wild, Timbermaw Tunic and Dawn Armor were listed on 15 or 16 houses each. Prices are steadier and you can usually find one below the median.
 
 > [!NOTE] Pre-raid lists change once you raid
@@ -143,11 +143,11 @@ Our lists rank items by their stats for each spec. To judge a specific swap:
 
 ### Is Lionheart Helm worth it in WoW Forever?
 
-For Arms and Fury warriors and Retribution paladins it's Best in slot pre-raid, but at about 435 gold it costs more than most players' first epic mount savings. Eye of Rend from Upper Blackrock Spire is ranked "Great" for Fury and is free. Buy Lionheart Helm last unless your guild's progression depends on it.
+For Arms and Fury warriors and Retribution paladins it's Best in slot pre-raid, but at about 435 gold it costs more than most players' first epic mount savings. Eye of Rend from Upper Blackrock Spire is an Alternative for Fury and is free. Buy Lionheart Helm last unless your guild's progression depends on it.
 
 ### What is Tarnished Undermine Reals gear?
 
-Pix Xizzix in Undermine sells pre-raid items for Tarnished Undermine Reals, a currency from Forever's Undermine activities. Several of those items are ranked "Great" on our lists, which makes them the strongest budget option for tanks, casters and healers.
+Pix Xizzix in Undermine sells pre-raid items for Tarnished Undermine Reals, a currency from Forever's Undermine activities. Several of those items sit right behind the best item on our lists, which makes them the strongest budget option for tanks, casters and healers.
 
 ### Should I buy pre-raid BiS now that raids are open?
 
