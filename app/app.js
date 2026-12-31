@@ -287,7 +287,10 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
   if(r.k==="known")return stg(T,ln(`Nothing to buy. You learn it with Apprentice ${esc(p.name)}.`));
   const L=r[FK]||[];
   if(r.k==="trainer"){const any=r.rank==="Journeyman";
-   return stg("Learn the Recipe",ln(`Pay ${r.by?esc(r.by):`${any||L.length>1?"any":"the"} ${any?"":esc(r.rank)+" "}${esc(p.name)} trainer`} to teach you <b>${esc(s.item)}</b>. You do not learn it automatically.`)+npcFold(L,(any?"":r.rank+" ")+p.name+" trainers"))}
+   return stg("Learn the Recipe",ln(`Pay ${r.by?esc(r.by):`${any||L.length>1?"any":"the"} ${any?"":esc(r.rank)+" "}${esc(p.name)} trainer`} to teach you <b>${esc(s.item)}</b>${r.tc?` for about ${coin(r.tc/1e4)}`:""}.`)
+    +(r.lv?key("Unlocks at:",`${esc(p.name)} ${r.lv}.${r.lv<s.from?` You may have learned it already on an earlier visit.`:""}`):"")
+    +key("Not in the trainer's list?",`Trainers hide recipes you already know, so look for it in your own ${esc(p.name)} window first. If it isn't there, turn on every option in the filter at the top of the trainer window.`)
+    +npcFold(L,(any?"":r.rank+" ")+p.name+" trainers"))}
   const q=r.k==="quest",prev=p.steps.slice(0,i).filter(x=>same(x.src,r)),next=p.steps.slice(i+1).filter(x=>same(x.src,r));
   const zone=(L.find(x=>PGO[x[1]])||[])[1];
   return stg(q?"Get the Recipe From a Quest":"Buy the Recipe",
