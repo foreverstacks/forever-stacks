@@ -24,5 +24,25 @@ for(const p of PROF){
     if(s.qty&&(per.length!==f.mats.length||f.mats.some(([m,q])=>!per.some(x=>x[0]===m&&x[1]===q))))no(`materials should be ${f.mats.map(m=>m[1]+" "+m[0]).join(", ")} per craft`);
   }
 }
+// Training stops: every guide needs Journeyman, Expert and Artisan, for both factions, after a step that reaches the needed
+// skill and before any step runs past the old cap, with a route (PWAY in prof.js) to every trainer.
+const PWAY=JSON.parse(fs.readFileSync(path.join(A,"prof.js"),"utf8").split("\n").find(l=>l.startsWith("const PWAY=")).replace(/^const PWAY=/,"").replace(/;$/,""));
+const CAP={Journeyman:75,Expert:150,Artisan:225};let stops=0;
+for(const p of PROF){
+  const seen={};
+  p.steps.forEach((s,i)=>{
+    const no=t=>bad.push(`${p.name} ${s.from}-${s.to}: ${t}`);
+    for(const k in CAP)if(!seen[k]&&s.to>CAP[k])no(`goes past ${CAP[k]} before the ${k} training stop`);
+    if(s.src&&s.src.k==="trainer"&&s.src.rank!=="Journeyman"&&!seen[s.src.rank])no(`uses the ${s.src.rank} trainer before the ${s.src.rank} training stop`);
+    if(!s.tr)return;
+    const r=p.ranks.find(x=>x.rank===s.tr.rank);seen[s.tr.rank]=1;stops++;
+    if(s.to<r.skill_needed)no(`${r.rank} needs skill ${r.skill_needed}`);
+    for(const k of ["A","H"]){
+      if(!(s.tr[k]||[]).length)no(`no ${k==="A"?"Alliance":"Horde"} ${r.rank} trainer`);
+      for(const a of s.tr[k]||[])if(!(PWAY[a[1]+"|"+(a[2]||"")]||{})[k])no(`no ${k==="A"?"Alliance":"Horde"} route to ${a[0]} (${a[1]}, ${a[2]})`);
+    }
+  });
+  for(const k in CAP)if(!seen[k])bad.push(`${p.name}: no ${k} training stop`);
+}
 if(bad.length){console.error("Profession guide check failed:\n"+bad.join("\n"));process.exit(1)}
-console.log(`Profession guides: ${n} crafting steps match the game files`);
+console.log(`Profession guides: ${n} crafting steps match the game files, ${stops} training stops have a trainer and a route for both factions`);
