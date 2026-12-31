@@ -683,6 +683,9 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .psd{margin:0}.psd summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#ffd977;list-style:revert}.psd[open] summary{margin-bottom:8px}
 .nway{font-size:12px;color:#8fa0b8;font-style:italic}
 
+.wys{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wys .way{font-size:12px}.wys .way code{overflow-wrap:anywhere}
+@media(max-width:640px){td .wys .way{flex-direction:column;align-items:flex-start;gap:4px}td .wys .way .cp{border-left:0;padding-left:0;margin-left:0}}
+.pgw.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.rkt .pgw{margin-top:8px}.rkt .psd,.rko .pgw{margin-top:8px}.rkn{margin:8px 0 0;font-size:13px;color:#d5d9e6}
 /* training stops: gold cards between the steps */
 .ptr .psb.card{border:2px solid var(--gold);background:linear-gradient(180deg,rgba(245,197,66,.13),rgba(20,26,42,.95) 120px)}
 .ptr .psk{background:var(--gold);border-color:var(--gold)}.ptr .psk b,.ptr .psk span{color:#1a1406}
@@ -691,7 +694,6 @@ footer{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .ptn1,.ptm{display:grid;gap:9px}.ptm .ptw{margin-bottom:8px}.ptw{display:grid;gap:4px;padding-left:12px;border-left:3px solid rgba(245,197,66,.55)}.ptw>b{font-size:13.5px;color:#e8d9b0}
 .pnx{align-self:start;text-align:left;font:600 14px/1.45 Inter,sans-serif;color:#1a1406;background:var(--gold);border:0;border-radius:7px;padding:9px 13px;cursor:pointer}
 .pstop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.pstop>b{color:var(--gold);font-size:14px}.pstop button{font:600 13.5px Inter,sans-serif;color:#fff2cc;background:rgba(245,197,66,.12);border:1px solid var(--gold2);border-radius:7px;padding:8px 12px;cursor:pointer}.pstop button b{color:var(--gold)}
-.ptr .chl.dots li{color:#e4e6ee}
 .rk .rkj{align-self:start}
 @media(max-width:600px){.pst{grid-template-columns:52px minmax(0,1fr);gap:8px}.psteps::before{left:25px}.psk b{font-size:14px}.rkf{grid-template-columns:1fr 1fr 1fr}}
 .prt{padding:6px 10px;overflow-x:auto}.prt table{width:100%;border-collapse:collapse;font-size:13.5px}.prt th{text-align:left;font-family:Cinzel,serif;color:var(--gold2);font-size:12px;letter-spacing:.06em;padding:8px}.prt td{padding:8px;border-top:1px solid rgba(44,50,71,.7);vertical-align:top;line-height:1.5}

@@ -27,6 +27,7 @@ for(const p of PROF){
 // Training stops: every guide needs Journeyman, Expert and Artisan, for both factions, after a step that reaches the needed
 // skill and before any step runs past the old cap, with a route (PWAY in prof.js) to every trainer.
 const PWAY=JSON.parse(fs.readFileSync(path.join(A,"prof.js"),"utf8").split("\n").find(l=>l.startsWith("const PWAY=")).replace(/^const PWAY=/,"").replace(/;$/,""));
+const PNPC=JSON.parse(fs.readFileSync(path.join(A,"prof.js"),"utf8").split("\n").find(l=>l.startsWith("const PNPC=")).replace(/^const PNPC=/,"").replace(/;$/,""));
 const CAP={Journeyman:75,Expert:150,Artisan:225};let stops=0;
 for(const p of PROF){
   const seen={};
@@ -42,6 +43,9 @@ for(const p of PROF){
       for(const a of s.tr[k]||[])if(!(PWAY[a[1]+"|"+(a[2]||"")]||{})[k])no(`no ${k==="A"?"Alliance":"Horde"} route to ${a[0]} (${a[1]}, ${a[2]})`);
     }
   });
+  // Every trainer and vendor needs a map pin, because the page shows a copyable /way for each
+  for(const s of p.steps)for(const o of [s.tr,s.src])if(o)for(const k of ["A","H"])for(const a of o[k]||[])if(a[3]==null||a[4]==null)bad.push(`${p.name} ${s.from}-${s.to}: no map pin for ${a[0]}`);
+  for(const r of p.ranks)for(const k of ["A","H"]){if(!(r[k]||[]).length)bad.push(`${p.name} ${r.rank}: no trainers listed (${k})`);for(const n of r[k]||[])if(!PNPC[n]||PNPC[n][3]==null)bad.push(`${p.name} ${r.rank}: ${n} is not in PNPC (map pins in app/prof.js)`)}
   for(const k in CAP)if(!seen[k])bad.push(`${p.name}: no ${k} training stop`);
 }
 if(bad.length){console.error("Profession guide check failed:\n"+bad.join("\n"));process.exit(1)}
