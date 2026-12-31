@@ -261,15 +261,20 @@ function toolsHtml(ts){const one=ts.filter(t=>typeof t==="string"),grp=ts.filter
  return (one.length?`<div class="pmats">${one.map(tchip).join("")}</div>`:"")+grp.map(g=>`<div class="tgrp"><span class="tgl">${esc(g.label)}</span><div class="pmats tor">${g.any.map((t,i)=>(i?'<span class="or">or</span>':"")+tchip(t)).join("")}</div></div>`).join("")}
 function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||PROF[0];const fac=state.fac==="horde"?"horde":"alliance";const F=fac==="horde"?"Horde":"Alliance",O=fac==="horde"?"Alliance":"Horde";
  const tiles=PGRP.map(([g,ids])=>`<div class="pgrp"><div class="pkl sm"><span>${g}</span></div><div class="ptiles" style="--n:${ids.length}">${ids.map(id=>{const q=PROF.find(x=>x.id===id);return q?`<a data-nav href="${rHref("prof/"+id)}" class="ptile${q===p?" on":""}" data-prof="${id}" aria-pressed="${q===p}">${pico(id,"lg")}<span>${esc(q.name)}</span></a>`:""}).join("")}</div></div>`).join("");
- const ranks=(p.ranks||[]).map((r,i)=>{const b=PRK.find(x=>x[0]===r.rank)||PRK[i]||["",0,r.cap];return `<div class="rk"><div class="rkh"><b>${esc(r.rank)}</b><span class="rr">${b[1]}–${r.cap}</span></div>
-  <ul class="rkf"><li><span>Needs skill</span><b>${r.skill_needed||"—"}</b></li><li><span>Character level</span><b>${r.char_level||1}</b></li><li><span>Cost</span><b>${esc(String(r.cost||"—").replace(/\s*\(.*\)/,""))}</b></li></ul>
-  <p class="rkt"><span class="fac ${fac}">${F}</span>${esc(r[fac]||"")}</p><details class="rko"><summary>${O} trainer</summary><p>${esc(r[fac==="horde"?"alliance":"horde"]||"")}</p></details>${i?`<button class="qj rkj" data-jump="pt-${p.id}-${r.rank.toLowerCase()}">Show me the way</button>`:""}</div>`}).join("");
  const pct=v=>Math.max(0,Math.min(100,v/300*100));
  const stepAt=v=>{let k=0;p.steps.forEach((s,i)=>{if(s.from<=v)k=i});return k};
  const MK=Array.from({length:13},(_,i)=>i*25);
  const ladder=`<div class="ladder" aria-hidden="true">${PRK.map(([n,a,b])=>`<span class="lseg" style="left:${pct(a)}%;width:${pct(b)-pct(a)}%"><i>${n}</i></span>`).join("")}</div><div class="lmarks" role="group" aria-label="Jump to a skill level">${MK.map(v=>`<button class="lm${v%75===0?" lmr":""}${v%50?" odd":""}" data-jump="ps-${p.id}-${stepAt(Math.max(1,v))}" style="left:${pct(v)}%" title="Jump to skill ${Math.max(1,v)}: ${esc(p.steps[stepAt(Math.max(1,v))].title)}">${Math.max(1,v)}</button>`).join("")}</div>`;
  const zones=s=>{const z=s.zones||{};const a=[...(z[fac]||[]),...(z.both||[])];return a.length?`<div class="pz"><span class="fac ${fac}">${F}</span>${a.map(x=>`<span class="zn">${esc(x)}</span>`).join("")}</div>`:""};
- const wayLi=([n,z,pl,x,y])=>{const w=x!=null?`/way ${z} ${x.toFixed(1)} ${y.toFixed(1)} ${n.replace(/ \(.*\)$/,"")}`:"";return `<li><div class="ptn"><b>${esc(n)}</b><span>${esc(pl?pl+", "+z:z)}</span></div>${w?`<button class="way" data-way="${esc(w)}" title="Copy this /way command for TomTom"><code>${esc(w)}</code><span class="cp">${CPI}Copy</span></button>`:`<span class="nway">${/inside/i.test(pl||"")?"Inside the dungeon":"No map pin yet"}</span>`}</li>`};
+ /* Copyable /way: one line per spot. Annora's pin is the dungeon's rear entrance, because maps have no pins inside. */
+ const wayBtn=([n,z,pl,x,y,more])=>{if(x==null)return "";const l=n==="Annora"?"Uldaman rear entrance":n.replace(/ \(.*\)$/,""),C=[x,y,...(more||[])],W=[];for(let i=0;i<C.length;i+=2)W.push(`/way ${z} ${C[i].toFixed(1)} ${C[i+1].toFixed(1)} ${l}`);
+  return `<button class="way" data-way="${esc(W.join("\n"))}" title="Copy this /way command for TomTom"><code>${esc(W.length>1?`/way ${z}: all ${W.length} spots for ${l}`:W[0])}</code><span class="cp">${CPI}Copy</span></button>`};
+ const npc=n=>{const v=PNPC[n];return [n,v[0],v[1],v[3],v[4],v.slice(5)]};
+ const PNL=Object.keys(PNPC).sort((a,b)=>b.length-a.length).map(n=>[n,new RegExp("(^|[^A-Za-z'])"+n+"(?![A-Za-z])","g")]);
+ /* /way buttons for every trainer, vendor or quest giver named in a text, for the picked faction. skip = names that already have one next to it. */
+ const waysIn=(t,skip)=>{let u=String(t||"");const h=[];for(const [n,re] of PNL){const k=u.search(re);if(k<0)continue;u=u.replace(re,(m,c)=>c+"\u0000".repeat(n.length));const f=PNPC[n][2];if((!f||f===(fac==="horde"?"H":"A"))&&!(skip||[]).includes(n))h.push([k,n])}
+  return h.length?`<div class="wys">${h.sort((a,b)=>a[0]-b[0]).map(x=>wayBtn(npc(x[1]))).join("")}</div>`:""};
+ const wayLi=a=>{const [n,z,pl,x]=a;const w=wayBtn(a);return `<li><div class="ptn"><b>${esc(n)}</b><span>${esc(pl?pl+", "+z:z)}</span></div>${w?w:`<span class="nway">${/inside/i.test(pl||"")?"Inside the dungeon":"No map pin yet"}</span>`}</li>`};
  /* Each step is a short numbered list: get the recipe, get the materials, craft, train. */
  const FK=fac==="horde"?"H":"A",ats=s=>`${s.from} to ${s.to}`;
  const npcs=L=>`${L.length>1?`<p class="pgn">Go to any one of these:</p>`:""}<ul class="pgw">${L.map(wayLi).join("")}</ul>`;
@@ -296,7 +301,7 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
   return stg(q?"Get the Recipe From a Quest":"Buy the Recipe",
    `<p class="pgr">${kimg("_r_recipe","sm")}<b>${esc(r.it)}</b>${r.cost?`<span class="pcost">${esc(r.cost)}</span>`:""}</p>`
    +(prev.length?key("Already got it?",`It comes from the same place as the ${ats(prev[prev.length-1])} recipe. If you picked it up then, skip to the next number.`):"")
-   +(r.nt?ln(esc(r.nt[FK])):"")+npcs(L)
+   +(r.nt?ln(esc(r.nt[FK]))+waysIn(r.nt[FK],L.map(x=>x[0].replace(/ \(.*\)$/,""))):"")+npcs(L)
    +(r.sk||r.needs?key("You need:",esc([r.sk?`${p.name} ${r.sk}`:"",r.needs||""].filter(Boolean).join(", "))+"."):"")
    +(r.stock?key("Limited stock:",r.bop?"if it is sold out, wait for the restock.":"if it is sold out, wait for the restock or check the Auction House."):"")
    +(r.bop?key("Not on the Auction House:","this recipe is Bind on Pickup."):"")
@@ -337,16 +342,20 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
   ${s.trt?ln(esc(s.trt)):""}
   <div class="ptn1"><b class="pgt">${who}</b>${L.length?stopNpc(L[0]):""}${L.length>1?`<details class="psd"><summary>Show ${L.length-1} other ${L.length>2?"trainers":"trainer"}</summary><div class="ptm">${L.slice(1).map(stopNpc).join("")}</div></details>`:""}</div>
   ${now.length||later.length?`<div class="pgx"><b>While you're there</b>${now.length?ln(`Learn your next ${now.length>1?"recipes":"recipe"} too: ${now.map(x=>esc(x.item)).join(", ")}.`):""}${later.length?ln(`Come back later for ${later.map(x=>`${esc(x.item)} (at ${x.src.lv})`).join(", ")}.`):""}</div>`:""}
-  ${own&&s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(x=>ln(esc(x))).join("")}</div>`:""}</div></li>`};
+  ${own&&s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(x=>ln(esc(x))+waysIn(x)).join("")}</div>`:""}</div></li>`};
  const r0=(p.ranks||[])[0],startCard=r0?`<li class="pst ptr"><div class="psk"><b>1</b><span>start</span></div><div class="psb card"><div class="psh">${kimg("_r_train","lg")}<div><h4>Start Here: Learn Apprentice ${esc(p.name)}</h4><p>Any of these trainers can teach you.</p></div></div>
-  <ul class="ptf"><li><span>Character level</span><b>${r0.char_level>1?r0.char_level:"Any"}</b></li><li><span>Cost</span><b>${esc(rcost(r0)||"Small fee")}</b></li></ul><ul class="chl dots">${String(r0[fac]||"").replace(/^Any [A-Z][a-z]+ trainer: /,"").replace(/any city trainer below|a city trainer below/,"any trainer in the next training stop").split("; ").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></li>`:"";
+  <ul class="ptf"><li><span>Character level</span><b>${r0.char_level>1?r0.char_level:"Any"}</b></li><li><span>Cost</span><b>${esc(rcost(r0)||"Small fee")}</b></li></ul><ul class="pgw two">${(r0[FK]||[]).map(n=>wayLi(npc(n))).join("")}</ul>${r0.n&&r0.n[FK]?ln(esc(r0.n[FK])):""}</div></li>`:"";
  const stopBar=stops.length?`<div class="pstop" role="group" aria-label="Training stops"><b>Training stops</b>${stops.map(x=>`<button data-jump="${tid(x.t.rank)}"><b>${x.r.skill_needed}</b> ${esc(x.t.rank)}</button>`).join("")}</div>`:"";
- const how=s=>(s.how||[]).map(t=>`<li>${ln(esc(t))}</li>`).join("");
+ const how=s=>(s.how||[]).map(t=>`<li>${ln(esc(t))}${waysIn(t,s.tr?(s.tr[FK]||[]).map(x=>x[0]):[])}</li>`).join("");
  const steps=p.steps.map((s,i)=>{const g=!!s.how;if(s.tr&&s.from===s.to)return stopCard(stops.find(x=>x.i===i));const m=g&&s.mats&&s.mats.length?`<div class="pmats">${s.mats.map(x=>matChip(x)).join("")}</div>`:"",z=g?zones(s):"";
   return `<li class="pst" id="ps-${p.id}-${i}"><div class="psk"><b>${s.from}</b><span>to</span><b>${s.to}</b></div>
   <div class="psb card"><div class="psh">${INAME[s.item]?kimg(s.item,"lg"):pico(p.id,"lg")}<div><h4>${esc(s.title)}</h4>${s.char_level?`<div class="psm"><span class="pill">Character level ${esc(s.char_level)}</span></div>`:""}</div></div>
   ${z?`<div class="pgz"><b>Where to go</b>${z}</div>`:""}<ol class="pgo">${g?how(s):getRecipe(s,i)+mats(s,i)+craft(s)}</ol>${m?`<div class="pgz"><b>About what you need</b>${m}${p.kind==="gathering"?"":stepCost(s,i)}</div>`:""}
-  ${s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(t=>ln(esc(t))).join("")}</div>`:""}${s.tr?`<button class="pnx" data-jump="${tid(s.tr.rank)}">Next: training stop. ${s.tr.kind==="train"?"Train":"Unlock"} ${esc(s.tr.rank)} before you go on.</button>`:""}</div></li>${s.tr?stopCard(stops.find(x=>x.i===i)):""}`}).join("");
+  ${s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(t=>ln(esc(t))+waysIn(t)).join("")}</div>`:""}${s.tr?`<button class="pnx" data-jump="${tid(s.tr.rank)}">Next: training stop. ${s.tr.kind==="train"?"Train":"Unlock"} ${esc(s.tr.rank)} before you go on.</button>`:""}</div></li>${s.tr?stopCard(stops.find(x=>x.i===i)):""}`}).join("");
+ const rkL=(r,k)=>{const L=(r[k]||[]).map(npc),li=X=>`<ul class="pgw two">${X.map(wayLi).join("")}</ul>`;return li(L.slice(0,4))+(L.length>4?`<details class="psd"><summary>Show ${L.length-4} more</summary>${li(L.slice(4))}</details>`:"")+(r.n&&r.n[k]?`<p class="rkn">${esc(r.n[k])}</p>`:"")};
+ const ranks=(p.ranks||[]).map((r,i)=>{const b=PRK.find(x=>x[0]===r.rank)||PRK[i]||["",0,r.cap];return `<div class="rk"><div class="rkh"><b>${esc(r.rank)}</b><span class="rr">${b[1]}–${r.cap}</span></div>
+  <ul class="rkf"><li><span>Needs skill</span><b>${r.skill_needed||"—"}</b></li><li><span>Character level</span><b>${r.char_level||1}</b></li><li><span>Cost</span><b>${esc(String(r.cost||"—").replace(/\s*\(.*\)/,""))}</b></li></ul>
+  <div class="rkt"><span class="fac ${fac}">${F}</span>${rkL(r,FK)}</div><details class="rko"><summary>${O} trainers</summary>${rkL(r,FK==="H"?"A":"H")}</details>${i?`<button class="qj rkj" data-jump="pt-${p.id}-${r.rank.toLowerCase()}">Show me the way</button>`:""}</div>`}).join("");
  const recs=(p.recipes||[]).filter(r=>r.faction==="both"||r.faction===(fac==="horde"?"H":"A"));
  el.innerHTML=`<div class="chero"><h1>WoW Forever ${esc(p.name)} guide: <span class="nw">1–300</span></h1><p class="chsub">Step-by-step routes for every profession on WoW Forever: what to make or gather at each skill level, where to go, and where to train next. Trainers and zones follow the faction you pick at the top.</p></div>
  <div class="pick ppick">${tiles}</div>
@@ -355,14 +364,14 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
   <div class="pqj"><span>${p.steps.length} steps · jump to</span><button class="qj" data-jump="pr-${p.id}">Trainers</button>${recs.length?`<button class="qj" data-jump="prc-${p.id}">Recipes</button>`:""}<button class="qj" data-jump="pg-${p.id}">Making gold</button></div></section>
  <h3 class="sech out" id="pr-${p.id}">${kimg("_r_train","sm")}Where to train <small>${F}</small></h3>
  <div class="ranks">${ranks}</div>
- ${p.specs&&p.specs.length?`<h3 class="sech out">Specializations</h3><div class="chow">${p.specs.map(s=>`<div class="chc"><h4>${esc(s.name)}</h4><p>${esc(s.how)}</p></div>`).join("")}</div>`:""}
+ ${p.specs&&p.specs.length?`<h3 class="sech out">Specializations</h3><div class="chow">${p.specs.map(s=>`<div class="chc"><h4>${esc(s.name)}</h4><p>${esc(s.how)}</p>${waysIn(s.how)}</div>`).join("")}</div>`:""}
  ${(p.tools&&p.tools.length)||(p.shopping&&p.shopping.length)?`<div class="pkit">${p.tools&&p.tools.length?`<div class="card"><h4>Tools to carry</h4>${toolsHtml(p.tools)}</div>`:""}
  ${p.shopping&&p.shopping.length?(()=>{const T=shopTot(p.shopping);return `<div class="card"><h4>Shopping list for 1–300 <small>about</small></h4><div class="pmats">${p.shopping.map(m=>matChip(m,1)).join("")}</div>${T.t?`<p class="ptot"><span>Buying all of it on ${esc(hname(hk()))} now</span><b>${T.miss?"over ":"about "}${coin(T.t)}</b></p><p class="note">Hourly auction house prices, or the vendor price where a vendor sells it for less. Gather your own to spend less.</p>`:""}</div>`})():""}</div>`:""}
  <h3 class="sech out">${pico(p.id,"sm")}Walkthrough, 1 to 300</h3>${p.steps.some(s=>s.mats&&s.mats.length&&!s.how)?`<p class="pcn">Step totals use live prices on ${esc(hname(hk()))}, or the vendor price where a vendor sells it for less. They update every hour.</p>`:""}
  <ol class="psteps">${startCard}${steps}</ol>
- ${recs.length?`<h3 class="sech out" id="prc-${p.id}">Recipes you buy along the way</h3><div class="card prt"><table><thead><tr><th>Recipe</th><th>Where to get it</th><th>Cost</th></tr></thead><tbody>${recs.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.from)}</td><td>${esc(r.cost||"")}</td></tr>`).join("")}</tbody></table></div>`:""}
- <div class="chow two pend"><div class="chc" id="pg-${p.id}"><h4>Making gold with ${esc(p.name)}</h4><ul class="chl dots">${(p.gold||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
- ${p.forever&&p.forever.length?`<div class="chc fvc"><h4>What's different on Forever</h4><ul class="chl dots">${p.forever.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}</div>
+ ${recs.length?`<h3 class="sech out" id="prc-${p.id}">Recipes you buy along the way</h3><div class="card prt"><table><thead><tr><th>Recipe</th><th>Where to get it</th><th>Cost</th></tr></thead><tbody>${recs.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.from)}${waysIn(r.from)}</td><td>${esc(r.cost||"")}</td></tr>`).join("")}</tbody></table></div>`:""}
+ <div class="chow two pend"><div class="chc" id="pg-${p.id}"><h4>Making gold with ${esc(p.name)}</h4><ul class="chl dots">${(p.gold||[]).map(t=>`<li>${esc(t)}${waysIn(t)}</li>`).join("")}</ul></div>
+ ${p.forever&&p.forever.length?`<div class="chc fvc"><h4>What's different on Forever</h4><ul class="chl dots">${p.forever.map(t=>`<li>${esc(t)}${waysIn(t)}</li>`).join("")}</ul></div>`:""}</div>
  ${srcCard((p.sources||[]).map(s=>s[1]),"Guides and data used")}`;
 }
 
