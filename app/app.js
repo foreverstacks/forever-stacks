@@ -263,7 +263,7 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
  const tiles=PGRP.map(([g,ids])=>`<div class="pgrp"><div class="pkl sm"><span>${g}</span></div><div class="ptiles" style="--n:${ids.length}">${ids.map(id=>{const q=PROF.find(x=>x.id===id);return q?`<a data-nav href="${rHref("prof/"+id)}" class="ptile${q===p?" on":""}" data-prof="${id}" aria-pressed="${q===p}">${pico(id,"lg")}<span>${esc(q.name)}</span></a>`:""}).join("")}</div></div>`).join("");
  const ranks=(p.ranks||[]).map((r,i)=>{const b=PRK.find(x=>x[0]===r.rank)||PRK[i]||["",0,r.cap];return `<div class="rk"><div class="rkh"><b>${esc(r.rank)}</b><span class="rr">${b[1]}–${r.cap}</span></div>
   <ul class="rkf"><li><span>Needs skill</span><b>${r.skill_needed||"—"}</b></li><li><span>Character level</span><b>${r.char_level||1}</b></li><li><span>Cost</span><b>${esc(String(r.cost||"—").replace(/\s*\(.*\)/,""))}</b></li></ul>
-  <p class="rkt"><span class="fac ${fac}">${F}</span>${esc(r[fac]||"")}</p><details class="rko"><summary>${O} trainer</summary><p>${esc(r[fac==="horde"?"alliance":"horde"]||"")}</p></details></div>`}).join("");
+  <p class="rkt"><span class="fac ${fac}">${F}</span>${esc(r[fac]||"")}</p><details class="rko"><summary>${O} trainer</summary><p>${esc(r[fac==="horde"?"alliance":"horde"]||"")}</p></details>${i?`<button class="qj rkj" data-jump="pt-${p.id}-${r.rank.toLowerCase()}">Show me the way</button>`:""}</div>`}).join("");
  const pct=v=>Math.max(0,Math.min(100,v/300*100));
  const stepAt=v=>{let k=0;p.steps.forEach((s,i)=>{if(s.from<=v)k=i});return k};
  const MK=Array.from({length:13},(_,i)=>i*25);
@@ -322,22 +322,36 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
   if(p.id==="cooking")return stg("Cook It",ln(`Cook ${N} until ${to}.`)+k);
   if(s.on)return stg("Cast It",ln(`Cast ${N} on ${esc(s.on)} about <b>${s.qty}</b> times, until ${to}.`)+k);
   return stg("Craft It",ln(s.qty===1?`Make <b>1</b> ${N}.`:`Make ${s.qty?`about <b>${s.qty}</b> `:""}${N}${s.qty?", ":" "}until ${to}.`)+k)};
- const train=s=>{const t=s.tr;if(!t)return "";const L=t[FK]||[],r=(p.ranks||[]).find(x=>x.rank===t.rank)||{},cap=(PRK.find(x=>x[0]===t.rank)||[])[1];
-  const pr=/^\d+[gsc]$/.test(String(r.cost||"").replace(/\s*\(.*\)/,""))?String(r.cost).replace(/\s*\(.*\)/,""):"";
-  return stg(t.kind==="quest"?`Unlock ${esc(t.rank)} ${esc(p.name)}`:`At Skill ${r.skill_needed}: Train ${esc(t.rank)}`,
-   ln(s.trt?esc(s.trt):`See ${L.length>1?"any":"this"} trainer once you reach ${r.skill_needed}${r.char_level>1?` (character level ${r.char_level})`:""}. Do it before ${cap}, or you stop gaining points.`)
-   +(pr?key("Cost:",esc(pr)+"."):"")+(t.kind==="train"?npcFold(L,t.rank+" trainers"):npcs(L)))};
+ /* Training stop: its own card between two steps, so nobody runs into a skill cap. Best trainer first with the route; the rest are folded. */
+ const tid=r=>`pt-${p.id}-${r.toLowerCase()}`,rcost=r=>{const c=String(r&&r.cost||"").replace(/\s*\(.*\)/,"");return /^(under )?\d+[gsc]$/.test(c)?c:""};
+ const route=a=>{const w=(PWAY[a[1]+"|"+(a[2]||"")]||{})[FK],d=PDOOR[a[0]];return w||d?`<div class="ptw"><b>How to get there</b>${w?ln(esc(w)):""}${d?ln(esc(d)):""}</div>`:""};
+ const stopNpc=a=>`<ul class="pgw">${wayLi(a)}</ul>${route(a)}`;
+ const stops=p.steps.map((s,i)=>s.tr?{s,i,t:s.tr,r:(p.ranks||[]).find(x=>x.rank===s.tr.rank)||{}}:null).filter(Boolean);
+ const stopCard=({s,i,t,r})=>{const L=t[FK]||[],own=s.from===s.to,cap=(PRK.find(x=>x[0]===t.rank)||[])[1],act=t.kind==="quest"?"Unlock":t.kind==="book"?"Learn":"Train",who=t.kind==="quest"?"Who gives the quest":t.kind==="book"?"Who sells the book":"Who to see",c=rcost(r);
+  const nx=stops.find(x=>x.i>i),A=p.steps.slice(i+1,nx?nx.i+1:undefined).filter((x,k,Z)=>x.src&&x.src.k==="trainer"&&x.src.rank===t.rank&&(x.src[FK]||[]).some(y=>L.some(z=>z[0]===y[0]))&&!p.steps.slice(0,p.steps.indexOf(x)).some(y=>y.item===x.item)),now=A.filter(x=>x.src.lv<=s.to),later=A.filter(x=>x.src.lv>s.to).sort((a,b)=>a.src.lv-b.src.lv);
+  const M=own&&s.mats&&s.mats.length?`<div class="pgz"><b>What you need</b><div class="pmats">${s.mats.map(x=>matChip(x)).join("")}</div>${stepCost(s,i)}</div>`:"";
+  return `<li class="pst ptr" id="${tid(t.rank)}"><div class="psk"><b>${cap}</b><span>cap</span></div>
+  <div class="psb card"><div class="psh">${kimg("_r_train","lg")}<div><h4>Training Stop: ${act} ${esc(t.rank)} ${esc(p.name)}</h4><p>${esc(p.name)} stops at <b>${cap}</b> until you do this.</p></div></div>
+  <ul class="ptf"><li><span>${esc(p.name)} skill</span><b>${r.skill_needed}</b></li><li><span>Character level</span><b>${r.char_level>1?r.char_level:"Any"}</b></li>${t.kind==="book"?"":`<li><span>Cost</span><b>${t.kind==="quest"?"Quest":c||"Small fee"}</b></li>`}</ul>
+  ${M}${own&&s.how?`<ol class="pgo">${how(s)}</ol>`:""}
+  ${s.trt?ln(esc(s.trt)):""}
+  <div class="ptn1"><b class="pgt">${who}</b>${L.length?stopNpc(L[0]):""}${L.length>1?`<details class="psd"><summary>Show ${L.length-1} other ${L.length>2?"trainers":"trainer"}</summary><div class="ptm">${L.slice(1).map(stopNpc).join("")}</div></details>`:""}</div>
+  ${now.length||later.length?`<div class="pgx"><b>While you're there</b>${now.length?ln(`Learn your next ${now.length>1?"recipes":"recipe"} too: ${now.map(x=>esc(x.item)).join(", ")}.`):""}${later.length?ln(`Come back later for ${later.map(x=>`${esc(x.item)} (at ${x.src.lv})`).join(", ")}.`):""}</div>`:""}
+  ${own&&s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(x=>ln(esc(x))).join("")}</div>`:""}</div></li>`};
+ const r0=(p.ranks||[])[0],startCard=r0?`<li class="pst ptr"><div class="psk"><b>1</b><span>start</span></div><div class="psb card"><div class="psh">${kimg("_r_train","lg")}<div><h4>Start Here: Learn Apprentice ${esc(p.name)}</h4><p>Any of these trainers can teach you.</p></div></div>
+  <ul class="ptf"><li><span>Character level</span><b>${r0.char_level>1?r0.char_level:"Any"}</b></li><li><span>Cost</span><b>${esc(rcost(r0)||"Small fee")}</b></li></ul><ul class="chl dots">${String(r0[fac]||"").replace(/^Any [A-Z][a-z]+ trainer: /,"").replace(/any city trainer below|a city trainer below/,"any trainer in the next training stop").split("; ").map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></li>`:"";
+ const stopBar=stops.length?`<div class="pstop" role="group" aria-label="Training stops"><b>Training stops</b>${stops.map(x=>`<button data-jump="${tid(x.t.rank)}"><b>${x.r.skill_needed}</b> ${esc(x.t.rank)}</button>`).join("")}</div>`:"";
  const how=s=>(s.how||[]).map(t=>`<li>${ln(esc(t))}</li>`).join("");
- const steps=p.steps.map((s,i)=>{const g=!!s.how;const m=g&&s.mats&&s.mats.length?`<div class="pmats">${s.mats.map(x=>matChip(x)).join("")}</div>`:"",z=g?zones(s):"";
+ const steps=p.steps.map((s,i)=>{const g=!!s.how;if(s.tr&&s.from===s.to)return stopCard(stops.find(x=>x.i===i));const m=g&&s.mats&&s.mats.length?`<div class="pmats">${s.mats.map(x=>matChip(x)).join("")}</div>`:"",z=g?zones(s):"";
   return `<li class="pst" id="ps-${p.id}-${i}"><div class="psk"><b>${s.from}</b><span>to</span><b>${s.to}</b></div>
   <div class="psb card"><div class="psh">${INAME[s.item]?kimg(s.item,"lg"):pico(p.id,"lg")}<div><h4>${esc(s.title)}</h4>${s.char_level?`<div class="psm"><span class="pill">Character level ${esc(s.char_level)}</span></div>`:""}</div></div>
-  ${z?`<div class="pgz"><b>Where to go</b>${z}</div>`:""}<ol class="pgo">${g?how(s):getRecipe(s,i)+mats(s,i)+craft(s)}${train(s)}</ol>${m?`<div class="pgz"><b>About what you need</b>${m}${p.kind==="gathering"?"":stepCost(s,i)}</div>`:""}
-  ${s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(t=>ln(esc(t))).join("")}</div>`:""}</div></li>`}).join("");
+  ${z?`<div class="pgz"><b>Where to go</b>${z}</div>`:""}<ol class="pgo">${g?how(s):getRecipe(s,i)+mats(s,i)+craft(s)}</ol>${m?`<div class="pgz"><b>About what you need</b>${m}${p.kind==="gathering"?"":stepCost(s,i)}</div>`:""}
+  ${s.tips?`<div class="pgx"><b>Good to know</b>${s.tips.map(t=>ln(esc(t))).join("")}</div>`:""}${s.tr?`<button class="pnx" data-jump="${tid(s.tr.rank)}">Next: training stop. ${s.tr.kind==="train"?"Train":"Unlock"} ${esc(s.tr.rank)} before you go on.</button>`:""}</div></li>${s.tr?stopCard(stops.find(x=>x.i===i)):""}`}).join("");
  const recs=(p.recipes||[]).filter(r=>r.faction==="both"||r.faction===(fac==="horde"?"H":"A"));
  el.innerHTML=`<div class="chero"><h1>WoW Forever ${esc(p.name)} guide: <span class="nw">1–300</span></h1><p class="chsub">Step-by-step routes for every profession on WoW Forever: what to make or gather at each skill level, where to go, and where to train next. Trainers and zones follow the faction you pick at the top.</p></div>
  <div class="pick ppick">${tiles}</div>
  <section class="card phero"><div class="ph1">${pico(p.id,"xl")}<div class="pht"><h3>${esc(p.name)}</h3><span class="pill">${p.kind==="gathering"?"Gathering profession":p.kind==="crafting"?"Crafting profession":"Secondary profession"}</span><p>${esc(p.summary)}</p><p class="ppair"><b>Best paired with.</b> ${esc(p.pairs)}</p>${shareBtn("prof/"+p.id,p.name+" 1-300 guide")}</div></div>
-  ${ladder}
+  ${ladder}${stopBar}
   <div class="pqj"><span>${p.steps.length} steps · jump to</span><button class="qj" data-jump="pr-${p.id}">Trainers</button>${recs.length?`<button class="qj" data-jump="prc-${p.id}">Recipes</button>`:""}<button class="qj" data-jump="pg-${p.id}">Making gold</button></div></section>
  <h3 class="sech out" id="pr-${p.id}">${kimg("_r_train","sm")}Where to train <small>${F}</small></h3>
  <div class="ranks">${ranks}</div>
@@ -345,7 +359,7 @@ function vProf(){const el=$("#v-prof");const p=PROF.find(x=>x.id===state.prof)||
  ${(p.tools&&p.tools.length)||(p.shopping&&p.shopping.length)?`<div class="pkit">${p.tools&&p.tools.length?`<div class="card"><h4>Tools to carry</h4>${toolsHtml(p.tools)}</div>`:""}
  ${p.shopping&&p.shopping.length?(()=>{const T=shopTot(p.shopping);return `<div class="card"><h4>Shopping list for 1–300 <small>about</small></h4><div class="pmats">${p.shopping.map(m=>matChip(m,1)).join("")}</div>${T.t?`<p class="ptot"><span>Buying all of it on ${esc(hname(hk()))} now</span><b>${T.miss?"over ":"about "}${coin(T.t)}</b></p><p class="note">Hourly auction house prices, or the vendor price where a vendor sells it for less. Gather your own to spend less.</p>`:""}</div>`})():""}</div>`:""}
  <h3 class="sech out">${pico(p.id,"sm")}Walkthrough, 1 to 300</h3>${p.steps.some(s=>s.mats&&s.mats.length&&!s.how)?`<p class="pcn">Step totals use live prices on ${esc(hname(hk()))}, or the vendor price where a vendor sells it for less. They update every hour.</p>`:""}
- <ol class="psteps">${steps}</ol>
+ <ol class="psteps">${startCard}${steps}</ol>
  ${recs.length?`<h3 class="sech out" id="prc-${p.id}">Recipes you buy along the way</h3><div class="card prt"><table><thead><tr><th>Recipe</th><th>Where to get it</th><th>Cost</th></tr></thead><tbody>${recs.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.from)}</td><td>${esc(r.cost||"")}</td></tr>`).join("")}</tbody></table></div>`:""}
  <div class="chow two pend"><div class="chc" id="pg-${p.id}"><h4>Making gold with ${esc(p.name)}</h4><ul class="chl dots">${(p.gold||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
  ${p.forever&&p.forever.length?`<div class="chc fvc"><h4>What's different on Forever</h4><ul class="chl dots">${p.forever.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:""}</div>
