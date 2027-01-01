@@ -12,8 +12,8 @@ classes: [mage, warlock]
 roles: [ranged]
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
-reviewed: 2026-12-18
+updated: 2027-01-01
+reviewed: 2027-01-01
 image: mage-vs-warlock-wow-forever
 image_alt: A human mage and an undead warlock in their dungeon sets casting in Searing Gorge
 image_focus: 50
@@ -35,20 +35,22 @@ sources:
   - Blizzard forums: Forever hotfixes (November 25, Paladin and Warlock riding quests) | https://us.forums.blizzard.com/en/wow/t/2403040/17 | checked Dec 18, 2026
   - Blizzard: WoW Forever goes live (new race and class combinations) | https://worldofwarcraft.blizzard.com/en-us/news/24315820/world-of-warcraft-forever-goes-live-globally-november-4 | checked Dec 18, 2026
   - Forever Stacks: Gold Farms (player-tested farms by class) | https://foreverstacks.com/farms/ | checked Dec 18, 2026
+  - ForeverMeta: Raid DPS rankings from Warcraft Logs (all raids, logs read Dec 31, 2026) | https://forevermeta.gg/performance/ | checked Jan 1, 2027
+  - Kami Labs: Specialization rankings from Warcraft Logs (logs of December 9-18, 2026) | https://kami-labs.fr/en/wow-forever/classement-specialisations-wow-forever-logs/ | checked Jan 1, 2027
 methodology: >
-  Class mechanics come from the Forever class deep dive and Blizzard's hotfix notes, cross-checked with news write-ups. Farm figures are player-reported ranges from our Gold Farms pages, not our own timed tests. There are no reliable public raid logs for Forever yet, so this comparison makes no damage claims; the ratings are relative between these two classes only.
+  Class mechanics come from the Forever class deep dive and Blizzard's hotfix notes, cross-checked with news write-ups. Farm figures are player-reported ranges from our Gold Farms pages, not our own timed tests. Raid damage comes from two public rankings built on Warcraft Logs, which rate each spec by its best recorded fights. The other ratings are relative between these two classes only.
 ---
 **Pick Mage if you want AoE gold farming, the most group utility and a class that rewards sharp play; pick Warlock if you want a pet that does real work, strong single-target farming on elites and a free epic-riding quest.** Neither class was nerfed in December, both are safe raid picks, and both rank among Forever's strongest solo classes. What separates them is how you like to play and how you want to make gold.
 
 > [!ANSWER] Mage or Warlock?
 > - **Gold farming:** Mage for AoE dungeon farms (Sunken Temple, Shaper's Terrace, Dire Maul). Warlock for elites and one-at-a-time pulls.
 > - **Leveling:** Warlock is steadier because the pet tanks and Life Tap cuts drinking. Mage is faster in practiced hands and slower when a pull goes wrong.
-> - **Raids:** no logs yet. Both bring clear Forever upgrades; Mages also feed the raid food, water and portals.
+> - **Raids:** close. Arcane Mage and Affliction Warlock are the top spec of each class in public logs. Mages also feed the raid food, water and portals.
 > - **Epic riding:** Warlocks get Journeyman Riding through a class quest since November 25. Mages pay 1,000 gold like everyone else.
 
 ## Quick Comparison
 
-Table: Mage vs Warlock in WoW Forever, relative to each other (December 18, 2026)
+Table: Mage vs Warlock in WoW Forever, relative to each other
 | | [[class:mage|Mage]] | [[class:warlock|Warlock]] |
 |---|---|---|
 | Leveling safety | Even | **Better** (pet tanks, Life Tap) |
@@ -60,7 +62,7 @@ Table: Mage vs Warlock in WoW Forever, relative to each other (December 18, 2026
 | Hotfix trend in December | Winter's Chill made fairer (Dec 15) | Pets reworked (Dec 8) |
 | Ease of play | Harder | **Easier** |
 
-Neither column is a damage ranking. Forever has no reliable public raid logs yet, so anyone telling you one of these two "does more DPS" is guessing.
+This table isn't a damage ranking. For that, see [what the raid logs show](#raids).
 
 ## What Forever Changed for Each Class
 
@@ -117,7 +119,21 @@ These are ranges players reported on Forever, not our own timed runs. Your resul
 
 ## Raids
 
-Raids opened on December 9. With no reliable logs, the honest comparison is toolkit:
+**Arcane Mage and Affliction Warlock are close, and both are ahead of the other Mage and Warlock specs.** These are damage ranks among 20 specs in two public rankings built on Warcraft Logs:
+
+Table: Mage and Warlock raid damage ranks, out of 20 damage specs
+| Spec | Logs to December 18 | Logs read December 31 |
+|---|---|---|
+| Arcane Mage | 9th | 4th |
+| Affliction Warlock | 4th | 7th |
+| Fire Mage | 17th | 14th |
+| Demonology Warlock | 18th | 17th |
+| Destruction Warlock | 19th | 19th |
+| Frost Mage | 20th | 20th |
+
+The two rankings use slightly different methods and disagree on which of the top two is ahead, so don't choose a class over it. Both rank specs by their best recorded fights, so gear and practice matter more than a place or two.
+
+Outside damage, each class brings its own tools:
 
 - **Mages** bring Arcane Intellect, conjured food and water for the whole raid, portals, and decursing. Winter's Chill is now fair to stack whatever rank you use.
 - **Warlocks** bring Healthstones, a Soulstone, summons to the raid entrance, and pets that scale with gear. With Curse of Shadows gone and only one Bane each, raids need fewer Warlocks on curse duty.
@@ -146,7 +162,7 @@ Mage, if you farm dungeons with AoE: Sunken Temple, Shaper's Terrace and Dire Ma
 
 ### Which caster does more damage in raids?
 
-Nobody can say yet. There are no reliable public raid logs for Forever, and neither class was nerfed in December. Pick the one you'll enjoy playing well.
+It's close. In rankings built on public logs, Affliction Warlock was ahead of Arcane Mage in mid-December, and Arcane was ahead on December 31. Frost and Destruction sit at the bottom in both. Pick the class you'll enjoy playing well.
 
 ### Do Warlock Curses Work Like Classic?
 

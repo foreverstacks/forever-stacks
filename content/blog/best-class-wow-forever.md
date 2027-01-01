@@ -19,6 +19,7 @@ image_alt: A troll warlock, troll hunter, orc warrior, undead mage and undead ro
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: false
 related: [best-melee-dps-wow-forever, best-ranged-dps-classes-wow-forever, wow-forever-best-class-for-casual-players, which-faction-wow-forever, wow-forever-hotfixes]

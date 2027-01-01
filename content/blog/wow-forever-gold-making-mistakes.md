@@ -19,6 +19,7 @@ image_alt: A gnome mage crying in the empty Stormwind counting house, with a coi
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: true
 related: [wow-forever-gold-guide, wow-forever-auction-house-guide, what-sells-on-the-ah-wow-forever, wow-forever-first-100-gold]

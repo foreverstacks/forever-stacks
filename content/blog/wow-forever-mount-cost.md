@@ -19,6 +19,7 @@ image_alt: A paladin between a pinto horse and an armored epic warhorse in Storm
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: true
 related: [wow-forever-epic-mount-gold-plan, wow-forever-first-100-gold, wow-forever-gold-farming-by-level, wow-forever-beginner-guide]
