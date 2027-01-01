@@ -19,6 +19,7 @@ image_alt: A troll rogue, a human warrior, a tauren shaman and a night elf druid
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: false
 related: [best-ranged-dps-classes-wow-forever, rogue-vs-warrior-wow-forever, best-class-wow-forever, wow-forever-tank-tier-list]

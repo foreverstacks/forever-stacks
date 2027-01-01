@@ -12,8 +12,8 @@ classes: [hunter, mage]
 roles: [ranged]
 game_version: "1.60.1 (hotfixes to Dec 17, 2026)"
 published: 2026-12-18
-updated: 2026-12-18
-reviewed: 2026-12-18
+updated: 2027-01-01
+reviewed: 2027-01-01
 image: hunter-vs-mage-wow-forever
 image_alt: A night elf hunter and a gnome mage facing each other in the Tanaris desert
 image_focus: 50
@@ -32,8 +32,10 @@ sources:
   - Warcraft Tavern: Class adjustments and raid nerfs, December 15 (Winter's Chill) | https://www.warcrafttavern.com/forever/news/class-adjustments-raid-nerfs-wow-forever-hotfixes-for-december-15/ | checked Dec 18, 2026
   - Warcraft Tavern: Stamina change and class fixes, December 1 (Frigid Power) | https://www.warcrafttavern.com/forever/news/stamina-now-grants-more-health-per-point-wow-forever-hotfixes-for-december-1/ | checked Dec 18, 2026
   - Forever Stacks: Gold Farms (player-tested farms by class) | https://foreverstacks.com/farms/ | checked Dec 18, 2026
+  - ForeverMeta: Raid DPS rankings from Warcraft Logs (all raids, logs read Dec 31, 2026) | https://forevermeta.gg/performance/ | checked Jan 1, 2027
+  - Kami Labs: Specialization rankings from Warcraft Logs (logs of December 9-18, 2026) | https://kami-labs.fr/en/wow-forever/classement-specialisations-wow-forever-logs/ | checked Jan 1, 2027
 methodology: >
-  Class mechanics come from Blizzard's deep dive and Forever hotfix notes. Gold farming comes from player-tested farms on our Gold Farms pages. There are no public raid logs for Forever yet, so we don't compare raid damage numbers; where we discuss raids, it's toolkit and tuning, not measured DPS.
+  Class mechanics come from Blizzard's deep dive and Forever hotfix notes. Gold farming comes from player-tested farms on our Gold Farms pages. Raid damage comes from two public rankings built on Warcraft Logs. They rate each spec by its best recorded fights, so an average raider will see lower numbers.
   Ratings in the table are relative between these two classes only: "Better" means clearly ahead of the other class for that use, "Even" means close.
 ---
 **Pick Hunter if you want the safest leveling and low-stress solo play; pick Mage if you want AoE gold farming, group utility and a higher skill ceiling.** Both are among WoW Forever's best solo classes. Hunters got a broad nerf on December 4, but their pet still tanks and their traps work in combat. Mages bring Forever-only tools like Frostfire Bolt and Fingers of Frost, and their AoE farms are some of the best on our [Gold Farms](/farms/) pages.
@@ -41,17 +43,17 @@ methodology: >
 > [!ANSWER] Hunter or Mage?
 > - **Leveling alone:** Hunter. The pet tanks, and you rarely stop to drink.
 > - **Gold at 60:** Mage for AoE dungeon farms; Hunter for elites and Dire Maul tribute runs. Both rank A in our [class gold ranking](/blog/best-class-gold-farming-wow-forever/).
-> - **Raids:** no logs yet. Mages bring more utility (food, water, portals, Arcane Intellect); hunters were nerfed for overperforming.
+> - **Raids:** close. Arcane Mage and Marksmanship Hunter are the top spec of each class in public logs, and Mages bring more utility (food, water, portals, Arcane Intellect).
 > - **Ease of play:** Hunter. Mage punishes mistakes more but rewards skill.
 
 ## Side by Side
 
-Table: Relative between these two classes. "Better" means clearly ahead; "Even" means close. Based on Forever mechanics and tuning notes, not logs.
+Table: Relative between these two classes. "Better" means clearly ahead; "Even" means close. Raid damage is from public logs; the rest is based on Forever mechanics and tuning notes.
 | Category | Hunter | Mage |
 |---|---|---|
 | Solo leveling | **Better**: pet tanks, Aimed Shot baseline at 20 | Good: kiting, but drinks often |
 | Solo gold at 60 | Even: elites, Dire Maul tribute | Even: AoE dungeons (Shaper's Terrace, Sunken Temple, Uldaman) |
-| Single-target damage | No logs; nerfed December 4 | No logs; Winter's Chill reworked December 15 |
+| Raid damage in logs (December 31) | Even: Marksmanship 9th of 20 specs | Even: Arcane 4th of 20 specs |
 | AoE damage | Traps, Volley (now 30s cooldown) | **Better**: Blizzard, Arcane Explosion, Frost AoE kiting |
 | Survivability | **Better**: pet, Feign Death, traps in combat | Ice Block, Ice Barrier, Blink, kiting |
 | Mobility | Shoots on the move with instants | Blink, slows |
@@ -87,7 +89,21 @@ Table: Relative between these two classes. "Better" means clearly ahead; "Even" 
 
 ## Raiding
 
-There are no public logs for Forever's raids, so we won't claim either class does more damage. What we know: Blizzard nerfed hunters because data showed them ahead as players reached 60, and Mages bring more raid utility. Professions matter too: Mages want Tailoring for the Bind on Pickup **Robe of the Archmage**; Beast Mastery and Marksmanship Hunters want Blacksmithing for the **Legionite Glaive**. See [Best Professions for Every Class](/blog/best-professions-for-every-class-wow-forever/).
+**The best spec of each class is close, so your spec matters more than your class.** These are damage ranks among 20 specs in two public rankings built on Warcraft Logs:
+
+Table: Hunter and Mage raid damage ranks, out of 20 damage specs
+| Spec | Logs to December 18 | Logs read December 31 |
+|---|---|---|
+| Arcane Mage | 9th | 4th |
+| Marksmanship Hunter | 7th | 9th |
+| Survival Hunter | 14th | 12th |
+| Fire Mage | 17th | 14th |
+| Beast Mastery Hunter | 15th | 15th |
+| Frost Mage | 20th | 20th |
+
+The two rankings use slightly different methods and disagree on whether Arcane or Marksmanship is ahead. Both put **Frost last**, so a Mage who wants to raid for damage should plan on Arcane. Both also rank specs by their best recorded fights, so gear and practice will move your own result more than a place or two.
+
+Mages bring more raid utility. Professions matter too: Mages want Tailoring for the Bind on Pickup **Robe of the Archmage**; Beast Mastery and Marksmanship Hunters want Blacksmithing for the **Legionite Glaive**. See [Best Professions for Every Class](/blog/best-professions-for-every-class-wow-forever/).
 
 ## Who Should Play Which
 

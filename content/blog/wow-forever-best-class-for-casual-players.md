@@ -19,6 +19,7 @@ image_alt: A human hunter and a dwarf paladin chatting and laughing by the lake 
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: true
 related: [best-solo-class-wow-forever, best-class-wow-forever, wow-forever-beginner-guide, wow-forever-dual-spec]

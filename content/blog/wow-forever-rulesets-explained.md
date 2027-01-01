@@ -19,6 +19,7 @@ image_alt: An orc warrior, a tauren druid and an undead rogue standing together 
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: false
 related: [wow-forever-beginner-guide, which-faction-wow-forever, wow-forever-hardcore-guide, wow-forever-auction-house-guide]

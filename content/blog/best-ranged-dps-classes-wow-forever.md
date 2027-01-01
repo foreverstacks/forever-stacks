@@ -19,6 +19,7 @@ image_alt: A night elf hunter, a gnome mage and a human warlock in their dungeon
 image_focus: 50
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: false
 related: [mage-vs-warlock-wow-forever, hunter-vs-mage-wow-forever, best-melee-dps-wow-forever, best-class-wow-forever]

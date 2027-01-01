@@ -52,6 +52,7 @@ image_alt: A troll hunter, a human mage and an undead warlock at the gates of St
 image_focus: 50                # optional: where the subject sits, 0 (left) to 100 (right), for tight crops
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true        # optional: visitors can still open it, but it is noindex and not in the sitemap
 featured: 2                   # optional: order on the blog's Featured row
 evergreen: true               # optional: listed under "Start here"
 related: [best-class-wow-forever, wow-forever-hotfixes]

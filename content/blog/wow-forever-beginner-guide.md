@@ -19,6 +19,7 @@ image_alt: A fresh level 1 human in starting gear pointing outside Northshire Ab
 image_focus: 60
 image_credit: World of Warcraft screenshot and character models © Blizzard Entertainment
 status: published
+hide_from_search: true
 featured: 0
 evergreen: true
 related: [wow-forever-rulesets-explained, which-faction-wow-forever, quest-vs-dungeon-leveling-wow-forever, wow-forever-best-class-for-casual-players]

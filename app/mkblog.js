@@ -6,6 +6,7 @@
 // status (draft, research, review, archived) builds nothing, so unfinished work can never be opened or indexed.
 // Locally, BLOG_DRAFTS=1 also builds drafts at their address with a "Draft" banner and noindex, to proofread them; the
 // deploy workflow never sets it.
+// `hide_from_search: true` keeps a published article on the site for visitors but out of search engines (noindex, not in the sitemap).
 // Writes: the pages, blog/posts.json (published index for the blog search and the app's "From the blog" boxes),
 // sitemap-blog.xml (with each article's real last-updated date) and blog-redirects.txt (301s for changed slugs, read by mkroutes.js).
 // The build stops with a clear message when an article is malformed (missing field, unknown category, class or link, duplicate slug).
@@ -64,6 +65,7 @@ for(const f of files){let A;
  if(A.category&&!CAT[A.category])bad("unknown category "+A.category+" (see categories.json)");
  for(const k of ["published","updated","reviewed"])if(A[k]&&!isDate(A[k]))bad(k+" must be YYYY-MM-DD");
  if(A.updated&&A.published&&A.updated<A.published)bad("updated is before published");
+ if(A.hide_from_search!=null&&typeof A.hide_from_search!=="boolean")bad("hide_from_search must be true or false");
  if(A.type&&!TYPES[A.type])bad("type must be one of "+Object.keys(TYPES).join(", "));
  for(const c of A.classes)if(!CLS[c])bad("unknown class "+c);
  for(const r of A.roles)if(!ROLES[r])bad("unknown role "+r);
@@ -140,11 +142,11 @@ ${rel.length?`<section class="bp-rel" aria-labelledby="rel-h"><h2 id="rel-h" cla
  const schema=[ld({"@type":"BlogPosting",headline:A.title,description:A.description,url,mainEntityOfPage:{"@type":"WebPage","@id":url},datePublished:A.published+"T12:00:00Z",dateModified:A.updated+"T12:00:00Z",
   author:Object.assign({},ORG,{"@type":"Organization",name:"Forever Stacks Editorial",url:SITE+"/about/"}),publisher:ORG,image:{"@type":"ImageObject",url:`${SITE}/og/blog-${A.slug}.jpg`,width:1200,height:630},
   articleSection:A.cat.name,keywords:A.tags.join(", "),wordCount:A.words,inLanguage:"en",about:GAME,isPartOf:{"@type":"Blog","@id":SITE+"/blog/",name:"Forever Stacks Blog"}})];
- const extra=`<meta property="article:published_time" content="${A.published}T12:00:00Z"><meta property="article:modified_time" content="${A.updated}T12:00:00Z"><meta property="article:section" content="${esc(A.cat.name)}">${draft?'<meta name="robots" content="noindex,nofollow">':""}`;
+ const extra=`<meta property="article:published_time" content="${A.published}T12:00:00Z"><meta property="article:modified_time" content="${A.updated}T12:00:00Z"><meta property="article:section" content="${esc(A.cat.name)}">${draft?'<meta name="robots" content="noindex,nofollow">':A.hide_from_search===true?'<meta name="robots" content="noindex,follow">':""}`;
  let h=page({rel:"blog/"+A.slug,title:A.seo_title||A.title+" – Forever Stacks",desc:A.description,h1:A.title,kick:A.cat.name,crumbs:crumbsFor(...(catCounts[A.category]>=MINCAT?[[A.cat.name,catHref(A.category)]]:[]),[A.title,A.url]),body:html,head:head+extra,og:"blog-"+A.slug,schema});
  if(A.canonical&&md.safeUrl(A.canonical))h=h.replace(/<link rel="canonical" href="[^"]*">/,`<link rel="canonical" href="${esc(A.canonical)}">`);
  h=h.replace('<main class="wrap">','<main class="wrap bp">');
- out("blog/"+A.slug,h);if(!draft)sitemap.push([url,A.updated])}
+ out("blog/"+A.slug,h);if(!draft&&A.hide_from_search!==true)sitemap.push([url,A.updated])}
 for(const A of live)article(A,false);
 for(const A of drafts)article(A,true);
 
@@ -209,5 +211,5 @@ fs.writeFileSync(path.join(OUT,"blog-redirects.txt"),R.join("\n"));
 /* ---------- orphan report: published articles no other article links to (they still sit on /blog/) ---------- */
 const inbound={};for(const A of live)for(const l of A.links.concat(A.related.map(s=>"/blog/"+s+"/"))){const m=/^\/blog\/([a-z0-9-]+)\//.exec(l);if(m&&m[1]!==A.slug)inbound[m[1]]=(inbound[m[1]]||0)+1}
 const orphans=live.filter(A=>!inbound[A.slug]).map(A=>A.slug);
-console.log(`blog: ${live.length} published, ${all.length-live.length} not published${DRAFTS?` (${drafts.length} drafts built for preview)`:""}, ${Object.keys(catCounts).filter(c=>catCounts[c]>=MINCAT).length} category pages, ${sitemap.length} sitemap entries, ${R.length} redirects${orphans.length?`, no inbound article links: ${orphans.join(", ")}`:""}`);
+console.log(`blog: ${live.length} published (${live.filter(A=>A.hide_from_search===true).length} hidden from search), ${all.length-live.length} not published${DRAFTS?` (${drafts.length} drafts built for preview)`:""}, ${Object.keys(catCounts).filter(c=>catCounts[c]>=MINCAT).length} category pages, ${sitemap.length} sitemap entries, ${R.length} redirects${orphans.length?`, no inbound article links: ${orphans.join(", ")}`:""}`);
 return{live,sitemap}};
